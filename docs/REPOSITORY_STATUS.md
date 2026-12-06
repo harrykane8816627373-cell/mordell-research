@@ -1,6 +1,12 @@
 # 仓库整理与状态约定
 
-更新于 **2026-11-26**。 [证明状态](../configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md)
+更新于 **2026-12-06**。 [证明状态](../configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [在线门户](index.html)
+
+## 2026-12-06 仓库界面整理与 Lean 形式化推进
+
+- **交互式门户与文档整理**：新增零构建静态门户 [`docs/index.html`](index.html)（含 `docs/.nojekyll` 支持 GitHub Pages），提供 n = 3–10、12 最优构型交互式 SVG 可视化、Lean 4.28.0 59 模块筛选看板、论文与一键复现命令以及全部 99 个仓库目录的即时检索；同步升级首页 `README.md` 与 `formalization/README.md`。
+- **Lean 4 形式化新增 7 个模块**：完成 `SubsetDomain`（离散 Parseval 与真子集必要域）、`TenOuterCycle`（四类外角余弦与循环步等价）、`TwelveKernel` 与 `TenKernel`（两案具体锐核组装）、`LocalContact`（内部/边界/对径局部接触盒）、`ExtendedReplay`（五类动作及清分母三次叶扩展回放）与 `IntervalLinear`（预条件 ℓ∞ 区间线性系统认证），公理审计扩展至 90 条定理，全库零 `sorry`、仅标准公理。
+- **冻结清单同步**：按既有约定保持全部历史证书路径、历史 ZIP 与冻结报告原字节不变，仅同步更新 `configuration-bounds/source_manifest.json` 中 `PROOF_STATUS.md` 的长度、SHA-256 与 `git_blob_sha`（修复前次提交的清单漂移）。
 
 ## 十点与十二点论文归档
 

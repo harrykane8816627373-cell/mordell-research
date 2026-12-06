@@ -29,7 +29,7 @@ def main():
     parser.add_argument('--jacobian', action='store_true', help='also run native Jacobian checks and regenerate the rational Ward kernel gradient')
     parser.add_argument('--jacobian-python', type=Path, help='optional Jacobian interpreter; implies --jacobian')
     args = parser.parse_args()
-    pages = [ROOT/'README.md', ROOT/'configuration-bounds/PROOF_STATUS.md',
+    pages = [ROOT/'README.md', ROOT/'formalization/README.md', ROOT/'configuration-bounds/PROOF_STATUS.md',
              *sorted((ROOT/'docs').glob('*.md')), *sorted((ROOT/'eight-point').glob('*.md')),
              *sorted((ROOT/'algebraic-gap').glob('*.md')), *sorted((ROOT/'radial-gap').glob('*.md')),
              *sorted((ROOT/'joint-closure').glob('*.md')), *sorted((ROOT/'joint-refinement').glob('*.md')),

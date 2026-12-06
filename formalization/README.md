@@ -1,45 +1,58 @@
-# Mordell 问题的 Lean 形式化
+# Mordell 问题的 Lean 4 形式化
 
-lean-toolchain 固定 Lean 4.28.0，lake-manifest.json 锁定 Mathlib 及传递依赖。从本目录构建并检查主要定理的公理依赖。
+`lean-toolchain` 固定 **Lean 4.28.0**，`lake-manifest.json` 锁定 Mathlib 及传递依赖。当前形式化库包含 **59 个 `Mordell.*` 模块**，[AxiomAudit.lean](AxiomAudit.lean) 对 **90 条核心定理**执行公理依赖审计：全量构建零错误、零警告、零 `sorry`，全部定理仅依赖标准公理 `[propext, Classical.choice, Quot.sound]`。
 
-~~~sh
+从本目录运行构建与公理检查：
+
+```sh
 lake exe cache get
 lake build
 lake env lean AxiomAudit.lean
-~~~
+```
 
-Windows 上若 Mathlib 的 ProofWidgets 缓存解包遇到 tar 的非 UTF-8 输出错误，可在当前 PowerShell 会话把 Git for Windows 自带的 GNU tar 放到 PATH 前面，再运行缓存命令。
+Windows 上若 Mathlib 的 ProofWidgets 缓存解包遇到 `tar` 的非 UTF-8 输出错误，可在当前 PowerShell 会话切换代码页并把 Git for Windows 自带的 GNU `tar` 放到 `PATH` 前面，再运行缓存命令：
 
-~~~powershell
+```powershell
+chcp 65001
 $env:Path = "C:\Program Files\Git\usr\bin;$env:Path"
 $env:LC_ALL = 'C'
+$env:LANG = 'C'
 lake exe cache get
-~~~
+```
 
-## 已在 Lean 中检查
+---
 
-|范围|形式化结论|
-|---|---|
-|共同解析框架|质量约束的紧性和极大值存在性，平方距离积的缩放和重排，质量惩罚的无约束比较。极大点无碰撞。对质量惩罚后的对数积沿实仿射路径求导，得到复驻点方程和 Ward 恒等式。在质量为 \(n-1\) 时，驻点乘子为 \(n/2\)。Lean 也检查了两点 Gram 核的对角修正和求和。|
-|十点候选|五条代数方程在论文的有理盒中恰有一根。Lean 核检查预条件固定点映射的有理展开、盒内映射和压缩上界。由该根定义的构型可行且无碰撞，并给出可达下界。|
-|十点等号|径向罚项锁定三个平方半径，有限整数检查推出 \(2,4,4\) 人口。用内外带的 Chebyshev 特征恢复每层一阶与二阶矩，并验证二阶投影支点非零。两点层固定共同相位，四点层的矩确定两对对径点。Lean 验证所得构型与候选构型只相差旋转与重排。|
-|十点二阶变分|质量惩罚后的对数积沿任意复位移的二阶变分非正。Lean 将径向位移及其乘以 \(i\) 后的位移化成存档的两种逐边表达式，证明以任意两个实对称正半定矩阵加权时，两块在质量九极大构型上的总和非负。|
-|十点零和修正|在质量九的极大构型上，证书中五种 Ward 矩对应的逐边核求和为零。逐点径向力行和质量行允许任意端点权重。分带人口为八时，人口行也有加权零和。给定八个外点的循环次序，三个短程角类减去两倍对径类的端点权重总和为零。|
-|十二点分带|在已知两条径向带及 Ward 预算时，用五个有理子区间的 Bernstein 控制值验证四条仿射下界，推出内带恰有三个点。|
-|十二点驻点根盒|Lean 使用存档中的 23 个坐标、中心、半径 \(2^{-80}\) 和预条件矩阵。核检查中心残差和逐对有理割线包络，证明全盒压缩以及唯一驻点。驻点到中心的距离至多为 \(2^{-205}\)，质量为 12，由此得到可达下界。|
-|十二点候选|两种存档对称置换经旋转到规范坐标后仍落在原盒中。Lean 用唯一性推出它们固定驻点，并将质量 11 的驻点识别为四个三角形轨道。三个平方半径互异，四个种子的三次像互异，第三谐波投影支点和外层三次像之和均非零。|
-|十二点等号|四个三角形轨道的质量与矩。Vandermonde 恢复 \(3,3,6\) 人口及各层角矩。Newton 恒等式验证六点层的根多项式关于 \(z^3\) 为二次式，无碰撞推出两个不同的三次像。内层固定共同相位，外层的两个同模三次像由其非零和确定，恢复整个旋转和重排轨道。|
-|矩阵区间|十点 12 个 Gram 块和 2 个二阶变分块、十二点 12 个 Gram 块。Lean 对覆在接触修正系数外的有理区间验收三角合同变换的严格对角优势，并由证明推出每个区间中的全部实对称矩阵正定。|
-|覆盖规则|仿射重缩放的幂基到张量 Bernstein 系数的精确转换。中点二分和向下舍入维持逐点下界。有限奇次项有理级数给出对数上包络，并用于切线比较、十二点二次上界和十点清分母后的三次上界。|
-|十二点已有回放|核验存档 `1.txt` 的 39 个节点及其前序排列，逐项检查二分、17 个切线叶和 3 个几何剔除叶。Lean 核验了 500 个初始 Bernstein 系数的三次坐标变换和向下舍入，也证明被省略高次项的常数下界。导出的有理幂基多项式在两个内层半径、非负角坐标的有序 Gram 可行域上支配距离平方的对数。|
-|十二点 Ward 修正|质量为 11 的极大构型满足前四个谐波的 Ward 矩条件。Lean 验证三个秩至多为二的块和一阶稀疏块的有序和为零，并证明分摊对角项后的逐边修正总和为零。|
+## 已在 Lean 4 中机器核验的内容
 
-`sharp_ten_of_gram_bounds` 与 `sharp_twelve_of_gram_bounds` 将逐边上界和 Gram 零矩接到最大值与唯一性定理。Lean 验证了角因子在三个逐对坐标中的多项式递推，也验证了正定矩阵分块核的有序和，以及等号蕴含每个复特征的零矩。`BlockBound` 接收各块的正定性、逐边上界、零和修正与二阶变分预算。具体证书还需将所用分块特征识别为 `TenGramMoments` 或 `TwelveGramMoments` 中的径向和角向条件。十点根盒系数可用 `tools/generate_root_data.py` 重新生成，Lean 在构建时直接验证这些系数。
+| 范围 | 核心模块 | 形式化结论 |
+| --- | --- | --- |
+| 共同解析框架 | `Basic`, `Normalization`, `Stationarity`, `PairGeometry`, `Variational`, `Kernel`, `HarmonicKernel`, `LogBounds` | 质量约束的紧性和极大值存在性，平方距离积缩放与重排，质量惩罚无约束比较，极大点无碰撞；复驻点方程、质量 $n-1$ 下乘子 $\lambda = n/2$ 与 Ward 恒等式；二阶变分非正性；两点 Gram 核对角修正、加权行求和及角谐波多项式递推。 |
+| 严格真子集与必要域 **（新增）** | `SubsetDomain` | 基于单位圆移位 $N$ 次单位根的初等离散 Parseval 边界恒等式，推出任意全局极大构型的严格真子集内部质量上界 `strict_subset_mass_bound`，一般最小点距下界 `min_distanceSq_of_maximizer` 与最大平方半径上界 `max_normSq_of_maximizer`，并实例化十二点（$d > 1/3$，$u < 121/72$）与十点（$d > 2/5$，$u < 81/50$）必要域。 |
+| 十点候选与等号唯一 | `Candidate`, `RootData`, `RootBox`, `Rigidity`, `TenEquality`, `TenVariation`, `TenWard`, `TenPoint` | 五条代数方程在有理盒中恰有一根，核内验收预条件压缩并给出可达下界；径向罚项与有限整数检查锁定 $2,4,4$ 人口，Chebyshev 特征恢复全部层矩并推出唯一轨道；两个二阶变分块给出非负预算，Ward、径向力、质量、人口和循环角类修正总和为零。 |
+| 十点外角循环等价 **（新增）** | `TenOuterCycle` | 证明四类外角余弦区间 $(59/100, 39/50)$、$(-1519/5000, 271/1250)$、$(-237121/250000, -6903/15625)$、$(-\infty, -31/32)$ 两两互斥；对满足相邻夹角与近对径配对约束的八外点循环次序，证明纯几何余弦指标与 `ZMod 8` 循环步完全等价（`outerAngleIndicator_eq_cyclicStep`），并导出纯几何形式的角度零和修正 `tenOuterAngleClass_pairSum_zero`。 |
+| 十二点候选与等号唯一 | `TwelveRootData`, `ForceSecant`, `TwelveSecant`, `GaugeRoot`, `TwelveRootBox`, `TwelveSymmetry`, `TwelveShape`, `TwelveCandidate`, `TriangleRigidity`, `SixPointLayer`, `TwelveEquality`, `TwelveRadial`, `TwelveWard`, `ExactTwelve`, `TwelvePoint` | 23 坐标中心与 $2^{-80}$ 根盒内唯一驻点（距中心 $\le 2^{-205}$），对称置换保持原盒，识别为四个正三角形轨道且三层半径严格有序、第三谐波支点非零；Vandermonde 与 Newton 恒等式恢复 $3,3,6$ 人口与旋转重排唯一轨道；五子区间 Bernstein 控制推出内带恰三点；前四谐波 Ward 修正块总和为零。 |
+| 具体锐核组装 **（新增）** | `TwelveKernel`, `TenKernel` | 直接将存档正定矩阵盒 `twelve_gram_box_posDef` / `ten_gram_box_posDef` 接入具体分块特征并证明零矩即蕴含 `TwelveGramMoments` / `TenGramMoments`：十二点 12 块谐波 Gram 核 + 四块 Ward 修正组装出 `TwelveRootBox.isolated_sharp_of_kernel_bound`；十点 12 块谐波 Gram + $2^{-40}$ 刚性块 + 2 块二阶变分 + 5 族零和修正组装出 `sharp_ten_of_kernel_bound`。 |
+| 矩阵区间正定性 | `GramCertificate`, `GramData`, `GramReplay` | 十点 12 个 Gram 块 + 2 个二阶变分块、十二点 12 个 Gram 块：核内验证三角合同变换的严格对角优势，推出区间内全部实对称矩阵严格正定。 |
+| 局部接触盒框架 **（新增）** | `LocalContact` | 证明局部三次对数上界 $\log(1+s) \le s - s^2/2 + s^3/3$（`log_one_add_le_cubic`）、接触点处展开（`log_le_cubic_at_contact`），并给出三类局部接触盒非负性认证定理：内部 Hessian 凸接触盒（`interior_contact_box_nonneg`）、十二点 Gram 边界 $t = -\sqrt{uv}$ 接触盒（`boundary_contact_box_nonneg`）以及十点对径 $(x,y,e)$ 接触盒（`antipodal_contact_box_nonneg`）。 |
+| 覆盖规则与扩展回放 **（新增）** | `BoxReplay`, `Cover`, `RationalLog`, `BernsteinTransform`, `BernsteinSplit`, `BernsteinInit`, `BernsteinLeaf`, `GridBernsteinReplay`, `ExtendedReplay` | 幂基到张量 Bernstein 精确转换、中点二分与向下舍入、奇次有理级数对数包络；`ExtendedReplay` 完整支持全部五类覆盖动作（`P` 几何剔除、`A` 切线叶、`Q` 二次对数缺额叶、`a..n` 局部接触盒叶、`0/1/2` 三轴二分）与十点清分母三次叶 `clearedCubic_controls_sound`。 |
+| 区间线性系统求解 **（新增）** | `IntervalLinear` | 基于 Banach 压缩映射与行列式非奇异性的预条件 $\ell_\infty$ 区间线性系统存在唯一性与解误差包络认证（`linear_system_unique_and_enclosed` 与可执行数据结构 `LinearIntervalCert.sound`），直接服务于 44×44 接触修正系数的区间认证。 |
+| 十二点已有子树回放 | `TwelveInnerCover`, `TwelveInnerPolynomial`, `InnerCoverData`, `InnerCoverChecks`, `InnerInitData`, `InnerInitChecks` | 核验存档 `1.txt` 的 39 个节点前序覆盖与 500 个初始 Bernstein 系数的三次坐标变换、向下舍入及高次省略项下界，并衔接到有理幂基多项式比较。 |
 
-## 全域证书的形式化状态
+---
 
-两案的 Lean 锐界定理仍带有显式证书前提。`sharp_ten_of_gram_bounds` 和 `TwelveRootBox.isolated_sharp_of_gram_bounds` 分别使用两案的精确候选。十二点 `InnerCoverData.signed_inner_archive_power_bound` 已将这个根盒的逐点比较接到导出的有理幂基多项式。`signed_inner_coefficients_bound` 把后续衔接转成真实核的逐项系数下界。精确接触修正的系数区间、几何必要域、局部接触盒和其余全域叶子仍待验证。十点还需在 Lean 中证明必要角域给出的角类与外点循环次序一致。现有十点 50,267 节点与十二点 728,050 节点由 Python 精确验收器复现。 [十点全域证明](../ten-point-sharp-contacts/README.md) · [十二点全域证明](../twelve-point-sharp-global/README.md)
+## 全域证书的形式化边界与后续工作
 
-`tools/generate_gram_data.py` 和 `tools/generate_twelve_root_data.py` 分别生成 `Mordell/GramData.lean` 和 `Mordell/TwelveRootData.lean`。生成器读取仓库已有的证书数据。Lean 重新检查导出的矩阵区间、逐对割线包络和压缩行和。
+两案的具体锐核归约定理 `sharp_ten_of_kernel_bound` 与 `TwelveRootBox.isolated_sharp_of_kernel_bound` 现已将全部解析结构、正定 Gram 盒、二阶变分、几何角循环与零和修正直接打通，但仍保留面向有限数值覆盖数据的显式前提：
 
-`tools/generate_inner_cover.py` 生成 `Mordell/InnerCoverData.lean`，参数 `--checks` 生成 `Mordell/InnerCoverChecks.lean`，参数 `--initial` 生成 `Mordell/InnerInitData.lean` 中的幂基系数和变换见证。每个节点的整数不等式分开交给 Lean 核，以控制重放时的内存开销。
+1. **接触修正系数数值见证**：将 44×44 接触线性系统的具体有理数据导出并代入 `IntervalLinear.LinearIntervalCert`，以在 Lean 核内直接闭合“接触参数落在存档矩阵区间内”的验证。
+2. **完整覆盖树数值回放**：十点 50,267 节点与十二点 728,050 节点完整覆盖树（目前十二点已完成 39 节点 `1.txt` 内层子树回放）及各具体局部接触盒数值数据向 `ExtendedReplay` 与 `LocalContact` 的分片导入。
+3. **径向分带禁区树的数值衔接**：把两案具体的分带覆盖树数据（如十二点 99,603 节点与十点逐段径向带证书）接入 `TwelveRadial` 与 `TenOuterCyclicOrder` 的具体实例。
+
+在全部有限数值叶子完成 Lean 回放之前，两案的完整全局锐界与唯一性由论文与纯 Python 标准库精确验收器给出。 [十点全域证明](../ten-point-sharp-contacts/README.md) · [十二点全域证明](../twelve-point-sharp-global/README.md)
+
+---
+
+## 数据生成工具
+
+- `tools/generate_root_data.py`、`tools/generate_gram_data.py` 与 `tools/generate_twelve_root_data.py` 从仓库既有证书生成 `RootData.lean`、`GramData.lean` 和 `TwelveRootData.lean`，Lean 构建时独立重新检查所有矩阵区间、逐对割线包络与压缩行和。
+- `tools/generate_inner_cover.py` 生成 `InnerCoverData.lean`、`InnerCoverChecks.lean`（`--checks`）与 `InnerInitData.lean`（`--initial`），将整数控制检查拆分为独立定理以控制核内回放内存。

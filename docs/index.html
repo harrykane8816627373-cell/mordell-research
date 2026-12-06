@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mordell Distance Product Research · 莫德尔距离乘积研究</title>
+  <meta name="description" content="Sharp global maxima, uniqueness proofs, exact certificates, and Lean 4 formalization for the planar Mordell distance product problem (n = 10, n = 12, and general n)." />
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --surface-alt: #f1f4f9;
+      --ink: #111827;
+      --ink-secondary: #4b5563;
+      --ink-muted: #6b7280;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-ink: #1e40af;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --violet: #6d28d9;
+      --violet-soft: #f5f3ff;
+      --rose: #be123c;
+      --code-bg: #0f172a;
+      --code-ink: #e2e8f0;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
+      --font-serif: Georgia, "Times New Roman", "Noto Serif SC", "Songti SC", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --ink: #f1f5f9;
+      --ink-secondary: #cbd5e1;
+      --ink-muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-ink: #93c5fd;
+      --emerald: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --violet: #a78bfa;
+      --violet-soft: rgba(139, 92, 246, 0.14);
+      --rose: #fb7185;
+      --code-bg: #020617;
+      --code-ink: #e2e8f0;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+    .nav-links a {
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      opacity: 0.92;
+      color: #fff;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3.25rem 0 2.25rem;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 85% 15%, var(--accent-soft), transparent 45%),
+                  radial-gradient(circle at 12% 85%, var(--emerald-soft), transparent 40%);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      line-height: 1.2;
+      margin: 0 0 0.75rem;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      max-width: 780px;
+      color: var(--ink-secondary);
+      font-size: 1.03rem;
+      margin: 0 0 1.4rem;
+    }
+    .formula-banner {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      margin-bottom: 1.75rem;
+    }
+    .formula-banner .math-var { font-style: italic; }
+    .formula-banner .math-note {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      border-left: 1px solid var(--border);
+      padding-left: 0.75rem;
+    }
+
+    /* Stat Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .stat-value {
+      font-size: 1.38rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .stat-desc {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.14rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-blue { background: var(--accent-soft); color: var(--accent-ink); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-violet { background: var(--violet-soft); color: var(--violet); }
+
+    /* Sections */
+    section {
+      padding: 2.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.35rem;
+    }
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      margin: 0 0 0.25rem;
+      letter-spacing: -0.015em;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 0.94rem;
+    }
+
+    /* Visualizer */
+    .viz-layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 1.25fr) minmax(300px, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (max-width: 880px) {
+      .viz-layout { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .n-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.9rem;
+    }
+    .pill {
+      padding: 0.36rem 0.72rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--accent); }
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .pill-star::after {
+      content: " ★";
+      font-size: 0.72em;
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+      font-size: 0.83rem;
+      color: var(--ink-secondary);
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .controls-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .svg-stage {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 490px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .inspector-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0 0 0.25rem;
+    }
+    .inspector-sub {
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+      margin: 0 0 0.9rem;
+    }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-bottom: 0.95rem;
+    }
+    .kv-box {
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+    }
+    .kv-k {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      display: block;
+    }
+    .kv-v {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      word-break: break-all;
+    }
+    .layer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 0.95rem;
+    }
+    .layer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .layer-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 0.45rem;
+    }
+    .hover-box {
+      border-radius: 8px;
+      border: 1px dashed var(--border-strong);
+      padding: 0.7rem 0.85rem;
+      font-size: 0.83rem;
+      color: var(--ink-secondary);
+      min-height: 76px;
+    }
+    .hover-box code {
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+      color: var(--ink);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 0.75rem 0.95rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-size: 0.79rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+    .mono { font-family: var(--font-mono); }
+
+    /* Lean Pipeline */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+    .pipe-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 0.95rem 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .pipe-step.step-new { border-top-color: var(--emerald); }
+    .pipe-step h4 {
+      margin: 0 0 0.35rem;
+      font-size: 0.93rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    .pipe-step p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+    }
+    .scope-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+    .scope-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+    }
+    .scope-box h4 { margin: 0 0 0.5rem; font-size: 0.96rem; }
+    .scope-box ul { margin: 0; padding-left: 1.15rem; font-size: 0.86rem; color: var(--ink-secondary); }
+    .scope-box li { margin-bottom: 0.3rem; }
+
+    /* Filter Chips + Module / Directory Grid */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .chip {
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+    .search-input {
+      padding: 0.46rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.88rem;
+      min-width: 240px;
+      font-family: inherit;
+    }
+    .search-input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 0.75rem;
+    }
+    .mod-card, .dir-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .mod-card:hover, .dir-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .mod-head, .dir-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .mod-name, .dir-name {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent);
+      word-break: break-word;
+    }
+    .mod-desc, .dir-desc {
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    /* Code Cards & Papers */
+    .papers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+    .paper-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .paper-card h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+    }
+    .paper-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      flex: 1;
+    }
+    .paper-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+    }
+
+    .cmd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+    .cmd-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .cmd-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0.95rem;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .cmd-card pre {
+      margin: 0;
+      padding: 0.9rem 1rem;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+    .copy-btn {
+      padding: 0.22rem 0.58rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    footer {
+      padding: 2rem 0 3rem;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">M</span>
+        <span>Mordell Distance Product Research</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#results">定理总览</a>
+        <a href="#visualizer">构型可视化</a>
+        <a href="#lean">Lean 4 形式化</a>
+        <a href="#papers">论文与复现</a>
+        <a href="#explorer">目录索引</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn" id="themeToggle" type="button" aria-label="Toggle color theme">切换主题</button>
+        <a class="btn btn-primary" href="https://github.com/harrykane8816627373-cell/mordell-research" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" style="border-bottom: 1px solid var(--border);">
+      <div class="container">
+        <div class="eyebrow">平面 Mordell 距离乘积研究 · 蒋丰灿 (Fengcan Jiang) · 更新于 2026-12-06</div>
+        <h1>十点与十二点全局锐界、唯一性及 Lean 4 形式化</h1>
+        <p class="hero-sub">
+          本项目研究复平面上质量归一化点集平方距离乘积的极大值与极值构型，给出 <strong>n = 10</strong> 与 <strong>n = 12</strong> 的精确全局锐值、旋转与重排下的唯一性证明、零未决标准库精确证书，以及持续推进中的 <strong>Lean 4.28.0</strong> 机器验证形式化库。
+        </p>
+
+        <div class="formula-banner">
+          <span>
+            <span class="math-var">M</span><sub><span class="math-var">n</span></sub>
+            = max { ∏<sub>1 ≤ <span class="math-var">i</span> &lt; <span class="math-var">j</span> ≤ <span class="math-var">n</span></sub>
+            |<span class="math-var">z<sub>i</sub></span> − <span class="math-var">z<sub>j</sub></span>|²
+            : <span class="math-var">z</span><sub>1</sub>, …, <span class="math-var">z<sub>n</sub></span> ∈ ℂ,
+            ∑ |<span class="math-var">z<sub>i</sub></span>|² = <span class="math-var">n</span> }
+          </span>
+          <span class="math-note">等价质量 n − 1 尺度下驻点乘子 λ = n / 2</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">
+              <span>十点锐值 M₁₀</span>
+              <span class="badge badge-emerald">已证唯一</span>
+            </div>
+            <div class="stat-value">5.38230259 × 10¹⁰</div>
+            <div class="stat-desc">2-4-4 三层 D₂ 构型 · 50,267 节点零补偿覆盖 · Zenodo DOI 归档</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">
+              <span>十二点锐值 M₁₂</span>
+              <span class="badge badge-emerald">已证唯一</span>
+            </div>
+            <div class="stat-value">2.59946409 × 10¹⁴</div>
+            <div class="stat-desc">3-3-6 三层 D₃ 构型 · 728,050 节点零补偿覆盖 · 14 类精确接触</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">
+              <span>Lean 4.28.0 形式化</span>
+              <span class="badge badge-violet">0 sorry</span>
+            </div>
+            <div class="stat-value">59 模块 · 90 审计定理</div>
+            <div class="stat-desc">新增真子集必要域、十点外角循环、双案锐核组装、局部接触盒与区间线性求解</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">
+              <span>精确复现档案</span>
+              <span class="badge badge-blue">纯 Python 标准库</span>
+            </div>
+            <div class="stat-value">99 专题目录</div>
+            <div class="stat-desc">历史证书路径与 SHA-256 冻结清单保持原字节，支持离线独立重放</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Summary -->
+    <section id="results">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>各点数当前证明状态</h2>
+            <p>汇总小点数全局锐界、十点与十二点零补偿精确证明，以及一般 n 的结构与渐近结果。</p>
+          </div>
+          <a class="btn" href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/configuration-bounds/PROOF_STATUS.md" target="_blank" rel="noopener">完整证明状态总表 ↗</a>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>点数 n</th>
+                <th>全局最大值 Mₙ</th>
+                <th>唯一极值构型</th>
+                <th>状态</th>
+                <th>入口与说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono"><strong>2 – 5</strong></td>
+                <td class="mono">nⁿ</td>
+                <td>单位正 n 边形</td>
+                <td><span class="badge badge-emerald">已证</span></td>
+                <td><a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/earlier-results/README.md" target="_blank" rel="noopener">五点与既有证明</a></td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>6, 7</strong></td>
+                <td class="mono">6¹⁵/5¹⁰, 7²¹/6¹⁵</td>
+                <td>原点 + 正 (n−1) 边形</td>
+                <td><span class="badge badge-blue">含外部分类输入</span></td>
+                <td>引用 Faugère–Svarts 物理驻点分类 · <a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/earlier-results/six_seven_coverage_audit.md" target="_blank" rel="noopener">依赖审计</a></td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>8</strong></td>
+                <td class="mono">8²⁸ / 7²¹</td>
+                <td>原点 + 半径 √(8/7) 正七边形</td>
+                <td><span class="badge badge-emerald">已证（上游重放）</span></td>
+                <td>Ji–Xu–Yu 核证书与严格子集定理桥接 · <a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/eight-point-global/README.md" target="_blank" rel="noopener">复现入口</a></td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>9</strong></td>
+                <td class="mono">9³⁶ / 8²⁸</td>
+                <td>原点 + 半径 √(9/8) 正八边形</td>
+                <td><span class="badge badge-emerald">已证（上游重放）</span></td>
+                <td>Ji–Xu–Yu 31,613 盒完整重放 · <a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/nine-point-global/README.md" target="_blank" rel="noopener">复现入口</a></td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>10</strong></td>
+                <td class="mono">C₁₀ ≈ 5.3823025895657×10¹⁰</td>
+                <td>2-4-4 · D₂（内对径点 + 两同心矩形）</td>
+                <td><span class="badge badge-emerald">已证全局锐界</span></td>
+                <td>50,267 节点零未决 · <a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/ten-point-sharp-contacts/README.md" target="_blank" rel="noopener">证明与证书</a> · <a href="https://doi.org/10.5281/zenodo.24537890" target="_blank" rel="noopener">Zenodo</a></td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>11</strong></td>
+                <td class="mono">开放（已知严格局部极大轨道）</td>
+                <td>尚未全局认证</td>
+                <td><span class="badge badge-amber">开放问题</span></td>
+                <td>局部极大轨道区间认证见 <a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/validated-maxima/README.md" target="_blank" rel="noopener">validated-maxima</a></td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>12</strong></td>
+                <td class="mono">C₁₂ ≈ 2.599464093232166×10¹⁴</td>
+                <td>3-3-6 · D₃（内中正三角形 + 外双正三角形）</td>
+                <td><span class="badge badge-emerald">已证全局锐界</span></td>
+                <td>728,050 节点零未决 · <a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/twelve-point-sharp-global/README.md" target="_blank" rel="noopener">证明与证书</a></td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>一般 n</strong></td>
+                <td class="mono">渐近与严格结构界</td>
+                <td>多环层数 K &gt; 0.51√n、相位相容、局部极大</td>
+                <td><span class="badge badge-violet">持续研究</span></td>
+                <td><a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/general-structure/README.md" target="_blank" rel="noopener">一般结构</a> · <a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/annular-layer/README.md" target="_blank" rel="noopener">环带层数</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Visualizer -->
+    <section id="visualizer">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>极值构型交互可视化</h2>
+            <p>基于 Lean 仓库中的精确有理根数据绘制最优构型（n = 10 五变量代数根，n = 12 256-bit 规范 D₃ 根）。悬停任意顶点可查看坐标与近邻点距。</p>
+          </div>
+        </div>
+
+        <div class="viz-layout">
+          <div class="panel">
+            <div class="n-selector" id="nSelector" role="tablist" aria-label="Select point count n"></div>
+            <div class="controls-row">
+              <label><input type="radio" name="massScale" value="n" checked /> 质量 n 归一化</label>
+              <label><input type="radio" name="massScale" value="n1" /> 质量 n−1（驻点尺度）</label>
+              <label><input type="checkbox" id="chkRings" checked /> 同心圆层</label>
+              <label><input type="checkbox" id="chkPoly" checked /> 层对称连线</label>
+              <label><input type="checkbox" id="chkEdges" /> 全部点对边</label>
+              <label><input type="checkbox" id="chkLabels" checked /> 顶点编号</label>
+            </div>
+            <div class="svg-stage">
+              <svg id="configSvg" viewBox="-165 -165 330 330" role="img" aria-label="Optimal Mordell configuration"></svg>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 class="inspector-title" id="vizTitle">n = 12 · 十二点唯一全局最大构型</h3>
+            <p class="inspector-sub" id="vizSub"></p>
+            <div class="kv-grid">
+              <div class="kv-box"><span class="kv-k">对称群与人口分层</span><span class="kv-v" id="vizSym">—</span></div>
+              <div class="kv-box"><span class="kv-k">总平方质量 ∑|zᵢ|²</span><span class="kv-v" id="vizMass">—</span></div>
+              <div class="kv-box"><span class="kv-k">距离平方乘积 Δₙ(z)</span><span class="kv-v" id="vizDelta">—</span></div>
+              <div class="kv-box"><span class="kv-k">对数目标 log Δₙ(z)</span><span class="kv-v" id="vizLogDelta">—</span></div>
+              <div class="kv-box"><span class="kv-k">最小点对距平方 min |zᵢ−zⱼ|²</span><span class="kv-v" id="vizMinDist">—</span></div>
+              <div class="kv-box"><span class="kv-k">最大平方半径 max |zᵢ|²</span><span class="kv-v" id="vizMaxR2">—</span></div>
+            </div>
+            <div style="font-size:0.8rem;font-weight:700;color:var(--ink-muted);margin-bottom:0.45rem;text-transform:uppercase;letter-spacing:0.03em;">径向分层详情</div>
+            <div class="layer-list" id="vizLayers"></div>
+            <div style="font-size:0.8rem;font-weight:700;color:var(--ink-muted);margin-bottom:0.45rem;text-transform:uppercase;letter-spacing:0.03em;">顶点探针（将光标移至左侧圆点）</div>
+            <div class="hover-box" id="vizHover">将鼠标悬停在图中的任意顶点上，实时查看该点的精确复坐标、平方半径、极角以及最近/最远邻居的平方距离。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lean 4 Formalization -->
+    <section id="lean">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Lean 4.28.0 形式化架构与进度</h2>
+            <p>59 个已构建模块，90 条公理审计定理，零 <code>sorry</code>，仅依赖标准公理 <code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code>。</p>
+          </div>
+          <a class="btn" href="https://github.com/harrykane8816627373-cell/mordell-research/tree/main/formalization" target="_blank" rel="noopener">浏览 formalization/ 源码 ↗</a>
+        </div>
+
+        <div class="pipeline">
+          <div class="pipe-step step-new">
+            <h4><span>1. 解析与必要域</span><span class="badge badge-emerald">NEW</span></h4>
+            <p>紧性、无碰撞、复驻点、Ward 恒等式；<strong>SubsetDomain</strong> 通过离散 Parseval 给出严格真子集界与全局最小点距/半径上端。</p>
+          </div>
+          <div class="pipe-step">
+            <h4><span>2. 候选唯一根盒</span><span class="badge badge-blue">已验证</span></h4>
+            <p>十点五变量根盒（2⁻²⁰）与十二点 23 坐标根盒（2⁻⁸⁰ → 2⁻²⁰⁵），核内检查预条件压缩与精确轨道对称。</p>
+          </div>
+          <div class="pipe-step step-new">
+            <h4><span>3. 核组装与角循环</span><span class="badge badge-emerald">NEW</span></h4>
+            <p><strong>TenOuterCycle</strong> 证明四类余弦区间等价于八外点循环步；<strong>TenKernel / TwelveKernel</strong> 将正定盒、变分与零和修正直接接到唯一性。</p>
+          </div>
+          <div class="pipe-step step-new">
+            <h4><span>4. 接触盒与扩展回放</span><span class="badge badge-emerald">NEW</span></h4>
+            <p><strong>LocalContact</strong> 形式化内部、Gram 边界与对径局部接触盒；<strong>ExtendedReplay</strong> 支持 P/A/Q/a..n 与清分母三次叶；<strong>IntervalLinear</strong> 验证线性系统区间包络。</p>
+          </div>
+        </div>
+
+        <div class="scope-grid">
+          <div class="scope-box">
+            <h4>本次（2026-12-06）新增完成的 7 个 Lean 模块</h4>
+            <ul>
+              <li><code>Mordell.SubsetDomain</code>：离散 Parseval 边界恒等式、严格真子集矩界、十二点 (d &gt; 1/3, u &lt; 121/72) 与十点 (d &gt; 2/5, u &lt; 81/50) 必要域。</li>
+              <li><code>Mordell.TenOuterCycle</code>：四类外角余弦区间互斥性、与 <code>ZMod 8</code> 循环步的等价性及纯几何零和修正。</li>
+              <li><code>Mordell.TwelveKernel</code>：十二点 12 块谐波 Gram 核具体组装与 <code>isolated_sharp_of_kernel_bound</code>。</li>
+              <li><code>Mordell.TenKernel</code>：十点 13 块 Gram（含 2⁻⁴⁰ 刚性块）、两块二阶变分、五族零和修正与 <code>sharp_ten_of_kernel_bound</code>。</li>
+              <li><code>Mordell.LocalContact</code>：三次对数上界、内部 Hessian 凸接触盒、Gram 边界接触盒与十点对径接触盒定理。</li>
+              <li><code>Mordell.ExtendedReplay</code>：完整五类覆盖动作（P/A/Q/接触盒/二分）及十点清分母三次叶 soundness。</li>
+              <li><code>Mordell.IntervalLinear</code>：预条件 ℓ∞ 区间线性系统存在唯一性与误差包络认证器。</li>
+            </ul>
+          </div>
+          <div class="scope-box">
+            <h4>仍由 Python 精确验收器承担的剩余有限计算</h4>
+            <ul>
+              <li>44×44 接触修正系数线性系统的具体数值数据导出与代入 <code>LinearIntervalCert</code> 检查。</li>
+              <li>十点 50,267 节点与十二点 728,050 节点完整覆盖树中，除十二点已回放的 39 节点 <code>1.txt</code> 内层子树外的其余叶子重放。</li>
+              <li>两案具体径向分带禁区树（如十二点 99,603 节点与十点逐段带证书）向 <code>TenOuterCyclicOrder</code> 与 <code>TwelveRadial</code> 的具体数值桥接。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="chip-group" id="modFilters">
+            <button class="chip active" data-cat="all" type="button">全部 59 模块</button>
+            <button class="chip" data-cat="new" type="button">本次新增 (7)</button>
+            <button class="chip" data-cat="core" type="button">基础解析与核</button>
+            <button class="chip" data-cat="n10" type="button">十点专题</button>
+            <button class="chip" data-cat="n12" type="button">十二点专题</button>
+            <button class="chip" data-cat="replay" type="button">区间与回放认证</button>
+          </div>
+          <input class="search-input" id="modSearch" type="search" placeholder="筛选 Lean 模块名或内容…" />
+        </div>
+        <div class="card-grid" id="modGrid"></div>
+      </div>
+    </section>
+
+    <!-- Papers & Reproducing -->
+    <section id="papers">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>论文、归档与一键复现命令</h2>
+            <p>核心全局锐界证书均仅依赖 Python 标准库，无第三方求解器参与正式接受；Lean 4 使用锁定工具链独立核验。</p>
+          </div>
+        </div>
+
+        <div class="papers-grid">
+          <article class="paper-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="badge badge-emerald">Zenodo 第 1 版已归档</span>
+              <span class="mono" style="font-size:0.78rem;color:var(--ink-muted);">n = 10</span>
+            </div>
+            <h3>十点全局锐界与唯一性英文论文</h3>
+            <p>证明 M₁₀ = C₁₀ 及 2-4-4 两矩形构型的唯一性。完整分角类精确核在 15 类接触取等，50,267 节点覆盖全部六类必要点对域，补偿为零、未决为零。</p>
+            <div class="paper-links">
+              <a class="btn btn-primary" href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/ten-point-sharp-contacts/manuscript/mordell-n10-proof.pdf" target="_blank" rel="noopener">阅读 PDF</a>
+              <a class="btn" href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/ten-point-sharp-contacts/manuscript/mordell-n10-proof.tex" target="_blank" rel="noopener">LaTeX 源码</a>
+              <a class="btn" href="https://doi.org/10.5281/zenodo.24537890" target="_blank" rel="noopener">Zenodo DOI</a>
+            </div>
+          </article>
+
+          <article class="paper-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="badge badge-emerald">零补偿全局锐界</span>
+              <span class="mono" style="font-size:0.78rem;color:var(--ink-muted);">n = 12</span>
+            </div>
+            <h3>十二点全局锐界与 D₃ 唯一性英文论文</h3>
+            <p>证明 M₁₂ = C₁₂ 及 3-3-6 真实 D₃ 构型的唯一性。含删点域、Ward 径向分带、秩 44 精确接触方程与 728,050 节点连续覆盖。</p>
+            <div class="paper-links">
+              <a class="btn btn-primary" href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/twelve-point-sharp-global/manuscript/mordell-n12-proof.pdf" target="_blank" rel="noopener">阅读 PDF</a>
+              <a class="btn" href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/twelve-point-sharp-global/manuscript/mordell-n12-proof.tex" target="_blank" rel="noopener">LaTeX 源码</a>
+              <a class="btn" href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/twelve-point-sharp-global/verification_report.json" target="_blank" rel="noopener">复核报告</a>
+            </div>
+          </article>
+
+          <article class="paper-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="badge badge-blue">外部来源署名保留</span>
+              <span class="mono" style="font-size:0.78rem;color:var(--ink-muted);">n = 8, 9</span>
+            </div>
+            <h3>八点与九点全局核证书重放</h3>
+            <p>八、九点全局核与计算机辅助证明归于 Xiang Ji、Tiancheng Xu、Wensheng Yu。本仓库保留上游许可与源码，并与严格子集必要域完成桥接重放。</p>
+            <div class="paper-links">
+              <a class="btn" href="https://arxiv.org/abs/2611.03088v1" target="_blank" rel="noopener">arXiv 预印本</a>
+              <a class="btn" href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/eight-point-global/README.md" target="_blank" rel="noopener">八点复现</a>
+              <a class="btn" href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/nine-point-global/README.md" target="_blank" rel="noopener">九点复现</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="cmd-grid">
+          <div class="cmd-card">
+            <div class="cmd-header">
+              <span>1. 构建并审计 Lean 4 形式化库</span>
+              <button class="copy-btn" data-copy="cmd-lean" type="button">复制</button>
+            </div>
+            <pre id="cmd-lean">cd formalization
+lake exe cache get
+lake build
+lake env lean AxiomAudit.lean</pre>
+          </div>
+          <div class="cmd-card">
+            <div class="cmd-header">
+              <span>2. 复核十点最终全局锐界证书（50,267 节点）</span>
+              <button class="copy-btn" data-copy="cmd-n10" type="button">复制</button>
+            </div>
+            <pre id="cmd-n10">python -B -S -O ten-point-sharp-contacts/verify_sharp.py</pre>
+          </div>
+          <div class="cmd-card">
+            <div class="cmd-header">
+              <span>3. 复核十二点完整全局锐界依赖链（728,050 节点）</span>
+              <button class="copy-btn" data-copy="cmd-n12" type="button">复制</button>
+            </div>
+            <pre id="cmd-n12">python -B -S -O twelve-point-removal-domain/verify_all.py
+python -B -S -O twelve-point-ward-upper/verify_all.py
+python -B -S -O twelve-point-ward-radii/verify_all.py
+python -B -S -O twelve-point-sharp-global/verify_all.py</pre>
+          </div>
+          <div class="cmd-card">
+            <div class="cmd-header">
+              <span>4. 维护导航与标准库核心套件检查</span>
+              <button class="copy-btn" data-copy="cmd-all" type="button">复制</button>
+            </div>
+            <pre id="cmd-all">git clone -c core.autocrlf=false https://github.com/harrykane8816627373-cell/mordell-research.git
+cd mordell-research
+python -B -S -O scripts/verify_current.py</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Searchable Repository Explorer -->
+    <section id="explorer" style="border-bottom:none;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>全仓库专题目录检索</h2>
+            <p>所有历史与现行专题目录保持原始冻结路径以维护 SHA-256 清单有效，按主题快速定位。</p>
+          </div>
+          <span class="badge badge-blue" id="dirCountBadge">共 99 个专题目录</span>
+        </div>
+
+        <div class="toolbar">
+          <div class="chip-group" id="dirFilters">
+            <button class="chip active" data-cat="all" type="button">全部</button>
+            <button class="chip" data-cat="n10" type="button">十点 n=10</button>
+            <button class="chip" data-cat="n12" type="button">十二点 n=12</button>
+            <button class="chip" data-cat="lean" type="button">Lean &amp; 核心文档</button>
+            <button class="chip" data-cat="small" type="button">小点数 n=2..9</button>
+            <button class="chip" data-cat="general" type="button">一般 n 与渐近</button>
+            <button class="chip" data-cat="candidate" type="button">候选与刚性</button>
+          </div>
+          <input class="search-input" id="dirSearch" type="search" placeholder="搜索目录名或中文标题…" />
+        </div>
+        <div class="card-grid" id="dirGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 蒋丰灿 (Fengcan Jiang) · Mordell Distance Product Research · 静态无依赖门户</div>
+      <div>
+        <a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/docs/RESEARCH_INDEX.md" target="_blank" rel="noopener">研究索引</a> ·
+        <a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/docs/REPRODUCING.md" target="_blank" rel="noopener">复现指南</a> ·
+        <a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/docs/REPOSITORY_STATUS.md" target="_blank" rel="noopener">仓库状态约定</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const REPO = "https://github.com/harrykane8816627373-cell/mordell-research";
+
+    /* Theme persistence */
+    (function initTheme() {
+      const saved = localStorage.getItem("mordell-theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = saved || (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+      const btn = document.getElementById("themeToggle");
+      const syncLabel = () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        btn.textContent = cur === "dark" ? "浅色模式" : "深色模式";
+      };
+      syncLabel();
+      btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("mordell-theme", next);
+        syncLabel();
+      });
+    })();
+
+    /* Exact optimal configuration builders (at mass = n) */
+    function regPoly(n) {
+      const pts = [];
+      for (let k = 0; k < n; k++) {
+        const th = (2 * Math.PI * k) / n;
+        pts.push({ x: Math.cos(th), y: Math.sin(th), layer: 0 });
+      }
+      return {
+        n,
+        title: `n = ${n} · 单位正 ${n} 边形`,
+        sub: `质量 ${n} 下的唯一最大构型（旋转与重排等价），所有点位于单位圆 |z| = 1 上。`,
+        sym: `D_${n} · 单层 (${n})`,
+        layers: [{ name: `正 ${n} 边形`, color: "#2563eb", poly: Array.from({ length: n }, (_, i) => i) }],
+        pts
+      };
+    }
+
+    function centeredPoly(n) {
+      const m = n - 1;
+      const r = Math.sqrt(n / m);
+      const pts = [{ x: 0, y: 0, layer: 0 }];
+      for (let k = 0; k < m; k++) {
+        const th = (2 * Math.PI * k) / m;
+        pts.push({ x: r * Math.cos(th), y: r * Math.sin(th), layer: 1 });
+      }
+      return {
+        n,
+        title: `n = ${n} · 原点 + 正 ${m} 边形`,
+        sub: `质量 ${n} 下的唯一全局最大构型：中心一点加外层半径 √(${n}/${m}) 的正 ${m} 边形。`,
+        sym: `D_${m} · 两层 (1, ${m})`,
+        layers: [
+          { name: "原点中心", color: "#dc2626", poly: [] },
+          { name: `外层正 ${m} 边形`, color: "#2563eb", poly: Array.from({ length: m }, (_, i) => i + 1) }
+        ],
+        pts
+      };
+    }
+
+    function buildTen() {
+      // Exact mass-9 algebraic root from Mordell/Candidate.lean refined to 16 digits:
+      const a = 0.1125688497388330;
+      const b = 1.0338402883001265;
+      const c = 1.1598752868304569;
+      const x = -0.7604852300095156;
+      const y = 0.7725196831197936;
+      const sc = Math.sqrt(10 / 9);
+      const ra = Math.sqrt(a) * sc;
+      const bx = Math.sqrt((b + x) / 2) * sc, by = Math.sqrt((b - x) / 2) * sc;
+      const cx = Math.sqrt((c + y) / 2) * sc, cy = Math.sqrt((c - y) / 2) * sc;
+      const pts = [
+        { x: ra, y: 0, layer: 0 },
+        { x: -ra, y: 0, layer: 0 },
+        { x: bx, y: by, layer: 1 },
+        { x: -bx, y: by, layer: 1 },
+        { x: -bx, y: -by, layer: 1 },
+        { x: bx, y: -by, layer: 1 },
+        { x: cx, y: cy, layer: 2 },
+        { x: -cx, y: cy, layer: 2 },
+        { x: -cx, y: -cy, layer: 2 },
+        { x: cx, y: -cy, layer: 2 }
+      ];
+      return {
+        n: 10,
+        title: "n = 10 · 十点唯一全局最大构型（2-4-4）",
+        sub: "由内层一对对径点与两个同心矩形组成，具有精确 D₂ 对称与 15 类接触；分角类精确核在 50,267 节点上零未决认证全局最优与唯一性。",
+        sym: "D₂ · 三层 (2, 4, 4)",
+        layers: [
+          { name: "内层对径点 (2)", color: "#dc2626", poly: [0, 1] },
+          { name: "中层矩形 (4)", color: "#059669", poly: [2, 3, 4, 5] },
+          { name: "外层矩形 (4)", color: "#2563eb", poly: [6, 7, 8, 9] }
+        ],
+        pts
+      };
+    }
+
+    function buildTwelve() {
+      // Exact mass-12 canonical D3-aligned coordinates decoded from Mordell/TwelveRootData.lean (256-bit center):
+      const pts = [
+        // Inner triangle (layer 0): 0°, 120°, -120°
+        { x:  0.436161796505701, y:  0.000000000000000, layer: 0 },
+        { x: -0.218080898252850, y:  0.377727195934196, layer: 0 },
+        { x: -0.218080898252850, y: -0.377727195934196, layer: 0 },
+        // Middle triangle (layer 1): 180°, 60°, -60°
+        { x: -1.084351243830013, y:  0.000000000000000, layer: 1 },
+        { x:  0.542175621915007, y:  0.939075723782045, layer: 1 },
+        { x:  0.542175621915006, y: -0.939075723782045, layer: 1 },
+        // Outer triangle A (layer 2): 21.054593°, 141.054593°, -98.945407°
+        { x:  1.070979208190720, y:  0.412281662531563, layer: 2 },
+        { x: -0.892535997362176, y:  0.721354369952326, layer: 2 },
+        { x: -0.178443210828544, y: -1.133636032483888, layer: 2 },
+        // Outer triangle B (layer 2): -21.054593°, 98.945407°, -141.054593°
+        { x:  1.070979208190720, y: -0.412281662531563, layer: 2 },
+        { x: -0.178443210828544, y:  1.133636032483888, layer: 2 },
+        { x: -0.892535997362176, y: -0.721354369952326, layer: 2 }
+      ];
+      return {
+        n: 12,
+        title: "n = 12 · 十二点唯一全局最大构型（3-3-6）",
+        sub: "由内、中两个反相正三角形及外层两条共圆正三角形组成，具有精确 D₃ 对称与 14 类接触；728,050 节点零补偿覆盖证明全局最优与唯一性。",
+        sym: "D₃ · 三层 (3, 3, 6)",
+        layers: [
+          { name: "内层正三角形 (3)", color: "#dc2626", poly: [0, 1, 2] },
+          { name: "中层正三角形 (3)", color: "#059669", poly: [3, 4, 5] },
+          { name: "外层双共圆正三角形 (6)", color: "#2563eb", poly: [6, 7, 8], poly2: [9, 10, 11] }
+        ],
+        pts
+      };
+    }
+
+    const CONFIGS = {
+      3: regPoly(3),
+      4: regPoly(4),
+      5: regPoly(5),
+      6: centeredPoly(6),
+      7: centeredPoly(7),
+      8: centeredPoly(8),
+      9: centeredPoly(9),
+      10: buildTen(),
+      12: buildTwelve()
+    };
+
+    let currentN = 12;
+    let hoveredIdx = null;
+
+    function formatSci(val) {
+      if (val >= 1e6) {
+        const exp = Math.floor(Math.log10(val));
+        const mant = val / Math.pow(10, exp);
+        return `${mant.toFixed(9)} × 10^${exp}`;
+      }
+      return val.toFixed(6);
+    }
+
+    function renderVisualizer() {
+      const cfg = CONFIGS[currentN];
+      const massMode = document.querySelector('input[name="massScale"]:checked').value;
+      const scaleFactor = massMode === "n1" ? Math.sqrt((cfg.n - 1) / cfg.n) : 1;
+      const pts = cfg.pts.map(p => ({ x: p.x * scaleFactor, y: p.y * scaleFactor, layer: p.layer }));
+
+      let mass = 0, maxR2 = 0, minDist = Infinity, logDelta = 0;
+      const layerR2 = cfg.layers.map(() => ({ sum: 0, cnt: 0 }));
+      for (let i = 0; i < pts.length; i++) {
+        const r2 = pts[i].x * pts[i].x + pts[i].y * pts[i].y;
+        mass += r2;
+        if (r2 > maxR2) maxR2 = r2;
+        layerR2[pts[i].layer].sum += r2;
+        layerR2[pts[i].layer].cnt += 1;
+        for (let j = i + 1; j < pts.length; j++) {
+          const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < minDist) minDist = d2;
+          logDelta += Math.log(d2);
+        }
+      }
+      const delta = Math.exp(logDelta);
+
+      document.getElementById("vizTitle").textContent = cfg.title;
+      document.getElementById("vizSub").textContent = cfg.sub;
+      document.getElementById("vizSym").textContent = cfg.sym;
+      document.getElementById("vizMass").textContent = mass.toFixed(6) + (massMode === "n1" ? ` (n−1)` : ` (n)`);
+      document.getElementById("vizDelta").textContent = formatSci(delta);
+      document.getElementById("vizLogDelta").textContent = logDelta.toFixed(8);
+      document.getElementById("vizMinDist").textContent = minDist.toFixed(8);
+      document.getElementById("vizMaxR2").textContent = maxR2.toFixed(8);
+
+      const layersEl = document.getElementById("vizLayers");
+      layersEl.innerHTML = cfg.layers.map((L, idx) => {
+        const avgR2 = layerR2[idx].sum / layerR2[idx].cnt;
+        return `<div class="layer-item">
+          <span><span class="layer-dot" style="background:${L.color}"></span>${L.name}</span>
+          <span class="mono">|z|² = ${avgR2.toFixed(6)}</span>
+        </div>`;
+      }).join("");
+
+      /* Draw SVG */
+      const svg = document.getElementById("configSvg");
+      const showRings = document.getElementById("chkRings").checked;
+      const showPoly = document.getElementById("chkPoly").checked;
+      const showEdges = document.getElementById("chkEdges").checked;
+      const showLabels = document.getElementById("chkLabels").checked;
+
+      const maxR = Math.max(1.15, Math.sqrt(maxR2));
+      const pxScale = 128 / maxR;
+      const sx = p => (p.x * pxScale).toFixed(2);
+      const sy = p => (-p.y * pxScale).toFixed(2);
+
+      let parts = [];
+      // Coordinate axes
+      parts.push(`<line x1="-152" y1="0" x2="152" y2="0" stroke="currentColor" stroke-opacity="0.14" stroke-width="1"/>`);
+      parts.push(`<line x1="0" y1="-152" x2="0" y2="152" stroke="currentColor" stroke-opacity="0.14" stroke-width="1"/>`);
+
+      // Concentric rings
+      if (showRings) {
+        cfg.layers.forEach((L, idx) => {
+          const r = Math.sqrt(layerR2[idx].sum / layerR2[idx].cnt) * pxScale;
+          if (r > 1) {
+            parts.push(`<circle cx="0" cy="0" r="${r.toFixed(2)}" fill="none" stroke="${L.color}" stroke-opacity="0.32" stroke-dasharray="4 3" stroke-width="1.3"/>`);
+          }
+        });
+      }
+
+      // All pairwise edges
+      if (showEdges) {
+        for (let i = 0; i < pts.length; i++) {
+          for (let j = i + 1; j < pts.length; j++) {
+            const hi = hoveredIdx === i || hoveredIdx === j;
+            parts.push(`<line x1="${sx(pts[i])}" y1="${sy(pts[i])}" x2="${sx(pts[j])}" y2="${sy(pts[j])}" stroke="${hi ? "#f59e0b" : "currentColor"}" stroke-opacity="${hi ? "0.65" : "0.1"}" stroke-width="${hi ? "1.3" : "0.75"}"/>`);
+          }
+        }
+      } else if (hoveredIdx !== null) {
+        for (let j = 0; j < pts.length; j++) {
+          if (j !== hoveredIdx) {
+            parts.push(`<line x1="${sx(pts[hoveredIdx])}" y1="${sy(pts[hoveredIdx])}" x2="${sx(pts[j])}" y2="${sy(pts[j])}" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.1"/>`);
+          }
+        }
+      }
+
+      // Symmetry polygons
+      if (showPoly) {
+        const drawLoop = (idxs, color, dash) => {
+          if (!idxs || idxs.length < 2) return;
+          const d = idxs.map((k, idx) => `${idx === 0 ? "M" : "L"}${sx(pts[k])},${sy(pts[k])}`).join(" ") + (idxs.length > 2 ? " Z" : "");
+          parts.push(`<path d="${d}" fill="${color}" fill-opacity="0.06" stroke="${color}" stroke-opacity="0.7" stroke-width="1.6" ${dash ? `stroke-dasharray="${dash}"` : ""}/>`);
+        };
+        cfg.layers.forEach(L => {
+          drawLoop(L.poly, L.color, "");
+          if (L.poly2) drawLoop(L.poly2, L.color, "5 3");
+        });
+      }
+
+      // Vertices
+      pts.forEach((p, idx) => {
+        const L = cfg.layers[p.layer];
+        const isHov = hoveredIdx === idx;
+        const r = isHov ? 7.5 : 5.6;
+        parts.push(`<g class="vertex-node" data-idx="${idx}" style="cursor:pointer;">
+          <circle cx="${sx(p)}" cy="${sy(p)}" r="${r + 4}" fill="transparent"/>
+          <circle cx="${sx(p)}" cy="${sy(p)}" r="${r}" fill="${L.color}" stroke="#ffffff" stroke-width="1.8"/>
+          ${showLabels ? `<text x="${(p.x * pxScale + 9).toFixed(1)}" y="${(-p.y * pxScale - 7).toFixed(1)}" font-size="9.5" font-family="ui-monospace, monospace" fill="currentColor" fill-opacity="0.82">z${idx}</text>` : ""}
+        </g>`);
+      });
+
+      svg.innerHTML = parts.join("");
+
+      svg.querySelectorAll(".vertex-node").forEach(el => {
+        el.addEventListener("mouseenter", () => {
+          hoveredIdx = Number(el.getAttribute("data-idx"));
+          updateHover(pts, hoveredIdx);
+          renderVisualizer();
+        });
+      });
+    }
+
+    function updateHover(pts, idx) {
+      const box = document.getElementById("vizHover");
+      if (idx === null || !pts[idx]) return;
+      const p = pts[idx];
+      const r2 = p.x * p.x + p.y * p.y;
+      const deg = (Math.atan2(p.y, p.x) * 180) / Math.PI;
+      let dMin = Infinity, dMax = 0, iMin = -1, iMax = -1;
+      pts.forEach((q, j) => {
+        if (j === idx) return;
+        const d2 = (p.x - q.x) ** 2 + (p.y - q.y) ** 2;
+        if (d2 < dMin) { dMin = d2; iMin = j; }
+        if (d2 > dMax) { dMax = d2; iMax = j; }
+      });
+      box.innerHTML = `<strong>顶点 z<sub>${idx}</sub></strong>（${CONFIGS[currentN].layers[p.layer].name}）<br/>
+        坐标：<code>(${p.x.toFixed(8)}, ${p.y.toFixed(8)})</code> · <code>|z|² = ${r2.toFixed(8)}</code> · <code>θ = ${deg.toFixed(3)}°</code><br/>
+        最近点：<code>z${iMin}</code> (d² = <code>${dMin.toFixed(6)}</code>) · 最远点：<code>z${iMax}</code> (d² = <code>${dMax.toFixed(6)}</code>)`;
+    }
+
+    (function initVizControls() {
+      const sel = document.getElementById("nSelector");
+      [3, 4, 5, 6, 7, 8, 9, 10, 12].forEach(n => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pill" + (n === 10 || n === 12 ? " pill-star" : "") + (n === currentN ? " active" : "");
+        b.textContent = `n=${n}`;
+        b.addEventListener("click", () => {
+          currentN = n;
+          hoveredIdx = null;
+          document.getElementById("vizHover").textContent = "将鼠标悬停在图中的任意顶点上，实时查看该点的精确复坐标、平方半径、极角以及最近/最远邻居的平方距离。";
+          sel.querySelectorAll(".pill").forEach(x => x.classList.remove("active"));
+          b.classList.add("active");
+          renderVisualizer();
+        });
+        sel.appendChild(b);
+      });
+      document.querySelectorAll('input[name="massScale"], #chkRings, #chkPoly, #chkEdges, #chkLabels')
+        .forEach(el => el.addEventListener("change", () => {
+          hoveredIdx = null;
+          renderVisualizer();
+        }));
+      renderVisualizer();
+    })();
+
+    /* Lean 4 Modules Data (All 59 Mordell.* modules) */
+    const LEAN_MODULES = [
+      // 7 newly formalized modules (2026-12-06)
+      { name: "SubsetDomain", cat: "new", desc: "离散 Parseval 边界恒等式、严格真子集矩界、十点 (d>2/5, u<81/50) 与十二点 (d>1/3, u<121/72) 必要域" },
+      { name: "TenOuterCycle", cat: "new", desc: "十点四类外角余弦区间互斥性、与 ZMod 8 循环步等价性及纯几何角度零和修正" },
+      { name: "TwelveKernel", cat: "new", desc: "十二点 12 块谐波 Gram 核具体组装与全局唯一性归约 isolated_sharp_of_kernel_bound" },
+      { name: "TenKernel", cat: "new", desc: "十点 13 块 Gram、2 块二阶变分、5 族零和修正组装与 sharp_ten_of_kernel_bound" },
+      { name: "LocalContact", cat: "new", desc: "三次对数上界、内部 Hessian 凸接触盒、Gram 边界接触盒与十点对径接触盒认证" },
+      { name: "ExtendedReplay", cat: "new", desc: "支持 P/A/Q/局部接触盒/二分五类动作及十点清分母三次叶的扩展 Bernstein 回放树" },
+      { name: "IntervalLinear", cat: "new", desc: "预条件 ℓ∞ 区间线性系统存在唯一性与解包络认证（服务 44×44 接触系数）" },
+      // Core analysis & kernels
+      { name: "Basic", cat: "core", desc: "构型定义、平方距离乘积、总质量与轨道等价" },
+      { name: "Normalization", cat: "core", desc: "紧性、极大值存在、尺度缩放、无碰撞与质量惩罚比较" },
+      { name: "Stationarity", cat: "core", desc: "复驻点方程、n−1 质量下乘子 λ=n/2 及 Ward 恒等式" },
+      { name: "Variational", cat: "core", desc: "沿任意复位移的对数积二阶变分非正性" },
+      { name: "PairGeometry", cat: "core", desc: "两点坐标 (u, v, t)、内积与 Gram 可行域几何" },
+      { name: "Kernel", cat: "core", desc: "两点核求和、对角修正与加权行求和恒等式" },
+      { name: "HarmonicKernel", cat: "core", desc: "角谐波在 (u, v, t) 下的多项式递推与分块正定 Gram 核" },
+      { name: "LogBounds", cat: "core", desc: "实分析对数上包络与三次对数主项界" },
+      { name: "PolynomialBounds", cat: "core", desc: "多项式单变量与多元包络辅助引理" },
+      { name: "Layers", cat: "core", desc: "分层人口与径向圆环矩基础引理" },
+      { name: "SixPointLayer", cat: "core", desc: "六点层 Newton 恒等式与三次像二次多项式恢复" },
+      // n=10
+      { name: "Candidate", cat: "n10", desc: "十点质量九五变量代数参数与 2-4-4 候选构造" },
+      { name: "RootData", cat: "n10", desc: "十点有理根盒中心、预条件逆与有理系数数据" },
+      { name: "RootBox", cat: "n10", desc: "十点五变量根盒预条件压缩与唯一根认证" },
+      { name: "Rigidity", cat: "n10", desc: "十点 2-4-4 人口有限整数检验与径向刚性" },
+      { name: "TenEquality", cat: "n10", desc: "十点 Chebyshev 特征恢复层矩与轨道唯一性" },
+      { name: "TenVariation", cat: "n10", desc: "十点径向与纯虚径向二阶变分逐边非负预算" },
+      { name: "TenWard", cat: "n10", desc: "十点 Ward、径向力、质量、人口与循环角类零和修正" },
+      { name: "TenPoint", cat: "n10", desc: "十点可达下界、逐边主项界与 sharp_ten_of_gram_bounds" },
+      // n=12
+      { name: "TwelveRootData", cat: "n12", desc: "十二点 23 坐标 256-bit 中心、预条件逆与割线数据" },
+      { name: "ForceSecant", cat: "n12", desc: "复力方程的逐对有理割线包络" },
+      { name: "TwelveSecant", cat: "n12", desc: "十二点全盒一致割线行和压缩检查" },
+      { name: "GaugeRoot", cat: "n12", desc: "规范坐标与复驻点方程的双向等价" },
+      { name: "TwelveRootBox", cat: "n12", desc: "十二点 2⁻⁸⁰ 根盒唯一驻点与 2⁻²⁰⁵ 中心误差界" },
+      { name: "TwelveSymmetry", cat: "n12", desc: "十二点存档置换对称性经规范旋转保持原盒" },
+      { name: "TwelveShape", cat: "n12", desc: "十二点孤立驻点识别为四个正三角形轨道" },
+      { name: "TwelveCandidate", cat: "n12", desc: "十二点三层半径严格序与第三谐波支点非零验证" },
+      { name: "TriangleRigidity", cat: "n12", desc: "十二点四三角形轨道质量与 Vandermonde 人口恢复" },
+      { name: "TwelveEquality", cat: "n12", desc: "十二点三层角矩、外层双三次像与轨道唯一性" },
+      { name: "TwelveRadial", cat: "n12", desc: "十二点 Ward 预算与五子区间 Bernstein 推出内层恰三点" },
+      { name: "TwelveWard", cat: "n12", desc: "十二点四阶谐波 Ward 矩与四个逐边零和修正块" },
+      { name: "ExactTwelve", cat: "n12", desc: "十二点可达下界与精确配置定义" },
+      { name: "TwelvePoint", cat: "n12", desc: "十二点逐边上界与 sharp_twelve_of_gram_bounds" },
+      { name: "TwelveInnerCover", cat: "n12", desc: "十二点 1.txt 存档 39 节点内层覆盖回放" },
+      { name: "TwelveInnerPolynomial", cat: "n12", desc: "十二点内层覆盖衔接导出的有理幂基多项式" },
+      { name: "InnerCoverData", cat: "n12", desc: "十二点内层 39 节点前序树数据" },
+      { name: "InnerCoverChecks", cat: "n12", desc: "十二点内层各节点整数控制检查" },
+      { name: "InnerInitData", cat: "n12", desc: "十二点内层 500 初始 Bernstein 系数数据" },
+      { name: "InnerInitChecks", cat: "n12", desc: "十二点内层初始变换与向下舍入检查" },
+      // Replay & certificates
+      { name: "BoxRoot", cat: "replay", desc: "通用多维盒内预条件 Banach 压缩唯一根框架" },
+      { name: "RationalBall", cat: "replay", desc: "有理球区间算术与运算 soundness" },
+      { name: "RationalLog", cat: "replay", desc: "有限奇次有理级数对数上界与切线/二次/三次界" },
+      { name: "GramCertificate", cat: "replay", desc: "区间对称矩阵三角合同严格对角优势正定性认证" },
+      { name: "GramData", cat: "replay", desc: "十点 14 块与十二点 12 块存档矩阵区间数据" },
+      { name: "GramReplay", cat: "replay", desc: "十点与十二点全部存档矩阵盒正定性核验" },
+      { name: "Cover", cat: "replay", desc: "通用盒覆盖树结构与递归 soundness" },
+      { name: "BoxReplay", cat: "replay", desc: "坐标盒与 Gram 可行域剪枝规则" },
+      { name: "BernsteinTransform", cat: "replay", desc: "幂基到张量 Bernstein 系数的精确仿射变换" },
+      { name: "BernsteinSplit", cat: "replay", desc: "Bernstein 控制网格中点二分与向下舍入保持下界" },
+      { name: "BernsteinInit", cat: "replay", desc: "高次省略项常数下界与根盒初始化包络" },
+      { name: "BernsteinLeaf", cat: "replay", desc: "Bernstein 切线叶与几何剔除叶判定" },
+      { name: "GridBernsteinReplay", cat: "replay", desc: "压缩整数编码 Bernstein 网格的紧凑回放器" }
+    ];
+
+    let activeModCat = "all";
+    function renderModules() {
+      const q = document.getElementById("modSearch").value.trim().toLowerCase();
+      const grid = document.getElementById("modGrid");
+      const items = LEAN_MODULES.filter(m => {
+        if (activeModCat !== "all" && m.cat !== activeModCat) return false;
+        if (q && !(m.name.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      grid.innerHTML = items.map(m => {
+        const badge = m.cat === "new"
+          ? `<span class="badge badge-emerald">NEW</span>`
+          : m.cat === "n10" ? `<span class="badge badge-blue">n=10</span>`
+          : m.cat === "n12" ? `<span class="badge badge-violet">n=12</span>`
+          : m.cat === "replay" ? `<span class="badge badge-amber">Replay</span>`
+          : `<span class="badge badge-blue">Core</span>`;
+        return `<div class="mod-card">
+          <div class="mod-head">
+            <a class="mod-name" href="${REPO}/blob/main/formalization/Mordell/${m.name}.lean" target="_blank" rel="noopener">Mordell.${m.name}</a>
+            ${badge}
+          </div>
+          <p class="mod-desc">${m.desc}</p>
+        </div>`;
+      }).join("") || `<p style="color:var(--ink-muted);">无匹配模块。</p>`;
+    }
+
+    document.querySelectorAll("#modFilters .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeModCat = btn.getAttribute("data-cat");
+        document.querySelectorAll("#modFilters .chip").forEach(x => x.classList.remove("active"));
+        btn.classList.add("active");
+        renderModules();
+      });
+    });
+    document.getElementById("modSearch").addEventListener("input", renderModules);
+    renderModules();
+
+    /* Complete Repository Directory Catalog (all 95 directories) */
+    const REPO_DIRS = [
+      // Lean & Core
+      { dir: "formalization", cat: "lean", title: "Mordell 问题的 Lean 4 形式化（59 模块）" },
+      { dir: "docs", cat: "lean", title: "研究索引、复现指南、仓库状态与本门户页面" },
+      { dir: "scripts", cat: "lean", title: "统一验证脚本与依赖链重放入口" },
+      { dir: "source-review", cat: "lean", title: "完整源码复核与方法联合：一般 n 的成果恢复及补充" },
+      // n=10
+      { dir: "ten-point-sharp-contacts", cat: "n10", title: "★ 十点 Mordell 距离积的全局锐界与唯一性（50,267 节点 & 论文）" },
+      { dir: "ten-point-contact-geometry", cat: "n10", title: "十点候选的五变量代数定义、等号刚性与锐接触" },
+      { dir: "maximizer-domain", cat: "n10", title: "十点全局最大点的必要两点域" },
+      { dir: "ten-point-collapse-domain", cat: "n10", title: "十点最大构型的子集收缩约束" },
+      { dir: "ten-point-ward-upper", cat: "n10", title: "十点全局上界：Ward 核与径向力修正" },
+      { dir: "ten-point-ward-radii", cat: "n10", title: "十点全局最大构型的半径禁区" },
+      { dir: "ten-point-ward-population", cat: "n10", title: "十点全局最大构型的内层人口" },
+      { dir: "ten-point-ward-inner-count", cat: "n10", title: "十点全局最大构型恰有两个内点" },
+      { dir: "ten-point-counted-radii", cat: "n10", title: "利用内点人数进一步锁定十点半径" },
+      { dir: "ten-point-tail-exclusion", cat: "n10", title: "十点全局最大构型的外侧半径上端" },
+      { dir: "ten-point-banded-kernel", cat: "n10", title: "十点两径向带的全局上界核" },
+      { dir: "ten-point-inner-pair", cat: "n10", title: "十点全局最大构型的内点对角度与中点" },
+      { dir: "ten-point-banded-kernel-refined", cat: "n10", title: "十点分带核的 0.34% 上界与内点定位" },
+      { dir: "ten-point-curved-kernel", cat: "n10", title: "十点分带核的曲率上界" },
+      { dir: "ten-point-refined-radii", cat: "n10", title: "十点最大构型的细化半径带" },
+      { dir: "ten-point-conditioned-inner", cat: "n10", title: "联合两条驻点行约束十点内边" },
+      { dir: "ten-point-radial-dispersion", cat: "n10", title: "十点最优构型的外点径向离散" },
+      { dir: "ten-point-outer-angles", cat: "n10", title: "十点最大构型的外点角序与角向凹性" },
+      { dir: "ten-point-outer-moments", cat: "n10", title: "十点最大构型的外点角矩与配对" },
+      { dir: "ten-point-local-basin", cat: "n10", title: "十点候选的显式局部锐界" },
+      { dir: "ten-point-pair-midpoints", cat: "n10", title: "十点构型的配对中点与局部锐界" },
+      { dir: "ten-point-tight-pairing", cat: "n10", title: "十点外点近对径配对的九阶奇矩界" },
+      { dir: "ten-point-angular-upper", cat: "n10", title: "十点距离积的角序分区上界" },
+      { dir: "ten-point-midpoint-budget", cat: "n10", title: "十点最大构型的五个配对中点范数小于 149/500" },
+      { dir: "ten-point-weighted-pair-basin", cat: "n10", title: "十点候选的配对半差与中点局部锐界" },
+      { dir: "ten-point-d2-cover", cat: "n10", title: "十点全局最大构型的条件对称分类" },
+      { dir: "ten-point-saddle-exclusion", cat: "n10", title: "十点近优鞍点及其轨道邻域的排除" },
+      { dir: "ten-point-angular-radii", cat: "n10", title: "十点全局最大构型的逐点径向范围" },
+      { dir: "ten-point-outer-gap", cat: "n10", title: "十点全局最大构型的相邻外角与角向凹性" },
+      { dir: "ten-point-inner-midpoint", cat: "n10", title: "十点最大构型的内点中点界" },
+      { dir: "ten-point-inner-edge", cat: "n10", title: "十点全局最大构型的内边约束" },
+      { dir: "ten-point-quartic-midpoints", cat: "n10", title: "十点候选附近消去全部配对中点" },
+      { dir: "ten-point-half-turn-chart", cat: "n10", title: "十点半转对称分支的六变量方程" },
+      { dir: "ten-point-half-turn-dispersion", cat: "n10", title: "半转对称最大构型的外点径向离散" },
+      { dir: "ten-point-half-turn-radial-cover", cat: "n10", title: "十点半转分支的径向消元与部分覆盖" },
+      { dir: "ten-point-half-turn-radial-concavity", cat: "n10", title: "半转分支的五个径向变量由四个角唯一确定" },
+      { dir: "ten-point-half-turn-angle-neighborhoods", cat: "n10", title: "半转分支的两组纯角度邻域" },
+      { dir: "ten-point-half-turn-phase-sweep", cat: "n10", title: "半转分支按相对外角覆盖整周" },
+      { dir: "ten-point-half-turn-four-angle", cat: "n10", title: "半转对称最大构型的完整分类" },
+      { dir: "ten-point-phase-sweep", cat: "n10", title: "十点两组径向邻域的外角相位覆盖" },
+      { dir: "ten-point-inner-field", cat: "n10", title: "固定外层与内轴时同时确定两个内点" },
+      { dir: "ten-point-outer-recovery", cat: "n10", title: "从八个外点恢复两内点与十点驻点" },
+      { dir: "ten-point-pair-perturbation", cat: "n10", title: "对径投影的四次能量误差" },
+      { dir: "ten-point-joint-angular-inner", cat: "n10", title: "内边平方半长与外角的联合严格凹性" },
+      // n=12
+      { dir: "twelve-point-sharp-global", cat: "n12", title: "★ 十二点 Mordell 距离积的全局锐界（728,050 节点 & 论文）" },
+      { dir: "twelve-point-sharp-contacts", cat: "n12", title: "十二点锐核的精确接触与局部不等式" },
+      { dir: "twelve-point-ward-radii", cat: "n12", title: "十二点全局最大构型的半径分带与人口" },
+      { dir: "twelve-point-ward-upper", cat: "n12", title: "十二点 Ward 核的全局上界" },
+      { dir: "twelve-point-removal-domain", cat: "n12", title: "十二点全局最大构型的删点必要域" },
+      { dir: "twelve-point-banded-upper", cat: "n12", title: "十二点分带 Ward 核的全局上界" },
+      { dir: "twelve-point-subset-domain", cat: "n12", title: "十二点全局最大点：更强的九点子集质量与三点必要式" },
+      { dir: "twelve-point-kernel-refinement-2", cat: "n12", title: "十二点核再改进：全局值与旧可达值相差小于 1/3%" },
+      { dir: "twelve-point-kernel-refinement", cat: "n12", title: "十二点核改进：全局值与旧可达值相差小于 3%" },
+      { dir: "twelve-point-kernel-upper", cat: "n12", title: "十二点：由正半定核证明的全局近似界" },
+      { dir: "jacobian-assist", cat: "n12", title: "Jacobian 计算辅助环境与真实调用记录" },
+      { dir: "jacobian-gradient", cat: "n12", title: "用 Jacobian 组合十二点核的精确解析梯度" },
+      { dir: "stationary-kernel", cat: "n12", title: "完整驻点的 Ward 矩：19 个零和核修正变量" },
+      // Small n
+      { dir: "earlier-results", cat: "small", title: "五、六、七点及一般 n：既有证明专题" },
+      { dir: "eight-point-global", cat: "small", title: "八点全局锐界：外部证书复现与既有结果衔接" },
+      { dir: "nine-point-global", cat: "small", title: "九点全局锐界：固定外部证书的独立重放" },
+      { dir: "eight-point", cat: "small", title: "八点历史攻关：目标值排除区域与剩余分支" },
+      { dir: "algebraic-gap", cat: "small", title: "八点非零矩的全局定量耦合" },
+      { dir: "radial-gap", cat: "small", title: "八点径向缺额：全局角向控制与 1/1200 排除区" },
+      { dir: "joint-closure", cat: "small", title: "八点完整物理系统：等价多项式矩阵与历史区间排空" },
+      { dir: "joint-refinement", cat: "small", title: "八点联合续算：二阶 Schwarz、旧椭圆与平移子集预算" },
+      { dir: "power-moment", cat: "small", title: "一般 n 的幂和结构与八点已认证局部排除" },
+      // General n & asymptotics
+      { dir: "configuration-bounds", cat: "general", title: "一般 n 构型与上下界、相位分解、有理上升与证明状态总表" },
+      { dir: "general-structure", cat: "general", title: "一般点数的连续相位结构与严格环对缺额" },
+      { dir: "finite-n", cat: "general", title: "严格子集方法的有效化与每个有限 n 的下界" },
+      { dir: "global-n", cat: "general", title: "一般 n：严格跨点数递推、平面方差与有效全局网格" },
+      { dir: "asymptotics", cat: "general", title: "一般 n 的线性渐近项、圆盘上界与八点缺额" },
+      { dir: "joint-bounds", cat: "general", title: "联合全局上下界与构型约束：圆盘修正、内环收缩及两矩递推" },
+      { dir: "radial-angular", cat: "general", title: "一般 n 最优构型：层数定理、混合矩能量与人口—半径优化" },
+      { dir: "collective-stability", cat: "general", title: "一般 n 构型：层数定理、局部能量与多点稳定性" },
+      { dir: "population-transport", cat: "general", title: "一般 n：谱人口容量、径向运输与有效二分之一层数界" },
+      { dir: "distribution-geometry", cat: "general", title: "一般 n 的二维分布：微观覆盖、运输距离与局部人口" },
+      { dir: "local-defect", cat: "general", title: "一般 n 的线性正缺额与径向—角向矩联合" },
+      { dir: "overlap-budget", cat: "general", title: "重叠点对积分、顶点覆盖与短边联合预算" },
+      { dir: "layer-circumference", cat: "general", title: "层周长、凸重叠损失与径向层分布" },
+      { dir: "joint-variational", cat: "general", title: "联合变分框架：矩—层—点距共享同一能量" },
+      { dir: "gaussian-angular", cat: "general", title: "多尺度高斯角向探针与旧矩投影的安全联合" },
+      { dir: "annular-layer", cat: "general", title: "可变平滑与环带人口对偶：更强的一般 n 层数定理" },
+      { dir: "stationary-screening", cat: "general", title: "驻点闭合、矩校正空洞与含边界覆盖" },
+      // Candidates & rigidity
+      { dir: "validated-maxima", cat: "candidate", title: "真实驻点与完整局部极大性的整数区间认证（10–19 点）" },
+      { dir: "validated-maxima-nov8", cat: "candidate", title: "高点数扩展：25、35、42、46 点的真实局部极大轨道" },
+      { dir: "candidate-global-screen", cat: "candidate", title: "10 至 19 点候选的全局证明优先级" },
+      { dir: "candidate-basin", cat: "candidate", title: "可接入全局范围锁定的显式局部上界区域" },
+      { dir: "candidate-kernel", cat: "candidate", title: "候选适配的正半定核：精确接口、零集刚性与两次失败证书" },
+      { dir: "ring-rigidity", cat: "candidate", title: "三环人口刚性与旋转对称阶的 Hessian 上限" },
+      { dir: "four-ring-rigidity", cat: "candidate", title: "四正规环：人口共振与逐点力的严格排除" },
+      { dir: "phase-packing", cat: "candidate", title: "连续相位的最优循环打包与半径盒上界" },
+      { dir: "phase-deficit-sharp", cat: "candidate", title: "非线性角向代价：更强的全相位循环缺额" },
+      { dir: "family-exclusion-nov8", cat: "candidate", title: "非线性缺额导出的完整多环家族排除" },
+      { dir: "finite-search-nov5", cat: "candidate", title: "有限点数自由构型搜索与整数下界" },
+      { dir: "symmetry-breaking", cat: "candidate", title: "一般 n 构型：规则分量障碍、两点联合约束与自由构型改进" }
+    ];
+
+    let activeDirCat = "all";
+    function renderDirs() {
+      const q = document.getElementById("dirSearch").value.trim().toLowerCase();
+      const grid = document.getElementById("dirGrid");
+      const items = REPO_DIRS.filter(d => {
+        if (activeDirCat !== "all" && d.cat !== activeDirCat) return false;
+        if (q && !(d.dir.toLowerCase().includes(q) || d.title.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      document.getElementById("dirCountBadge").textContent = `显示 ${items.length} / ${REPO_DIRS.length} 个目录`;
+      grid.innerHTML = items.map(d => {
+        const href = (d.dir === "docs" || d.dir === "scripts")
+          ? `${REPO}/tree/main/${d.dir}`
+          : `${REPO}/blob/main/${d.dir}/README.md`;
+        return `<div class="dir-card">
+          <div class="dir-head">
+            <a class="dir-name" href="${href}" target="_blank" rel="noopener">${d.dir}/</a>
+          </div>
+          <p class="dir-desc">${d.title}</p>
+        </div>`;
+      }).join("") || `<p style="color:var(--ink-muted);">无匹配目录。</p>`;
+    }
+
+    document.querySelectorAll("#dirFilters .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeDirCat = btn.getAttribute("data-cat");
+        document.querySelectorAll("#dirFilters .chip").forEach(x => x.classList.remove("active"));
+        btn.classList.add("active");
+        renderDirs();
+      });
+    });
+    document.getElementById("dirSearch").addEventListener("input", renderDirs);
+    renderDirs();
+
+    /* Copy buttons */
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const target = document.getElementById(btn.getAttribute("data-copy"));
+        try {
+          await navigator.clipboard.writeText(target.textContent);
+          const orig = btn.textContent;
+          btn.textContent = "已复制";
+          setTimeout(() => { btn.textContent = orig; }, 1400);
+        } catch (_) {
+          btn.textContent = "请手动复制";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

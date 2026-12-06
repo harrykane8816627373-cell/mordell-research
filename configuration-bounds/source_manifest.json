@@ -100,9 +100,9 @@
     },
     {
       "path": "PROOF_STATUS.md",
-      "bytes": 22881,
-      "sha256": "01011e49f434a756499ddd9799ee3aede3356885069405aa60173c639a086da2",
-      "git_blob_sha": "6b7f5dca5986c94bc984168897db18bc6923fd06"
+      "bytes": 24748,
+      "sha256": "f5233148eefe5856197cd4a16683b7c9ce14c0303dba13230e66b616abbf093c",
+      "git_blob_sha": "0d12b9b227a63cf861a7dc54e278172a5a075912"
     },
     {
       "path": "PROVENANCE.json",
@@ -212,5 +212,5 @@
     "source_manifest.json",
     "verification_report.json"
   ],
-  "current_web_status_updated": "2026-11-08; current web status includes new four-ring constraints, nonlinear family exclusion and higher-n local certificates; historical snapshots unchanged."
+  "current_web_status_updated": "2026-12-06; current web status reflects Lean 4 formalization expansion (59 modules, 90 audited theorems) and repository portal; historical snapshots unchanged."
 }
