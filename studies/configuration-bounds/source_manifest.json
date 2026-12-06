@@ -100,9 +100,9 @@
     },
     {
       "path": "PROOF_STATUS.md",
-      "bytes": 24781,
-      "sha256": "546e4c71208c2453aa68d508a8318ba12ec04d2fba688a098389fc66bb2c8b22",
-      "git_blob_sha": "cf4e2ad9633f7b123413ea63c6c9c064ae7dec75"
+      "bytes": 25270,
+      "sha256": "3c57b7b8e025a49c1c72af1cb1970e1ff9974f0c97de0513e179cb8faf2c401b",
+      "git_blob_sha": "3466a3b942021b8befbc6b4ba64f46687b72df6f"
     },
     {
       "path": "PROVENANCE.json",

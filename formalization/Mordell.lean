@@ -24,3 +24,7 @@ import Mordell.TenKernel
 import Mordell.LocalContact
 import Mordell.ExtendedReplay
 import Mordell.IntervalLinear
+import Mordell.TwelveDomainBridge
+import Mordell.TwelveLocalBoxes
+import Mordell.TwelveContactCert
+import Mordell.TenContactCert

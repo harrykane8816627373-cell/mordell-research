@@ -115,6 +115,45 @@ theorem nonneg_at_one_of_second_deriv_nonneg {φ φ' φ'' : ℝ → ℝ}
 
 /-! ### Multivariate interior contact box certified by a `GramCertificate` Hessian box -/
 
+/-- **Interior Contact Box Theorem (general PosDef Hessian)**: if `P` vanishes to first order
+    at `x₀` along every segment in a convex set `S`, and its Hessian `H` is positive definite
+    throughout `S`, then `P x ≥ 0` for all `x ∈ S`. -/
+theorem interior_contact_box_nonneg_of_posDef {m : ℕ} {S : Set (Fin m → ℝ)} (hS : Convex ℝ S)
+    {P : (Fin m → ℝ) → ℝ} {grad : (Fin m → ℝ) → Fin m → ℝ}
+    {hess : (Fin m → ℝ) → Matrix (Fin m) (Fin m) ℝ}
+    {x₀ : Fin m → ℝ} (hx₀ : x₀ ∈ S)
+    (hval : P x₀ = 0) (hgrad0 : grad x₀ = 0)
+    (hderiv1 : ∀ x ∈ S, ∀ d : Fin m → ℝ, ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      (x₀ + t • d) ∈ S →
+      HasDerivAt (fun s => P (x₀ + s • d)) (d ⬝ᵥ grad (x₀ + t • d)) t)
+    (hderiv2 : ∀ x ∈ S, ∀ d : Fin m → ℝ, ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      (x₀ + t • d) ∈ S →
+      HasDerivAt (fun s => d ⬝ᵥ grad (x₀ + s • d)) (d ⬝ᵥ (hess (x₀ + t • d) *ᵥ d)) t)
+    (hpos : ∀ y ∈ S, (hess y).PosDef) :
+    ∀ x ∈ S, 0 ≤ P x := by
+  intro x hx
+  let d : Fin m → ℝ := x - x₀
+  have hseg (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) : x₀ + t • d ∈ S := by
+    have he : x₀ + t • d = (1 - t) • x₀ + t • x := by
+      funext i
+      simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul, d]
+      ring
+    rw [he]
+    exact hS hx₀ hx (sub_nonneg.mpr ht.2) ht.1 (by ring)
+  have h1 := nonneg_at_one_of_second_deriv_nonneg
+    (φ := fun s => P (x₀ + s • d))
+    (φ' := fun s => d ⬝ᵥ grad (x₀ + s • d))
+    (φ'' := fun s => d ⬝ᵥ (hess (x₀ + s • d) *ᵥ d))
+    (by simp [hval])
+    (by simp [hgrad0])
+    (fun t ht => hderiv1 x hx d t ht (hseg t ht))
+    (fun t ht => hderiv2 x hx d t ht (hseg t ht))
+    (fun t ht => (hpos _ (hseg t ht)).posSemidef.dotProduct_mulVec_nonneg d)
+  have hx_eq : x₀ + d = x := by
+    funext i
+    simp [d]
+  simpa [hx_eq] using h1
+
 /-- **Interior Contact Box Theorem**: if `P` vanishes to first order at `x₀` along every segment
     in a convex set `S`, and its Hessian `H` lies inside a checked `GramCertificate m` box
     throughout `S`, then `P x ≥ 0` for all `x ∈ S`. -/
@@ -132,31 +171,9 @@ theorem interior_contact_box_nonneg {m : ℕ} {S : Set (Fin m → ℝ)} (hS : Co
     (cert : GramCertificate m) (hw : cert.widthsOK) (hr : ∀ i, cert.rowOK i)
     (hsym : ∀ y ∈ S, (hess y).IsHermitian)
     (hbox : ∀ y ∈ S, ∀ i j, (cert.lower i j : ℝ) ≤ hess y i j ∧ hess y i j ≤ (cert.upper i j : ℝ)) :
-    ∀ x ∈ S, 0 ≤ P x := by
-  intro x hx
-  let d : Fin m → ℝ := x - x₀
-  have hseg (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) : x₀ + t • d ∈ S := by
-    have he : x₀ + t • d = (1 - t) • x₀ + t • x := by
-      funext i
-      simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul, d]
-      ring
-    rw [he]
-    exact hS hx₀ hx (sub_nonneg.mpr ht.2) ht.1 (by ring)
-  have hpos (y : Fin m → ℝ) (hy : y ∈ S) : (hess y).PosDef :=
-    cert.sound hw hr (hsym y hy) (hbox y hy)
-  have h1 := nonneg_at_one_of_second_deriv_nonneg
-    (φ := fun s => P (x₀ + s • d))
-    (φ' := fun s => d ⬝ᵥ grad (x₀ + s • d))
-    (φ'' := fun s => d ⬝ᵥ (hess (x₀ + s • d) *ᵥ d))
-    (by simp [hval])
-    (by simp [hgrad0])
-    (fun t ht => hderiv1 x hx d t ht (hseg t ht))
-    (fun t ht => hderiv2 x hx d t ht (hseg t ht))
-    (fun t ht => (hpos _ (hseg t ht)).posSemidef.dotProduct_mulVec_nonneg d)
-  have hx_eq : x₀ + d = x := by
-    funext i
-    simp [d]
-  simpa [hx_eq] using h1
+    ∀ x ∈ S, 0 ≤ P x :=
+  interior_contact_box_nonneg_of_posDef hS hx₀ hval hgrad0 hderiv1 hderiv2
+    (fun y hy => cert.sound hw hr (hsym y hy) (hbox y hy))
 
 /-! ### Gram-boundary contact box theorem (`t ≥ -√(u v)`) -/
 
@@ -243,5 +260,274 @@ theorem antipodal_contact_box_nonneg {P Pe : ℝ → ℝ → ℝ → ℝ}
   have hd2 : 0 < (x ^ 2 - 2 * e) ^ 2 := pow_pos hd 2
   have hle := (le_div_iff₀ hd2).mp (sub_nonneg.mp hGe)
   linarith
+
+/-! ### Exact 2×2 and 3×3 rational interval LDLᵀ positive-definiteness certificates -/
+
+private lemma sq_le_max_sq {b lo hi : ℝ} (hlo : lo ≤ b) (hhi : b ≤ hi) :
+    b ^ 2 ≤ max (lo ^ 2) (hi ^ 2) := by
+  rcases le_or_gt 0 b with hb | hb
+  · have : b ^ 2 ≤ hi ^ 2 := by nlinarith
+    exact this.trans (le_max_right _ _)
+  · have : b ^ 2 ≤ lo ^ 2 := by nlinarith
+    exact this.trans (le_max_left _ _)
+
+private lemma mul_in_corners {b c bLo bHi cLo cHi : ℝ}
+    (hb1 : bLo ≤ b) (hb2 : b ≤ bHi) (hc1 : cLo ≤ c) (hc2 : c ≤ cHi) :
+    min (min (bLo * cLo) (bLo * cHi)) (min (bHi * cLo) (bHi * cHi)) ≤ b * c ∧
+      b * c ≤ max (max (bLo * cLo) (bLo * cHi)) (max (bHi * cLo) (bHi * cHi)) := by
+  constructor
+  · rcases le_or_gt 0 c with hc | hc
+    · have h1 : bLo * c ≤ b * c := by nlinarith
+      rcases le_or_gt 0 bLo with hbl | hbl
+      · have h2 : bLo * cLo ≤ bLo * c := by nlinarith
+        exact (min_le_left _ _).trans ((min_le_left _ _).trans (h2.trans h1))
+      · have h2 : bLo * cHi ≤ bLo * c := by nlinarith
+        exact (min_le_left _ _).trans ((min_le_right _ _).trans (h2.trans h1))
+    · have h1 : bHi * c ≤ b * c := by nlinarith
+      rcases le_or_gt 0 bHi with hbh | hbh
+      · have h2 : bHi * cLo ≤ bHi * c := by nlinarith
+        exact (min_le_right _ _).trans ((min_le_left _ _).trans (h2.trans h1))
+      · have h2 : bHi * cHi ≤ bHi * c := by nlinarith
+        exact (min_le_right _ _).trans ((min_le_right _ _).trans (h2.trans h1))
+  · rcases le_or_gt 0 c with hc | hc
+    · have h1 : b * c ≤ bHi * c := by nlinarith
+      rcases le_or_gt 0 bHi with hbh | hbh
+      · have h2 : bHi * c ≤ bHi * cHi := by nlinarith
+        exact (h1.trans h2).trans ((le_max_right _ _).trans (le_max_right _ _))
+      · have h2 : bHi * c ≤ bHi * cLo := by nlinarith
+        exact (h1.trans h2).trans ((le_max_left _ _).trans (le_max_right _ _))
+    · have h1 : b * c ≤ bLo * c := by nlinarith
+      rcases le_or_gt 0 bLo with hbl | hbl
+      · have h2 : bLo * c ≤ bLo * cHi := by nlinarith
+        exact (h1.trans h2).trans ((le_max_right _ _).trans (le_max_left _ _))
+      · have h2 : bLo * c ≤ bLo * cLo := by nlinarith
+        exact (h1.trans h2).trans ((le_max_left _ _).trans (le_max_left _ _))
+
+private lemma div_in_bounds {x xLo xHi a aLo aHi : ℝ}
+    (hx1 : xLo ≤ x) (hx2 : x ≤ xHi) (ha0 : 0 < aLo) (ha1 : aLo ≤ a) (ha2 : a ≤ aHi) :
+    min (xLo / aLo) (xLo / aHi) ≤ x / a ∧ x / a ≤ max (xHi / aLo) (xHi / aHi) := by
+  have ha : 0 < a := lt_of_lt_of_le ha0 ha1
+  have haHi : 0 < aHi := lt_of_lt_of_le ha ha2
+  constructor
+  · have h1 : xLo / a ≤ x / a := div_le_div_of_nonneg_right hx1 ha.le
+    rcases le_or_gt 0 xLo with hxl | hxl
+    · have h2 : xLo / aHi ≤ xLo / a := by rw [div_le_div_iff₀ haHi ha]; nlinarith
+      exact (min_le_right _ _).trans (h2.trans h1)
+    · have h2 : xLo / aLo ≤ xLo / a := by rw [div_le_div_iff₀ ha0 ha]; nlinarith
+      exact (min_le_left _ _).trans (h2.trans h1)
+  · have h1 : x / a ≤ xHi / a := div_le_div_of_nonneg_right hx2 ha.le
+    rcases le_or_gt 0 xHi with hxh | hxh
+    · have h2 : xHi / a ≤ xHi / aLo := by rw [div_le_div_iff₀ ha ha0]; nlinarith
+      exact (h1.trans h2).trans (le_max_left _ _)
+    · have h2 : xHi / a ≤ xHi / aHi := by rw [div_le_div_iff₀ ha haHi]; nlinarith
+      exact (h1.trans h2).trans (le_max_right _ _)
+
+/-- Exact rational interval box for a 2×2 real symmetric matrix, certified positive definite via LDLᵀ. -/
+structure IntervalLDL2 where
+  lower : Fin 2 → Fin 2 → ℚ
+  upper : Fin 2 → Fin 2 → ℚ
+
+def dyadicLDL2 (bits : ℕ) (lo hi : Fin 2 → Fin 2 → ℤ) : IntervalLDL2 where
+  lower i j := (lo i j : ℚ) / 2 ^ bits
+  upper i j := (hi i j : ℚ) / 2 ^ bits
+
+def IntervalLDL2.d1Lower (c : IntervalLDL2) : ℚ :=
+  c.lower 1 1 - max (c.lower 0 1 ^ 2) (c.upper 0 1 ^ 2) / c.lower 0 0
+
+def IntervalLDL2.ok (c : IntervalLDL2) : Prop :=
+  0 < c.lower 0 0 ∧ 0 < c.d1Lower
+
+instance (c : IntervalLDL2) : Decidable c.ok :=
+  inferInstanceAs (Decidable (0 < c.lower 0 0 ∧ 0 < c.d1Lower))
+
+/-- Every 2×2 real symmetric matrix enclosed by a checked `IntervalLDL2` box is positive definite. -/
+theorem IntervalLDL2.sound (c : IntervalLDL2) (hok : c.ok) {H : Matrix (Fin 2) (Fin 2) ℝ}
+    (hs : H.IsHermitian)
+    (hb : ∀ i j, (c.lower i j : ℝ) ≤ H i j ∧ H i j ≤ (c.upper i j : ℝ)) :
+    H.PosDef := by
+  have haLo : (0 : ℝ) < c.lower 0 0 := by exact_mod_cast hok.1
+  have hd1Lo : (0 : ℝ) < c.d1Lower := by exact_mod_cast hok.2
+  have ha : 0 < H 0 0 := lt_of_lt_of_le haLo (hb 0 0).1
+  have hbSq : H 0 1 ^ 2 ≤ max ((c.lower 0 1 : ℝ) ^ 2) ((c.upper 0 1 : ℝ) ^ 2) :=
+    sq_le_max_sq (hb 0 1).1 (hb 0 1).2
+  have hdiv : H 0 1 ^ 2 / H 0 0 ≤
+      max ((c.lower 0 1 : ℝ) ^ 2) ((c.upper 0 1 : ℝ) ^ 2) / (c.lower 0 0 : ℝ) := by
+    rw [div_le_div_iff₀ ha haLo]
+    have hnn : 0 ≤ H 0 1 ^ 2 := sq_nonneg _
+    nlinarith [(hb 0 0).1]
+  have hd1 : 0 < H 1 1 - H 0 1 ^ 2 / H 0 0 := by
+    have hcast : (c.d1Lower : ℝ) = (c.lower 1 1 : ℝ) -
+        max ((c.lower 0 1 : ℝ) ^ 2) ((c.upper 0 1 : ℝ) ^ 2) / (c.lower 0 0 : ℝ) := by
+      simp [IntervalLDL2.d1Lower]
+    linarith [(hb 1 1).1]
+  have hsym10 : H 1 0 = H 0 1 := by simpa using hs.apply 0 1
+  apply Matrix.PosDef.of_dotProduct_mulVec_pos hs
+  intro x hx
+  have hform : star x ⬝ᵥ (H *ᵥ x) =
+      H 0 0 * (x 0 + (H 0 1 / H 0 0) * x 1) ^ 2 + (H 1 1 - H 0 1 ^ 2 / H 0 0) * x 1 ^ 2 := by
+    simp only [dotProduct, Matrix.mulVec, Fin.sum_univ_two, Pi.star_apply, star_trivial, hsym10]
+    field_simp [ha.ne']
+    ring
+  rw [hform]
+  by_cases hx1 : x 1 = 0
+  · have hx0 : x 0 ≠ 0 := by
+      intro h0
+      apply hx
+      ext i
+      fin_cases i <;> simp [h0, hx1]
+    simp only [hx1, mul_zero, add_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow]
+    exact mul_pos ha (sq_pos_of_ne_zero hx0)
+  · have t1 : 0 ≤ H 0 0 * (x 0 + (H 0 1 / H 0 0) * x 1) ^ 2 := mul_nonneg ha.le (sq_nonneg _)
+    have t2 : 0 < (H 1 1 - H 0 1 ^ 2 / H 0 0) * x 1 ^ 2 := mul_pos hd1 (sq_pos_of_ne_zero hx1)
+    linarith
+
+/-- Exact rational interval box for a 3×3 real symmetric matrix, certified positive definite via LDLᵀ. -/
+structure IntervalLDL3 where
+  lower : Fin 3 → Fin 3 → ℚ
+  upper : Fin 3 → Fin 3 → ℚ
+
+def dyadicLDL3 (bits : ℕ) (lo hi : Fin 3 → Fin 3 → ℤ) : IntervalLDL3 where
+  lower i j := (lo i j : ℚ) / 2 ^ bits
+  upper i j := (hi i j : ℚ) / 2 ^ bits
+
+def IntervalLDL3.d1Lower (c : IntervalLDL3) : ℚ :=
+  c.lower 1 1 - max (c.lower 0 1 ^ 2) (c.upper 0 1 ^ 2) / c.lower 0 0
+
+def IntervalLDL3.bcLo (c : IntervalLDL3) : ℚ :=
+  min (min (c.lower 0 1 * c.lower 0 2) (c.lower 0 1 * c.upper 0 2))
+      (min (c.upper 0 1 * c.lower 0 2) (c.upper 0 1 * c.upper 0 2))
+
+def IntervalLDL3.bcHi (c : IntervalLDL3) : ℚ :=
+  max (max (c.lower 0 1 * c.lower 0 2) (c.lower 0 1 * c.upper 0 2))
+      (max (c.upper 0 1 * c.lower 0 2) (c.upper 0 1 * c.upper 0 2))
+
+def IntervalLDL3.qLo (c : IntervalLDL3) : ℚ :=
+  min (c.bcLo / c.lower 0 0) (c.bcLo / c.upper 0 0)
+
+def IntervalLDL3.qHi (c : IntervalLDL3) : ℚ :=
+  max (c.bcHi / c.lower 0 0) (c.bcHi / c.upper 0 0)
+
+def IntervalLDL3.numLo (c : IntervalLDL3) : ℚ := c.lower 1 2 - c.qHi
+def IntervalLDL3.numHi (c : IntervalLDL3) : ℚ := c.upper 1 2 - c.qLo
+
+def IntervalLDL3.d2Lower (c : IntervalLDL3) : ℚ :=
+  c.lower 2 2 - max (c.lower 0 2 ^ 2) (c.upper 0 2 ^ 2) / c.lower 0 0 -
+    max (c.numLo ^ 2) (c.numHi ^ 2) / c.d1Lower
+
+def IntervalLDL3.ok (c : IntervalLDL3) : Prop :=
+  0 < c.lower 0 0 ∧ c.lower 0 0 ≤ c.upper 0 0 ∧ 0 < c.d1Lower ∧ 0 < c.d2Lower
+
+instance (c : IntervalLDL3) : Decidable c.ok :=
+  inferInstanceAs (Decidable (0 < c.lower 0 0 ∧ c.lower 0 0 ≤ c.upper 0 0 ∧ 0 < c.d1Lower ∧ 0 < c.d2Lower))
+
+private lemma ldl3_identity (a b c d e f x0 x1 x2 : ℝ) (ha : a ≠ 0)
+    (hd1 : d - b ^ 2 / a ≠ 0) :
+    let d1 := d - b ^ 2 / a
+    let num := e - b * c / a
+    let d2 := f - c ^ 2 / a - num ^ 2 / d1
+    x0 * (a * x0 + b * x1 + c * x2) + x1 * (b * x0 + d * x1 + e * x2) +
+        x2 * (c * x0 + e * x1 + f * x2) =
+      a * (x0 + (b / a) * x1 + (c / a) * x2) ^ 2 +
+        d1 * (x1 + (num / d1) * x2) ^ 2 + d2 * x2 ^ 2 := by
+  intro d1 num d2
+  have h1 : a * (x0 + (b / a) * x1 + (c / a) * x2) ^ 2 =
+      a * x0 ^ 2 + 2 * b * x0 * x1 + 2 * c * x0 * x2 + (b ^ 2 / a) * x1 ^ 2 +
+        2 * (b * c / a) * x1 * x2 + (c ^ 2 / a) * x2 ^ 2 := by
+    field_simp [ha]; ring
+  have h2 : d1 * (x1 + (num / d1) * x2) ^ 2 =
+      d1 * x1 ^ 2 + 2 * num * x1 * x2 + (num ^ 2 / d1) * x2 ^ 2 := by
+    have hd1' : d1 ≠ 0 := hd1
+    field_simp [hd1']; ring
+  rw [h1, h2]
+  dsimp [d2, num, d1]
+  ring
+
+/-- Every 3×3 real symmetric matrix enclosed by a checked `IntervalLDL3` box is positive definite. -/
+theorem IntervalLDL3.sound (c : IntervalLDL3) (hok : c.ok) {H : Matrix (Fin 3) (Fin 3) ℝ}
+    (hs : H.IsHermitian)
+    (hb : ∀ i j, (c.lower i j : ℝ) ≤ H i j ∧ H i j ≤ (c.upper i j : ℝ)) :
+    H.PosDef := by
+  obtain ⟨h1, h2, h3, h4⟩ := hok
+  have haLo : (0 : ℝ) < c.lower 0 0 := by exact_mod_cast h1
+  have hd1Lo : (0 : ℝ) < c.d1Lower := by exact_mod_cast h3
+  have hd2Lo : (0 : ℝ) < c.d2Lower := by exact_mod_cast h4
+  have ha : 0 < H 0 0 := lt_of_lt_of_le haLo (hb 0 0).1
+  have hbSq : H 0 1 ^ 2 ≤ max ((c.lower 0 1 : ℝ) ^ 2) ((c.upper 0 1 : ℝ) ^ 2) :=
+    sq_le_max_sq (hb 0 1).1 (hb 0 1).2
+  have hcSq : H 0 2 ^ 2 ≤ max ((c.lower 0 2 : ℝ) ^ 2) ((c.upper 0 2 : ℝ) ^ 2) :=
+    sq_le_max_sq (hb 0 2).1 (hb 0 2).2
+  have hdivB : H 0 1 ^ 2 / H 0 0 ≤
+      max ((c.lower 0 1 : ℝ) ^ 2) ((c.upper 0 1 : ℝ) ^ 2) / (c.lower 0 0 : ℝ) := by
+    rw [div_le_div_iff₀ ha haLo]
+    nlinarith [sq_nonneg (H 0 1), (hb 0 0).1]
+  have hdivC : H 0 2 ^ 2 / H 0 0 ≤
+      max ((c.lower 0 2 : ℝ) ^ 2) ((c.upper 0 2 : ℝ) ^ 2) / (c.lower 0 0 : ℝ) := by
+    rw [div_le_div_iff₀ ha haLo]
+    nlinarith [sq_nonneg (H 0 2), (hb 0 0).1]
+  let d1 : ℝ := H 1 1 - H 0 1 ^ 2 / H 0 0
+  have hd1_ge : (c.d1Lower : ℝ) ≤ d1 := by
+    have hcast : (c.d1Lower : ℝ) = (c.lower 1 1 : ℝ) -
+        max ((c.lower 0 1 : ℝ) ^ 2) ((c.upper 0 1 : ℝ) ^ 2) / (c.lower 0 0 : ℝ) := by
+      simp only [IntervalLDL3.d1Lower, Rat.cast_sub, Rat.cast_div, Rat.cast_max, Rat.cast_pow]
+    dsimp [d1]
+    linarith [(hb 1 1).1]
+  have hd1 : 0 < d1 := lt_of_lt_of_le hd1Lo hd1_ge
+  have hbc : (c.bcLo : ℝ) ≤ H 0 1 * H 0 2 ∧ H 0 1 * H 0 2 ≤ (c.bcHi : ℝ) := by
+    have h := mul_in_corners (hb 0 1).1 (hb 0 1).2 (hb 0 2).1 (hb 0 2).2
+    simpa only [IntervalLDL3.bcLo, IntervalLDL3.bcHi, Rat.cast_min, Rat.cast_max, Rat.cast_mul] using h
+  have hq : (c.qLo : ℝ) ≤ H 0 1 * H 0 2 / H 0 0 ∧ H 0 1 * H 0 2 / H 0 0 ≤ (c.qHi : ℝ) := by
+    have h := div_in_bounds hbc.1 hbc.2 haLo (hb 0 0).1 (hb 0 0).2
+    simpa only [IntervalLDL3.qLo, IntervalLDL3.qHi, Rat.cast_min, Rat.cast_max, Rat.cast_div] using h
+  let num : ℝ := H 1 2 - H 0 1 * H 0 2 / H 0 0
+  have hnum : (c.numLo : ℝ) ≤ num ∧ num ≤ (c.numHi : ℝ) := by
+    have hnl : (c.numLo : ℝ) = (c.lower 1 2 : ℝ) - (c.qHi : ℝ) := by
+      simp only [IntervalLDL3.numLo, Rat.cast_sub]
+    have hnh : (c.numHi : ℝ) = (c.upper 1 2 : ℝ) - (c.qLo : ℝ) := by
+      simp only [IntervalLDL3.numHi, Rat.cast_sub]
+    dsimp [num]
+    exact ⟨by linarith [(hb 1 2).1, hq.2], by linarith [(hb 1 2).2, hq.1]⟩
+  have hnumSq : num ^ 2 ≤ max ((c.numLo : ℝ) ^ 2) ((c.numHi : ℝ) ^ 2) := sq_le_max_sq hnum.1 hnum.2
+  have hdivNum : num ^ 2 / d1 ≤ max ((c.numLo : ℝ) ^ 2) ((c.numHi : ℝ) ^ 2) / (c.d1Lower : ℝ) := by
+    rw [div_le_div_iff₀ hd1 hd1Lo]
+    nlinarith [sq_nonneg num, hd1_ge]
+  let d2 : ℝ := H 2 2 - H 0 2 ^ 2 / H 0 0 - num ^ 2 / d1
+  have hd2 : 0 < d2 := by
+    have hcast : (c.d2Lower : ℝ) = (c.lower 2 2 : ℝ) -
+        max ((c.lower 0 2 : ℝ) ^ 2) ((c.upper 0 2 : ℝ) ^ 2) / (c.lower 0 0 : ℝ) -
+        max ((c.numLo : ℝ) ^ 2) ((c.numHi : ℝ) ^ 2) / (c.d1Lower : ℝ) := by
+      simp only [IntervalLDL3.d2Lower, Rat.cast_sub, Rat.cast_div, Rat.cast_max, Rat.cast_pow]
+    dsimp [d2]
+    linarith [(hb 2 2).1]
+  have h10 : H 1 0 = H 0 1 := by simpa using hs.apply 0 1
+  have h20 : H 2 0 = H 0 2 := by simpa using hs.apply 0 2
+  have h21 : H 2 1 = H 1 2 := by simpa using hs.apply 1 2
+  apply Matrix.PosDef.of_dotProduct_mulVec_pos hs
+  intro x hx
+  have hform : star x ⬝ᵥ (H *ᵥ x) =
+      H 0 0 * (x 0 + (H 0 1 / H 0 0) * x 1 + (H 0 2 / H 0 0) * x 2) ^ 2 +
+      d1 * (x 1 + (num / d1) * x 2) ^ 2 + d2 * x 2 ^ 2 := by
+    simp only [dotProduct, Matrix.mulVec, Fin.sum_univ_three, Pi.star_apply, star_trivial,
+      h10, h20, h21]
+    exact ldl3_identity (H 0 0) (H 0 1) (H 0 2) (H 1 1) (H 1 2) (H 2 2) (x 0) (x 1) (x 2)
+      ha.ne' hd1.ne'
+  rw [hform]
+  by_cases hx2 : x 2 = 0
+  · by_cases hx1 : x 1 = 0
+    · have hx0 : x 0 ≠ 0 := by
+        intro h0
+        apply hx
+        ext i
+        fin_cases i <;> simp [h0, hx1, hx2]
+      simp only [hx1, hx2, mul_zero, add_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow]
+      exact mul_pos ha (sq_pos_of_ne_zero hx0)
+    · simp only [hx2, mul_zero, add_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow]
+      have t1 : 0 ≤ H 0 0 * (x 0 + H 0 1 / H 0 0 * x 1) ^ 2 := mul_nonneg ha.le (sq_nonneg _)
+      have t2 : 0 < d1 * x 1 ^ 2 := mul_pos hd1 (sq_pos_of_ne_zero hx1)
+      linarith
+  · have t1 : 0 ≤ H 0 0 * (x 0 + (H 0 1 / H 0 0) * x 1 + (H 0 2 / H 0 0) * x 2) ^ 2 :=
+      mul_nonneg ha.le (sq_nonneg _)
+    have t2 : 0 ≤ d1 * (x 1 + (num / d1) * x 2) ^ 2 := mul_nonneg hd1.le (sq_nonneg _)
+    have t3 : 0 < d2 * x 2 ^ 2 := mul_pos hd2 (sq_pos_of_ne_zero hx2)
+    linarith
 
 end Mordell

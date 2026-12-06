@@ -10,11 +10,11 @@
 
 | 专题 | 目录 | 说明 |
 | --- | --- | --- |
-| **十点全局锐界与唯一性** | [`ten-point-sharp-contacts/`](ten-point-sharp-contacts/README.md) | $M_{10}=C_{10}$，50,267 节点零未决，含英文论文 PDF/TeX |
-| **十二点全局锐界与唯一性** | [`twelve-point-sharp-global/`](twelve-point-sharp-global/README.md) | $M_{12}=C_{12}$，728,050 节点零未决，含英文论文 PDF/TeX |
+| **十点全局锐界与唯一性** | [`ten-point-sharp-contacts/`](ten-point-sharp-contacts/README.md) | $`M_{10}=C_{10}`$，50,267 节点零未决，含英文论文 PDF/TeX |
+| **十二点全局锐界与唯一性** | [`twelve-point-sharp-global/`](twelve-point-sharp-global/README.md) | $`M_{12}=C_{12}`$，728,050 节点零未决，含英文论文 PDF/TeX |
 | **当前证明状态总表** | [`configuration-bounds/PROOF_STATUS.md`](configuration-bounds/PROOF_STATUS.md) | 全项目定理边界、Lean 进度与构型上下界总表 |
 | **八点与九点全局重放** | [`eight-point-global/`](eight-point-global/README.md) · [`nine-point-global/`](nine-point-global/README.md) | Ji–Xu–Yu 外部全局核证书重放与严格子集桥接 |
-| **一般点数结构与层数** | [`general-structure/`](general-structure/README.md) · [`annular-layer/`](annular-layer/README.md) | 连续相位相容性、严格环对缺额与 $K > 0.51\sqrt{n}$ 层数定理 |
+| **一般点数结构与层数** | [`general-structure/`](general-structure/README.md) · [`annular-layer/`](annular-layer/README.md) | 连续相位相容性、严格环对缺额与 $`K > 0.51\sqrt{n}`$ 层数定理 |
 | **真实局部极大区间认证** | [`validated-maxima/`](validated-maxima/README.md) · [`validated-maxima-nov8/`](validated-maxima-nov8/README.md) | 10–19 点及 25、35、42、46 点严格局部极大轨道认证 |
 
 ---
