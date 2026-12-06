@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent / 'studies'
 SUITES = ('maximizer-domain', 'ten-point-collapse-domain', 'ten-point-ward-upper',
           'ten-point-ward-radii', 'ten-point-ward-population', 'ten-point-ward-inner-count',
           'ten-point-counted-radii', 'ten-point-tail-exclusion', 'ten-point-banded-kernel',

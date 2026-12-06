@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 
-root = Path(__file__).resolve().parents[2]
+root = Path(__file__).resolve().parents[2] / "studies"
 data = json.loads((root / "validated-maxima/certificates.json").read_bytes())
 row, = (row for row in data["rows"] if row["n"] == 12)
 center, matrix = row["center_numerators"], row["inverse_numerators"]

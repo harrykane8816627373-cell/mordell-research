@@ -1,18 +1,19 @@
 # 仓库整理与状态约定
 
-更新于 **2026-12-06**。 [证明状态](../configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [在线门户](index.html)
+更新于 **2026-12-06**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [在线门户](index.html)
 
 ## 2026-12-06 仓库界面整理与 Lean 形式化推进
 
-- **交互式门户与文档整理**：新增零构建静态门户 [`docs/index.html`](index.html)（含 `docs/.nojekyll` 支持 GitHub Pages），提供 n = 3–10、12 最优构型交互式 SVG 可视化、Lean 4.28.0 59 模块筛选看板、论文与一键复现命令以及全部 99 个仓库目录的即时检索；同步升级首页 `README.md` 与 `formalization/README.md`。
+- **根目录结构瘦身（99 → 5 个一级目录）**：先以 Git Tag `archive-flat-layout-2026-12-06` 永久锁定原扁平根目录快照，再将 96 个研究与证书目录作为整体平级迁入 [`studies/`](../studies/README.md) 并新增 [`papers/README.md`](../papers/README.md)，根目录仅保留 `docs/`、`formalization/`、`papers/`、`scripts/`、`studies/` 5 个目录；平级迁移 100% 保留了全部 108 份冻结 SHA-256 清单与 377 个验证脚本原字节，并同步更新了根级脚本、工具生成器与文档链接。
+- **交互式门户与文档整理**：新增零构建静态门户 [`docs/index.html`](index.html)（含 `docs/.nojekyll` 支持 GitHub Pages），提供 n = 3–10、12 最优构型交互式 SVG 可视化、默认紧凑折叠的 Lean 4.28.0 59 模块看板、论文与一键复现命令以及分组手风琴式全目录即时检索；同步升级首页 `README.md` 与 `formalization/README.md`。
 - **Lean 4 形式化新增 7 个模块**：完成 `SubsetDomain`（离散 Parseval 与真子集必要域）、`TenOuterCycle`（四类外角余弦与循环步等价）、`TwelveKernel` 与 `TenKernel`（两案具体锐核组装）、`LocalContact`（内部/边界/对径局部接触盒）、`ExtendedReplay`（五类动作及清分母三次叶扩展回放）与 `IntervalLinear`（预条件 ℓ∞ 区间线性系统认证），公理审计扩展至 90 条定理，全库零 `sorry`、仅标准公理。
-- **冻结清单同步**：按既有约定保持全部历史证书路径、历史 ZIP 与冻结报告原字节不变，仅同步更新 `configuration-bounds/source_manifest.json` 中 `PROOF_STATUS.md` 的长度、SHA-256 与 `git_blob_sha`（修复前次提交的清单漂移）。
+- **冻结清单同步**：按既有约定保持全部历史证书、历史 ZIP 与冻结报告原字节不变，仅同步更新 `studies/configuration-bounds/source_manifest.json` 中 `PROOF_STATUS.md` 的长度、SHA-256 与 `git_blob_sha`。
 
 ## 十点与十二点论文归档
 
-十点全局锐界与唯一性已完成，英文预印本第 1 版由 Zenodo 归档。GitHub 的论文目录保存 PDF、LaTeX、引用格式与复现命令。 [十点论文目录](../ten-point-sharp-contacts/manuscript/README.md) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24537890)
+十点全局锐界与唯一性已完成，英文预印本第 1 版由 Zenodo 归档。GitHub 的论文目录保存 PDF、LaTeX、引用格式与复现命令。 [十点论文目录](../studies/ten-point-sharp-contacts/manuscript/README.md) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24537890)
 
-十点和十二点论文分别引用固定的证书提交。仓库首页和 GitHub About 提供当前结果入口，研究索引保留各阶段的上界与局部证书。历史 Releases 记录发布时的证明范围。 [十二点论文目录](../twelve-point-sharp-global/manuscript/README.md) · [历史发布](https://github.com/harrykane8816627373-cell/mordell-research/releases)
+十点和十二点论文分别引用固定的证书提交。仓库首页和 GitHub About 提供当前结果入口，研究索引保留各阶段的上界与局部证书。历史 Releases 记录发布时的证明范围。 [十二点论文目录](../studies/twelve-point-sharp-global/manuscript/README.md) · [历史发布](https://github.com/harrykane8816627373-cell/mordell-research/releases)
 
 ## 2026-11-04 整理记录
 
@@ -24,8 +25,8 @@
 
 - 首页改为点数、定理和复现入口，撤下“八点全局锐界仍开放”的当前状态表述。整理前完整叙述保存在[首页历史快照](HISTORY_2026-11-04.md)，原字节仍可按原提交查阅。
 - 八点全域核的已验收完整覆盖，与历史坐标树的未决盒分开说明。新的全局定理不改写旧树的执行范围。
-- 九点文献定理、上游授权代码、解析必要域、实际完整重放分别记录于[九点专题](../nine-point-global/README.md)。本项目自己的成果与外部作者的定理保留准确归属。
-- 一般点数的连续相位相容性、环对缺额及可复算研究见[结构专题](../general-structure/README.md)。有限族中的最优不自动升级为全部构型的最优。
+- 九点文献定理、上游授权代码、解析必要域、实际完整重放分别记录于[九点专题](../studies/nine-point-global/README.md)。本项目自己的成果与外部作者的定理保留准确归属。
+- 一般点数的连续相位相容性、环对缺额及可复算研究见[结构专题](../studies/general-structure/README.md)。有限族中的最优不自动升级为全部构型的最优。
 
 ### 固定材料与当前网页
 
@@ -35,11 +36,11 @@
 
 |历史主题|当时的范围|
 |---|---|
-|[八点局部能量](../eight-point/ENERGY_BASIN.md)、[矩管域](../eight-point/MOMENT_TUBE.md)|只证明候选附近的目标值排除|
-|[局部力方程续算](../joint-refinement/NOV4_PROGRESS.md)、[力方程接合](../joint-refinement/FORCE_CLOSURES.md)|保存未完成的坐标覆盖森林|
-|[有限构型结果](../configuration-bounds/FINITE_N_RESULTS.md)、[原稿复核](../source-review/REVIEW.md)|阶段性下界、来源核对与当时的开放问题|
-|[径向层数](../radial-angular/RADIAL_LAYERS.md)、[局部能量](../collective-stability/LOCAL_ENERGY.md)、[角向上界](../joint-bounds/ANGULAR_PROOF.md)|一般 n 必要条件或上界，各自不提供八点全域证明|
-|[有效层数](../population-transport/EFFECTIVE_LAYERS.md)、[径向运输](../population-transport/RADIAL_TRANSPORT.md)、[微观覆盖](../distribution-geometry/MICROSCOPIC_COVERING.md)|结构定理与尺度条件，其数学结论继续有效|
+|[八点局部能量](../studies/eight-point/ENERGY_BASIN.md)、[矩管域](../studies/eight-point/MOMENT_TUBE.md)|只证明候选附近的目标值排除|
+|[局部力方程续算](../studies/joint-refinement/NOV4_PROGRESS.md)、[力方程接合](../studies/joint-refinement/FORCE_CLOSURES.md)|保存未完成的坐标覆盖森林|
+|[有限构型结果](../studies/configuration-bounds/FINITE_N_RESULTS.md)、[原稿复核](../studies/source-review/REVIEW.md)|阶段性下界、来源核对与当时的开放问题|
+|[径向层数](../studies/radial-angular/RADIAL_LAYERS.md)、[局部能量](../studies/collective-stability/LOCAL_ENERGY.md)、[角向上界](../studies/joint-bounds/ANGULAR_PROOF.md)|一般 n 必要条件或上界，各自不提供八点全域证明|
+|[有效层数](../studies/population-transport/EFFECTIVE_LAYERS.md)、[径向运输](../studies/population-transport/RADIAL_TRANSPORT.md)、[微观覆盖](../studies/distribution-geometry/MICROSCOPIC_COVERING.md)|结构定理与尺度条件，其数学结论继续有效|
 
 不应为了消除历史措辞而改写已冻结证书的哈希。后续若修订某项数学证明，需新建版本、更新绑定并重新运行相应验证。
 

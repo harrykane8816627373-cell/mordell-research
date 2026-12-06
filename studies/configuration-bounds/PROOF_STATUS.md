@@ -12,7 +12,7 @@
 |十二点|23 坐标驻点的唯一根、候选对称性、可达下界与等号轨道恢复；质量十一极大构型的最小点距（> 1/3）与最大平方半径（< 121/72）必要域；12 块正定谐波 Gram 核与四个 Ward 修正块的具体锐核组装（`TwelveRootBox.isolated_sharp_of_kernel_bound`）；非负点积内层点对 `1.txt` 子树 39 节点回放及幂基衔接；Gram 边界与内部接触盒认证规则。|
 |共同|紧性、极大点无碰撞、完整驻点方程与离散 Parseval 严格真子集矩界；Gram 求和与区间正定性验收；支持 P/A/Q/局部接触盒/二分五类动作的扩展 Bernstein 回放；预条件 ℓ∞ 区间线性系统唯一性与误差包络认证（`IntervalLinear`）。|
 
-两案的具体锐核定理仍保留有限数值覆盖数据的显式前提：后续需导入 44×44 接触修正系数的具体区间见证、两案分带禁区树以及十点 50,267 节点与十二点 728,050 节点完整覆盖树的其余数值叶子。下方的全局锐界由论文与现有的 Python 标准库精确证书给出。 [Lean 构建与公理审计](../formalization/README.md) · [在线门户](../docs/index.html)
+两案的具体锐核定理仍保留有限数值覆盖数据的显式前提：后续需导入 44×44 接触修正系数的具体区间见证、两案分带禁区树以及十点 50,267 节点与十二点 728,050 节点完整覆盖树的其余数值叶子。下方的全局锐界由论文与现有的 Python 标准库精确证书给出。 [Lean 构建与公理审计](../../formalization/README.md) · [在线门户](../../docs/index.html)
 
 ## 十二点全局锐值与等号
 
@@ -22,15 +22,15 @@
 |---|---|
 |删点与初始核|删一点给严格半径上端，Ward 核用 268,239 个节点控制全局缺额。 [删点域](../twelve-point-removal-domain/README.md) · [Ward 上界](../twelve-point-ward-upper/README.md)|
 |全局分带|任意最大构型在质量 11 下有三个平方半径落在 (0.12, 0.24)，其余九个落在 (0.94, 1.42)。 [99,603 节点复核](../twelve-point-ward-radii/README.md)|
-|精确取等与连续覆盖|接触矩阵秩为 44，十二个基础 Gram 块严格正定，所有必要点对域均获零补偿覆盖。 [完整证明](../twelve-point-sharp-global/README.md) · [复现顺序](../docs/REPRODUCING.md)|
+|精确取等与连续覆盖|接触矩阵秩为 44，十二个基础 Gram 块严格正定，所有必要点对域均获零补偿覆盖。 [完整证明](../twelve-point-sharp-global/README.md) · [复现顺序](../../docs/REPRODUCING.md)|
 
-先前的 15%、3%、301/300、379/378 和 15000/14999 上界作为阶段证书归入[研究索引](../docs/RESEARCH_INDEX.md)。现行十二点结论由零补偿锐界给出。
+先前的 15%、3%、301/300、379/378 和 15000/14999 上界作为阶段证书归入[研究索引](../../docs/RESEARCH_INDEX.md)。现行十二点结论由零补偿锐界给出。
 
 ## 十点全局锐值与等号
 
 **已证 M₁₀ = C₁₀。** 总平方半径为 10 时，锐值位于 [53823025895.656995698750, 53823025895.656995698751]。最大构型由一对内层对径点和两个同心矩形组成，三层点数为 **2、4、4**，在旋转和点重排下唯一。 [五变量代数定义与精确值](../ten-point-contact-geometry/README.md) · [全局证明](../ten-point-sharp-contacts/README.md)
 
-同一个分角类精确核在 15 类候选点对上取等，并用 50,267 个节点覆盖全部六类必要点对域。精确证书返回零补偿、零未决。等号由径向罚项和低阶谐波矩恢复。 [全域复核报告](../ten-point-sharp-contacts/global_verification_report.json) · [依赖与复现命令](../docs/REPRODUCING.md#十点全局锐界的最终证书)
+同一个分角类精确核在 15 类候选点对上取等，并用 50,267 个节点覆盖全部六类必要点对域。精确证书返回零补偿、零未决。等号由径向罚项和低阶谐波矩恢复。 [全域复核报告](../ten-point-sharp-contacts/global_verification_report.json) · [依赖与复现命令](../../docs/REPRODUCING.md#十点全局锐界的最终证书)
 
 英文预印本第 1 版已由 Zenodo 归档。 [DOI 10.5281/zenodo.24537890](https://doi.org/10.5281/zenodo.24537890) · [英文 PDF](../ten-point-sharp-contacts/manuscript/mordell-n10-proof.pdf) · [LaTeX 与引用格式](../ten-point-sharp-contacts/manuscript/README.md)
 
@@ -52,7 +52,7 @@
 
 九点得到 M₉ = 9³⁶/8²⁸，等号为原点加半径 √(9/8) 的正八边形。完整初始域遍历 31,613 个盒，未决为零。八、九点全局核与计算机辅助证明归于 Ji、Xu、Yu。 [九点解析证明](../nine-point-global/PROOF.md) · [上游预印本](https://arxiv.org/abs/2611.03088v1)
 
-一般 n 的当前最强结论集中在下方表格；各次推进与较弱历史常数见[研究索引](../docs/RESEARCH_INDEX.md)。六、七点的外部分类依赖、有限层数与渐近层数的不同前提继续保留。
+一般 n 的当前最强结论集中在下方表格；各次推进与较弱历史常数见[研究索引](../../docs/RESEARCH_INDEX.md)。六、七点的外部分类依赖、有限层数与渐近层数的不同前提继续保留。
 
 ```math
 M_n=\max_{\sum_i|z_i|^2=n}\prod_{i\lt j}|z_i-z_j|^2,\qquad N=\frac{n(n-1)}2.
@@ -60,7 +60,7 @@ M_n=\max_{\sum_i|z_i|^2=n}\prod_{i\lt j}|z_i-z_j|^2,\qquad N=\frac{n(n-1)}2.
 
 ## 候选全局最优与核函数路线
 
-[历史研究记录](../docs/CANDIDATE_KERNEL_RESEARCH.md)优先推进12点，其次10点和19点。以下结果记录候选结构接入上界方法的阶段。
+[历史研究记录](../../docs/CANDIDATE_KERNEL_RESEARCH.md)优先推进12点，其次10点和19点。以下结果记录候选结构接入上界方法的阶段。
 
 |结果|严格结论与范围|
 |---|---|
@@ -72,7 +72,7 @@ M_n=\max_{\sum_i|z_i|^2=n}\prod_{i\lt j}|z_i-z_j|^2,\qquad N=\frac{n(n-1)}2.
 
 ## 11月8日继续研究
 
-完整接口见[本轮研究记录](../docs/NOV8_RESEARCH.md)。旧定理与冻结证据保持原字节。
+完整接口见[本轮研究记录](../../docs/NOV8_RESEARCH.md)。旧定理与冻结证据保持原字节。
 
 |新增结论|范围与证据|
 |---|---|
@@ -83,7 +83,7 @@ M_n=\max_{\sum_i|z_i|^2=n}\prod_{i\lt j}|z_i-z_j|^2,\qquad N=\frac{n(n-1)}2.
 
 ## 0. 11月5日一般点数研究
 
-当前新增四条主线，完整接口见[本轮研究记录](../docs/NOV5_RESEARCH.md)：
+当前新增四条主线，完整接口见[本轮研究记录](../../docs/NOV5_RESEARCH.md)：
 
 |结果|严格结论与范围|
 |---|---|
@@ -104,7 +104,7 @@ M_n=\max_{\sum_i|z_i|^2=n}\prod_{i\lt j}|z_i-z_j|^2,\qquad N=\frac{n(n-1)}2.
 |十点|M₁₀=C₁₀，三层点数 2、4、4；一对内层对径点与两个同心矩形给出唯一等号轨道|[六类点对全域证明](../ten-point-sharp-contacts/README.md) · [英文预印本](https://doi.org/10.5281/zenodo.24537890)|
 |十一点|本项目尚未确定全局锐值与全部最大构型|[一般点数和既有必要条件](../general-structure/README.md)|
 |十二点|M₁₂=C₁₂，三层人口3、3、6的D₃构型|[零补偿覆盖及唯一性](../twelve-point-sharp-global/README.md)|
-|n≥10|中心正 (n−1) 边形严格全局次优|[十点整数比较与转换证明](../docs/TEN_POINT_TRANSITION.md)、[Ji–Xu–Yu §5](https://arxiv.org/pdf/2611.03088v1)；n≥11 使用 Gueron–Shafrir 不稳定性定理；十点实际最优者见本页全局锐界|
+|n≥10|中心正 (n−1) 边形严格全局次优|[十点整数比较与转换证明](../../docs/TEN_POINT_TRANSITION.md)、[Ji–Xu–Yu §5](https://arxiv.org/pdf/2611.03088v1)；n≥11 使用 Gueron–Shafrir 不稳定性定理；十点实际最优者见本页全局锐界|
 |中心正多边形类|5≤n≤10模旋转严格局部最大；n=10使用四阶项，n≥11有显式增益扰动|[一般 n 审核第6、7节](../earlier-results/general_n_proof.md)；五点中心正方形、十点中心正九边形仍全局次优|
 |一般 n|已有有限上下界、全局网格包围、结构与渐近定理|没有得到所有有限 n 的简洁锐值公式；有限代数刻画不代表已执行巨大消元或枚举|
 
@@ -179,7 +179,7 @@ M_n=\max_{\sum_i|z_i|^2=n}\prod_{i\lt j}|z_i-z_j|^2,\qquad N=\frac{n(n-1)}2.
 python -B -S -O scripts/verify_current.py
 ```
 
-仅重放所列当前证书；完整原有层数累计验证另见[复现指南](../docs/REPRODUCING.md)。本目录下述命令只验证构型专题。
+仅重放所列当前证书；完整原有层数累计验证另见[复现指南](../../docs/REPRODUCING.md)。本目录下述命令只验证构型专题。
 
 从[本专题首页](README.md)取得离线包，在根目录运行：
 

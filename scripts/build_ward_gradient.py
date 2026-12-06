@@ -9,12 +9,13 @@ import tempfile
 
 
 ROOT = Path(__file__).resolve().parent.parent
-KERNEL = ROOT / 'twelve-point-ward-upper/kernel.json'
+STUDIES = ROOT / 'studies'
+KERNEL = STUDIES / 'twelve-point-ward-upper/kernel.json'
 WORK = ROOT / 'work'
 
 
 def load_module(path, name):
-    spec = importlib.util.spec_from_file_location(name, ROOT / path)
+    spec = importlib.util.spec_from_file_location(name, STUDIES / path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

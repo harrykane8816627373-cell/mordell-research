@@ -9,7 +9,7 @@ from pathlib import Path
 import sys
 
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2] / "studies"
 SOURCE = ROOT / "ten-point-contact-geometry"
 sys.path.insert(0, str(SOURCE))
 from check_root_box import plus, rat, scaled, system

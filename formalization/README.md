@@ -48,7 +48,7 @@ lake exe cache get
 2. **完整覆盖树数值回放**：十点 50,267 节点与十二点 728,050 节点完整覆盖树（目前十二点已完成 39 节点 `1.txt` 内层子树回放）及各具体局部接触盒数值数据向 `ExtendedReplay` 与 `LocalContact` 的分片导入。
 3. **径向分带禁区树的数值衔接**：把两案具体的分带覆盖树数据（如十二点 99,603 节点与十点逐段径向带证书）接入 `TwelveRadial` 与 `TenOuterCyclicOrder` 的具体实例。
 
-在全部有限数值叶子完成 Lean 回放之前，两案的完整全局锐界与唯一性由论文与纯 Python 标准库精确验收器给出。 [十点全域证明](../ten-point-sharp-contacts/README.md) · [十二点全域证明](../twelve-point-sharp-global/README.md)
+在全部有限数值叶子完成 Lean 回放之前，两案的完整全局锐界与唯一性由论文与纯 Python 标准库精确验收器给出。 [十点全域证明](../studies/ten-point-sharp-contacts/README.md) · [十二点全域证明](../studies/twelve-point-sharp-global/README.md)
 
 ---
 

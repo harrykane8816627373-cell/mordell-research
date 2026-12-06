@@ -2,7 +2,7 @@
 
 **9 November 2026** · Fengcan Jiang's Mordell research project
 
-[Read the PDF](mordell-n12-proof.pdf) · [Download the LaTeX source](mordell-n12-proof.tex) · [Proof certificate](../README.md) · [Replay guide](../../docs/REPRODUCING.md)
+[Read the PDF](mordell-n12-proof.pdf) · [Download the LaTeX source](mordell-n12-proof.tex) · [Proof certificate](../README.md) · [Replay guide](../../../docs/REPRODUCING.md)
 
 The paper proves the sharp value at twelve points and classifies all maximizers up to rotation and relabeling. The three radial layers contain 3, 3, and 6 points. The outer layer is the union of two regular triangles on a common circle.
 
@@ -27,7 +27,7 @@ python -B -S -O twelve-point-ward-radii/verify_all.py
 python -B -S -O twelve-point-sharp-global/verify_all.py
 ```
 
-[Accepted report](../verification_report.json) · [Fixed input manifest](../source_manifest.json) · [Repository home](../../README.md)
+[Accepted report](../verification_report.json) · [Fixed input manifest](../source_manifest.json) · [Repository home](../../../README.md)
 
 ## File integrity
 

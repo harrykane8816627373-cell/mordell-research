@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2] / "studies"
 ARCHIVE = ROOT / "twelve-point-sharp-global"
 DEGREES = (9, 9, 4)
 KEYS = tuple(product(*(range(d + 1) for d in DEGREES)))

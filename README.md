@@ -8,7 +8,7 @@
 蒋丰灿（Fengcan Jiang）研究项目，推导、精确证书与代码包含 AI 协作。更新于 **2026-12-06**。
 
 > **交互式门户与构型可视化**：[在线门户（GitHub Pages）](https://harrykane8816627373-cell.github.io/mordell-research/) · [门户源码](docs/index.html)
-> **快速导航**：[当前证明状态](configuration-bounds/PROOF_STATUS.md) · [Lean 4 形式化（59 模块）](formalization/README.md) · [复现指南](docs/REPRODUCING.md) · [研究索引](docs/RESEARCH_INDEX.md) · [仓库状态约定](docs/REPOSITORY_STATUS.md)
+> **快速导航**：[当前证明状态](studies/configuration-bounds/PROOF_STATUS.md) · [Lean 4 形式化（59 模块）](formalization/README.md) · [复现指南](docs/REPRODUCING.md) · [研究索引](docs/RESEARCH_INDEX.md) · [仓库状态约定](docs/REPOSITORY_STATUS.md)
 
 ---
 
@@ -22,8 +22,8 @@ M_n=\max_{\sum_{i=1}^n|z_i|^2=n}\prod_{1\le i<j\le n}|z_i-z_j|^2.
 
 | 案例 | 全局锐值与唯一构型 | 覆盖规模 | 论文与精确证书 |
 | --- | --- | --- | --- |
-| **十点（n = 10）** | **$M_{10} = C_{10} \approx 5.3823025895657 \times 10^{10}$**<br>三层 **2-4-4**（$D_2$：内层对径点 + 两同心矩形），旋转与重排下唯一 | 50,267 节点，零补偿，零未决 | [英文论文 PDF](ten-point-sharp-contacts/manuscript/mordell-n10-proof.pdf) · [LaTeX](ten-point-sharp-contacts/manuscript/mordell-n10-proof.tex) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24537890) · [证明与证书](ten-point-sharp-contacts/README.md) · [全域复核报告](ten-point-sharp-contacts/global_verification_report.json) |
-| **十二点（n = 12）** | **$M_{12} = C_{12} \approx 2.599464093232166 \times 10^{14}$**<br>三层 **3-3-6**（$D_3$：内中正三角形 + 外层双共圆正三角形），旋转与重排下唯一 | 728,050 节点，零补偿，零未决 | [英文论文 PDF](twelve-point-sharp-global/manuscript/mordell-n12-proof.pdf) · [LaTeX](twelve-point-sharp-global/manuscript/mordell-n12-proof.tex) · [证明与证书](twelve-point-sharp-global/README.md) · [精确复核报告](twelve-point-sharp-global/verification_report.json) |
+| **十点（n = 10）** | **$M_{10} = C_{10} \approx 5.3823025895657 \times 10^{10}$**<br>三层 **2-4-4**（$D_2$：内层对径点 + 两同心矩形），旋转与重排下唯一 | 50,267 节点，零补偿，零未决 | [英文论文 PDF](studies/ten-point-sharp-contacts/manuscript/mordell-n10-proof.pdf) · [LaTeX](studies/ten-point-sharp-contacts/manuscript/mordell-n10-proof.tex) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24537890) · [证明与证书](studies/ten-point-sharp-contacts/README.md) · [全域复核报告](studies/ten-point-sharp-contacts/global_verification_report.json) |
+| **十二点（n = 12）** | **$M_{12} = C_{12} \approx 2.599464093232166 \times 10^{14}$**<br>三层 **3-3-6**（$D_3$：内中正三角形 + 外层双共圆正三角形），旋转与重排下唯一 | 728,050 节点，零补偿，零未决 | [英文论文 PDF](studies/twelve-point-sharp-global/manuscript/mordell-n12-proof.pdf) · [LaTeX](studies/twelve-point-sharp-global/manuscript/mordell-n12-proof.tex) · [证明与证书](studies/twelve-point-sharp-global/README.md) · [精确复核报告](studies/twelve-point-sharp-global/verification_report.json) |
 
 ---
 
@@ -36,7 +36,7 @@ M_n=\max_{\sum_{i=1}^n|z_i|^2=n}\prod_{1\le i<j\le n}|z_i-z_j|^2.
 - **具体锐核组装**：全部存档矩阵盒正定性验证，以及新增的 **`Mordell.TwelveKernel`**（12 块谐波 Gram 核 + 四块 Ward 零和修正）与 **`Mordell.TenKernel`**（13 块 Gram 含 $2^{-40}$ 刚性块 + 2 块二阶变分 + 5 族零和修正），分别直接衔接全局唯一性定理 `isolated_sharp_of_kernel_bound` 与 `sharp_ten_of_kernel_bound`。
 - **局部接触盒、扩展覆盖回放与区间线性求解**：十二点内层 39 节点 `1.txt` 子树回放，以及新增的 **`Mordell.LocalContact`**（三次对数上界与内部/Gram 边界/对径接触盒认证）、**`Mordell.ExtendedReplay`**（支持 P/A/Q/局部接触盒/二分五类动作及十点清分母三次叶）与 **`Mordell.IntervalLinear`**（预条件 $\ell_\infty$ 区间线性系统唯一性与误差包络）。
 
-> 两案全局锐界已由论文与纯 Python 标准库精确证书给出；Lean 中仍待导入 44×44 接触修正系数的具体数值见证，以及十点 50,267 节点与十二点 728,050 节点完整覆盖树中其余叶子的具体数值回放。详见 [Lean 形式化文档](formalization/README.md) 与 [证明状态总表](configuration-bounds/PROOF_STATUS.md#lean-形式化进度)。
+> 两案全局锐界已由论文与纯 Python 标准库精确证书给出；Lean 中仍待导入 44×44 接触修正系数的具体数值见证，以及十点 50,267 节点与十二点 728,050 节点完整覆盖树中其余叶子的具体数值回放。详见 [Lean 形式化文档](formalization/README.md) 与 [证明状态总表](studies/configuration-bounds/PROOF_STATUS.md#lean-形式化进度)。
 
 ---
 
@@ -44,14 +44,14 @@ M_n=\max_{\sum_{i=1}^n|z_i|^2=n}\prod_{1\le i<j\le n}|z_i-z_j|^2.
 
 | 范围 | 结论与入口 |
 | --- | --- |
-| **2 至 5 点** | $M_n = n^n$，等号为单位正 $n$ 边形。[五点与既有证明](earlier-results/README.md) |
-| **6、7 点** | $M_6 = 6^{15}/5^{10}$，$M_7 = 7^{21}/6^{15}$，等号为原点加相应正多边形（引用 Faugère–Svarts 物理驻点分类）。[证明与依赖审计](earlier-results/six_seven_coverage_audit.md) |
-| **8 点** | $M_8 = 8^{28}/7^{21}$，等号为原点加半径 $\sqrt{8/7}$ 正七边形。[证书复现](eight-point-global/README.md) · [解析桥接](eight-point-global/PROOF_BRIDGE.md) |
-| **9 点** | $M_9 = 9^{36}/8^{28}$，等号为原点加半径 $\sqrt{9/8}$ 正八边形。[证明与证书复现](nine-point-global/README.md) |
-| **10 点** | $M_{10} = C_{10}$，2-4-4 对径内点与两同心矩形给出唯一等号轨道。[全局锐界](ten-point-sharp-contacts/README.md) · [精确值](ten-point-contact-geometry/README.md) · [证明链](docs/REPRODUCING.md#十点全局范围与局部锐界) |
-| **11 点** | 尚未确定全局锐值与全部最大构型；已认证严格局部极大轨道。[局部极大区间认证](validated-maxima/README.md) |
-| **12 点** | $M_{12} = C_{12}$，3-3-6 真实 $D_3$ 构型的全局锐值及唯一性。[英文论文与复现](twelve-point-sharp-global/manuscript/README.md) |
-| **一般 n 与结构** | 一般锐值仍开放；已有严格可达下界、真子集必要域、环人口刚性、连续相位相容性、层数界与局部稳定性证书。[证明状态总表](configuration-bounds/PROOF_STATUS.md) · [一般结构](general-structure/README.md) |
+| **2 至 5 点** | $M_n = n^n$，等号为单位正 $n$ 边形。[五点与既有证明](studies/earlier-results/README.md) |
+| **6、7 点** | $M_6 = 6^{15}/5^{10}$，$M_7 = 7^{21}/6^{15}$，等号为原点加相应正多边形（引用 Faugère–Svarts 物理驻点分类）。[证明与依赖审计](studies/earlier-results/six_seven_coverage_audit.md) |
+| **8 点** | $M_8 = 8^{28}/7^{21}$，等号为原点加半径 $\sqrt{8/7}$ 正七边形。[证书复现](studies/eight-point-global/README.md) · [解析桥接](studies/eight-point-global/PROOF_BRIDGE.md) |
+| **9 点** | $M_9 = 9^{36}/8^{28}$，等号为原点加半径 $\sqrt{9/8}$ 正八边形。[证明与证书复现](studies/nine-point-global/README.md) |
+| **10 点** | $M_{10} = C_{10}$，2-4-4 对径内点与两同心矩形给出唯一等号轨道。[全局锐界](studies/ten-point-sharp-contacts/README.md) · [精确值](studies/ten-point-contact-geometry/README.md) · [证明链](docs/REPRODUCING.md#十点全局范围与局部锐界) |
+| **11 点** | 尚未确定全局锐值与全部最大构型；已认证严格局部极大轨道。[局部极大区间认证](studies/validated-maxima/README.md) |
+| **12 点** | $M_{12} = C_{12}$，3-3-6 真实 $D_3$ 构型的全局锐值及唯一性。[英文论文与复现](studies/twelve-point-sharp-global/manuscript/README.md) |
+| **一般 n 与结构** | 一般锐值仍开放；已有严格可达下界、真子集必要域、环人口刚性、连续相位相容性、层数界与局部稳定性证书。[证明状态总表](studies/configuration-bounds/PROOF_STATUS.md) · [一般结构](studies/general-structure/README.md) |
 
 八、九点的全局核与计算机辅助证明归于 **Xiang Ji、Tiancheng Xu、Wensheng Yu**。本仓库保留固定来源、许可与署名，并独立重放其证书。[原预印本](https://arxiv.org/abs/2611.03088v1)
 
@@ -66,13 +66,13 @@ M_n=\max_{\sum_{i=1}^n|z_i|^2=n}\prod_{1\le i<j\le n}|z_i-z_j|^2.
 cd formalization && lake exe cache get && lake build && lake env lean AxiomAudit.lean
 
 # 2. 复核十点最终全局锐界（50,267 节点）
-python -B -S -O ten-point-sharp-contacts/verify_sharp.py
+python -B -S -O studies/ten-point-sharp-contacts/verify_sharp.py
 
 # 3. 复核十二点完整全局锐界依赖链（728,050 节点）
-python -B -S -O twelve-point-removal-domain/verify_all.py
-python -B -S -O twelve-point-ward-upper/verify_all.py
-python -B -S -O twelve-point-ward-radii/verify_all.py
-python -B -S -O twelve-point-sharp-global/verify_all.py
+python -B -S -O studies/twelve-point-removal-domain/verify_all.py
+python -B -S -O studies/twelve-point-ward-upper/verify_all.py
+python -B -S -O studies/twelve-point-ward-radii/verify_all.py
+python -B -S -O studies/twelve-point-sharp-global/verify_all.py
 
 # 4. 运行维护导航与标准库核心套件检查
 python -B -S -O scripts/verify_current.py
@@ -80,21 +80,31 @@ python -B -S -O scripts/verify_current.py
 
 ---
 
-## 仓库目录导览
+## 仓库结构（5 个一级目录）
 
-为保护历史 SHA-256 清单与 Zenodo / 论文引用，各专题保持原始根目录路径；按功能归类如下：
+根目录已收拢为 **5 个清晰的一级目录**，原 96 个平铺专题统一迁入 [`studies/`](studies/README.md)（平级相对路径不变，从而 **100% 保持全部 108 份 SHA-256 清单与 377 个精确验证脚本原字节完整**；原扁平快照已永久保存于 Git Tag `archive-flat-layout-2026-12-06`）：
+
+```text
+mordell-research/
+├── README.md          # 项目总览与快速入口
+├── docs/              # 交互式 GitHub Pages 门户 (index.html)、复现指南、研究索引与仓库约定
+├── formalization/     # Lean 4.28.0 形式化库（59 模块，90 条公理审计定理，零 sorry）
+├── papers/            # 论文与预印本汇总入口（十点 Zenodo、十二点及小点数 PDF/LaTeX）
+├── scripts/           # 统一验证与依赖链重放脚本
+└── studies/           # 全部 96 个冻结研究与精确证书专题（见 studies/README.md 分类索引）
+```
 
 | 我想找 | 入口 |
 | --- | --- |
 | 交互式构型可视化、Lean 模块与全目录检索 | [在线门户](https://harrykane8816627373-cell.github.io/mordell-research/) · [docs/index.html](docs/index.html) |
-| 读论文、下载 PDF 或编译 LaTeX | [十点论文目录](ten-point-sharp-contacts/manuscript/README.md) · [十二点论文目录](twelve-point-sharp-global/manuscript/README.md) |
+| 读论文、下载 PDF 或编译 LaTeX | [论文总目录](papers/README.md) · [十点论文](studies/ten-point-sharp-contacts/manuscript/README.md) · [十二点论文](studies/twelve-point-sharp-global/manuscript/README.md) |
 | 构建 Lean 4 形式化、查看全部 59 个模块 | [Lean 形式化说明](formalization/README.md) · [AxiomAudit.lean](formalization/AxiomAudit.lean) |
-| 核对定理、适用范围与外部依赖 | [证明状态总表](configuration-bounds/PROOF_STATUS.md) |
+| 核对定理、适用范围与外部依赖 | [证明状态总表](studies/configuration-bounds/PROOF_STATUS.md) |
 | 运行精确证书、查完整依赖链 | [复现指南](docs/REPRODUCING.md) |
+| 浏览全部 96 个研究专题 | [专题分类总索引](studies/README.md) · [研究索引](docs/RESEARCH_INDEX.md) · [仓库状态约定](docs/REPOSITORY_STATUS.md) |
 | 了解十二点上界到锐界的推导过程 | [候选与核研究记录](docs/CANDIDATE_KERNEL_RESEARCH.md) |
-| 查一般点数、旧证书及历史发布 | [研究索引](docs/RESEARCH_INDEX.md) · [仓库状态约定](docs/REPOSITORY_STATUS.md) |
-| 查作者原稿及早期证明 | [原稿档案](source-review/README.md) · [既有证明](earlier-results/README.md) |
+| 查作者原稿及早期证明 | [原稿档案](studies/source-review/README.md) · [既有证明](studies/earlier-results/README.md) |
 
 ---
 
-**English Summary.** This repository studies the planar Mordell distance product problem $M_n = \max_{\sum |z_i|^2 = n} \prod_{i<j}|z_i-z_j|^2$. Exact, zero-undecided computer-assisted proofs establish the sharp values and unique maximizing orbits for both $n=10$ (50,267 nodes, 2-4-4 $D_2$, [Paper](ten-point-sharp-contacts/manuscript/README.md) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24537890)) and $n=12$ (728,050 nodes, 3-3-6 $D_3$, [Paper](twelve-point-sharp-global/manuscript/README.md)), alongside a zero-`sorry` Lean 4.28.0 formalization library (59 modules, 90 audited theorems) in [`formalization/`](formalization/README.md) and an interactive web explorer at [`docs/index.html`](docs/index.html).
+**English Summary.** This repository studies the planar Mordell distance product problem $M_n = \max_{\sum |z_i|^2 = n} \prod_{i<j}|z_i-z_j|^2$. Exact, zero-undecided computer-assisted proofs establish the sharp values and unique maximizing orbits for both $n=10$ (50,267 nodes, 2-4-4 $D_2$, [Paper](studies/ten-point-sharp-contacts/manuscript/README.md) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24537890)) and $n=12$ (728,050 nodes, 3-3-6 $D_3$, [Paper](studies/twelve-point-sharp-global/manuscript/README.md)), alongside a zero-`sorry` Lean 4.28.0 formalization library (59 modules, 90 audited theorems) in [`formalization/`](formalization/README.md) and an interactive web explorer at [`docs/index.html`](docs/index.html).

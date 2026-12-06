@@ -12,6 +12,7 @@ import tempfile
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
+STUDIES = ROOT / 'studies'
 
 
 def require(ok, label):
@@ -29,39 +30,40 @@ def main():
     parser.add_argument('--jacobian', action='store_true', help='also run native Jacobian checks and regenerate the rational Ward kernel gradient')
     parser.add_argument('--jacobian-python', type=Path, help='optional Jacobian interpreter; implies --jacobian')
     args = parser.parse_args()
-    pages = [ROOT/'README.md', ROOT/'formalization/README.md', ROOT/'configuration-bounds/PROOF_STATUS.md',
-             *sorted((ROOT/'docs').glob('*.md')), *sorted((ROOT/'eight-point').glob('*.md')),
-             *sorted((ROOT/'algebraic-gap').glob('*.md')), *sorted((ROOT/'radial-gap').glob('*.md')),
-             *sorted((ROOT/'joint-closure').glob('*.md')), *sorted((ROOT/'joint-refinement').glob('*.md')),
-             *sorted((ROOT/'eight-point-global').glob('*.md')),
-             *sorted((ROOT/'nine-point-global').glob('*.md')),
-             *sorted((ROOT/'general-structure').glob('*.md')),
-             *sorted((ROOT/'ring-rigidity').glob('*.md')),
-             *sorted((ROOT/'phase-packing').glob('*.md')),
-             *sorted((ROOT/'finite-search-nov5').glob('*.md')),
-             *sorted((ROOT/'validated-maxima').glob('*.md')),
-             *sorted((ROOT/'four-ring-rigidity').glob('*.md')),
-             *sorted((ROOT/'phase-deficit-sharp').glob('*.md')),
-             *sorted((ROOT/'family-exclusion-nov8').glob('*.md')),
-             *sorted((ROOT/'validated-maxima-nov8').glob('*.md')),
-             *sorted((ROOT/'candidate-global-screen').glob('*.md')),
-             *sorted((ROOT/'maximizer-domain').glob('*.md')),
-             *sorted((ROOT/'candidate-basin').glob('*.md')),
-             *sorted((ROOT/'candidate-kernel').glob('*.md')),
-             *sorted(ROOT.glob('ten-point-*/*.md')),
-             *sorted((ROOT/'twelve-point-kernel-upper').glob('*.md')),
-             *sorted((ROOT/'twelve-point-kernel-refinement').glob('*.md')),
-             *sorted((ROOT/'jacobian-assist').glob('*.md')),
-             *sorted((ROOT/'jacobian-gradient').glob('*.md')),
-             *sorted((ROOT/'twelve-point-kernel-refinement-2').glob('*.md')),
-             *sorted((ROOT/'twelve-point-subset-domain').glob('*.md')),
-             *sorted((ROOT/'stationary-kernel').glob('*.md')),
-             *sorted((ROOT/'twelve-point-ward-upper').glob('*.md')),
-             *sorted((ROOT/'twelve-point-removal-domain').glob('*.md')),
-             *sorted((ROOT/'twelve-point-ward-radii').glob('*.md')),
-             *sorted((ROOT/'twelve-point-sharp-contacts').glob('*.md')),
-             *sorted((ROOT/'twelve-point-banded-upper').glob('*.md')),
-             *sorted((ROOT/'twelve-point-sharp-global').glob('*.md'))]
+    pages = [ROOT/'README.md', ROOT/'formalization/README.md', ROOT/'papers/README.md',
+             STUDIES/'README.md', STUDIES/'configuration-bounds/PROOF_STATUS.md',
+             *sorted((ROOT/'docs').glob('*.md')), *sorted((STUDIES/'eight-point').glob('*.md')),
+             *sorted((STUDIES/'algebraic-gap').glob('*.md')), *sorted((STUDIES/'radial-gap').glob('*.md')),
+             *sorted((STUDIES/'joint-closure').glob('*.md')), *sorted((STUDIES/'joint-refinement').glob('*.md')),
+             *sorted((STUDIES/'eight-point-global').glob('*.md')),
+             *sorted((STUDIES/'nine-point-global').glob('*.md')),
+             *sorted((STUDIES/'general-structure').glob('*.md')),
+             *sorted((STUDIES/'ring-rigidity').glob('*.md')),
+             *sorted((STUDIES/'phase-packing').glob('*.md')),
+             *sorted((STUDIES/'finite-search-nov5').glob('*.md')),
+             *sorted((STUDIES/'validated-maxima').glob('*.md')),
+             *sorted((STUDIES/'four-ring-rigidity').glob('*.md')),
+             *sorted((STUDIES/'phase-deficit-sharp').glob('*.md')),
+             *sorted((STUDIES/'family-exclusion-nov8').glob('*.md')),
+             *sorted((STUDIES/'validated-maxima-nov8').glob('*.md')),
+             *sorted((STUDIES/'candidate-global-screen').glob('*.md')),
+             *sorted((STUDIES/'maximizer-domain').glob('*.md')),
+             *sorted((STUDIES/'candidate-basin').glob('*.md')),
+             *sorted((STUDIES/'candidate-kernel').glob('*.md')),
+             *sorted(STUDIES.glob('ten-point-*/*.md')),
+             *sorted((STUDIES/'twelve-point-kernel-upper').glob('*.md')),
+             *sorted((STUDIES/'twelve-point-kernel-refinement').glob('*.md')),
+             *sorted((STUDIES/'jacobian-assist').glob('*.md')),
+             *sorted((STUDIES/'jacobian-gradient').glob('*.md')),
+             *sorted((STUDIES/'twelve-point-kernel-refinement-2').glob('*.md')),
+             *sorted((STUDIES/'twelve-point-subset-domain').glob('*.md')),
+             *sorted((STUDIES/'stationary-kernel').glob('*.md')),
+             *sorted((STUDIES/'twelve-point-ward-upper').glob('*.md')),
+             *sorted((STUDIES/'twelve-point-removal-domain').glob('*.md')),
+             *sorted((STUDIES/'twelve-point-ward-radii').glob('*.md')),
+             *sorted((STUDIES/'twelve-point-sharp-contacts').glob('*.md')),
+             *sorted((STUDIES/'twelve-point-banded-upper').glob('*.md')),
+             *sorted((STUDIES/'twelve-point-sharp-global').glob('*.md'))]
     links = 0
     for page in pages:
         text = page.read_text(encoding='utf-8')
@@ -79,13 +81,13 @@ def main():
     suites = ('power-moment', 'radial-gap')
     manifests = {}
     for suite in suites:
-        manifest_path = ROOT/suite/'source_manifest.json'
+        manifest_path = STUDIES/suite/'source_manifest.json'
         manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
         manifests[suite+'/source_manifest.json'] = manifest_path.read_bytes()
         for row in manifest['files']:
             name = row['path']
-            resolved = (ROOT/name).resolve()
-            require(resolved.is_relative_to(ROOT), 'manifest input in repository')
+            resolved = (STUDIES/name).resolve()
+            require(resolved.is_relative_to(STUDIES), 'manifest input in repository')
             data = resolved.read_bytes()
             require(len(data) == row['bytes'] and hashlib.sha256(data).hexdigest() == row['sha256'],
                     'fixed bytes '+name)
@@ -114,7 +116,7 @@ def main():
     print('PASS n10 strict integer witness; no global optimum claimed.', flush=True)
     with tempfile.TemporaryDirectory(prefix='mordell-structure-') as temp:
         stage = Path(temp)
-        for source in (ROOT/'general-structure').iterdir():
+        for source in (STUDIES/'general-structure').iterdir():
             if source.is_file() and source.suffix in ('.py', '.md'):
                 (stage/source.name).write_bytes(source.read_bytes())
         proc = subprocess.run([sys.executable, '-B', '-S', '-O', str(stage/'verify_all.py')],
@@ -125,11 +127,11 @@ def main():
     for suite in ('ring-rigidity', 'phase-packing', 'finite-search-nov5', 'validated-maxima'):
         with tempfile.TemporaryDirectory(prefix='mordell-nov5-') as temp:
             stage = Path(temp)
-            shutil.copytree(ROOT/suite, stage/suite, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+            shutil.copytree(STUDIES/suite, stage/suite, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
             if suite == 'finite-search-nov5':
                 baseline = stage/'symmetry-breaking'
                 baseline.mkdir()
-                shutil.copyfile(ROOT/'symmetry-breaking/integer_witnesses.json', baseline/'integer_witnesses.json')
+                shutil.copyfile(STUDIES/'symmetry-breaking/integer_witnesses.json', baseline/'integer_witnesses.json')
             proc = subprocess.run([sys.executable, '-B', '-S', '-O', str(stage/suite/'verify_all.py')],
                 cwd=stage, env=env, capture_output=True, text=True, encoding='utf-8', timeout=180)
             require(proc.returncode == 0 and json.loads(proc.stdout)['passed'] is True,
@@ -147,7 +149,7 @@ def main():
         with tempfile.TemporaryDirectory(prefix='mordell-nov8-') as temp:
             stage = Path(temp)
             for name in (suite, *dependencies):
-                source, dest = ROOT/name, stage/name
+                source, dest = STUDIES/name, stage/name
                 if source.is_dir():
                     shutil.copytree(source, dest, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
                 else:
@@ -209,15 +211,15 @@ def main():
     candidate_dependencies[sharp_contacts] = (*candidate_dependencies['candidate-basin'],
         'candidate-global-screen/verify_symmetry.py', 'candidate-global-screen/symmetry_certificates.json')
     for suite in (banded_upper, sharp_global):
-        manifest = json.loads((ROOT/suite/'source_manifest.json').read_bytes())
-        require(all((ROOT/name).resolve().is_relative_to(ROOT) for name in manifest),
+        manifest = json.loads((STUDIES/suite/'source_manifest.json').read_bytes())
+        require(all((STUDIES/name).resolve().is_relative_to(STUDIES) for name in manifest),
                 'all fixed proof files stay in the repository')
         candidate_dependencies[suite] = tuple(name for name in manifest if not name.startswith(suite+'/'))
     for suite, dependencies in candidate_dependencies.items():
         with tempfile.TemporaryDirectory(prefix='mordell-candidate-') as temp:
             stage = Path(temp)
             for name in (suite, *dependencies):
-                source, dest = ROOT/name, stage/name
+                source, dest = STUDIES/name, stage/name
                 if source.is_dir():
                     shutil.copytree(source, dest, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
                 else:
@@ -256,8 +258,8 @@ def main():
     if args.jacobian or args.jacobian_python:
         interpreter = args.jacobian_python or Path.home()/'.codex/tools/jacobian/0.23.0/venv/Scripts/python.exe'
         require(interpreter.is_file(), 'Jacobian interpreter missing; see jacobian-assist/README.md or supply --jacobian-python')
-        proc = subprocess.run([sys.executable, '-B', '-S', '-O', str(ROOT/'jacobian-assist/verify_all.py'),
-            '--jacobian-python', str(interpreter)], cwd=ROOT, env=env,
+        proc = subprocess.run([sys.executable, '-B', '-S', '-O', str(STUDIES/'jacobian-assist/verify_all.py'),
+            '--jacobian-python', str(interpreter)], cwd=STUDIES, env=env,
             capture_output=True, text=True, encoding='utf-8', timeout=240)
         require(proc.returncode == 0, 'actual Jacobian re-execution: '+proc.stdout[-2000:]+proc.stderr[-3000:])
         require(json.loads(proc.stdout)['Jacobian_executed_now'] is True, 'actual backend and MCP execution flag')
@@ -273,31 +275,31 @@ def main():
               ' native Jacobian calls.', flush=True)
     if args.joint or args.refinement:
         proc = subprocess.run([sys.executable, '-B', '-S', '-O',
-            str(ROOT/'joint-closure/verify_all.py'), '--skip-prior'],
-            cwd=ROOT, env=env, capture_output=True, text=True, encoding='utf-8', timeout=900)
+            str(STUDIES/'joint-closure/verify_all.py'), '--skip-prior'],
+            cwd=STUDIES, env=env, capture_output=True, text=True, encoding='utf-8', timeout=900)
         require(proc.returncode == 0, 'joint-closure: '+proc.stdout[-2000:]+proc.stderr[-3000:])
         print('PASS joint-closure replay; the stored cover still has 21 unresolved regions.', flush=True)
     else:
         print('NOT RUN joint-closure cover replay: supply --joint (the stored cover remains incomplete).')
     if args.refinement:
         proc = subprocess.run([sys.executable, '-B', '-S', '-O',
-            str(ROOT/'joint-refinement/verify_force.py'), '--legacy-inputs-already-replayed'],
-            cwd=ROOT, env=env, capture_output=True, text=True, encoding='utf-8', timeout=18000)
+            str(STUDIES/'joint-refinement/verify_force.py'), '--legacy-inputs-already-replayed'],
+            cwd=STUDIES, env=env, capture_output=True, text=True, encoding='utf-8', timeout=18000)
         require(proc.returncode == 0, 'joint-refinement: '+proc.stdout[-3000:]+proc.stderr[-3000:])
         print('PASS imported/force closure continuation; the stored cover remains incomplete.', flush=True)
     else:
         print('NOT RUN joint-refinement continuation: supply --refinement.')
     if args.first3_archive is not None:
         proc = subprocess.run([sys.executable, '-B', '-S', '-O',
-            str(ROOT/'algebraic-gap/verify_all.py'), '--source-archive', str(args.first3_archive.resolve())],
-            cwd=ROOT, env=env, capture_output=True, text=True, encoding='utf-8', timeout=240)
+            str(STUDIES/'algebraic-gap/verify_all.py'), '--source-archive', str(args.first3_archive.resolve())],
+            cwd=STUDIES, env=env, capture_output=True, text=True, encoding='utf-8', timeout=240)
         require(proc.returncode == 0, 'algebraic-gap: '+proc.stdout[-2000:]+proc.stderr[-3000:])
         print('PASS algebraic-gap/verify_all.py: full inherited identity and quantitative gap', flush=True)
     else:
         print('NOT RUN algebraic-gap full replay: supply --first3-archive (see docs/REPRODUCING.md).')
-    global_dir=ROOT/'eight-point-global'
+    global_dir=STUDIES/'eight-point-global'
     proc=subprocess.run([sys.executable,'-B','-S','-O',str(global_dir/'verify_global.py'),'--check-inputs'],
-        cwd=ROOT,env=env,capture_output=True,text=True,encoding='utf-8',timeout=60)
+        cwd=STUDIES,env=env,capture_output=True,text=True,encoding='utf-8',timeout=60)
     require(proc.returncode==0,'global n8 fixed inputs: '+proc.stderr[-3000:])
     accepted=json.loads((global_dir/'accepted_replay.json').read_text(encoding='utf-8'))
     manifest=(global_dir/'source_manifest.json').read_bytes()
@@ -311,18 +313,18 @@ def main():
     bindings={row['path']:row['sha256'] for row in json.loads(manifest)['files']}
     require(result['input_sha256']==bindings,'accepted n8 result binds the current inputs')
     proc=subprocess.run([sys.executable,'-B','-S','-O',str(global_dir/'verify_bridge.py')],
-        cwd=ROOT,env=env,capture_output=True,text=True,encoding='utf-8',timeout=60)
+        cwd=STUDIES,env=env,capture_output=True,text=True,encoding='utf-8',timeout=60)
     require(proc.returncode==0,'global n8 exact bridge: '+proc.stderr[-3000:])
     if args.global_eight:
         proc=subprocess.run([sys.executable,'-B','-S','-O',str(global_dir/'verify_global.py')],
-            cwd=ROOT,env=env,capture_output=True,text=True,encoding='utf-8',timeout=4000)
+            cwd=STUDIES,env=env,capture_output=True,text=True,encoding='utf-8',timeout=4000)
         require(proc.returncode==0,'fresh n8 global replay: '+proc.stdout[-3000:]+proc.stderr[-3000:])
         print('PASS fresh full attributed n8 global replay and exact bridge.',flush=True)
     else:
         print('PASS fixed n8 inputs, accepted replay evidence and exact bridge; full cover reused (use --global-eight to replay).',flush=True)
-    global_nine = ROOT/'nine-point-global'
+    global_nine = STUDIES/'nine-point-global'
     proc = subprocess.run([sys.executable, '-B', '-S', '-O', str(global_nine/'verify_global.py'), '--check-inputs'],
-        cwd=ROOT, env=env, capture_output=True, text=True, encoding='utf-8', timeout=60)
+        cwd=STUDIES, env=env, capture_output=True, text=True, encoding='utf-8', timeout=60)
     require(proc.returncode == 0, 'global n9 fixed inputs: '+proc.stderr[-3000:])
     accepted = json.loads((global_nine/'accepted_replay.json').read_text(encoding='utf-8'))
     manifest = (global_nine/'source_manifest.json').read_bytes()
@@ -343,7 +345,7 @@ def main():
             'accepted n9 binary partition conservation')
     if args.global_nine:
         proc = subprocess.run([sys.executable, '-B', '-S', '-O', str(global_nine/'verify_global.py')],
-            cwd=ROOT, env=env, capture_output=True, text=True, encoding='utf-8', timeout=2100)
+            cwd=STUDIES, env=env, capture_output=True, text=True, encoding='utf-8', timeout=2100)
         require(proc.returncode == 0, 'fresh n9 global replay: '+proc.stdout[-3000:]+proc.stderr[-3000:])
         print('PASS fresh full attributed n9 global replay.', flush=True)
     else:
