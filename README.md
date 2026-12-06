@@ -8,6 +8,7 @@
 蒋丰灿（Fengcan Jiang）研究项目，推导、精确证书与代码包含 AI 协作。更新于 **2026-12-06**。
 
 > **交互式门户与构型可视化**：[在线门户（GitHub Pages）](https://harrykane8816627373-cell.github.io/mordell-research/) · [门户源码](docs/index.html)
+>
 > **快速导航**：[当前证明状态](studies/configuration-bounds/PROOF_STATUS.md) · [Lean 4 形式化（59 模块）](formalization/README.md) · [复现指南](docs/REPRODUCING.md) · [研究索引](docs/RESEARCH_INDEX.md) · [仓库状态约定](docs/REPOSITORY_STATUS.md)
 
 ---
@@ -16,14 +17,14 @@
 
 在质量归一化下，研究复平面上 $n$ 点平方距离乘积的最大值与唯一极值构型：
 
-```math
-M_n=\max_{\sum_{i=1}^n|z_i|^2=n}\prod_{1\le i<j\le n}|z_i-z_j|^2.
-```
+$$
+M_n = \max_{\sum_{i=1}^{n} |z_i|^2 = n} \prod_{1 \le i \lt j \le n} |z_i - z_j|^2.
+$$
 
 | 案例 | 全局锐值与唯一构型 | 覆盖规模 | 论文与精确证书 |
 | --- | --- | --- | --- |
-| **十点（n = 10）** | **$M_{10} = C_{10} \approx 5.3823025895657 \times 10^{10}$**<br>三层 **2-4-4**（$D_2$：内层对径点 + 两同心矩形），旋转与重排下唯一 | 50,267 节点，零补偿，零未决 | [英文论文 PDF](studies/ten-point-sharp-contacts/manuscript/mordell-n10-proof.pdf) · [LaTeX](studies/ten-point-sharp-contacts/manuscript/mordell-n10-proof.tex) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24537890) · [证明与证书](studies/ten-point-sharp-contacts/README.md) · [全域复核报告](studies/ten-point-sharp-contacts/global_verification_report.json) |
-| **十二点（n = 12）** | **$M_{12} = C_{12} \approx 2.599464093232166 \times 10^{14}$**<br>三层 **3-3-6**（$D_3$：内中正三角形 + 外层双共圆正三角形），旋转与重排下唯一 | 728,050 节点，零补偿，零未决 | [英文论文 PDF](studies/twelve-point-sharp-global/manuscript/mordell-n12-proof.pdf) · [LaTeX](studies/twelve-point-sharp-global/manuscript/mordell-n12-proof.tex) · [证明与证书](studies/twelve-point-sharp-global/README.md) · [精确复核报告](studies/twelve-point-sharp-global/verification_report.json) |
+| **十点（n = 10）** | $\mathbf{M_{10} = C_{10} \approx 5.3823025895657 \times 10^{10}}$ <br> 三层 **2-4-4**（$D_2$：内层对径点 + 两同心矩形），旋转与重排下唯一 | 50,267 节点，零补偿，零未决 | [英文论文 PDF](studies/ten-point-sharp-contacts/manuscript/mordell-n10-proof.pdf) · [LaTeX](studies/ten-point-sharp-contacts/manuscript/mordell-n10-proof.tex) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24537890) · [证明与证书](studies/ten-point-sharp-contacts/README.md) · [全域复核报告](studies/ten-point-sharp-contacts/global_verification_report.json) |
+| **十二点（n = 12）** | $\mathbf{M_{12} = C_{12} \approx 2.599464093232166 \times 10^{14}}$ <br> 三层 **3-3-6**（$D_3$：内中正三角形 + 外层双共圆正三角形），旋转与重排下唯一 | 728,050 节点，零补偿，零未决 | [英文论文 PDF](studies/twelve-point-sharp-global/manuscript/mordell-n12-proof.pdf) · [LaTeX](studies/twelve-point-sharp-global/manuscript/mordell-n12-proof.tex) · [证明与证书](studies/twelve-point-sharp-global/README.md) · [精确复核报告](studies/twelve-point-sharp-global/verification_report.json) |
 
 ---
 
@@ -107,4 +108,4 @@ mordell-research/
 
 ---
 
-**English Summary.** This repository studies the planar Mordell distance product problem $M_n = \max_{\sum |z_i|^2 = n} \prod_{i<j}|z_i-z_j|^2$. Exact, zero-undecided computer-assisted proofs establish the sharp values and unique maximizing orbits for both $n=10$ (50,267 nodes, 2-4-4 $D_2$, [Paper](studies/ten-point-sharp-contacts/manuscript/README.md) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24537890)) and $n=12$ (728,050 nodes, 3-3-6 $D_3$, [Paper](studies/twelve-point-sharp-global/manuscript/README.md)), alongside a zero-`sorry` Lean 4.28.0 formalization library (59 modules, 90 audited theorems) in [`formalization/`](formalization/README.md) and an interactive web explorer at [`docs/index.html`](docs/index.html).
+**English Summary.** This repository studies the planar Mordell distance product problem $M_n = \max_{\sum |z_i|^2 = n} \prod_{1 \le i \lt j \le n} |z_i - z_j|^2$. Exact, zero-undecided computer-assisted proofs establish the sharp values and unique maximizing orbits for both $n=10$ (50,267 nodes, 2-4-4 $D_2$, [Paper](studies/ten-point-sharp-contacts/manuscript/README.md) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24537890)) and $n=12$ (728,050 nodes, 3-3-6 $D_3$, [Paper](studies/twelve-point-sharp-global/manuscript/README.md)), alongside a zero-`sorry` Lean 4.28.0 formalization library (59 modules, 90 audited theorems) in [`formalization/`](formalization/README.md) and an interactive web explorer at [`docs/index.html`](docs/index.html).
