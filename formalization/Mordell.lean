@@ -17,3 +17,10 @@ import Mordell.GramReplay
 import Mordell.TwelveCandidate
 import Mordell.TwelveInnerPolynomial
 import Mordell.TwelveWard
+import Mordell.SubsetDomain
+import Mordell.TenOuterCycle
+import Mordell.TwelveKernel
+import Mordell.TenKernel
+import Mordell.LocalContact
+import Mordell.ExtendedReplay
+import Mordell.IntervalLinear
