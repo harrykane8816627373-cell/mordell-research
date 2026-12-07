@@ -368,21 +368,21 @@ lemma subset_mass_scaled {n : ℕ} (z : Configuration n) {S : Finset (Fin n)} (h
   refine Finset.sum_congr rfl fun i hi => ?_
   simp [w, Finset.mem_compl.mp hi]
 
-private def interactionPoly {n : ℕ} (z : Configuration n) (S : Finset (Fin n)) : ℂ[X] :=
+def interactionPoly {n : ℕ} (z : Configuration n) (S : Finset (Fin n)) : ℂ[X] :=
   ∏ i ∈ S, ∏ j ∈ Sᶜ, (C (subsetMean z S - z j) + C (z i - subsetMean z S) * X)
 
-private lemma interactionPoly_eval {n : ℕ} (z : Configuration n) (S : Finset (Fin n)) (t : ℂ) :
+lemma interactionPoly_eval {n : ℕ} (z : Configuration n) (S : Finset (Fin n)) (t : ℂ) :
     (interactionPoly z S).eval t =
       ∏ i ∈ S, ∏ j ∈ Sᶜ, (subsetMean z S + t * (z i - subsetMean z S) - z j) := by
   simp only [interactionPoly, eval_prod, eval_add, eval_mul, eval_C, eval_X]
   refine Finset.prod_congr rfl fun i _ => Finset.prod_congr rfl fun j _ => by ring
 
-private lemma interactionPoly_eval_one {n : ℕ} (z : Configuration n) (S : Finset (Fin n)) :
+lemma interactionPoly_eval_one {n : ℕ} (z : Configuration n) (S : Finset (Fin n)) :
     (interactionPoly z S).eval 1 = ∏ i ∈ S, ∏ j ∈ Sᶜ, (z i - z j) := by
   rw [interactionPoly_eval]
   refine Finset.prod_congr rfl fun i _ => Finset.prod_congr rfl fun j _ => by ring
 
-private lemma interactionPoly_eval_one_ne_zero {n : ℕ} {z : Configuration n}
+lemma interactionPoly_eval_one_ne_zero {n : ℕ} {z : Configuration n}
     (hz : Function.Injective z) (S : Finset (Fin n)) :
     (interactionPoly z S).eval 1 ≠ 0 := by
   rw [interactionPoly_eval_one]
@@ -407,7 +407,7 @@ private lemma derivative_prod_eval_div {ι : Type*} (s : Finset ι) (g : ι → 
       field_simp [ha0]
     linear_combination hprod_eq
 
-private lemma interactionPoly_deriv_one {n : ℕ} {z : Configuration n}
+lemma interactionPoly_deriv_one {n : ℕ} {z : Configuration n}
     (hz : Function.Injective z) (S : Finset (Fin n)) :
     (Polynomial.derivative (interactionPoly z S)).eval 1 =
       (interactionPoly z S).eval 1 *
@@ -438,7 +438,7 @@ private lemma interactionPoly_deriv_one {n : ℕ} {z : Configuration n}
   refine Finset.sum_congr rfl fun i hi => ?_
   rw [hgd i hi, mul_div_cancel_left₀ _ (hg0 i hi)]
 
-private lemma stationary_subset_sum {n : ℕ} {z : Configuration n} {μ : ℝ}
+lemma stationary_subset_sum {n : ℕ} {z : Configuration n} {μ : ℝ}
     (hz : Function.Injective z) (hs : Stationary (μ : ℂ) z)
     {S : Finset (Fin n)} (hS : S.Nonempty) :
     (∑ i ∈ S, ∑ j ∈ Sᶜ, (z i - subsetMean z S) / (z i - z j)) =
@@ -520,7 +520,7 @@ private lemma stationary_subset_sum {n : ℕ} {z : Configuration n} {μ : ℝ}
   push_cast at hpair ⊢
   linear_combination (hpair.symm) / 2
 
-private lemma interactionPoly_normSq_le_on_circle {n : ℕ} {q : ℝ} {z : Configuration n}
+lemma interactionPoly_normSq_le_on_circle {n : ℕ} {q : ℝ} {z : Configuration n}
     (hz : IsMaximizer q z) (hi : Function.Injective z)
     {S : Finset (Fin n)} (hS : S.Nonempty)
     {t : ℂ} (ht : Complex.normSq t = 1) :
@@ -687,7 +687,7 @@ theorem strict_subset_mass_bound {n : ℕ} {q : ℝ} {z : Configuration n}
   rw [hRre] at hpos
   linarith
 
-private lemma pairCount_formula (n : ℕ) : (pairCount n : ℝ) = (n : ℝ) * ((n : ℝ) - 1) / 2 := by
+lemma pairCount_formula (n : ℕ) : (pairCount n : ℝ) = (n : ℝ) * ((n : ℝ) - 1) / 2 := by
   have h := twice_pairSum (fun _ _ : Fin n => (1 : ℝ)) (fun _ _ => rfl)
   have hc : (pairCount n : ℝ) = pairSum (fun _ _ : Fin n => (1 : ℝ)) := by
     simp only [pairCount, pairSum, Nat.cast_sum]

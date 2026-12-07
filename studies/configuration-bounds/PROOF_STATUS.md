@@ -4,15 +4,15 @@
 
 ## Lean 形式化进度
 
-当前 `formalization/` 共包含 **67 个模块**与 **124 条公理审计定理**（零 `sorry`，仅依赖标准公理 `[propext, Classical.choice, Quot.sound]`）：
+当前 `formalization/` 共包含 **71 个模块**与 **153 条公理审计定理**（零 `sorry`，仅依赖标准公理 `[propext, Classical.choice, Quot.sound]`）：
 
 |范围|已由 Lean 核验|
 |---|---|
-|十点|五变量候选的唯一根、可达下界与等号轨道恢复；质量九极大构型的最小点距（> 2/5）与最大平方半径（< 81/50）必要域；**径向双层内点人口 `= 2` 的完整核内证明（`TenRadial`：6×6 径向 Gram 核内正定认证 + 度 6 一维 Bernstein 分片下界排除 `m ∈ {0, 1, 3, 4, 5, 6..10}`）**；四类外角余弦区间与八外点循环步的等价性及纯几何角度零和修正；**六类点对必要域桥接与 `(1, 16, 8, 8, 8, 4)` 精确点对计数（`TenDomainBridge`）**；**44×44 接触修正线性系统核内认证（`TenContactCert`：非奇异、2⁻¹¹² 解包络及全部 12 块修正 Gram + 2 块径向变分块正定）**；**全部 15 个局部接触盒（`0..14`：12 个内部 3×3 与 3 个边界 2×2）的精确区间 LDLᵀ 正定性与边界向内导数正性核内认证（`TenLocalBoxes`）**；13 块 Gram、2 块二阶变分与 5 族零和修正的具体锐核组装（`sharp_ten_of_kernel_bound`）与端到端总装（`SharpMaster.ten_sharp_master`）。|
-|十二点|23 坐标驻点的唯一根、候选对称性、可达下界与等号轨道恢复；质量十一极大构型的最小点距（> 1/3）与最大平方半径（< 121/72）必要域及 6 签根盒桥接（`TwelveDomainBridge`）；**44×44 接触修正线性系统核内认证（`TwelveContactCert`：全部 12 块修正谐波 Gram 严格正定）**；12 块正定谐波 Gram 核与四个 Ward 修正块的具体锐核组装（`TwelveRootBox.isolated_sharp_of_kernel_bound`）与端到端总装（`SharpMaster.twelve_sharp_master`）；**全部 14 个局部接触盒（`a..n`）的精确区间 LDLᵀ 正定性与局部非负性核内认证（`TwelveLocalBoxes`）**；非负点积内层点对 `1.txt` 子树 39 节点回放及幂基衔接。|
-|共同|紧性、极大点无碰撞、完整驻点方程与离散 Parseval 严格真子集矩界；Gram 求和、三角合同与 2×2/3×3 精确区间 LDLᵀ 正定性验收；支持 P/A/Q/局部接触盒/二分五类动作的扩展 Bernstein 回放；预条件 ℓ∞ 区间线性系统唯一性、`IsUnit M.det` 与 O(m³) 列表核内快速认证（`IntervalLinear`）；两案端到端总装接口（`SharpMaster`）。|
+|十点|五变量候选的唯一根、可达下界与等号轨道恢复；质量九极大构型的最小点距（> 2/5）、最大平方半径（< 81/50）及 **二阶 Schwarz 删 1/2 点锐必要域（`SecondOrderSchwarz`：精确整数见证下界、`u < 1.5403`、`q > 5.68`、`9(u+v)+2t < 664/25`）**；**径向双层内点人口 `= 2` 的完整核内证明（`TenRadial`：6×6 径向 Gram 核内正定认证 + 度 6 一维 Bernstein 分片下界排除 `m ∈ {0, 1, 3, 4, 5, 6..10}`）**；**八外点径向离散完整解析证明（`TenRadialDispersion`：多项式插值 + 向下系数递推 + 倒数和矛盾推出 `L¹ > 1/25`、最大偏差 `> 1/200`、`L² > 1/5000` 与跨度 `> 1/100`）**；四类外角余弦区间与八外点循环步的等价性及纯几何角度零和修正；**六类点对必要域桥接与 `(1, 16, 8, 8, 8, 4)` 精确点对计数（`TenDomainBridge`）**；**44×44 接触修正线性系统核内认证（`TenContactCert`：非奇异、2⁻¹¹² 解包络及全部 12 块修正 Gram + 2 块径向变分块正定）**；**全部 15 个局部接触盒（`0..14`：12 个内部 3×3 与 3 个边界 2×2）的精确区间 LDLᵀ 正定性与边界向内导数正性核内认证（`TenLocalBoxes`）**；13 块 Gram、2 块二阶变分与 5 族零和修正的具体锐核组装（`sharp_ten_of_kernel_bound`）与端到端总装（`SharpMaster.ten_sharp_master`）。|
+|十二点|23 坐标驻点的唯一根、候选对称性、可达下界与等号轨道恢复；质量十一极大构型的最小点距（> 1/3）、最大平方半径（< 121/72）、**二阶 Schwarz 删 1/2 点锐必要域（`SecondOrderSchwarz`：精确整数见证下界、`u < 81/50`、`q > 7.573`、`11(u+v)+2t < 3427/100`）** 及 6 签根盒桥接（`TwelveDomainBridge`）；**Ward 核全部 12 块 Gram 正定、精确 4×4 径向对偶解与由 Ward 能量推出精确内层 3 点（`TwelveWardCert`）**；**44×44 接触修正线性系统核内认证（`TwelveContactCert`：全部 12 块修正谐波 Gram 严格正定）**；**无自由参数具体锐核 `TwelveInnerBridge.sharpKernel` 的 96-bit 谐波展开与 66 对分裂对数界，端到端消去 `1.txt` 正夹角内层根盒 1（`TwelveInnerBridge.twelve_sharp_inner_pos_bound`）**；12 块正定谐波 Gram 核与四个 Ward 修正块的具体锐核组装（`TwelveRootBox.isolated_sharp_of_kernel_bound`）与升级后的无自由参数端到端总装（`SharpMaster.twelve_sharp_master`）；**全部 14 个局部接触盒（`a..n`）的精确区间 LDLᵀ 正定性与局部非负性核内认证（`TwelveLocalBoxes`）**。|
+|共同|紧性、极大点无碰撞、完整驻点方程、离散 Parseval 严格真子集矩界与 **一般二阶 Schwarz 交互多项式不等式（`SecondOrderSchwarz`）**；Gram 求和、三角合同与 2×2/3×3 精确区间 LDLᵀ 正定性验收；支持 P/A/Q/局部接触盒/二分五类动作的扩展 Bernstein 回放；预条件 ℓ∞ 区间线性系统唯一性、`IsUnit M.det` 与 O(m³) 列表核内快速认证（`IntervalLinear`）；两案端到端总装接口（`SharpMaster`）。|
 
-两案的端到端总装定理（`SharpMaster.twelve_sharp_master` 与 `SharpMaster.ten_sharp_master`）已闭合全部 44×44 接触线性系统、26 块修正 Gram/变分块、**全部 29/29 个局部接触盒（十点 15 个 + 十二点 14 个）**、十点内点人口 `= 2` 及两案点对必要域桥接，仅保留两类大规模有限数值树的显式前提：十点 50,267 节点与十二点 728,050 节点完整覆盖树中除已回放内层子树与全 29 个局部接触盒外的其余非接触数值叶子，以及大规模径向分带禁区覆盖树。下方的全局锐界由论文与现有的 Python 标准库精确证书给出。 [Lean 构建与公理审计](../../formalization/README.md) · [在线门户](../../docs/index.html)
+两案的端到端总装定理（`SharpMaster.twelve_sharp_master` 与 `SharpMaster.ten_sharp_master`）已闭合全部 44×44 接触线性系统、38 块 Gram/变分矩阵正定性（双案接触核 26 块 + 十二点 Ward 核 12 块）、**十二点 `1.txt` 正夹角内层根盒 1 端到端桥接**、**全部 29/29 个局部接触盒（十点 15 个 + 十二点 14 个）**、双案精确内层人口（十点 `= 2`、十二点 `= 3`）、二阶 Schwarz 删点锐必要域、十点八外点径向离散及两案点对必要域桥接，仅保留两类大规模有限数值树的显式前提：十点 50,267 节点与十二点 728,050 节点完整覆盖树中除已端到端消去的 `1.txt` 根盒 1 与全 29 个局部接触盒外的其余非接触数值叶子，以及大规模径向分带禁区覆盖树。下方的全局锐界由论文与现有的 Python 标准库精确证书给出。 [Lean 构建与公理审计](../../formalization/README.md) · [在线门户](../../docs/index.html)
 
 ## 十二点全局锐值与等号
 

@@ -1,6 +1,7 @@
 import Mordell.TwelveKernel
 import Mordell.TwelveContactCert
 import Mordell.TwelveDomainBridge
+import Mordell.TwelveInnerBridge
 import Mordell.TwelveLocalBoxes
 import Mordell.TenKernel
 import Mordell.TenContactCert
@@ -12,7 +13,8 @@ import Mordell.TenRadial
     - kernel-checked 44×44 contact-correction linear systems (`TwelveContactCert`, `TenContactCert`),
     - all 26 corrected Gram/variation blocks strictly inside `twelveGramData` / `tenGramData`,
     - exact necessary domain & pair-root bridges (`TwelveDomainBridge`, `TenDomainBridge`),
-    - Lean-replayed 39-node inner cover (`InnerCoverData`),
+    - concrete parameter-free twelve-point sharp kernel assembly and Lean-replayed 39-node
+      positive-angle inner-inner cover (`TwelveInnerBridge`, `InnerCoverData`),
     - exact radial population proofs (`TwelveRadial`, `TenRadial`), and
     - the global uniqueness reductions (`TwelveKernel`, `TenKernel`). -/
 
@@ -94,28 +96,18 @@ private lemma twelveSharpKernel_eval_symm (D : TwelveSharpKernelData) (p : Trian
   ring
 
 /-- **Twelve-Point End-to-End Sharp Master Theorem**: given any 44×44 contact system `(M, b)`
-    enclosed by `TwelveContactCert.cert` whose assembled sharp kernel `D.eval` bounds
-    `InnerCoverData.archivedPowerPolynomial` on root box `1` (inner-inner `t ≥ 0`, already
-    discharged by Lean's 39-node cover replay) and bounds `log d` on the remaining 5 signed
-    root boxes (`0, 2, 3, 4, 5`) for banded mass-11 maximizers, the isolated four-triangle
-    configuration `exactTwelveConfiguration` is the **unique global twelve-point maximizer**. -/
+    enclosed by `TwelveContactCert.cert`, the concrete parameter-free sharp kernel
+    `TwelveInnerBridge.sharpKernel x hx` automatically discharges root box `1`
+    (inner-inner `t ≥ 0`) via Lean's kernel-checked 39-node cover replay and 776-monomial
+    coefficient bridge (`TwelveInnerBridge.twelve_sharp_inner_pos_bound`). Assuming it also
+    dominates `log d` on the remaining 5 signed root boxes (`0, 2, 3, 4, 5`) for banded
+    mass-11 maximizers, `exactTwelveConfiguration` is the **unique global twelve-point maximizer**. -/
 theorem twelve_sharp_master
     {M : Matrix (Fin 44) (Fin 44) ℝ} {b : Fin 44 → ℝ}
     (hM : ∀ i j, |M i j - (TwelveContactCert.matMid i j : ℝ) / (2 : ℝ) ^ 136| ≤ 1 / (2 : ℝ) ^ 136)
     (hb : ∀ i, |b i - (TwelveContactCert.rhsMid i : ℝ) / (2 : ℝ) ^ 136| ≤ 1 / (2 : ℝ) ^ 136)
-    (rho6 rho9 : Fin 4 → ℝ)
-    (wardA1 : Matrix (Fin 5) (Fin 5) ℝ) (wardA1_herm : wardA1.IsHermitian)
-    (wardA1_sparse : ∀ r s, 2 ≤ r.val → 2 ≤ s.val → wardA1 r s = 0)
-    (wardA0 wardA2 wardA3 : Fin 5 → ℝ)
     (hband : ∀ z : Configuration 12, IsMaximizer 11 z →
       ∀ i : Fin 12, twelveInnerBand (Complex.normSq (z i)) ∨ twelveOuterBand (Complex.normSq (z i)))
-    (hcover_inner_pos : ∀ (x : Fin 44 → ℝ) (hx : ∀ i, |x i - (TwelveContactCert.solNum i : ℝ) / (2 : ℝ) ^ 136| ≤ 1 / (2 : ℝ) ^ 112)
-      (z : Configuration 12), IsMaximizer 11 z → ∀ i j : Fin 12, i ≠ j →
-      twelveInnerBand (Complex.normSq (z i)) → twelveInnerBand (Complex.normSq (z j)) →
-      Complex.normSq (z i) ≤ Complex.normSq (z j) → 0 ≤ realDot (z i) (z j) →
-      InnerCoverData.archivedPowerPolynomial (pairVec z i j) ≤
-        (twelveSharpKernelOfContactSolution x hx rho6 rho9 wardA1 wardA1_herm wardA1_sparse
-          wardA0 wardA2 wardA3).eval TwelveRootBox.isolatedTriangleParameters z i j)
     (hcover_other : ∀ (x : Fin 44 → ℝ) (hx : ∀ i, |x i - (TwelveContactCert.solNum i : ℝ) / (2 : ℝ) ^ 136| ≤ 1 / (2 : ℝ) ^ 112)
       (z : Configuration 12), IsMaximizer 11 z → ∀ i j : Fin 12, i ≠ j →
       Complex.normSq (z i) ≤ Complex.normSq (z j) →
@@ -123,13 +115,11 @@ theorem twelve_sharp_master
       (pairVec z i j 2) ^ 2 ≤ pairVec z i j 0 * pairVec z i j 1 →
       (1 / 3 : ℝ) < gapDistance (pairVec z i j) →
       Real.log (distanceSq z i j) ≤
-        (twelveSharpKernelOfContactSolution x hx rho6 rho9 wardA1 wardA1_herm wardA1_sparse
-          wardA0 wardA2 wardA3).eval TwelveRootBox.isolatedTriangleParameters z i j) :
+        (TwelveInnerBridge.sharpKernel x hx).eval TwelveRootBox.isolatedTriangleParameters z i j) :
     IsMaximizer 12 exactTwelveConfiguration ∧
       (∀ z : Configuration 12, IsMaximizer 12 z → SameOrbit z exactTwelveConfiguration) := by
   obtain ⟨_, x, ⟨_, hx, _⟩, _⟩ := TwelveContactCert.contact_system_and_grams_posDef hM hb
-  let D := twelveSharpKernelOfContactSolution x hx rho6 rho9 wardA1 wardA1_herm wardA1_sparse
-    wardA0 wardA2 wardA3
+  let D := TwelveInnerBridge.sharpKernel x hx
   apply TwelveRootBox.isolated_sharp_of_kernel_bound
   intro z hz _
   refine ⟨D, fun i j hij => ?_⟩
@@ -153,8 +143,8 @@ theorem twelve_sharp_master
       have ht0 : 0 ≤ realDot (z a) (z b) := by
         have hmem := (hidx 2).1
         simpa [twelveSignedRoot, pairVec, RationalBox.toBox] using hmem
-      exact (twelve_maximizer_inner_pos_bound hz hab ha_in hb_in hle ht0).trans
-        (hcover_inner_pos x hx z hz a b hab ha_in hb_in hle ht0)
+      exact TwelveInnerBridge.twelve_sharp_inner_pos_bound x hx hz hab
+        ⟨ha_in.1.le, ha_in.2.le⟩ ⟨hb_in.1.le, hb_in.2.le⟩ hle ht0
     · exact hcover_other x hx z hz a b hab hle idx h1 hidx hgram hdist
   rcases le_total (Complex.normSq (z i)) (Complex.normSq (z j)) with hle | hge
   · exact hord_step i j (ne_of_lt hij) hle
