@@ -5,8 +5,8 @@
 ## 2026-12-06 – 12-07 仓库界面整理与 Lean 形式化推进
 
 - **根目录结构瘦身（99 → 5 个一级目录）**：先以 Git Tag `archive-flat-layout-2026-12-06` 永久锁定原扁平根目录快照，再将 96 个研究与证书目录作为整体平级迁入 [`studies/`](../studies/README.md) 并新增 [`papers/README.md`](../papers/README.md)，根目录仅保留 `docs/`、`formalization/`、`papers/`、`scripts/`、`studies/` 5 个目录；平级迁移 100% 保留了全部 108 份冻结 SHA-256 清单与 377 个验证脚本原字节，并同步更新了根级脚本、工具生成器与文档链接。
-- **双语交互式门户与 GitHub 数学公式修复**：升级零构建静态门户 [`docs/index.html`](index.html)（含 `docs/.nojekyll` 支持 GitHub Pages），提供中英双语切换、n = 3–10、12 最优构型交互式 SVG 与点对距离/接触类谱柱状图双向联动、63 模块 Lean 4.28.0 看板、论文与一键复现命令以及分组手风琴式全目录即时检索；同时修复 `README.md` 及维护文档中 GitHub Markdown 公式渲染问题（`\lt` 转义与 GitHub 官方行内公式语法）。
-- **Lean 4 形式化新增 11 个模块（52 → 63 模块，110 条公理审计定理）**：完成 `SubsetDomain`、`TenOuterCycle`、`TwelveKernel`、`TenKernel`、`LocalContact`（含 2×2/3×3 区间 LDLᵀ）、`ExtendedReplay`、`IntervalLinear`（含 $`O(m^3)`$ 列表快速核内验证器），并进一步完成 4 个具体数值证书模块：`TwelveContactCert` 与 `TenContactCert`（双案 44×44 接触修正线性系统非奇异、`2⁻¹¹²` 解包络及全部 12+14 块修正 Gram/变分矩阵正定）、`TwelveLocalBoxes`（十二点全部 14 个局部接触盒 `a..n` 区间 LDLᵀ 与 `G_t > 0` 认证）及 `TwelveDomainBridge`（必要域、内层 3 点与 6 签根盒桥接），全库零 `sorry`、仅依赖标准公理。
+- **双语交互式门户与 GitHub 数学公式修复**：升级零构建静态门户 [`docs/index.html`](index.html)（含 `docs/.nojekyll` 支持 GitHub Pages），提供中英双语切换、n = 3–10、12 最优构型交互式 SVG 与点对距离/接触类谱柱状图双向联动、67 模块 Lean 4.28.0 看板、论文与一键复现命令以及分组手风琴式全目录即时检索；同时修复 `README.md` 及维护文档中 GitHub Markdown 公式渲染问题（`\lt` 转义与 GitHub 官方行内公式语法）。
+- **Lean 4 形式化新增 15 个模块（52 → 67 模块，124 条公理审计定理）**：完成 `SubsetDomain`、`TenOuterCycle`、`TwelveKernel`、`TenKernel`、`LocalContact`（含 2×2/3×3 区间 LDLᵀ）、`ExtendedReplay`、`IntervalLinear`（含 $`O(m^3)`$ 列表快速核内验证器）、`TwelveContactCert` 与 `TenContactCert`（双案 44×44 接触修正线性系统非奇异、`2⁻¹¹²` 解包络及全部 12+14 块修正矩阵正定）、`TwelveLocalBoxes` 与 `TenLocalBoxes`（两案全部 14+15 = 29 个局部接触盒区间 LDLᵀ 与 `G_t > 0` 认证）、`TenRadial`（十点 6×6 径向 Gram 与一维六次 Bernstein 覆盖证明精确内层 2 点）、`TwelveDomainBridge` 与 `TenDomainBridge`（六类精确点对根盒与十点精确计数 `(1,16,8,8,8,4)`）以及 `SharpMaster`（两案端到端总装定理 `twelve_sharp_master` / `ten_sharp_master`），全库零 `sorry`、仅依赖标准公理。
 - **冻结清单同步**：按既有约定保持全部历史证书、历史 ZIP 与冻结报告原字节不变，仅同步更新 `studies/configuration-bounds/source_manifest.json` 中 `PROOF_STATUS.md` 的长度、SHA-256 与 `git_blob_sha`。
 
 ## 十点与十二点论文归档

@@ -206,7 +206,7 @@ def TenSharpKernelData.allGrams (D : TenSharpKernelData) (k : Fin 13) :
   else
     castSqMatrix (dif_neg h : tenSharpDim k = 1).symm tenRigidityMatrix
 
-private theorem TenSharpKernelData.allGrams_posDef (D : TenSharpKernelData) (k : Fin 13) :
+theorem TenSharpKernelData.allGrams_posDef (D : TenSharpKernelData) (k : Fin 13) :
     (D.allGrams k).PosDef := by
   unfold allGrams
   split_ifs with h

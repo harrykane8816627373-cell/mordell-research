@@ -1,0 +1,281 @@
+"""Generate kernel-checked certificates for all 15 ten-point local contact boxes."""
+
+from fractions import Fraction as F
+import importlib.util
+from pathlib import Path
+
+STUDIES = Path(__file__).resolve().parents[2] / "studies"
+ENDPOINT_BITS = 64
+
+
+def load_module(name, rel):
+    spec = importlib.util.spec_from_file_location(name, STUDIES / rel)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def dyadic_box_data(block, source_scale):
+    scale = 1 << ENDPOINT_BITS
+    lower = [[b.lo * scale // source_scale for b in row] for row in block]
+    upper = [[-((-b.hi * scale) // source_scale) for b in row] for row in block]
+    n = len(block)
+    for i in range(n):
+        for j in range(i + 1, n):
+            lo = min(lower[i][j], lower[j][i])
+            hi = max(upper[i][j], upper[j][i])
+            lower[i][j] = lower[j][i] = lo
+            upper[i][j] = upper[j][i] = hi
+    return lower, upper
+
+
+def check_ldl2(lo, hi):
+    scale = 1 << ENDPOINT_BITS
+    L = [[F(v, scale) for v in row] for row in lo]
+    U = [[F(v, scale) for v in row] for row in hi]
+    assert L[0][0] > 0
+    d1 = L[1][1] - max(L[0][1] ** 2, U[0][1] ** 2) / L[0][0]
+    assert d1 > 0, f"LDL2 failed: d1={float(d1)}"
+    return float(min(L[0][0], d1))
+
+
+def check_ldl3(lo, hi):
+    scale = 1 << ENDPOINT_BITS
+    L = [[F(v, scale) for v in row] for row in lo]
+    U = [[F(v, scale) for v in row] for row in hi]
+    aLo, aHi = L[0][0], U[0][0]
+    assert aLo > 0 and aLo <= aHi
+    d1 = L[1][1] - max(L[0][1] ** 2, U[0][1] ** 2) / aLo
+    assert d1 > 0, f"LDL3 failed at d1={float(d1)}"
+    ps = [L[0][1] * L[0][2], L[0][1] * U[0][2], U[0][1] * L[0][2], U[0][1] * U[0][2]]
+    bcLo, bcHi = min(ps), max(ps)
+    qLo = min(bcLo / aLo, bcLo / aHi)
+    qHi = max(bcHi / aLo, bcHi / aHi)
+    numLo = L[1][2] - qHi
+    numHi = U[1][2] - qLo
+    d2 = L[2][2] - max(L[0][2] ** 2, U[0][2] ** 2) / aLo - max(numLo ** 2, numHi ** 2) / d1
+    assert d2 > 0, f"LDL3 failed at d2={float(d2)}"
+    return float(min(aLo, d1, d2))
+
+
+def lean_mat(M, indent="      "):
+    return "![\n" + ",\n".join(indent + "![" + ", ".join(map(str, row)) + "]" for row in M) + "]"
+
+
+def rat_lit(q: F) -> str:
+    if q.denominator == 1:
+        return str(q.numerator)
+    return f"({q.numerator} / {q.denominator})"
+
+
+def emit_ten_local_boxes():
+    n10 = load_module("n10_local_gen", "ten-point-sharp-contacts/verify_all.py")
+    spans = n10.angle_classes()
+    nodes, xy, _, _, contacts = n10.geometry.candidate()
+    n10.classify(contacts, spans)
+    seed = n10.read("ten-point-sharp-contacts/seed.json")
+    transforms = n10.projections(nodes, xy, seed["harmonic_pivots"])
+    matrix, target, _ = n10.build(contacts, nodes, transforms)
+    weights, _ = n10.correct(matrix, target, seed)
+    radii = list(map(F, seed["local_radii"]))
+    SCALE = n10.geometry.SCALE
+
+    boxes = []
+    classes = []
+    interior_certs = []
+    boundary_certs = []
+
+    for idx, (c, radius) in enumerate(zip(contacts, radii)):
+        u, v, t = (c[x] for x in "uvt")
+        n = n10.exact(radius).hi
+        ur, vr = u + n10.Ball(-n, n), v + n10.Ball(-n, n)
+        width = 2 * n if c["boundary"] else n
+        tr = t + n10.Ball(-width, width)
+        box = tuple((F(z.hi, SCALE) - radius, F(z.lo, SCALE) + radius) for z in (u, v, t))
+        boxes.append(box)
+        classes.append(c["class"])
+        hess, inward = n10.gap_hessian(dict(c, u=ur, v=vr, t=tr), nodes, transforms, weights)
+        if c["boundary"]:
+            gt_lo = F(inward.lo * (1 << 32) // SCALE, 1 << 32)
+            assert gt_lo > 0
+            face = -n10.sharp.sym.sqrt_ball(ur * vr, n10.Ball, SCALE)
+            h2 = n10.tangent_hessian(hess, inward, ur, vr, face)
+            lo2, hi2 = dyadic_box_data(h2, SCALE)
+            min_p = check_ldl2(lo2, hi2)
+            print(f"box {idx:2d} (cls={c['class']}, boundary 2x2): min LDL pivot = {min_p:.6g}, gt_lo = {float(gt_lo):.6g}")
+            boundary_certs.append((idx, lo2, hi2, gt_lo))
+        else:
+            lo3, hi3 = dyadic_box_data(hess, SCALE)
+            min_p = check_ldl3(lo3, hi3)
+            print(f"box {idx:2d} (cls={c['class']}, interior 3x3): min LDL pivot = {min_p:.6g}")
+            interior_certs.append((idx, lo3, hi3))
+
+    assert len(boxes) == 15 and len(interior_certs) == 12 and len(boundary_certs) == 3
+
+    lines = [
+        "import Mordell.BoxReplay",
+        "import Mordell.LocalContact",
+        "",
+        "/-! Kernel-checked Hessian positive definiteness and local nonnegativity certificates",
+        "    for all 15 local contact boxes (`0..14`) of the ten-point sharp certificate.",
+        "    The 12 interior contact boxes are certified via exact interval LDLᵀ on their 3×3",
+        "    gap Hessians; the 3 Gram-boundary contact boxes (`4`, `8`, `14`) are certified via",
+        "    their strictly positive inward derivatives `G_t > 0` and 2×2 tangent Hessians.",
+        "    Generated by `tools/generate_ten_local_boxes.py`. -/",
+        "",
+        "open scoped BigOperators Matrix",
+        "",
+        "namespace Mordell",
+        "namespace TenLocalBoxes",
+        "",
+        "/-- Exact rational local contact boxes `0..14` of the ten-point sharp cover. -/",
+        "def localBox (idx : Fin 15) : RationalBox 3 :=",
+        "  match idx with",
+    ]
+    for idx, box in enumerate(boxes):
+        lo_str = "![" + ", ".join(rat_lit(a) for a, _ in box) + "]"
+        hi_str = "![" + ", ".join(rat_lit(b) for _, b in box) + "]"
+        lines.append(f"  | ⟨{idx}, _⟩ => ⟨{lo_str}, {hi_str}⟩")
+
+    lines.extend([
+        "",
+        "/-- Pair-domain class (`0..5`) of each of the 15 ten-point contact boxes. -/",
+        "def contactClass : Fin 15 → Fin 6 := ![" + ", ".join(map(str, classes)) + "]",
+        "",
+        "/-- Index map from the 12 interior contact boxes (`Fin 12`) into `Fin 15`. -/",
+        "def interiorIndex : Fin 12 → Fin 15 := ![" + ", ".join(str(idx) for idx, _, _ in interior_certs) + "]",
+        "",
+        "/-- Index map from the 3 Gram-boundary contact boxes (`Fin 3`) into `Fin 15`. -/",
+        "def boundaryIndex : Fin 3 → Fin 15 := ![" + ", ".join(str(idx) for idx, _, _, _ in boundary_certs) + "]",
+        "",
+        "/-- Certified 3×3 gap Hessian interval LDLᵀ boxes for all 12 interior contacts. -/",
+        "def interiorHessianCert : Fin 12 → IntervalLDL3 := ![",
+    ])
+    cert_entries = []
+    for orig_idx, lo, hi in interior_certs:
+        cert_entries.append(
+            f"  -- contact box {orig_idx}\n"
+            f"  dyadicLDL3 {ENDPOINT_BITS}\n"
+            f"    {lean_mat(lo, '      ')}\n"
+            f"    {lean_mat(hi, '      ')}"
+        )
+    lines.append(",\n".join(cert_entries) + "]")
+    lines.append("")
+
+    lines.append("/-- Certified 2×2 boundary-tangent Hessian interval LDLᵀ boxes for all 3 Gram-boundary contacts. -/")
+    lines.append("def boundaryHessianCert : Fin 3 → IntervalLDL2 := ![")
+    b_entries = []
+    for orig_idx, lo_b, hi_b, _ in boundary_certs:
+        b_entries.append(
+            f"  -- boundary contact box {orig_idx}\n"
+            f"  dyadicLDL2 {ENDPOINT_BITS}\n"
+            f"    {lean_mat(lo_b, '      ')}\n"
+            f"    {lean_mat(hi_b, '      ')}"
+        )
+    lines.append(",\n".join(b_entries) + "]")
+    lines.append("")
+
+    lines.append("/-- Certified strictly positive rational lower bounds on `∂_t G` for all 3 Gram-boundary boxes. -/")
+    lines.append("def boundaryInwardLower : Fin 3 → ℚ := ![" + ", ".join(rat_lit(g) for _, _, _, g in boundary_certs) + "]")
+    lines.append("")
+    lines.append("theorem boundaryInwardLower_pos (k : Fin 3) : (0 : ℚ) < boundaryInwardLower k := by")
+    lines.append("  fin_cases k <;> decide +kernel")
+    lines.append("")
+
+    for k in range(12):
+        lines.append(f"private theorem interior_ldl_{k} : (interiorHessianCert {k}).ok := by decide +kernel")
+    lines.extend([
+        "",
+        "theorem interior_ldl_ok (k : Fin 12) : (interiorHessianCert k).ok := by",
+        "  fin_cases k",
+    ])
+    for k in range(12):
+        lines.append(f"  · exact interior_ldl_{k}")
+    lines.append("")
+    for k in range(3):
+        lines.append(f"private theorem boundary_ldl_{k} : (boundaryHessianCert {k}).ok := by decide +kernel")
+    lines.extend([
+        "",
+        "theorem boundary_ldl_ok (k : Fin 3) : (boundaryHessianCert k).ok := by",
+        "  fin_cases k",
+    ])
+    for k in range(3):
+        lines.append(f"  · exact boundary_ldl_{k}")
+
+    lines.extend([
+        "",
+        "/-- Every real symmetric matrix inside any of the 12 interior ten-point Hessian boxes is PosDef. -/",
+        "theorem interior_hessian_box_posDef (k : Fin 12) {H : Matrix (Fin 3) (Fin 3) ℝ}",
+        "    (hs : H.IsHermitian)",
+        "    (hb : ∀ i j, ((interiorHessianCert k).lower i j : ℝ) ≤ H i j ∧",
+        "      H i j ≤ ((interiorHessianCert k).upper i j : ℝ)) :",
+        "    H.PosDef :=",
+        "  (interiorHessianCert k).sound (interior_ldl_ok k) hs hb",
+        "",
+        "/-- Every real symmetric matrix inside any of the 3 boundary-tangent 2×2 Hessian boxes is PosDef. -/",
+        "theorem boundary_hessian_box_posDef (k : Fin 3) {H : Matrix (Fin 2) (Fin 2) ℝ}",
+        "    (hs : H.IsHermitian)",
+        "    (hb : ∀ i j, ((boundaryHessianCert k).lower i j : ℝ) ≤ H i j ∧",
+        "      H i j ≤ ((boundaryHessianCert k).upper i j : ℝ)) :",
+        "    H.PosDef :=",
+        "  (boundaryHessianCert k).sound (boundary_ldl_ok k) hs hb",
+        "",
+        "/-- **Ten-Point Interior Contact Box Nonnegativity**: combines `interiorHessianCert k`",
+        "    directly with `LocalContact.interior_contact_box_nonneg_of_posDef` on any convex box `S`. -/",
+        "theorem interior_contact_nonneg (k : Fin 12) {S : Set (Fin 3 → ℝ)} (hS : Convex ℝ S)",
+        "    {P : (Fin 3 → ℝ) → ℝ} {grad : (Fin 3 → ℝ) → Fin 3 → ℝ}",
+        "    {hess : (Fin 3 → ℝ) → Matrix (Fin 3) (Fin 3) ℝ}",
+        "    {x₀ : Fin 3 → ℝ} (hx₀ : x₀ ∈ S) (hval : P x₀ = 0) (hgrad0 : grad x₀ = 0)",
+        "    (hderiv1 : ∀ x ∈ S, ∀ d : Fin 3 → ℝ, ∀ t ∈ Set.Icc (0 : ℝ) 1, (x₀ + t • d) ∈ S →",
+        "      HasDerivAt (fun s => P (x₀ + s • d)) (d ⬝ᵥ grad (x₀ + t • d)) t)",
+        "    (hderiv2 : ∀ x ∈ S, ∀ d : Fin 3 → ℝ, ∀ t ∈ Set.Icc (0 : ℝ) 1, (x₀ + t • d) ∈ S →",
+        "      HasDerivAt (fun s => d ⬝ᵥ grad (x₀ + s • d)) (d ⬝ᵥ (hess (x₀ + t • d) *ᵥ d)) t)",
+        "    (hsym : ∀ y ∈ S, (hess y).IsHermitian)",
+        "    (hbox : ∀ y ∈ S, ∀ i j, ((interiorHessianCert k).lower i j : ℝ) ≤ hess y i j ∧",
+        "      hess y i j ≤ ((interiorHessianCert k).upper i j : ℝ)) :",
+        "    ∀ x ∈ S, 0 ≤ P x :=",
+        "  interior_contact_box_nonneg_of_posDef hS hx₀ hval hgrad0 hderiv1 hderiv2",
+        "    (fun y hy => interior_hessian_box_posDef k (hsym y hy) (hbox y hy))",
+        "",
+        "/-- **Ten-Point Gram-Boundary Contact Box Nonnegativity** (boxes `4`, `8`, `14`): combines",
+        "    the certified 2×2 tangent Hessian `boundaryHessianCert k` and strict positive inward",
+        "    derivative `boundaryInwardLower k > 0` with `LocalContact.boundary_contact_box_nonneg`. -/",
+        "theorem boundary_contact_nonneg (k : Fin 3) {S2 : Set (Fin 2 → ℝ)} (hS2 : Convex ℝ S2)",
+        "    {P Pt : (Fin 3 → ℝ) → ℝ}",
+        "    {gradF : (Fin 2 → ℝ) → Fin 2 → ℝ} {hessF : (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ}",
+        "    {y₀ : Fin 2 → ℝ} (hy₀ : y₀ ∈ S2)",
+        "    (hval : P ![y₀ 0, y₀ 1, -Real.sqrt (y₀ 0 * y₀ 1)] = 0) (hgrad0 : gradF y₀ = 0)",
+        "    (hderiv1 : ∀ y ∈ S2, ∀ d : Fin 2 → ℝ, ∀ t ∈ Set.Icc (0 : ℝ) 1, (y₀ + t • d) ∈ S2 →",
+        "      HasDerivAt (fun s => P ![(y₀ + s • d) 0, (y₀ + s • d) 1,",
+        "        -Real.sqrt ((y₀ + s • d) 0 * (y₀ + s • d) 1)]) (d ⬝ᵥ gradF (y₀ + t • d)) t)",
+        "    (hderiv2 : ∀ y ∈ S2, ∀ d : Fin 2 → ℝ, ∀ t ∈ Set.Icc (0 : ℝ) 1, (y₀ + t • d) ∈ S2 →",
+        "      HasDerivAt (fun s => d ⬝ᵥ gradF (y₀ + s • d)) (d ⬝ᵥ (hessF (y₀ + t • d) *ᵥ d)) t)",
+        "    (hsym : ∀ y ∈ S2, (hessF y).IsHermitian)",
+        "    (hbox : ∀ y ∈ S2, ∀ i j, ((boundaryHessianCert k).lower i j : ℝ) ≤ hessF y i j ∧",
+        "      hessF y i j ≤ ((boundaryHessianCert k).upper i j : ℝ))",
+        "    {u v t : ℝ} (huv : ![u, v] ∈ S2) (hu : 0 ≤ u) (hv : 0 ≤ v) (hgram : t ^ 2 ≤ u * v)",
+        "    (hPt_deriv : ∀ τ ∈ Set.Icc (-Real.sqrt (u * v)) t,",
+        "      HasDerivAt (fun s => P ![u, v, s]) (Pt ![u, v, τ]) τ)",
+        "    (hPt_bound : ∀ τ ∈ Set.Icc (-Real.sqrt (u * v)) t, (boundaryInwardLower k : ℝ) ≤ Pt ![u, v, τ]) :",
+        "    0 ≤ P ![u, v, t] := by",
+        "  have hface : 0 ≤ P ![u, v, -Real.sqrt (u * v)] := by",
+        "    have h2 := interior_contact_box_nonneg_of_posDef",
+        "      (P := fun y : Fin 2 → ℝ => P ![y 0, y 1, -Real.sqrt (y 0 * y 1)])",
+        "      hS2 hy₀ hval hgrad0 hderiv1 hderiv2",
+        "      (fun y hy => boundary_hessian_box_posDef k (hsym y hy) (hbox y hy))",
+        "      ![u, v] huv",
+        "    simpa using h2",
+        "  have hpos_inward : (0 : ℝ) < (boundaryInwardLower k : ℝ) := by exact_mod_cast boundaryInwardLower_pos k",
+        "  exact boundary_contact_box_nonneg hu hv hgram hface hPt_deriv",
+        "    (fun τ hτ => le_trans hpos_inward.le (hPt_bound τ hτ))",
+        "",
+        "end TenLocalBoxes",
+        "end Mordell",
+    ])
+    return "\n".join(lines) + "\n"
+
+
+if __name__ == "__main__":
+    out_path = Path(__file__).resolve().parents[1] / "Mordell/TenLocalBoxes.lean"
+    out_path.write_text(emit_ten_local_boxes(), encoding="utf-8", newline="\n")
+    print("Wrote Mordell/TenLocalBoxes.lean")

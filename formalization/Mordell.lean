@@ -28,3 +28,7 @@ import Mordell.TwelveDomainBridge
 import Mordell.TwelveLocalBoxes
 import Mordell.TwelveContactCert
 import Mordell.TenContactCert
+import Mordell.TenLocalBoxes
+import Mordell.TenRadial
+import Mordell.TenDomainBridge
+import Mordell.SharpMaster

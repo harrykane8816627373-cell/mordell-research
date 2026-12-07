@@ -1,6 +1,6 @@
 # Mordell 距离乘积研究 · Mordell Distance Product Research
 
-[![Lean 4.28.0](https://img.shields.io/badge/Lean-4.28.0_%C2%B7_63_Modules_%C2%B7_0_sorry-0f766e?style=flat-square)](formalization/README.md)
+[![Lean 4.28.0](https://img.shields.io/badge/Lean-4.28.0_%C2%B7_67_Modules_%C2%B7_0_sorry-0f766e?style=flat-square)](formalization/README.md)
 [![Zenodo DOI](https://img.shields.io/badge/Zenodo_DOI-10.5281%2Fzenodo.24537890-1d4ed8?style=flat-square)](https://doi.org/10.5281/zenodo.24537890)
 [![Interactive Portal](https://img.shields.io/badge/Web_Portal-GitHub_Pages-6d28d9?style=flat-square)](https://harrykane8816627373-cell.github.io/mordell-research/)
 [![Pure Python Stdlib](https://img.shields.io/badge/Certificates-Pure_Python_Stdlib-334155?style=flat-square)](docs/REPRODUCING.md)
@@ -9,7 +9,7 @@
 
 > **交互式门户与构型可视化**：[在线门户（GitHub Pages）](https://harrykane8816627373-cell.github.io/mordell-research/) · [门户源码](docs/index.html)
 >
-> **快速导航**：[当前证明状态](studies/configuration-bounds/PROOF_STATUS.md) · [Lean 4 形式化（63 模块）](formalization/README.md) · [复现指南](docs/REPRODUCING.md) · [研究索引](docs/RESEARCH_INDEX.md) · [仓库状态约定](docs/REPOSITORY_STATUS.md)
+> **快速导航**：[当前证明状态](studies/configuration-bounds/PROOF_STATUS.md) · [Lean 4 形式化（67 模块）](formalization/README.md) · [复现指南](docs/REPRODUCING.md) · [研究索引](docs/RESEARCH_INDEX.md) · [仓库状态约定](docs/REPOSITORY_STATUS.md)
 
 ---
 
@@ -30,14 +30,14 @@ $$
 
 ## Lean 4.28.0 形式化进度
 
-`formalization/` 目录现包含 **63 个模块**与 **110 条公理审计定理**（[AxiomAudit.lean](formalization/AxiomAudit.lean)），全量构建通过、零 `sorry`、仅依赖标准公理 `[propext, Classical.choice, Quot.sound]`：
+`formalization/` 目录现包含 **67 个模块**与 **124 条公理审计定理**（[AxiomAudit.lean](formalization/AxiomAudit.lean)），全量构建通过、零 `sorry`、仅依赖标准公理 `[propext, Classical.choice, Quot.sound]`：
 
-- **通用解析与必要域**：紧性、无碰撞、复驻点、Ward 恒等式、二阶变分非正性，以及 **`Mordell.SubsetDomain`**（离散 Parseval 边界恒等式、严格真子集矩界、十点 $`d > 2/5, u \lt 81/50`$ 与十二点 $`d > 1/3, u \lt 121/72`$ 全局必要域）和 **`Mordell.TwelveDomainBridge`**（桥接必要域、内层 3 点与 6 个有符号根盒）。
+- **通用解析、必要域与精确人口**：紧性、无碰撞、复驻点、Ward 恒等式、二阶变分非正性，以及 **`Mordell.SubsetDomain`**（离散 Parseval 边界恒等式与十点 $`d > 2/5, u \lt 81/50`$、十二点 $`d > 1/3, u \lt 121/72`$ 必要域）、**`Mordell.TwelveRadial`**（十二点内层恰 3 点）、**`Mordell.TenRadial`**（十点 6×6 径向 Gram 正定性与一维六次 Bernstein 覆盖，证明内层恰 2 点、外层 8 点），以及 **`Mordell.TwelveDomainBridge`** 与 **`Mordell.TenDomainBridge`**（两案六类精确点对根盒覆盖及十点精确点对计数 $`(1, 16, 8, 8, 8, 4)`$）。
 - **候选根盒与等号唯一性**：十点五变量根盒、十二点 23 坐标 256-bit 根盒、轨道对称性、两案等号恢复与 **`Mordell.TenOuterCycle`**（四类几何余弦区间与八外点 `ZMod 8` 循环步等价性及纯几何零和修正）。
-- **44×44 接触修正系统与具体锐核**：**`Mordell.TwelveContactCert`** 与 **`Mordell.TenContactCert`** 在 Lean 核内直接验证双案 44×44 接触线性系统非奇异（`IsUnit M.det`）、解误差 $`\le 2^{-112}`$ 且全部 12 + 14 块接触修正 Gram/变分矩阵严格正定，直接衔接 **`Mordell.TwelveKernel`** 与 **`Mordell.TenKernel`** 的全局唯一性归约定理。
-- **全 14 局部接触盒、扩展回放与快速线性求解**：**`Mordell.LocalContact`** 与 **`Mordell.TwelveLocalBoxes`** 经精确区间 LDLᵀ 在核内认证十二点全部 14 个局部接触盒（13 个 3×3 内部盒 + 边界盒 12 的 2×2 切向 Hessian 及 $`G_t > 0`$）；**`Mordell.ExtendedReplay`** 支持五类覆盖动作与清分母三次叶；**`Mordell.IntervalLinear`** 提供 $`O(m^3)`$ 列表核内区间线性认证器。
+- **44×44 接触修正系统与端到端总装**：**`Mordell.TwelveContactCert`** 与 **`Mordell.TenContactCert`** 在 Lean 核内直接验证双案 44×44 接触线性系统非奇异（`IsUnit M.det`）、解误差 $`\le 2^{-112}`$ 且全部 12 + 14 块接触修正 Gram/变分矩阵严格正定；**`Mordell.SharpMaster`** 将其与必要域桥接及 **`Mordell.TwelveKernel`** / **`Mordell.TenKernel`** 一键总装为端到端全局唯一性定理 `twelve_sharp_master` 与 `ten_sharp_master`。
+- **两案全部 29 个局部接触盒与扩展回放**：**`Mordell.LocalContact`**、**`Mordell.TwelveLocalBoxes`**（全部 14 盒 `a..n`）与 **`Mordell.TenLocalBoxes`**（全部 15 盒，含 12 个 3×3 内部盒与 3 个 2×2 边界盒及 $`G_t > 0`$）经精确区间 LDLᵀ 在核内完成全部局部接触盒认证；**`Mordell.ExtendedReplay`** 与 **`Mordell.IntervalLinear`** 提供五类动作扩展回放与 $`O(m^3)`$ 列表核内区间线性认证器。
 
-> 两案全局锐界已由论文与纯 Python 标准库精确证书给出；Lean 中仍待分片回放十点 50,267 节点与十二点 728,050 节点完整覆盖树中其余非接触数值叶子以及径向分带禁区覆盖树。详见 [Lean 形式化文档](formalization/README.md) 与 [证明状态总表](studies/configuration-bounds/PROOF_STATUS.md#lean-形式化进度)。
+> 两案全局锐界已由论文与纯 Python 标准库精确证书给出；Lean 中仍待分片回放十点 50,267 节点与十二点 728,050 节点完整覆盖树中其余非接触数值叶子及径向禁区覆盖树。详见 [Lean 形式化文档](formalization/README.md) 与 [证明状态总表](studies/configuration-bounds/PROOF_STATUS.md#lean-形式化进度)。
 
 ---
 
@@ -63,7 +63,7 @@ $$
 所有正式接受脚本仅依赖 Python 标准库；Windows 上建议使用 `-c core.autocrlf=false` 检出以保护冻结证书的 SHA-256 字节：
 
 ```bash
-# 1. 构建并审计 Lean 4 形式化（63 模块，110 条公理检查）
+# 1. 构建并审计 Lean 4 形式化（67 模块，124 条公理检查）
 cd formalization && lake exe cache get && lake build && lake env lean AxiomAudit.lean
 
 # 2. 复核十点最终全局锐界（50,267 节点）
@@ -89,7 +89,7 @@ python -B -S -O scripts/verify_current.py
 mordell-research/
 ├── README.md          # 项目总览与快速入口
 ├── docs/              # 交互式 GitHub Pages 门户 (index.html)、复现指南、研究索引与仓库约定
-├── formalization/     # Lean 4.28.0 形式化库（63 模块，110 条公理审计定理，零 sorry）
+├── formalization/     # Lean 4.28.0 形式化库（67 模块，124 条公理审计定理，零 sorry）
 ├── papers/            # 论文与预印本汇总入口（十点 Zenodo、十二点及小点数 PDF/LaTeX）
 ├── scripts/           # 统一验证与依赖链重放脚本
 └── studies/           # 全部 96 个冻结研究与精确证书专题（见 studies/README.md 分类索引）
@@ -99,7 +99,7 @@ mordell-research/
 | --- | --- |
 | 交互式构型可视化、Lean 模块与全目录检索 | [在线门户](https://harrykane8816627373-cell.github.io/mordell-research/) · [docs/index.html](docs/index.html) |
 | 读论文、下载 PDF 或编译 LaTeX | [论文总目录](papers/README.md) · [十点论文](studies/ten-point-sharp-contacts/manuscript/README.md) · [十二点论文](studies/twelve-point-sharp-global/manuscript/README.md) |
-| 构建 Lean 4 形式化、查看全部 63 个模块 | [Lean 形式化说明](formalization/README.md) · [AxiomAudit.lean](formalization/AxiomAudit.lean) |
+| 构建 Lean 4 形式化、查看全部 67 个模块 | [Lean 形式化说明](formalization/README.md) · [AxiomAudit.lean](formalization/AxiomAudit.lean) |
 | 核对定理、适用范围与外部依赖 | [证明状态总表](studies/configuration-bounds/PROOF_STATUS.md) |
 | 运行精确证书、查完整依赖链 | [复现指南](docs/REPRODUCING.md) |
 | 浏览全部 96 个研究专题 | [专题分类总索引](studies/README.md) · [研究索引](docs/RESEARCH_INDEX.md) · [仓库状态约定](docs/REPOSITORY_STATUS.md) |
@@ -108,4 +108,4 @@ mordell-research/
 
 ---
 
-**English Summary.** This repository studies the planar Mordell distance product problem $`M_n = \max_{\sum |z_i|^2 = n} \prod_{1 \le i \lt j \le n} |z_i - z_j|^2`$. Exact, zero-undecided computer-assisted proofs establish the sharp values and unique maximizing orbits for both $`n=10`$ (50,267 nodes, 2-4-4 $`D_2`$, [Paper](studies/ten-point-sharp-contacts/manuscript/README.md) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24537890)) and $`n=12`$ (728,050 nodes, 3-3-6 $`D_3`$, [Paper](studies/twelve-point-sharp-global/manuscript/README.md)), alongside a zero-`sorry` Lean 4.28.0 formalization library (63 modules, 110 audited theorems, including kernel-checked 44×44 contact systems and all 14 n=12 local contact boxes) in [`formalization/`](formalization/README.md) and a bilingual interactive web explorer at [`docs/index.html`](docs/index.html).
+**English Summary.** This repository studies the planar Mordell distance product problem $`M_n = \max_{\sum |z_i|^2 = n} \prod_{1 \le i \lt j \le n} |z_i - z_j|^2`$. Exact, zero-undecided computer-assisted proofs establish the sharp values and unique maximizing orbits for both $`n=10`$ (50,267 nodes, 2-4-4 $`D_2`$, [Paper](studies/ten-point-sharp-contacts/manuscript/README.md) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24537890)) and $`n=12`$ (728,050 nodes, 3-3-6 $`D_3`$, [Paper](studies/twelve-point-sharp-global/manuscript/README.md)), alongside a zero-`sorry` Lean 4.28.0 formalization library (67 modules, 124 audited theorems, including kernel-checked 44×44 contact systems, all 29 local contact boxes, exact inner populations for both n=10 and n=12, and end-to-end master assembly theorems) in [`formalization/`](formalization/README.md) and a bilingual interactive web explorer at [`docs/index.html`](docs/index.html).

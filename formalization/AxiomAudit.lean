@@ -110,3 +110,17 @@ import Mordell
 #print axioms Mordell.TenContactCert.contraction_ok
 #print axioms Mordell.TenContactCert.residual_ok
 #print axioms Mordell.TenContactCert.contact_system_and_grams_posDef
+#print axioms Mordell.TenLocalBoxes.boundaryInwardLower_pos
+#print axioms Mordell.TenLocalBoxes.interior_hessian_box_posDef
+#print axioms Mordell.TenLocalBoxes.boundary_hessian_box_posDef
+#print axioms Mordell.TenLocalBoxes.interior_contact_nonneg
+#print axioms Mordell.TenLocalBoxes.boundary_contact_nonneg
+#print axioms Mordell.TenRadial.radialQMat_posDef
+#print axioms Mordell.TenRadial.radialGramEnergy_ge_dual
+#print axioms Mordell.TenRadial.ten_inner_population_le_five
+#print axioms Mordell.TenRadial.ten_inner_population_in_two_three
+#print axioms Mordell.TenRadial.ten_inner_population_eq_two
+#print axioms Mordell.ten_pair_in_six_domains
+#print axioms Mordell.ten_six_domain_pair_counts
+#print axioms Mordell.twelve_sharp_master
+#print axioms Mordell.ten_sharp_master
