@@ -36,3 +36,7 @@ import Mordell.TwelveInnerBridge
 import Mordell.SharpMaster
 import Mordell.SecondOrderSchwarz
 import Mordell.TenRadialDispersion
+import Mordell.TenSharpKernel
+import Mordell.TenOuterRecovery
+import Mordell.RingRigidity
+import Mordell.ContinuousPhaseCompatibility

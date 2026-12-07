@@ -8,13 +8,14 @@ import Mordell.TenContactCert
 import Mordell.TenDomainBridge
 import Mordell.TenLocalBoxes
 import Mordell.TenRadial
+import Mordell.TenSharpKernel
 
 /-! End-to-end sharp master assembly theorems for both `n = 12` and `n = 10`, wiring together:
     - kernel-checked 44×44 contact-correction linear systems (`TwelveContactCert`, `TenContactCert`),
     - all 26 corrected Gram/variation blocks strictly inside `twelveGramData` / `tenGramData`,
     - exact necessary domain & pair-root bridges (`TwelveDomainBridge`, `TenDomainBridge`),
-    - concrete parameter-free twelve-point sharp kernel assembly and Lean-replayed 39-node
-      positive-angle inner-inner cover (`TwelveInnerBridge`, `InnerCoverData`),
+    - concrete parameter-free sharp kernel assemblies for both `n = 12` (`TwelveInnerBridge`,
+      discharging the 39-node `1.txt` inner cover end-to-end) and `n = 10` (`TenSharpKernel`),
     - exact radial population proofs (`TwelveRadial`, `TenRadial`), and
     - the global uniqueness reductions (`TwelveKernel`, `TenKernel`). -/
 
@@ -276,16 +277,14 @@ private lemma tenSharpKernel_eval_symm (D : TenSharpKernelData) (p : Parameters)
   ring
 
 /-- **Ten-Point End-to-End Sharp Master Theorem**: given any 44×44 contact system `(M, b)`
-    enclosed by `TenContactCert.cert` whose assembled sharp kernel `D.eval` dominates `log d`
-    on each of the 6 exact pair domains `tenPairRoot 0..5` for banded cyclically ordered mass-9
-    maximizers, `exactTenConfiguration` is the **unique global ten-point maximizer**. -/
+    enclosed by `TenContactCert.cert`, if the concrete parameter-free sharp kernel
+    `TenSharpKernel.sharpKernel x hx` dominates `log d` on each of the 6 exact pair domains
+    `tenPairRoot 0..5` for banded cyclically ordered mass-9 maximizers, then
+    `exactTenConfiguration` is the **unique global ten-point maximizer**. -/
 theorem ten_sharp_master
     {M : Matrix (Fin 44) (Fin 44) ℝ} {b : Fin 44 → ℝ}
     (hM : ∀ i j, |M i j - (TenContactCert.matMid i j : ℝ) / (2 : ℝ) ^ 136| ≤ 1 / (2 : ℝ) ^ 136)
     (hb : ∀ i, |b i - (TenContactCert.rhsMid i : ℝ) / (2 : ℝ) ^ 136| ≤ 1 / (2 : ℝ) ^ 136)
-    (evenRatio : Fin 12 → Fin 6 → ℝ)
-    (wardWeight : Fin 5 → ℝ → ℝ) (forceWeight massWeight popWeight : ℝ → ℝ)
-    (angleWeight : Fin 3 → ℝ → ℝ)
     (hgeom : ∀ z : Configuration 10, IsMaximizer 9 z → Function.Injective z →
       ∃ (isOuter : Fin 10 → Prop) (_ : DecidablePred isOuter) (_ : TenOuterCyclicOrder z isOuter),
         ∀ i : Fin 10, (¬ isOuter i → tenInnerBand (Complex.normSq (z i))) ∧
@@ -299,13 +298,11 @@ theorem ten_sharp_master
       (pairVec z i j 2) ^ 2 ≤ pairVec z i j 0 * pairVec z i j 1 →
       (2 / 5 : ℝ) < gapDistance (pairVec z i j) →
       Real.log (distanceSq z i j) ≤
-        (tenSharpKernelOfContactSolution x hx evenRatio wardWeight forceWeight massWeight
-          popWeight angleWeight).eval isolatedParameters z isOuter i j) :
+        (TenSharpKernel.sharpKernel x hx).eval isolatedParameters z isOuter i j) :
     IsMaximizer 10 exactTenConfiguration ∧
       (∀ z : Configuration 10, IsMaximizer 10 z → SameOrbit z exactTenConfiguration) := by
   obtain ⟨_, x, ⟨_, hx, _⟩, _⟩ := TenContactCert.contact_system_and_grams_posDef hM hb
-  let D := tenSharpKernelOfContactSolution x hx evenRatio wardWeight forceWeight massWeight
-    popWeight angleWeight
+  let D := TenSharpKernel.sharpKernel x hx
   apply sharp_ten_of_kernel_bound
   intro z hz hi
   obtain ⟨isOuter, hdec, hcyc, hband⟩ := hgeom z hz hi
