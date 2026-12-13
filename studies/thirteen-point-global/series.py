@@ -1,0 +1,80 @@
+"""Optional high precision series generator for projected equilibria."""
+
+from curve import solve
+import mpmath as m, json
+
+m.mp.dps = 90
+p = m.mpf(44) / 1000
+u = [m.expjpi(2 * m.mpf(i) / n + (m.mpf(1) / 4 if n == 4 else 0)) for n in (4, 9) for i in range(n)]
+v = [g * 1j * p * (1 if i < 4 else -1) for i, g in enumerate(u)]
+q = [m.mpc(z / g) for z, g in zip(solve(0)[0], u)]
+edge = [(i, j) for i in range(13) for j in range(i)]
+
+
+def vec(f, a, b):
+    return m.matrix([z.real for z in f] + [-z.imag for z in f] + [a, b])
+
+
+def unpack(c):
+    return [m.mpc(c[i], c[13 + i]) for i in range(13)]
+
+
+def lin(q):
+    A = m.matrix(28, 28)
+    for i in range(26):
+        A[i, i] = 6
+    for i in range(13):
+        g = 26 + (i >= 4)
+        A[13 + i, g] = A[g, 13 + i] = 1
+    for i, j in edge:
+        d = u[i] * q[i] - u[j] * q[j]
+        for a, sign in [(i, 1), (j, -1)]:
+            for b, s in [(i, 1), (j, -1)]:
+                f = sign * s * u[a] * u[b] / d**2
+                A[a, b] += f.real
+                A[13 + a, 13 + b] -= f.real
+                A[a, 13 + b] -= f.imag
+                A[13 + a, b] -= f.imag
+    return A
+
+
+for iteration in range(4):
+    f = [-6 * m.conj(z) for z in q]
+    for i, j in edge:
+        d = u[i] * q[i] - u[j] * q[j]
+        f[i] += u[i] / d
+        f[j] -= u[j] / d
+    c = m.lu_solve(lin(q), vec(f, -sum(q[:4]).imag, -sum(q[4:]).imag))
+    print(iteration, float(m.norm(c)), flush=True)
+    q = [a + b for a, b in zip(q, unpack(c))]
+A = lin(q) ** -1
+Q = [q]
+Tor = [[m.mpf(0)] * 2]
+D = [[u[i] * q[i] - u[j] * q[j]] for i, j in edge]
+B = [[1 / d[0]] for d in D]
+for k in range(1, 71):
+    f = [m.mpc(0)] * 13
+    for (i, j), d, b in zip(edge, D, B):
+        d.append(v[i] * Q[-1][i] - v[j] * Q[-1][j])
+        h = -b[0] * sum(d[l] * b[k - l] for l in range(1, k + 1))
+        f[i] += u[i] * h + v[i] * b[-1]
+        f[j] -= u[j] * h + v[j] * b[-1]
+        b.append(h)
+    c = A * vec(f, 0, 0)
+    q = unpack(c)
+    Q.append(q)
+    Tor.append([c[26], c[27]])
+    for (i, j), d, b in zip(edge, D, B):
+        h = u[i] * q[i] - u[j] * q[j]
+        d[-1] += h
+        b[-1] -= h * b[0] ** 2
+    if k % 5 == 0 or k < 4:
+        print(k, float(m.norm(c)), float(c[26]), float(max(abs(b[-1]) for b in B)), flush=True)
+
+        def pair(z):
+            return [int(m.nint(a * 2**260)) for a in [z.real, z.imag]]
+
+        json.dump(
+            dict(Q=[[pair(z) for z in r] for r in Q], T=[[pair(z)[0] for z in r] for r in Tor]),
+            open("path-generated.json", "w"),
+        )

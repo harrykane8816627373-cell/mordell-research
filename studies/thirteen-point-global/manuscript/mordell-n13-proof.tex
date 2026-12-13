@@ -1,0 +1,490 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\usepackage[margin=27mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{153650}
+\definecolor{accent}{HTML}{007975}
+\usepackage[colorlinks=true,allcolors=accent]{hyperref}
+\hypersetup{pdftitle={The Sharp Thirteen-Point Bound for Mordell's Distance Product},
+ pdfauthor={Fengcan Jiang},pdfsubject={A computer-assisted proof of the sharp bound and uniqueness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Fengcan Jiang}
+\fancyhead[R]{\small\color{ink}Mordell's distance product for thirteen points}
+\fancyfoot[C]{\thepage}
+\setlength{\headsep}{8mm}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\proj}{\Pi}
+\newcommand{\repo}{https://github.com/harrykane8816627373-cell/mordell-research}
+\newcommand{\rev}{dbaaa04333c24016d3d286d0c315a4a92035594a}
+\newcommand{\study}[2]{\href{\repo/tree/\rev/studies/#1}{#2}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\half}{\tfrac12}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{accent}\sffamily RESEARCH DRAFT\quad $\cdot$\quad 12 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} The Sharp Thirteen-Point Bound for\\[4pt]
+Mordell's Distance Product}\\[11pt]
+{\large Fengcan Jiang}
+\end{center}
+
+\begin{abstract}
+We determine the maximum product of the 78 squared distances among thirteen planar points with sum of squared radii thirteen. The maximizing set has four inner points, nine outer points and a single reflection axis. It occupies seven distinct radii and is unique up to rotation and permutation. Four polynomial bounds restrict every maximizer to a neighborhood of a curve. A stationary comparison then controls the distance to the curve, and an interval bound on the derivative resolves the relative angle. We specify the finite computations and supply the verification code.
+\end{abstract}
+
+\section{The sharp value}
+For $z\in\C^{13}$ define
+\[
+ Q(z)=\sum_{i=0}^{12}|z_i|^2,\qquad
+ \Delta(z)=\prod_{0\le i<j\le12}|z_i-z_j|^2,\qquad
+ M_{13}=\max_{Q(z)=13}\Delta(z).
+\]
+Use the Euclidean real inner product on $\C^{13}$. Finite decimals in bounds denote rational numbers.
+
+\begin{theorem}\label{main}
+Let $z^*$ be the isolated algebraic root in Section~\ref{root}. Then $M_{13}=\Delta(z^*)$ and
+\[
+ 24573385435537039.95066654506716
+ < M_{13} <
+ 24573385435537039.95066654506717 .
+\]
+The maximizing configurations are exactly the rotations and permutations of $z^*$. The set has seven distinct radii, one reflection axis and no nonidentity rotational symmetry.
+\end{theorem}
+
+\begin{center}
+\begin{minipage}{.41\linewidth}\centering
+\begin{tikzpicture}[scale=1.82]
+\draw[gray!55,dashed] (-1.44,0)--(1.44,0);
+\draw[gray!45] (0,0) circle (.8);
+\draw[gray] (-.045,0)--(.045,0) (0,-.045)--(0,.045);
+\fill[ink] (1.1226716082,0) circle (2.65pt);
+\foreach \x/\y in {.910053435/.747667656,.193959216/1.115917330,-.563834411/1.022905742,-1.087063236/.380693313}{
+ \fill[ink] (\x,\y) circle (2.65pt) (\x,-\y) circle (2.65pt);}
+\foreach \x/\y in {.349360409/.356532568,-.363811217/.356794531}{
+ \fill[accent] (\x,\y) circle (2.65pt) (\x,-\y) circle (2.65pt);}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.57\linewidth}\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Group & Real part & Imaginary part\\
+\midrule
+Inner & $0.349360409$ & $\pm0.356532568$\\
+ & $-0.363811217$ & $\pm0.356794531$\\
+\addlinespace
+Outer & $1.122671608$ & $0$\\
+ & $0.910053435$ & $\pm0.747667656$\\
+ & $0.193959216$ & $\pm1.115917330$\\
+ & $-0.563834411$ & $\pm1.022905742$\\
+ & $-1.087063236$ & $\pm0.380693313$\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+\smallskip
+{\small Figure 1. The maximizing set in a frame with horizontal reflection axis. The circle has radius $0.8$. Both signs occur in each paired row. Coordinates are rounded for display.}
+\end{center}
+
+The stationary comparison follows the eleven-point argument~\cite{eleven}. Here the inner square and the outer nonagon are reference directions only. The proof allows both radial and angular departures and imposes no symmetry on a maximizer.
+
+\newpage
+\section{Stationarity and the reference root}\label{root}
+Compactness gives a maximizer $X$ with distinct entries. Scaling by $s>0$ adds $156\log s-6(s^2-1)Q$ to $f=\log\Delta-6Q$. The maximizing scale satisfies $s^2Q=13$. Thus $X$ also maximizes $f$ in the full space. Write
+\begin{equation}\label{force}
+ F_i(z)=\sum_{j\ne i}\frac{1}{\overline{z_i-z_j}}-6z_i,\qquad \nabla f=2F.
+\end{equation}
+Then $F(X)=0$ and $\sum_i X_i=0$. At any zero of $F$, taking the inner product with $z$ gives $6Q=78$.
+
+\paragraph{Algebraic specification.}
+Use the row for $n=13$ in the local certificate file from~\cite{local}. The archive supplies it as \nolinkurl{studies/validated-maxima/certificates.json}. Fix $\Im z_0=0$, $\Re z_0>0$ and order the remaining coordinates as
+$(\Re z_0,\Re z_1,\Im z_1,\ldots,\Re z_{12},\Im z_{12})$.
+Let $z^*$ be the root of \eqref{force} in the box centered at
+$2^{-256}\cdot\file{center\_numerators}$ with coordinate half-width $2^{-240}$.
+
+To justify this definition, omit $\Im F_0$ and call the reduced map $G$. At the same center $c$ and for each half-width $b=2^{-80},2^{-240}$, the local verifier checks separation, $\Re z_0>0$ and, with the supplied dyadic matrix $C$,
+\[
+ \norm{CG(c)}_\infty<b/4,\qquad
+ \sup_{\mathrm{box}}\norm{\Id-CDG}_\infty<1/4 .
+\]
+Thus $v\mapsto v-CG(v)$ contracts the box into itself. Both $C$ and $DG$ are invertible. Rotational invariance gives $\langle F,\ii z\rangle=0$, which recovers the omitted equation. Clearing denominators yields a nonsingular isolated solution of rational polynomial equations, so the coordinates are algebraic.
+
+The interval product on the smaller box gives the bounds in Theorem~\ref{main} for $\Delta(z^*)$. Put $B=37.7404403593$. Bounding $\exp B$ by its sum through degree 160 plus the first omitted term divided by $1-B/162$ gives
+\begin{equation}\label{base}
+ \log\Delta(X)\ge\log\Delta(z^*)>B .
+\end{equation}
+
+\paragraph{Two geometric bounds.}
+For a subset of $m$ points let $q$ be the sum of squared distances from their centroid. Multiply their displacements from that centroid by $s\in\C$. The Vandermonde product becomes $s^{m(m-1)/2}P(s)$ for a polynomial $P$. On the unit circle $Q$ is fixed, so $|P|$ is maximal there at $1$. The maximum modulus principle gives a nonnegative derivative of $\log|P|$ at $1$ along the real axis. Differentiating $f$ there yields $6q\ge m(m-1)/2$. Applying this to pairs and to complements of singletons, using centering, gives
+\[
+ |X_i-X_j|^2\ge 1/3,\qquad
+ 13-\tfrac{13}{12}|X_i|^2\ge 11,\qquad |X_i|<1.36 .
+\]
+
+\newpage
+\section{Localizing all maximizers}\label{localize}
+Let $I$ contain the points of radius less than $.8$ and $O$ the rest. Write $m=|I|$, $c_{ij}$ for the cosine of the angle difference, and $T_k(\cos t)=\cos kt$. At the origin assign an arbitrary angle. When $m=4$, denote the inner and outer radii by $r_i,s_j$ and put
+\[
+\begin{aligned}
+ L^2&=\sum_I(r_i-.504)^2,&
+ M^2&=\tfrac14\sum_{I\times O}(s_j-1.153-.026T_4(c_{ij}))^2,\\
+ U&=\sum_{i<j\in I}(1-T_4(c_{ij})),&
+ Y&=\tfrac{2}{729}\sum_{i<j\in O}(1-T_9(c_{ij})),\\
+ C&=\tfrac14\sum_{I\times O}T_4(c_{ij}).
+\end{aligned}
+\]
+\begin{lemma}\label{pair}
+The following bounds hold in the indicated domains, with the radius and angle restrictions given below. Each row asserts $\log\Delta(X)+\lambda E\le B+\eta$.
+\end{lemma}
+\begin{center}\small
+\begin{tabular}{@{}ll lrr@{}}
+\toprule
+File & Domain & $E$ & $\lambda$ & $\eta$\\
+\midrule
+\file{ex} & $m\ne4$ & $0$ & $0$ & $-.008$\\
+\file{rad} & $m=4$ & $L^2+M^2+.001U+.0729Y$ & $.17$ & $.0057$\\
+\file{angle} & As above and \eqref{bands} & $.009U+Y$ & $.1$ & $.00139$\\
+\file{tube} & Also \eqref{steps} & $L^2+M^2+.008U+Y+.007C+.000882$ & $.135$ & $.000702$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Appendices~\ref{kernel} and~\ref{cover} prove the lemma. We use its rows in order. By \eqref{base} the first row forces $m=4$. The second gives $L^2+M^2<.184^2$. Each outer point contributes at least $\max(0,|s_j-1.153|-.026)^2$ to $M^2$. Consequently
+\begin{equation}\label{bands}
+ .32\le r_i\le .69,\qquad .94\le s_j\le1.36 .
+\end{equation}
+The third row gives $.009U+Y<.0139$. For a group of size $k=4,9$, let $v_j=e^{\ii k\theta_j}$, where $\theta_j$ are its polar angles, and let $\mu$ be the mean of the $v_j$. Then
+\[
+ \sum_{j<l}(1-\Re(v_j\bar v_l))=k^2(1-|\mu|^2)/2.
+\]
+Thus $|\mu|>.898,.935$, respectively. The arguments $\xi_j$ relative to $\mu$ satisfy $\sum(1-\cos\xi_j)=k(1-|\mu|)<1$, so $|\xi_j|<\pi/2$. Any two terms sum to at least $2(1-\cos((\xi_j-\xi_l)/2))$. Hence $|\xi_j-\xi_l|/k<.33,.175$, respectively.
+
+Each angle now has a label among $k$ equally spaced directions. Repeated labels would give squared distance at most $.37^2+.69^2(.33)^2$ or $.42^2+1.36^2(.175)^2$, both below $1/3$. Thus each label occurs once. Inner cosines belong to $[-1,.35]$. Outer pairs at shorter cyclic steps $1,2,3,4$ have cosines respectively in
+\begin{equation}\label{steps}
+ [.63,.88],\quad[-.005,.345],\quad[-.65,-.34],\quad[-1,-.86].
+\end{equation}
+Each step has two neighbors per vertex. Mixed cosines are unrestricted.
+
+
+\newpage
+\section{The distance to the reference polygons}
+Absorb the mean offsets into two angles $\alpha,\beta$. The labeled angles are
+\[
+ \theta_i=\alpha+2\pi i/4+x_i,\qquad
+ \phi_j=\beta+2\pi j/9+y_j,\qquad \sum x_i=\sum y_j=0 ,
+\]
+with differences within each offset vector bounded by $.33,.175$ as above. The last row of Lemma~\ref{pair} gives
+\begin{equation}\label{tube}
+ L^2+M^2+.008U+Y+.007C+.000882<.0052 .
+\end{equation}
+Write $a=\norm{x}$, $b=\norm{y}$, $D_j=\beta+2\pi j/9-\alpha$, $S_{ij}=\sin(4D_j-4x_i)$, and
+\[
+ h^2=\tfrac14\sum_i\norm{y-.014 S_{i\bullet}}^2,\qquad
+ \sigma^2=L^2+.218a^2+M^2+h^2 .
+\]
+Each sine row sums to zero and has norm $\sqrt{9/2}$, as does the corresponding cosine row. Hence $b\le h+.03$. Expand $\cos(4D_j-4x_i+4y_j)$ to first order in $y_j$, with remainder bounded by $8y_j^2$. The linear contribution to $.007C$ combines with $b^2+.000882$ to give $h^2$, with a total remainder bounded by $.056 b^2$.
+
+From $1-\cos t\ge t^2/2-t^4/24$ and the offset diameters,
+\[
+ .008U\ge .218a^2,\qquad
+ Y\ge b^2-\tfrac34\sum_{j<l}(y_j-y_l)^4\ge(1-e)b^2,
+\]
+where
+\[
+ e=\min\{.207,\ 6.75[(.014+.943h)^2+b^2/3]\}.
+\]
+Indeed, the first estimate for $e$ uses the diameter $.175$. The second uses
+$\sum_{j<l}(y_j-y_l)^4=9\sum_j y_j^4+3b^4$. Pick a row with residual norm at most $h$. That residual sums to zero, so each component is bounded by $\sqrt{8/9}\,h$. It follows that $\max|y_j|\le .014+.943h$.
+
+By \eqref{tube}, $\sigma^2<.0052+(.056+e)b^2$. Initially $9b^2\le36(.175)^2$ gives $\sigma<.4$. Starting at $H=.4$, substitute $H,H+.03$ for $h,b$ on the right, take a square root and round up to the next multiple of $.0001$. Eight successive upper bounds are
+\[
+ .2321,\ .1526,\ .1182,\ .0993,\ .0899,\ .0862,\ .0849,\ .0844 .
+\]
+Thus $\sigma<.085$, $a<.183$, $b<.115$.
+
+\paragraph{A first approximation.}
+In the local frames of the regular polygons use the constant $.504$ for the inner group. For the outer group set
+\[
+ R_j=1.153+.026\cos(4D_j),\qquad
+ \delta_j=.014\sin(4D_j),\qquad
+ P_j=R_j+1.153\,\ii\delta_j.
+\]
+The inner squared error is at most $L^2+.504(.69)a^2$. First compare the outer group with $R_j e^{\ii\delta_j}$. Averaging over the four inner points gives
+\[
+ \norm{s-R}\le M+.104 b+.156 a^2<M+.018,\qquad
+ \norm{y-\delta}\le h+.028\sqrt{9/2}\,a^2<h+.002 .
+\]
+
+\newpage
+For the first estimate, remove $4y_j$ from the mixed cosine and average its expansion in $x_i$. The linear terms cancel. The remainder per entry is bounded by $8x_i^2$. For the second, the vector $t\mapsto(\sin(4D_j-4t))_j$ has second derivative of norm $16\sqrt{9/2}$. Again the linear terms cancel.
+
+Since $s_jR_j<1.61$ and $(M+d)^2\le1.61 M^2+2.64d^2$, the combined Euclidean error is less than
+\[
+ \sqrt{1.61\sigma^2+2.64(.018)^2}+1.27(.002)<.115.
+\]
+Replacing $R_j e^{\ii\delta_j}$ by $P_j$ costs at most
+$3(.026\cdot.014+1.179(.014)^2/2)<.0015$.
+
+\paragraph{Choosing the two frames.}
+Replace $\alpha,\beta$ by
+\[
+ \alpha'=\alpha+\arg\sum_i r_i e^{\ii x_i},\qquad
+ \beta'=\beta+\arg\sum_j s_j e^{\ii y_j}.
+\]
+The absolute shifts are less than $.005,.002$, respectively. Indeed the inner sum has imaginary part bounded in magnitude by
+$La+.504a^3/6\le .085^2/(2\sqrt{.218})+.504a^3/6$
+and real part at least $2.016-2L-.504a^2/2$. For the outer sum the analogous bounds are $db+1.153 b^3/6$ and $10.377-3d-1.153 b^2/2$, with $d=.085+3(.026)$ bounding $\norm{s-1.153}$. These estimates use centering of the offsets and $|\sin t-t|\le |t|^3/6$.
+
+The inner error cannot increase. Split the outer vector into its mean and its zero-sum component. Turning the mean to the positive real axis improves its distance to $1.153$. On the zero-sum component, move the rotation to $P-1.153$. The latter has norm below $.065$ and derivative in the relative angle of norm below $4(.065)$. Including the change of angle in $P$, the total additional cost is at most
+$.065(.002+4\cdot.007)$.
+
+Cyclic reindexing changes the relative angle by any multiple of $2\pi/36$ since $4$ and $9$ are coprime. After rotation and possible conjugation we may take
+\[
+ \beta'=0,\qquad t=\alpha'-\beta'-\pi/4\in[0,\pi/36].
+\]
+Conjugation negates $t$ modulo $2\pi/36$. All estimates are preserved. In the resulting frames the imaginary parts sum to zero separately in each group. Call this real linear subspace the slice.
+
+\section{Comparison along the relative angle}\label{compare}
+Parametrize $t=2\arctan(.044u)$, $0\le u\le1$, which covers the required range. Define
+\[
+ w=(e^{\ii(\pi/4+t+2\pi i/4)})_{i=0}^3
+ \ \oplus\ (e^{2\pi\ii j/9})_{j=0}^8,\qquad Z_i=w_i q_i(u).
+\]
+Here $q_i$ are the degree-70 polynomials of Appendix~\ref{phase}. Each group has zero imaginary sum in local coordinates, so $Z$ lies on the slice. There is no mass constraint on $Z$ since $f$ is compared in the full space. Write $\Pi$ for the real orthogonal projector onto the normal space of the slice.
+
+\newpage
+\begin{lemma}\label{comparison}
+On the whole interval $0\le u\le1$ the following statements hold.
+\begin{enumerate}
+\item The distance from $q$ to the final template $(.504,P)$ is less than $.027$, every $|Z_i-Z_j|>.68$ for $i\ne j$, $1.9<\sum_I\Re q_i<2.1$ and $\norm{Z'}<3$.
+\item There are real polynomials $\tau_I,\tau_O$ with
+\[
+ F_i(Z)=w_i(\ii\tau_{g(i)}+\epsilon_i),\qquad
+ \sum_i|\epsilon_i|<10^{-34},
+\]
+where $g(i)$ denotes the group. For $0\le u\le.6$ we have $\tau_I\le-2\cdot10^{-7}u$, and for $.6\le u\le1$ we have $\tau_I\le10^{-8}$.
+\item Put $A=-\nabla^2 f(Z)/2+15\Pi$. Then for all $v\in\C^{13}$,
+\begin{equation}\label{quartic}
+ A\succeq\tfrac14\Id,\qquad
+ \sum_{i<j}\left|\frac{v_i-v_j}{Z_i-Z_j}\right|^4
+ \le28\norm{v}^2\,v^\mathsf{T}Av .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+Appendices~\ref{phase} and~\ref{matrix} prove the lemma. Take the parameter chosen for $X$ in the preceding section. Then $v=X-Z$ is on the slice and
+\[
+ R=\norm v<.115+.0015+.065(.002+4\cdot.007)+.027<.16 .
+\]
+
+\paragraph{Stationary comparison.}
+Set $G(s)=f(Z+sv)$, $\ell=G'(0)$, $D=v^\mathsf{T} A v$, $\zeta_{ij}=(v_i-v_j)/(Z_i-Z_j)$. Since $\Pi v=0$, the normal forces drop out and $|\ell|\le2\cdot10^{-34}R$. Each $|\zeta_{ij}|\le\sqrt 2 R/.68<.334$. On $[0,1]$ we may differentiate the expansion termwise.
+\[
+ G(s)=G(0)+s\ell-s^2D+
+ 2\Re\sum_{i<j}\sum_{k\ge3}\frac{(-1)^{k+1}}{k}s^k\zeta_{ij}^k .
+\]
+Global maximality gives $G(1)\ge G(0)$ and stationarity gives $G'(1)=0$. The combination $3(G(1)-G(0))-G'(1)$ cancels the cubic exactly. The fourth and fifth coefficients have absolute values $.5,.8$. Summing a geometric bound for the rest and applying \eqref{quartic} yields
+\[
+\begin{aligned}
+ 0\le3(G(1)-G(0))
+ &\le 2\ell-D+
+ \left(.5+.8(.334)+\frac{2(.334)^2}{1-.334}\right)\sum_{i<j}|\zeta_{ij}|^4\\
+ &\le4\cdot10^{-34}R-.2D .
+\end{aligned}
+\]
+As $D\ge R^2/4$, we obtain
+\begin{equation}\label{close}
+ R<10^{-31},\qquad 0\le f(X)-f(Z)<10^{-64}.
+\end{equation}
+This estimate uses only the normal force error and the transverse curvature. It does not divide by the much smaller curvature in the phase direction.
+
+
+\newpage
+\section{The endpoint and equality}\label{end}
+Let $J(u)=f(Z(u))$. Since the imaginary parts of $q'_i$ sum to zero separately in each group, only the rotation of the inner frame contributes to the normal force term. Lemma~\ref{comparison} gives
+\[
+ \left|J'(u)-2t'(u)\tau_I(u)\sum_I\Re q_i\right|<6\cdot10^{-34},
+ \qquad .087<t'(u)\le .088 .
+\]
+Integrating on $[0,.6]$ gives
+$J(u)-J(0)\le-3\cdot10^{-8}u^2+6\cdot10^{-34}u$.
+Thereafter $J'<4\cdot10^{-9}$, so throughout $[.6,1]$ we have $J(u)<J(0)-9\cdot10^{-9}$. But $f(X)\ge J(0)$. By \eqref{close}, $u<10^{-25}$, whence $\norm{X-Z(0)}<10^{-24}$.
+
+Set $Z_0=Z(0)$ and let $P_0$ be the projector onto the real line spanned by $\ii Z_0$. Rotate $z^*$ so its original point 12 is positive real. Reorder the points by the zero-based indices
+\[
+ (9,10,11,7,12,0,1,2,3,4,5,6,8).
+\]
+The endpoint checks in Appendix~\ref{matrix} give $\norm{z^*-Z_0}<10^{-50}$ and
+\[
+ -\nabla^2 f/2+15 P_0\succeq10^{-5}\Id
+\]
+on the entire box about $Z_0$ of coordinate half-width $10^{-10}$. Rotate $X$ and $z^*$ separately to minimize their distances to $Z_0$. Neither distance increases and both vectors are orthogonal to $\ii Z_0$. Their segment lies in the box and the same hyperplane. If distinct, the endpoints would both be stationary on a strictly concave segment, which is impossible.
+
+It remains to absorb the possible conjugation. In the new order let
+\[
+ \pi_*=(0\ 3)(1\ 2)(5\ 12)(6\ 11)(7\ 10)(8\ 9),
+ \qquad (Sv)_i=\overline{v_{\pi_*(i)}} .
+\]
+The initial directions and constant coefficients give $SZ_0=Z_0$ exactly. Thus $S$ preserves both the box and the hyperplane. Apply the same strict concavity argument to the aligned root and its image. They coincide. The root intervals separate every two radii except those paired by $\pi_*$. This gives seven radii. The singleton radius is positive, ruling out any nonidentity rotation and therefore a second reflection axis. Existence of $X$ completes the proof of Theorem~\ref{main}.
+
+\appendix
+\section{The four pair inequalities}\label{kernel}
+For a pair $z,w$ write $r,s$ for their radii, $a,b$ for their group labels (inner 0, outer 1, $a\le b$), $c$ for the cosine of their angle difference and
+\[
+ u=r^2,\qquad v=s^2,\qquad t=rsc,\qquad d=u+v-2t .
+\]
+For a band $[l,h]$ the radial features are $T_j((2r-l-h)/(h-l))$. In $V(r)$ concatenate both bands' features through degree $p$, setting features of the other label to zero. Define $H$ similarly through degree $p+1$. Use $p=3$ for \file{ex} and $p=2$ otherwise. The first two files use $[0,.8],[.8,1.36]$, the last two use \eqref{bands}.
+
+\newpage
+Read each decimal in the four JSON files as a rational. Add $\Id/50000000$ to every supplied matrix and check positive definiteness by rational Schur complements. With the resulting matrices set
+\[
+ K(z,w)=\sum_{k=0}^{13}T_k(c)V(r)^\mathsf{T}Q_k V(s).
+\]
+Each harmonic has nonnegative ordered sum including the diagonal, by applying $Q_k$ to $\sum_i e^{\ii k\theta_i}V(r_i)$. Begin the pair function $h$ with
+\[
+ (B+\eta)/78+(\half+x_1)(u+v-2)-K(z,w)
+ -[K(z,z)+K(w,w)]/24.
+\]
+Its unordered sum is at most $B+\eta$ since each diagonal term occurs twelve times and $Q(X)=13$. Ignore entry zero of the coefficient array $x$ and use $\eta$ in Lemma~\ref{pair}.
+
+\paragraph{Zero sums.}
+For $p_k=\sum_i z_i^k$, conjugate \eqref{force} at a stationary point, multiply by $z_i^{k+1}$, sum and expand the divided differences. This gives
+\[
+ 6\sum_i |z_i|^2z_i^k=(13-(k+1)/2)p_k+\tfrac12\sum_{j=1}^{k-1}p_jp_{k-j},\qquad k\ge1 .
+\]
+Using $p_1=0$, the moments $\sum_i g(r_i)e^{\ii k\theta_i}$ vanish for each pair $(k,g)$ in the list
+\[
+ (0,r^2-1),\quad(1,r),\quad(1,r^3),\quad
+ (2,r^2(r^2-23/12)),\quad(3,r^3(r^2-11/6)).
+\]
+When $m=4$ append $(0,\gamma)$ with $\gamma(z)=9/13-a$. Beginning at $x_2$, add one coefficient per listed pair and component $H_l$, in that order, multiplying
+\[
+ [g(r)T_k(c)+g(s)/12]H_l(s)+[g(s)T_k(c)+g(r)/12]H_l(r).
+\]
+The terms divided by twelve restore the missing diagonal. Next use one coefficient per component multiplying
+\[
+ H_l(r)((u-t)/d-u/2)+H_l(s)((v-t)/d-v/2).
+\]
+This sums to zero by the radial part of \eqref{force}. For $m=4$ add a multiple of $\gamma(z)+\gamma(w)$. In \file{tube} only, for outer pairs of step $k$, use one coefficient per $j=1,2,3$ and outer feature, multiplying
+$(H_l(r)+H_l(s))(\mathbf1_{k=j}-\mathbf1_{k=4})$.
+Each vertex has two neighbors at either step, so the sum is zero.
+
+\paragraph{The count exclusion.}
+Instead of the terms specific to $m=4$, in \file{ex} subtract a verified nonnegative multiple of
+\[
+ 2\gamma(z)\gamma(w)+(\gamma(z)^2+\gamma(w)^2)/12-1/78 .
+\]
+Its unordered sum is $(m-4)^2-1$, nonnegative for every integer $m\ne4$.
+
+\newpage
+\paragraph{Local costs.}
+Set $A_r=((r-.504)^2+(s-.504)^2)/3$ and $D_s=(s-1.153-.026T_4(c))^2$. The following costs $e$ sum to $E$ in Lemma~\ref{pair}, with $T_k=T_k(c)$.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+File & Inner pair & Mixed pair & Outer pair\\
+\midrule
+\file{ex} & $0$ & $0$ & $0$\\
+\file{rad} & $A_r+.001(1-T_4)$ & $D_s/4$ & $.0002(1-T_9)$\\
+\file{angle} & $.009(1-T_4)$ & $0$ & $2(1-T_9)/729$\\
+\file{tube} & $A_r+.008(1-T_4)$ & $(D_s+.007T_4+.000098)/4$ & $2(1-T_9)/729$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Form the polynomial $R=d(h-\lambda e)$, clearing the force denominator. The next appendix checks $R>d\log d$ for all admissible pairs. Dividing by $d$ and summing proves the lemma.
+
+\section{Integer subdivision}\label{cover}
+The first three files each use three domains with $-1\le c\le1$. The fourth uses $[-1,.35]$ for inner pairs, $[-1,1]$ for mixed pairs and \eqref{steps} for outer pairs. Map each domain affinely onto the unit cube. Convert $R,d,d^2$ to Bernstein form at common degrees by applying
+\[
+ x^j=\sum_{i=j}^n\binom{i}{j}\binom{n}{j}^{-1}B_{i,n}(x)
+\]
+one coordinate at a time. Multiply coefficients by $S=2^{42}$ and round down. Bisect by de Casteljau subdivision, rounding down at each average. Each axis has degree at most 23 and depth is limited to 75. Thus the stored lower bounds have scaled error below $1+75\cdot23<2048$. Both children must pass, regardless of the axis chosen.
+
+Exclude a box when its largest stored $d$ coefficient plus 2048 is below $\lfloor S/3\rfloor$. Otherwise let $a$ be the least stored $d$ coefficient divided by $S$, raised to at least $\lfloor S/3\rfloor/S$ and capped at 8. On the required set $d\ge a$. The third derivative of $d\log d$ is negative, so
+\[
+ d\log d\le d\log a+d^2/(2a)-a/2.
+\]
+Check coefficientwise domination of this quadratic expression by $R$. The Bernstein basis is nonnegative and sums to one.
+
+For $y=(a-1)/(a+1)$ we have $|y|<.78$. Approximate $\log a$ by $2\sum_{j=1,3,\ldots,149}y^j/j$. The omitted tail is bounded by $2(.78)^{151}/(151(1-.78^2))<1/S$. Truncation toward zero gives error below $1/S$ for $y$ and below $2j/S$ for its $j$th power by induction. Including the divisions by $j$, the log error is below $10000/S$. The error for $1/(2a)$ is below $1/S$.
+
+
+\newpage
+Input checks and convex averaging bound the absolute stored coefficients of $d,d^2$ in original units by 10 and 100. With $|\log a|<3$ and $1/(2a)<2$ the error allowance is
+\[
+ [10\cdot10000+100+2048(3+2)+1]/S<300000/S .
+\]
+The test deducts $300000/S$ from the lower bound. The scaled $R$ coefficients are bounded by $10000S$. Averages fit in signed 64-bit arithmetic and products in signed 128-bit arithmetic. Unresolved boxes at the depth limit cause failure.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+File & Domains & Nodes & Excluded leaves & Verified leaves & Max.\ depth\\
+\midrule
+\file{ex} & 3 & 43,743 & 56 & 21,817 & 25\\
+\file{rad} & 3 & 94,475 & 28 & 47,211 & 28\\
+\file{angle} & 3 & 103,717 & 15 & 51,845 & 28\\
+\file{tube} & 6 & 90,792 & 2 & 45,397 & 28\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 15 trees have 332,727 nodes and no unresolved leaves. As a separate implementation check, \file{audit.py} evaluates all three polynomials directly on rational tensor grids using binomial expansions of complex powers. The degree bounds are $(11,11,14)$ for \file{ex} and $(10,10,14)$ otherwise. Taking one more point than degree per axis determines the polynomials uniquely. The 28,260 triples agree with the power coefficients and verify the rounding of the Bernstein nets.
+
+\section{Validation of the curve}\label{phase}
+Use outward dyadic intervals on the $2^{-384}$ lattice. The initial inner directions use $\sqrt2/2$. Obtain $\cos(2\pi/9)$ by bisecting the unique root of $8x^3-6x+1$ in $(1/2,1)$ and the positive sine by an integer square root enclosure. Their complex powers give the outer directions. Write $p=.044$, $\rho=(1+\ii pu)/(1-\ii pu)$. Thus $U_i=(1-\ii pu)w_i$ is linear in $u$.
+
+In \file{path.json} divide all entries by $2^{260}$. The array \file{Q[k][i]} gives the real and imaginary parts of the coefficient of $u^k$ in $q_i$. The pair \file{T[k]} gives the coefficients of $\tau_I,\tau_O$. At every degree reset the last imaginary coordinate of each group to the negative sum of the others. No convergence assumption about a formal branch is needed.
+
+Let $D_{ij}=U_iq_i-U_jq_j$. Appendix~\ref{matrix} gives $|D_{ij}|\ge|Z_i-Z_j|>.68$. The force identity is
+\[
+ w_i\overline{F_i(Z)}+\ii\tau_{g(i)}
+ =\sum_{j\ne i}\frac{U_i}{D_{ij}}-6\bar q_i+\ii\tau_{g(i)} .
+\]
+Compute a formal inverse $b$ of $D_{ij}$ through degree 70 by coefficient recursion. Recompute every coefficient of $D_{ij}b-1$ through degree 141. If $\delta$ bounds the sum of the absolute real and imaginary parts of those coefficients, then $|b-1/D_{ij}|\le\delta/.68$ throughout $[0,1]$.
+
+As $|U_i|<1.01$, replacing the inverse costs at most $2\delta$ per endpoint. Count the degree-71 term of $U_i b$ separately. Accumulate the remaining coefficients at each vertex before summing absolute bounds. The total error is below $10^{-34}$. Coefficient sums also give $\sum_i|q_i|<14$, $\sum_i|q'_i|<1$, and hence $\norm{Z'}<3$.
+
+The constant term of $\tau_I$ vanishes. Interval Horner evaluation of $\tau_I(u)/u$ on 1,000 equal closed intervals gives upper bounds $-2\cdot10^{-7}$ on the first 600 and $10^{-8}$ on the rest. Multiplying by $u$ proves the stated torque estimate.
+
+\newpage
+\section{Curvature, fourth powers and the endpoint}\label{matrix}
+On 128 equal closed intervals evaluate the template error, inner real sum and every distance. In the outer template use $e^{4\ii D_j}=-(w_{4+j}\bar\rho)^4$ due to the initial offset $\pi/4$. Order real coordinates before imaginary coordinates. The matrix $-\nabla^2f/2$ is $6\Id$ plus an edge Laplacian. For $(Z_i-Z_j)^{-2}=a+\ii b$ the edge block is
+$\left(\begin{smallmatrix}a&-b\\-b&-a\end{smallmatrix}\right)$.
+Add it to both diagonal positions and subtract it at both cross positions. The restrictions of $\ii w$ to the two groups give the two orthogonal normals defining $\Pi$.
+
+Form interval enclosures of $A$ and multiply by $N=2^{32}$. Floor the midpoints and subtract from each diagonal the sum of the row's error bounds, each the floor of a scaled half-width plus two. By symmetric diagonal dominance the resulting integer matrix $T$ satisfies $H=T/N\preceq A$. Fraction-free elimination checks the positive leading minors of $T-N\Id/4$ and verifies the inverse numerator by $TV=\det(T)\Id$.
+
+Let $B_{ij}$ extract the two components of $v_i-v_j$ and let $d_{ij}$ be the lower bound for $|Z_i-Z_j|^2$. Cauchy--Schwarz gives
+\[
+ \frac{|v_i-v_j|^4}{|Z_i-Z_j|^4}\le
+ \omega_{ij}|v_i-v_j|^2\,v^\mathsf{T}Av,\qquad
+ \omega_{ij}=\frac{\lambda_{\max}(B_{ij}H^{-1}B_{ij}^\mathsf{T})}{d_{ij}^2}.
+\]
+Use the two-dimensional eigenvalue formula with an upper square root bound and round weights upward to multiples of $1/N$. For their graph Laplacian $W$, exact elimination checks $28\Id-W\succ0$. Applying this to real and imaginary parts proves \eqref{quartic}.
+
+For the endpoint keep $P_0$ fixed and enclose the Hessian on the entire box of half-width $10^{-10}$, using the same diagonal correction. Rotate the smaller root box using the conjugate of its original point 12 divided by that point's modulus. Bound the sum of coordinate differences in absolute value, check the constant coefficients under reflection, and compare squared radii outside reflected pairs. This supplies the endpoint checks in Section~\ref{end}.
+
+\section*{Verification and sources}
+Extract \file{mordell-n13-certificates.zip}. Run both commands at its root with Python 3.10 or later and a C++20 compiler supporting signed 128-bit integers (default \file{g++}).
+\begin{verbatim}
+python -B -S -O studies/thirteen-point-global/verify.py
+python -B -S -O studies/thirteen-point-global/audit.py
+\end{verbatim}
+
+OpenAI Codex assisted with the derivation, computation, verification and writing. The argument awaits independent review and has not been formalized in a proof assistant.
+\small\begin{thebibliography}{9}
+\bibitem{eleven} F. Jiang. \emph{The Sharp Eleven-Point Bound for Mordell's Distance Product}. Zenodo, version 1 (2026).
+\href{https://doi.org/10.5281/zenodo.25128607}{doi:10.5281/zenodo.25128607}.
+\bibitem{local} F. Jiang. \emph{Mordell distance product research}.
+\study{validated-maxima}{Local root data}, \study{finite-n}{subset estimates}, and \study{stationary-kernel}{stationary moment identities}. \href{\repo/commit/\rev}{Repository revision \texttt{dbaaa04333c2}} (2026).
+\end{thebibliography}
+\end{document}

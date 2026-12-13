@@ -707,10 +707,10 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <div class="eyebrow" data-i18n="hero_eyebrow">平面 Mordell 距离乘积研究 · 蒋丰灿 (Fengcan Jiang) · 更新于 2026-12-07</div>
-        <h1 data-i18n="hero_title">十点与十二点全局锐界、唯一性及 Lean 4 形式化</h1>
+        <div class="eyebrow" data-i18n="hero_eyebrow">平面 Mordell 距离乘积研究 · 蒋丰灿 (Fengcan Jiang) · 更新于 2026-12-13</div>
+        <h1 data-i18n="hero_title">十至十三点的全局锐界与唯一性</h1>
         <p class="hero-sub" data-i18n-html="hero_sub">
-          本项目研究复平面上质量归一化点集平方距离乘积的极大值与极值构型，给出 <strong>n = 10</strong> 与 <strong>n = 12</strong> 的精确全局锐值、旋转与重排下的唯一性证明、零未决纯标准库精确证书，以及持续推进中的 <strong>Lean 4.28.0</strong> 机器验证形式化库（75 模块，205 条审计定理，零 sorry）。
+          在总平方半径固定时，哪些平面点集能使所有点对的平方距离乘积最大？<strong>十一点和十三点预印本</strong>分别给出三内八外和四内九外构型的计算机辅助证明，均待独立复核。<strong>Lean 4</strong> 形式化进度另列，覆盖十点、十二点及一般结构的部分论证。
         </p>
 
         <div class="formula-banner">
@@ -742,7 +742,7 @@
           </div>
           <div class="stat-card">
             <div class="stat-label"><span data-i18n="stat4_lbl">清晰目录与冻结清单</span><span class="badge badge-blue" data-i18n="stat4_badge">5 一级目录</span></div>
-            <div class="stat-value" data-i18n="stat4_val">96 冻结专题 · 108 清单</div>
+            <div class="stat-value" data-i18n="stat4_val">98 个专题 · 108 清单</div>
             <div class="stat-desc" data-i18n="stat4_desc">根目录仅保留 docs / formalization / papers / scripts / studies，原字节零改动</div>
           </div>
         </div>
@@ -755,7 +755,7 @@
         <div class="section-head">
           <div>
             <h2 data-i18n="res_title">各点数当前证明状态</h2>
-            <p data-i18n="res_sub">汇总小点数全局锐界、十点与十二点零补偿精确证明，以及一般 n 的结构与渐近结果。</p>
+            <p data-i18n="res_sub">比较各点数的极值、构型与证明状态。十一点、十三点的数值为近似值，精确界见预印本。</p>
           </div>
           <a class="btn" href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/configuration-bounds/PROOF_STATUS.md" target="_blank" rel="noopener" data-i18n="res_link">完整证明状态总表 ↗</a>
         </div>
@@ -866,7 +866,7 @@
         <div class="section-head">
           <div>
             <h2 data-i18n="papers_title">论文、归档与一键复现命令</h2>
-            <p data-i18n="papers_sub">核心全局锐界证书均仅依赖 Python 标准库，无第三方求解器参与正式接受；Lean 4 使用锁定工具链独立核验。</p>
+            <p data-i18n="papers_sub">十一点和十三点的验证包需要 Python 3.10 以上版本及支持有符号 __int128 的 C++20 编译器。解压后在根目录运行对应命令。</p>
           </div>
           <a class="btn" href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/papers/README.md" target="_blank" rel="noopener" data-i18n="papers_link">论文总目录 papers/ ↗</a>
         </div>
@@ -910,6 +910,22 @@ python -B -S -O studies/twelve-point-sharp-global/verify_all.py</pre>
 cd mordell-research
 python -B -S -O scripts/verify_current.py</pre>
           </div>
+          <div class="cmd-card">
+            <div class="cmd-header">
+              <span data-i18n="cmd5_lbl">5. 复核十三点预印本的覆盖证书与有理数计算</span>
+              <button class="copy-btn" data-copy="cmd-n13" type="button" data-i18n="btn_copy">复制</button>
+            </div>
+            <pre id="cmd-n13">python -B -S -O studies/thirteen-point-global/verify.py
+python -B -S -O studies/thirteen-point-global/audit.py</pre>
+          </div>
+          <div class="cmd-card">
+            <div class="cmd-header">
+              <span data-i18n="cmd6_lbl">6. 复核十一点预印本的覆盖证书与有理数计算</span>
+              <button class="copy-btn" data-copy="cmd-n11" type="button" data-i18n="btn_copy">复制</button>
+            </div>
+            <pre id="cmd-n11">python -B -S -O studies/eleven-point-global/verify.py
+python -B -S -O studies/eleven-point-global/audit.py</pre>
+          </div>
         </div>
       </div>
     </section>
@@ -920,7 +936,7 @@ python -B -S -O scripts/verify_current.py</pre>
         <div class="section-head">
           <div>
             <h2 data-i18n-html="exp_title">专题目录与冻结证书索引 (<code>studies/</code>)</h2>
-            <p data-i18n-html="exp_sub">96 个冻结证书专题已收拢至 <code>studies/</code> 目录，默认仅显示核心精选入口，其余按研究方向折叠收纳；输入关键词即时展开检索。</p>
+            <p data-i18n-html="exp_sub"><code>studies/</code> 收录 98 个专题，可按点数、目录名或研究方向搜索。</p>
           </div>
           <div style="display:flex;align-items:center;gap:0.5rem;">
             <span class="badge badge-blue" id="dirCountBadge"></span>
@@ -960,19 +976,19 @@ python -B -S -O scripts/verify_current.py</pre>
         nav_results: "定理总览", nav_viz: "构型可视化", nav_lean: "Lean 4 形式化",
         nav_papers: "论文与复现", nav_explorer: "专题索引", nav_github: "GitHub 仓库",
         theme_light: "浅色模式", theme_dark: "深色模式", lang_btn: "EN",
-        hero_eyebrow: "平面 Mordell 距离乘积研究 · 蒋丰灿 (Fengcan Jiang) · 更新于 2026-12-07",
-        hero_title: "十点与十二点全局锐界、唯一性及 Lean 4 形式化",
-        hero_sub: "本项目研究复平面上质量归一化点集平方距离乘积的极大值与极值构型，给出 <strong>n = 10</strong> 与 <strong>n = 12</strong> 的精确全局锐值、旋转与重排下的唯一性证明、零未决纯标准库精确证书，以及持续推进中的 <strong>Lean 4.28.0</strong> 机器验证形式化库（75 模块，205 条审计定理，零 sorry）。",
+        hero_eyebrow: "平面 Mordell 距离乘积研究 · 蒋丰灿 (Fengcan Jiang) · 更新于 2026-12-13",
+        hero_title: "十至十三点的全局锐界与唯一性",
+        hero_sub: "在总平方半径固定时，哪些平面点集能使所有点对的平方距离乘积最大？<strong>十一点和十三点预印本</strong>分别给出三内八外和四内九外构型的计算机辅助证明，均待独立复核。<strong>Lean 4</strong> 形式化进度另列，覆盖十点、十二点及一般结构的部分论证。",
         hero_formula_note: "等价质量 n − 1 尺度下驻点乘子 λ = n / 2",
         stat1_lbl: "十点锐值 M₁₀", stat2_lbl: "十二点锐值 M₁₂", stat_unique: "已证唯一",
         stat1_desc: "2-4-4 三层 D₂ 构型 · 50,267 节点零补偿覆盖 · Zenodo DOI 归档",
         stat2_desc: "3-3-6 三层 D₃ 构型 · 728,050 节点零补偿覆盖 · 14 类精确接触",
         stat3_lbl: "Lean 4.28.0 形式化", stat3_val: "75 模块 · 205 审计定理",
         stat3_desc: "核内验证双案无参锐核总装、44×44 系统、38 块 Gram、全 29 接触盒、十点外层恢复与离散、多环刚性及连续相位与全 n 层数界",
-        stat4_lbl: "清晰目录与冻结清单", stat4_badge: "5 一级目录", stat4_val: "96 冻结专题 · 108 清单",
+        stat4_lbl: "清晰目录与冻结清单", stat4_badge: "5 一级目录", stat4_val: "98 个专题 · 108 清单",
         stat4_desc: "根目录仅保留 docs / formalization / papers / scripts / studies，原字节零改动",
         res_title: "各点数当前证明状态",
-        res_sub: "汇总小点数全局锐界、十点与十二点零补偿精确证明，以及一般 n 的结构与渐近结果。",
+        res_sub: "比较各点数的极值、构型与证明状态。十一点、十三点的数值为近似值，精确界见预印本。",
         res_link: "完整证明状态总表 ↗",
         th_n: "点数 n", th_val: "全局最大值 Mₙ", th_cfg: "唯一极值构型", th_status: "状态", th_entry: "入口与说明",
         viz_sec_title: "极值构型交互可视化与接触类谱",
@@ -991,16 +1007,18 @@ python -B -S -O scripts/verify_current.py</pre>
         mod_search_ph: "搜索全部 75 个 Lean 模块…",
         mod_empty: "无匹配模块。",
         papers_title: "论文、归档与一键复现命令",
-        papers_sub: "核心全局锐界证书均仅依赖 Python 标准库，无第三方求解器参与正式接受；Lean 4 使用锁定工具链独立核验。",
+        papers_sub: "十一点和十三点的验证包需要 Python 3.10 以上版本及支持有符号 __int128 的 C++20 编译器。解压后在根目录运行对应命令。",
         papers_link: "论文总目录 papers/ ↗",
         cmd1_lbl: "1. 构建并审计 Lean 4 形式化库（75 模块 · 205 定理）",
         cmd2_lbl: "2. 复核十点最终全局锐界证书（50,267 节点）",
         cmd3_lbl: "3. 复核十二点完整全局锐界依赖链（728,050 节点）",
         cmd4_lbl: "4. 维护导航与标准库核心套件检查",
+        cmd5_lbl: "5. 复核十三点预印本的覆盖证书与有理数计算",
+        cmd6_lbl: "6. 复核十一点预印本的覆盖证书与有理数计算",
         btn_copy: "复制", btn_copied: "已复制", btn_copy_fail: "请手动复制",
         exp_title: "专题目录与冻结证书索引 (<code>studies/</code>)",
-        exp_sub: "96 个冻结证书专题已收拢至 <code>studies/</code> 目录，默认仅显示核心精选入口，其余按研究方向折叠收纳；输入关键词即时展开检索。",
-        dir_search_ph: "搜索全部 96 个专题目录…",
+        exp_sub: "<code>studies/</code> 收录 98 个专题，可按点数、目录名或研究方向搜索。",
+        dir_search_ph: "搜索全部 98 个专题目录…",
         dir_expand_all: "展开全部分组", dir_collapse_all: "折叠全部分组", dir_empty: "无匹配专题目录。",
         footer_copy: "© 2026 蒋丰灿 (Fengcan Jiang) · Mordell Distance Product Research · 零依赖双语静态门户",
         ft_studies: "专题总索引", ft_index: "研究索引", ft_repro: "复现指南", ft_status: "仓库状态约定"
@@ -1009,19 +1027,19 @@ python -B -S -O scripts/verify_current.py</pre>
         nav_results: "Results", nav_viz: "Visualizer", nav_lean: "Lean 4",
         nav_papers: "Papers & Repro", nav_explorer: "Studies Index", nav_github: "GitHub Repo",
         theme_light: "Light", theme_dark: "Dark", lang_btn: "中文",
-        hero_eyebrow: "Planar Mordell Distance Product · Fengcan Jiang · Updated 2026-12-07",
-        hero_title: "Sharp Global Maxima, Uniqueness & Lean 4 Formalization (n = 10, 12)",
-        hero_sub: "Exact sharp global maxima and uniqueness proofs up to rotation and relabeling for the planar Mordell distance product at <strong>n = 10</strong> and <strong>n = 12</strong>, backed by zero-undecided pure Python stdlib certificates and an actively verified <strong>Lean 4.28.0</strong> library (75 modules, 205 audited theorems, 0 sorry).",
+        hero_eyebrow: "Planar Mordell Distance Product · Fengcan Jiang · Updated 2026-12-13",
+        hero_title: "Sharp bounds and uniqueness for 10 to 13 points",
+        hero_sub: "Which planar configurations maximize the product of squared distances at fixed total squared radius? The <strong>11- and 13-point preprints</strong> give computer-assisted arguments for the 3+8 and 4+9 configurations. Both await independent review. The <strong>Lean 4</strong> library covers parts of the 10- and 12-point arguments and general structural results.",
         hero_formula_note: "Stationary multiplier λ = n / 2 at equivalent mass n − 1",
         stat1_lbl: "Ten-Point Sharp M₁₀", stat2_lbl: "Twelve-Point Sharp M₁₂", stat_unique: "Proved Unique",
         stat1_desc: "2-4-4 three-layer D₂ orbit · 50,267 nodes, zero slack · Zenodo DOI archived",
         stat2_desc: "3-3-6 three-layer D₃ orbit · 728,050 nodes, zero slack · 14 exact contact classes",
         stat3_lbl: "Lean 4.28.0 Library", stat3_val: "75 Modules · 205 Audited",
         stat3_desc: "Parameter-free master assemblies, 44×44 certs, 38 Gram blocks, 29 local boxes, n=10 outer recovery, ring rigidity, continuous phases & all-n layer bound",
-        stat4_lbl: "Clean Layout & Manifests", stat4_badge: "5 Top Folders", stat4_val: "96 Frozen Studies · 108 Manifests",
+        stat4_lbl: "Clean Layout & Manifests", stat4_badge: "5 Top Folders", stat4_val: "98 Studies · 108 Manifests",
         stat4_desc: "Only docs / formalization / papers / scripts / studies at root; zero frozen bytes changed",
         res_title: "Current Proof Status Across Point Counts",
-        res_sub: "Summary of sharp global maxima for small n, zero-slack exact proofs for n = 10 and n = 12, and general-n structure results.",
+        res_sub: "Compare extremal values, configurations and proof status. The preprints give rigorous bounds for the rounded values shown for 11 and 13 points.",
         res_link: "Full Proof Status Table ↗",
         th_n: "Points n", th_val: "Global Maximum Mₙ", th_cfg: "Unique Extremal Orbit", th_status: "Status", th_entry: "Links & Notes",
         viz_sec_title: "Interactive Extremal Visualizer & Contact-Class Spectrum",
@@ -1040,16 +1058,18 @@ python -B -S -O scripts/verify_current.py</pre>
         mod_search_ph: "Search all 75 Lean modules…",
         mod_empty: "No matching modules.",
         papers_title: "Manuscripts, Archives & One-Command Reproduction",
-        papers_sub: "All formal global sharp certificates use pure Python standard library with zero third-party solvers; Lean 4 builds independently on the pinned toolchain.",
+        papers_sub: "The 11- and 13-point archives require Python 3.10 or newer and a C++20 compiler with signed __int128 support. Run the corresponding commands at the root of the extracted archive.",
         papers_link: "Papers Directory papers/ ↗",
         cmd1_lbl: "1. Build & Axiom-Audit Lean 4 Library (75 Modules · 205 Theorems)",
         cmd2_lbl: "2. Verify Final n = 10 Global Sharp Certificate (50,267 Nodes)",
         cmd3_lbl: "3. Verify Complete n = 12 Dependency Chain (728,050 Nodes)",
         cmd4_lbl: "4. Run Maintained Link & Core Stdlib Verification Suite",
+        cmd5_lbl: "5. Check the 13-point cover and rational computations",
+        cmd6_lbl: "6. Check the 11-point cover and rational computations",
         btn_copy: "Copy", btn_copied: "Copied", btn_copy_fail: "Copy manually",
         exp_title: "Frozen Studies & Exact Certificates (<code>studies/</code>)",
-        exp_sub: "All 96 frozen certificate suites are consolidated under <code>studies/</code>. Curated highlights stay visible while thematic groups start collapsed; type to search instantly.",
-        dir_search_ph: "Search all 96 study directories…",
+        exp_sub: "Search 98 studies in <code>studies/</code> by point count, directory name or topic.",
+        dir_search_ph: "Search all 98 study directories…",
         dir_expand_all: "Expand All Groups", dir_collapse_all: "Collapse All Groups", dir_empty: "No matching study directories.",
         footer_copy: "© 2026 Fengcan Jiang · Mordell Distance Product Research · Zero-dependency Bilingual Portal",
         ft_studies: "Studies Index", ft_index: "Research Index", ft_repro: "Reproducing", ft_status: "Repository Status"
@@ -1077,6 +1097,24 @@ python -B -S -O scripts/verify_current.py</pre>
       document.getElementById("themeToggle").textContent = cur === "dark" ? I18N[lang].theme_light : I18N[lang].theme_dark;
     }
 
+    const PREPRINTS = {
+      11: {
+        name: "eleven", doi: "10.5281/zenodo.25128607", nodes: "216,889", value: "≈ 3.188832084931504×10¹²",
+        zh: ["十一点", "三内八外"], en: ["Eleven points", "3 inner and 8 outer points"]
+      },
+      13: {
+        name: "thirteen", doi: "10.5281/zenodo.25140902", nodes: "332,727", value: "≈ 2.457338543553704×10¹⁶",
+        zh: ["十三点", "四内九外"], en: ["Thirteen points", "4 inner and 9 outer points"]
+      }
+    };
+
+    function preprintRow(n) {
+      const p = PREPRINTS[n], zh = lang === "zh";
+      const url = `${REPO}/blob/main/studies/${p.name}-point-global/README.md`;
+      return [String(n), p.value, p[lang][1], "badge-blue", zh ? "预印本待复核" : "Preprint · review pending",
+        `${p.nodes} ${zh ? "节点" : "nodes"} · <a href="${url}" target="_blank" rel="noopener">${zh ? "证明与证书" : "Proof & certificates"}</a> · <a href="https://doi.org/${p.doi}" target="_blank" rel="noopener">Zenodo</a>`];
+    }
+
     function renderResultsTable() {
       const rows = lang === "zh" ? [
         ["2 – 5", "nⁿ", "单位正 n 边形", "badge-emerald", "已证", `<a href="${REPO}/blob/main/studies/earlier-results/README.md" target="_blank" rel="noopener">五点与既有证明</a>`],
@@ -1084,8 +1122,9 @@ python -B -S -O scripts/verify_current.py</pre>
         ["8", "8²⁸ / 7²¹", "原点 + 半径 √(8/7) 正七边形", "badge-emerald", "已证（上游重放）", `Ji–Xu–Yu 核证书与严格子集定理桥接 · <a href="${REPO}/blob/main/studies/eight-point-global/README.md" target="_blank" rel="noopener">复现入口</a>`],
         ["9", "9³⁶ / 8²⁸", "原点 + 半径 √(9/8) 正八边形", "badge-emerald", "已证（上游重放）", `Ji–Xu–Yu 31,613 盒完整重放 · <a href="${REPO}/blob/main/studies/nine-point-global/README.md" target="_blank" rel="noopener">复现入口</a>`],
         ["10", "C₁₀ ≈ 5.3823025895657×10¹⁰", "2-4-4 · D₂（内对径点 + 两同心矩形）", "badge-emerald", "已证全局锐界", `50,267 节点零未决 · <a href="${REPO}/blob/main/studies/ten-point-sharp-contacts/README.md" target="_blank" rel="noopener">证明与证书</a> · <a href="https://doi.org/10.5281/zenodo.24537890" target="_blank" rel="noopener">Zenodo</a>`],
-        ["11", "开放（已知严格局部极大轨道）", "尚未全局认证", "badge-amber", "开放问题", `局部极大轨道区间认证见 <a href="${REPO}/blob/main/studies/validated-maxima/README.md" target="_blank" rel="noopener">validated-maxima</a>`],
+        preprintRow(11),
         ["12", "C₁₂ ≈ 2.599464093232166×10¹⁴", "3-3-6 · D₃（内中正三角形 + 外双正三角形）", "badge-emerald", "已证全局锐界", `728,050 节点零未决 · <a href="${REPO}/blob/main/studies/twelve-point-sharp-global/README.md" target="_blank" rel="noopener">证明与证书</a>`],
+        preprintRow(13),
         ["一般 n", "渐近与严格结构界", "多环层数 K > 0.51√n、相位相容、局部极大", "badge-violet", "持续研究", `<a href="${REPO}/blob/main/studies/general-structure/README.md" target="_blank" rel="noopener">一般结构</a> · <a href="${REPO}/blob/main/studies/annular-layer/README.md" target="_blank" rel="noopener">环带层数</a>`]
       ] : [
         ["2 – 5", "nⁿ", "Unit regular n-gon", "badge-emerald", "Proved", `<a href="${REPO}/blob/main/studies/earlier-results/README.md" target="_blank" rel="noopener">Five-point & classical proofs</a>`],
@@ -1093,8 +1132,9 @@ python -B -S -O scripts/verify_current.py</pre>
         ["8", "8²⁸ / 7²¹", "Origin + regular heptagon (r = √(8/7))", "badge-emerald", "Proved (replayed)", `Ji–Xu–Yu kernel bridged with strict-subset domain · <a href="${REPO}/blob/main/studies/eight-point-global/README.md" target="_blank" rel="noopener">Reproduce</a>`],
         ["9", "9³⁶ / 8²⁸", "Origin + regular octagon (r = √(9/8))", "badge-emerald", "Proved (replayed)", `Full 31,613-box replay of Ji–Xu–Yu certificate · <a href="${REPO}/blob/main/studies/nine-point-global/README.md" target="_blank" rel="noopener">Reproduce</a>`],
         ["10", "C₁₀ ≈ 5.3823025895657×10¹⁰", "2-4-4 · D₂ (antipodal inner + 2 rectangles)", "badge-emerald", "Proved Sharp", `50,267 nodes, 0 undecided · <a href="${REPO}/blob/main/studies/ten-point-sharp-contacts/README.md" target="_blank" rel="noopener">Proof & cert</a> · <a href="https://doi.org/10.5281/zenodo.24537890" target="_blank" rel="noopener">Zenodo</a>`],
-        ["11", "Open (strict local maxima certified)", "Not yet globally certified", "badge-amber", "Open Problem", `Interval-certified local maxima in <a href="${REPO}/blob/main/studies/validated-maxima/README.md" target="_blank" rel="noopener">validated-maxima</a>`],
+        preprintRow(11),
         ["12", "C₁₂ ≈ 2.599464093232166×10¹⁴", "3-3-6 · D₃ (2 triangles + twin outer triangles)", "badge-emerald", "Proved Sharp", `728,050 nodes, 0 undecided · <a href="${REPO}/blob/main/studies/twelve-point-sharp-global/README.md" target="_blank" rel="noopener">Proof & cert</a>`],
+        preprintRow(13),
         ["General n", "Asymptotic & structural bounds", "Layers K > 0.51√n, phase packing, stability", "badge-violet", "Ongoing", `<a href="${REPO}/blob/main/studies/general-structure/README.md" target="_blank" rel="noopener">General structure</a> · <a href="${REPO}/blob/main/studies/annular-layer/README.md" target="_blank" rel="noopener">Annular layers</a>`]
       ];
       document.getElementById("resultsTbody").innerHTML = rows.map(r => `<tr>
@@ -1732,6 +1772,25 @@ python -B -S -O scripts/verify_current.py</pre>
       }).join("") || `<p style="color:var(--ink-muted);">${I18N[lang].mod_empty}</p>`;
     }
 
+    function preprintCard(n) {
+      const p = PREPRINTS[n], zh = lang === "zh";
+      const [title, points] = p[lang];
+      const prefix = `${REPO}/blob/main/studies/${p.name}-point-global/manuscript/mordell-n${n}`;
+      return {
+        badge: "badge-blue", btxt: zh ? "Zenodo 预印本 · 第 1 版" : "Zenodo preprint · v1", tag: "n = " + n,
+        title: title + (zh ? "全局锐界与唯一性" : " · Sharp bound and uniqueness"),
+        desc: zh
+          ? `${points}，七个不同半径，一条镜轴。程序复核了 ${p.nodes} 个细分节点。证明待独立复核。`
+          : `The configuration has ${points}, seven distinct radii and one reflection axis. The code checks ${p.nodes} nodes. The proof awaits independent review.`,
+        links: [
+          ["btn-primary", prefix + "-proof.pdf", zh ? "阅读 PDF" : "Read PDF"],
+          ["", prefix + "-proof.tex", zh ? "LaTeX 源码" : "LaTeX source"],
+          ["", prefix + "-certificates.zip", zh ? "验证 ZIP" : "Verification ZIP"],
+          ["", "https://doi.org/" + p.doi, "Zenodo DOI"]
+        ]
+      };
+    }
+
     function renderPapers() {
       const cards = lang === "zh" ? [
         {
@@ -1796,6 +1855,7 @@ python -B -S -O scripts/verify_current.py</pre>
           ]
         }
       ];
+      cards.unshift(preprintCard(13), preprintCard(11));
       document.getElementById("papersGrid").innerHTML = cards.map(c => `<article class="paper-card">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <span class="badge ${c.badge}">${c.btxt}</span>
@@ -1807,8 +1867,15 @@ python -B -S -O scripts/verify_current.py</pre>
       </article>`).join("");
     }
 
-    /* Grouped Collapsible Accordion Catalog (all 96 studies under studies/) */
+    /* Grouped Collapsible Accordion Catalog (all 98 studies under studies/) */
     const STUDY_GROUPS = [
+      {
+        id: "odd-preprints", label: { zh: "十一点与十三点 n = 11, 13", en: "Preprints (n = 11, 13)" }, badgeClass: "badge-blue",
+        items: [
+          { dir: "thirteen-point-global", title: "n = 13 · 十三点全局锐界与唯一性 · 4 + 9 · 332,727 nodes" },
+          { dir: "eleven-point-global", title: "n = 11 · 十一点全局锐界与唯一性 · 3 + 8 · 216,889 nodes" }
+        ]
+      },
       {
         id: "n10", label: { zh: "十点专题 n = 10", en: "Ten-Point Suite (n = 10)" }, badgeClass: "badge-emerald",
         items: [

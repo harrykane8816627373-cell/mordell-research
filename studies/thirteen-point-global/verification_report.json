@@ -1,0 +1,160 @@
+{
+  "product_interval": [
+    "24573385435537039.9506665450671653252534925895022786168171695686640044",
+    "24573385435537039.9506665450671653252534925895022786168171695686640046"
+  ],
+  "bootstrap": [
+    "2321/10000",
+    "763/5000",
+    "591/5000",
+    "993/10000",
+    "899/10000",
+    "431/5000",
+    "849/10000",
+    "211/2500"
+  ],
+  "trees": [
+    {
+      "kernel": "ex",
+      "domain": 0,
+      "nodes": 5601,
+      "excluded": 7,
+      "accepted": 2794,
+      "depth": 18
+    },
+    {
+      "kernel": "ex",
+      "domain": 1,
+      "nodes": 14005,
+      "excluded": 21,
+      "accepted": 6982,
+      "depth": 25
+    },
+    {
+      "kernel": "ex",
+      "domain": 2,
+      "nodes": 24137,
+      "excluded": 28,
+      "accepted": 12041,
+      "depth": 22
+    },
+    {
+      "kernel": "rad",
+      "domain": 0,
+      "nodes": 14403,
+      "excluded": 5,
+      "accepted": 7197,
+      "depth": 24
+    },
+    {
+      "kernel": "rad",
+      "domain": 1,
+      "nodes": 37747,
+      "excluded": 11,
+      "accepted": 18863,
+      "depth": 28
+    },
+    {
+      "kernel": "rad",
+      "domain": 2,
+      "nodes": 42325,
+      "excluded": 12,
+      "accepted": 21151,
+      "depth": 28
+    },
+    {
+      "kernel": "angle",
+      "domain": 0,
+      "nodes": 18555,
+      "excluded": 3,
+      "accepted": 9275,
+      "depth": 23
+    },
+    {
+      "kernel": "angle",
+      "domain": 1,
+      "nodes": 28451,
+      "excluded": 2,
+      "accepted": 14224,
+      "depth": 26
+    },
+    {
+      "kernel": "angle",
+      "domain": 2,
+      "nodes": 56711,
+      "excluded": 10,
+      "accepted": 28346,
+      "depth": 28
+    },
+    {
+      "kernel": "tube",
+      "domain": 0,
+      "nodes": 19683,
+      "excluded": 0,
+      "accepted": 9842,
+      "depth": 24
+    },
+    {
+      "kernel": "tube",
+      "domain": 1,
+      "nodes": 37875,
+      "excluded": 2,
+      "accepted": 18936,
+      "depth": 28
+    },
+    {
+      "kernel": "tube",
+      "domain": 2,
+      "nodes": 14927,
+      "excluded": 0,
+      "accepted": 7464,
+      "depth": 23
+    },
+    {
+      "kernel": "tube",
+      "domain": 3,
+      "nodes": 6527,
+      "excluded": 0,
+      "accepted": 3264,
+      "depth": 20
+    },
+    {
+      "kernel": "tube",
+      "domain": 4,
+      "nodes": 8479,
+      "excluded": 0,
+      "accepted": 4240,
+      "depth": 19
+    },
+    {
+      "kernel": "tube",
+      "domain": 5,
+      "nodes": 3301,
+      "excluded": 0,
+      "accepted": 1651,
+      "depth": 17
+    }
+  ],
+  "total_nodes": 332727,
+  "root_halfwidth": "2^-240",
+  "torque_intervals": 1000,
+  "phase_intervals": 128,
+  "curve_degree": 70,
+  "force_error_upper": "1e-34",
+  "unresolved": 0,
+  "sha256": {
+    "thirteen-point-global/ex.json": "017cf6f290cd94cc9ee33cd66c1b6dbef02dae8fa153088b0990e501792511f5",
+    "thirteen-point-global/rad.json": "c9ec73bfae11d708248bd004c478b78019b01e7899cec4ed1cf2f3fde1eedc6a",
+    "thirteen-point-global/angle.json": "7189c71aea5a0b68e7dc1a33377631627f27fbd588a605d057c7614b8e2f945c",
+    "thirteen-point-global/tube.json": "7cc55d9f07b57ff26a7cf19c55d1d6cf993c7947cb78672c4d97ff258fc04eb3",
+    "thirteen-point-global/path.json": "64bed87eabc622ae111f16497e776bd940a8910d12bea21d64243e4aa3c7a5bd",
+    "thirteen-point-global/kernels.py": "ef325fcea3531b2fbb25fde58a37e2a176d7da5782fc85229fad1597f4923b7a",
+    "thirteen-point-global/bounds.py": "cce26e59ee8e0e57987464f64754e348789de91b11a5e7bc2862d733a80d2719",
+    "thirteen-point-global/cover.cpp": "b9de15b2d1f3261b5045f17dcaddc7ce260597cba3806f902b1a7bdb2cccb90f",
+    "thirteen-point-global/phase.py": "70c12ec15eda73e22d8ce32395bdbbad83aee9d7ca2ef217238034072bc1c90f",
+    "thirteen-point-global/verify.py": "bb1bba90a16118926195134aa36c2994c016ae5eb2547d64886051350b17fe06",
+    "validated-maxima/dyadic.py": "94ab5e20011cf2742566e7aaf0af71c41e7fc4254e2320dfb4b3af97fcf07ccc",
+    "validated-maxima/verify_all.py": "4875024b8eacdc48fefdb83b447655270c2fbf8bcf785ddf53337526d5dcc6e0",
+    "validated-maxima/certificates.json": "d7c5348ea57a65dc49be8437993aa0b23a14a0f0bb5e2e5f0e7c9d84a959df7d"
+  }
+}

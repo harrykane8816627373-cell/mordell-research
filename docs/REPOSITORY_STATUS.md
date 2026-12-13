@@ -1,6 +1,13 @@
 # 仓库整理与状态约定
 
-更新于 **2026-12-07**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [在线门户](index.html)
+更新于 **2026-12-13**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [在线门户](index.html)
+
+## 2026-12-13 十三点与十一点预印本
+
+- [十三点第 1 版](https://doi.org/10.5281/zenodo.25140902)给出四内九外构型的全局锐界与唯一性论证。[论文、独立验证包与 SHA-256](../studies/thirteen-point-global/manuscript/README.md)
+- [十一点第 1 版](https://doi.org/10.5281/zenodo.25128607)给出三内八外构型的全局锐界与唯一性论证。[论文、独立验证包与 SHA-256](../studies/eleven-point-global/manuscript/README.md)
+
+两篇计算机辅助证明均待独立复核，尚未完成 Lean 形式化。[复核命令与环境要求](REPRODUCING.md#十三点全局锐界与唯一性)
 
 ## 2026-12-06 – 12-07 仓库界面整理与 Lean 形式化推进
 

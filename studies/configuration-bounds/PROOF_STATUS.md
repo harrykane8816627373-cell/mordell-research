@@ -1,6 +1,6 @@
 # 当前证明状态与统一入口
 
-蒋丰灿（Fengcan Jiang）研究项目，推导与代码包含 AI 协作。更新于 **2026-12-07**。
+蒋丰灿（Fengcan Jiang）研究项目，推导与代码包含 AI 协作。更新于 **2026-12-12**。
 
 ## Lean 形式化进度
 
@@ -13,6 +13,14 @@
 |一般 n 与共同|紧性、极大点无碰撞、完整驻点方程、离散 Parseval 严格真子集矩界与 **一般二阶 Schwarz 交互多项式不等式（`SecondOrderSchwarz`）**；**多环人口刚性与完整 Hessian 旋转阶界（`RingRigidity`：三环必等人口、四环唯一最大且严格小于其余和、`(a,s,s,2s)` 排除、`(s,s,s,m)` 倍增律、子集和障碍、`⌊m²/4⌋ ≤ 2(n-1+h)` 及 Gueron–Shafrir `m ≥ 10` 不稳定性）**；**连续多环 2-进相位取等完整分类、不相容三角形对数缺额分数打包界、12 点三正方形环精确见证，以及无对称假设的全 `n` 通用层数下界 `K > n/(π√(n-1)) > √n/π` 与 `n ≥ 4096` 相容多环全局最优排除（`ContinuousPhaseCompatibility`）**；Gram 求和、三角合同与 2×2/3×3 精确区间 LDLᵀ 正定性验收；五类动作扩展 Bernstein 回放；预条件 ℓ∞ 区间线性系统与 O(m³) 列表快速核内认证（`IntervalLinear`）；双案无参端到端总装（`SharpMaster`）。|
 
 两案的无自由参数端到端总装定理（`SharpMaster.twelve_sharp_master` 与 `SharpMaster.ten_sharp_master`）已闭合全部 44×44 接触线性系统、38 块 Gram/变分矩阵正定性（双案接触核 26 块 + 十二点 Ward 核 12 块）、**十二点 `1.txt` 正夹角内层根盒 1 端到端桥接**、**十点无自由参数具体锐核 `TenSharpKernel.sharpKernel`**、**全部 29/29 个局部接触盒（十点 15 个 + 十二点 14 个）**、双案精确内层人口（十点 `= 2`、十二点 `= 3`）、二阶 Schwarz 删点锐必要域、十点八外点径向离散与外层恢复、一般 `n` 多环刚性与连续相位/层数界，仅保留两类大规模有限数值树的显式前提：十点 50,267 节点与十二点 728,050 节点完整覆盖树中除已端到端消去的 `1.txt` 根盒 1 与全 29 个局部接触盒外的其余非接触数值叶子，以及大规模径向分带禁区覆盖树。下方的全局锐界由论文与现有的 Python 标准库精确证书给出。 [Lean 构建与公理审计](../../formalization/README.md) · [在线门户](../../docs/index.html)
+
+## 十三点全局锐值与等号
+
+[计算机辅助证明稿](../thirteen-point-global/README.md)给出 M₁₃ ≈ 2.457338543553704 × 10¹⁶。最大构型四内九外，具有七个不同半径和唯一镜轴，在旋转与重排下唯一。[本地复核](../thirteen-point-global/verification_report.json)通过 332,727 个节点、128 个曲率区间和 1,000 个转矩区间。待独立复核，尚未经同行评审或 Lean 形式化。
+
+## 十一点全局锐值与等号
+
+[计算机辅助证明稿](../eleven-point-global/README.md)给出 M₁₁ ≈ 3.188832084931504 × 10¹²，三内八外、七个半径的镜面对称构型在旋转与重排下唯一。Python 与 C++20 [复核报告](../eleven-point-global/verification_report.json)包括 216,889 个点对覆盖节点和 128 个相位区间。待独立复核，未纳入 Lean。
 
 ## 十二点全局锐值与等号
 
@@ -102,8 +110,9 @@ M_n=\max_{\sum_i|z_i|^2=n}\prod_{i\lt j}|z_i-z_j|^2,\qquad N=\frac{n(n-1)}2.
 |八点|M₈=8²⁸/7²¹，等号恰为原点加半径√(8/7)的正七边形，允许旋转与重排；质量7下非零二三阶矩挑战者系统为空|[Ji–Xu–Yu证书复现](../eight-point-global/README.md)、[既有严格子集定理接合](../eight-point-global/PROOF_BRIDGE.md)；固定外部代码、原作者署名及软件依赖明确保留，未声称外部同行评审或形式化证明|
 |九点|M₉=9³⁶/8²⁸；唯一等号形状为中心正八边形|[Ji–Xu–Yu证书复现及完整证明](../nine-point-global/README.md)；8个上游检查、完整初始域31613个盒、未决0；[实际执行记录](../nine-point-global/reports/replay.json)|
 |十点|M₁₀=C₁₀，三层点数 2、4、4；一对内层对径点与两个同心矩形给出唯一等号轨道|[六类点对全域证明](../ten-point-sharp-contacts/README.md) · [英文预印本](https://doi.org/10.5281/zenodo.24537890)|
-|十一点|本项目尚未确定全局锐值与全部最大构型|[一般点数和既有必要条件](../general-structure/README.md)|
+|十一点|三内八外，全局锐值与唯一等号轨道|[证明稿](../eleven-point-global/README.md) · [独立复核方法](../eleven-point-global/CERTIFICATES.md)|
 |十二点|M₁₂=C₁₂，三层人口3、3、6的D₃构型|[零补偿覆盖及唯一性](../twelve-point-sharp-global/README.md)|
+|十三点|四内九外，全局锐值与唯一等号轨道|[证明稿](../thirteen-point-global/README.md) · [独立复核方法](../thirteen-point-global/CERTIFICATES.md)|
 |n≥10|中心正 (n−1) 边形严格全局次优|[十点整数比较与转换证明](../../docs/TEN_POINT_TRANSITION.md)、[Ji–Xu–Yu §5](https://arxiv.org/pdf/2611.03088v1)；n≥11 使用 Gueron–Shafrir 不稳定性定理；十点实际最优者见本页全局锐界|
 |中心正多边形类|5≤n≤10模旋转严格局部最大；n=10使用四阶项，n≥11有显式增益扰动|[一般 n 审核第6、7节](../earlier-results/general_n_proof.md)；五点中心正方形、十点中心正九边形仍全局次优|
 |一般 n|已有有限上下界、全局网格包围、结构与渐近定理|没有得到所有有限 n 的简洁锐值公式；有限代数刻画不代表已执行巨大消元或枚举|

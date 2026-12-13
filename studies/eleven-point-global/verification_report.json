@@ -1,0 +1,158 @@
+{
+  "product_interval": [
+    "3188832084931.503822348",
+    "3188832084931.503822351"
+  ],
+  "bootstrap": [
+    "2413/10000",
+    "1649/10000",
+    "261/2000",
+    "1139/10000",
+    "129/1250",
+    "973/10000",
+    "59/625",
+    "93/1000",
+    "231/2500"
+  ],
+  "trees": [
+    {
+      "kernel": "ex",
+      "domain": 0,
+      "nodes": 3467,
+      "excluded": 8,
+      "accepted": 1726,
+      "depth": 18
+    },
+    {
+      "kernel": "ex",
+      "domain": 1,
+      "nodes": 7083,
+      "excluded": 3,
+      "accepted": 3539,
+      "depth": 19
+    },
+    {
+      "kernel": "ex",
+      "domain": 2,
+      "nodes": 12091,
+      "excluded": 27,
+      "accepted": 6019,
+      "depth": 19
+    },
+    {
+      "kernel": "rad",
+      "domain": 0,
+      "nodes": 7299,
+      "excluded": 7,
+      "accepted": 3643,
+      "depth": 21
+    },
+    {
+      "kernel": "rad",
+      "domain": 1,
+      "nodes": 19561,
+      "excluded": 4,
+      "accepted": 9777,
+      "depth": 22
+    },
+    {
+      "kernel": "rad",
+      "domain": 2,
+      "nodes": 27719,
+      "excluded": 25,
+      "accepted": 13835,
+      "depth": 22
+    },
+    {
+      "kernel": "angle",
+      "domain": 0,
+      "nodes": 6215,
+      "excluded": 3,
+      "accepted": 3105,
+      "depth": 22
+    },
+    {
+      "kernel": "angle",
+      "domain": 1,
+      "nodes": 30375,
+      "excluded": 0,
+      "accepted": 15188,
+      "depth": 24
+    },
+    {
+      "kernel": "angle",
+      "domain": 2,
+      "nodes": 38119,
+      "excluded": 40,
+      "accepted": 19020,
+      "depth": 25
+    },
+    {
+      "kernel": "t2",
+      "domain": 0,
+      "nodes": 7957,
+      "excluded": 0,
+      "accepted": 3979,
+      "depth": 20
+    },
+    {
+      "kernel": "t2",
+      "domain": 1,
+      "nodes": 32659,
+      "excluded": 0,
+      "accepted": 16330,
+      "depth": 25
+    },
+    {
+      "kernel": "t2",
+      "domain": 2,
+      "nodes": 13113,
+      "excluded": 0,
+      "accepted": 6557,
+      "depth": 23
+    },
+    {
+      "kernel": "t2",
+      "domain": 3,
+      "nodes": 6211,
+      "excluded": 0,
+      "accepted": 3106,
+      "depth": 19
+    },
+    {
+      "kernel": "t2",
+      "domain": 4,
+      "nodes": 4305,
+      "excluded": 0,
+      "accepted": 2153,
+      "depth": 17
+    },
+    {
+      "kernel": "t2",
+      "domain": 5,
+      "nodes": 715,
+      "excluded": 0,
+      "accepted": 358,
+      "depth": 15
+    }
+  ],
+  "total_nodes": 216889,
+  "phase_intervals": 128,
+  "curve_degree": 70,
+  "force_error_upper": "1e-26",
+  "unresolved": 0,
+  "sha256": {
+    "eleven-point-global/ex.json": "3c9041630ac6ed9ce3c04d167e8142336a573bc7416f08fb0e27d151c1bb0b7e",
+    "eleven-point-global/rad.json": "256db5f27e93a040fa455b4311a41abde1d4606afa13dfc90bafd488f483dce5",
+    "eleven-point-global/angle.json": "98285491de55d23ea462d63c5259a65d7b8555dd9ac72cfe0a00f22d39fbc136",
+    "eleven-point-global/t2.json": "f05f2d84f1fffd4e95dba51c01043b1ef63176b19cdb4c7b8f13e7a00bedfe07",
+    "eleven-point-global/path.json": "7a62c08f6ac06973489687daa8b7081905fda04faddb6d41629d994f554bdab8",
+    "eleven-point-global/kernels.py": "32a4c64bb3dc4777c84595bebc330feded30f8d39c306153a4f5532b9a41018c",
+    "eleven-point-global/cover.cpp": "841498e809f7bb53f6aa0907a215315d2abc409fe5ecb2f7ab30aea384c5ea6f",
+    "eleven-point-global/phase.py": "9595a84400c3b42b688efa5f5bee33e60290a3dce796c983f41c02b0b6abea93",
+    "eleven-point-global/verify.py": "ef75bb175d7ed8babf62bc7af73718d9d43d482872fd0430822a450335c2fd4f",
+    "validated-maxima/dyadic.py": "94ab5e20011cf2742566e7aaf0af71c41e7fc4254e2320dfb4b3af97fcf07ccc",
+    "validated-maxima/verify_all.py": "4875024b8eacdc48fefdb83b447655270c2fbf8bcf785ddf53337526d5dcc6e0",
+    "validated-maxima/certificates.json": "d7c5348ea57a65dc49be8437993aa0b23a14a0f0bb5e2e5f0e7c9d84a959df7d"
+  }
+}

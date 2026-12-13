@@ -1,5 +1,13 @@
 # 研究索引
 
+## 十三点全局锐界与唯一性
+
+[十三点证明稿](../studies/thirteen-point-global/README.md)将最大构型限制到四内九外，再用相位曲线和端点凹性证明唯一性。[英文预印本与 DOI](https://doi.org/10.5281/zenodo.25140902) · [数值引理](../studies/thirteen-point-global/CERTIFICATES.md) · [复核命令](REPRODUCING.md#十三点全局锐界与唯一性)
+
+## 十一点全局锐界与唯一性
+
+[十一点证明稿](../studies/eleven-point-global/README.md)从四份两点不等式推出三内八外及角序，再沿比较曲线消去相对相位，得到唯一等号轨道。[英文预印本与 DOI](https://doi.org/10.5281/zenodo.25128607) · [数值引理](../studies/eleven-point-global/CERTIFICATES.md) · [复核命令](REPRODUCING.md#十一点全局锐界与唯一性)
+
 ## 十点全局锐界与唯一性
 
 质量 10 下，M₁₀ = C₁₀ ≈ 5.3823025895657 × 10¹⁰，且最大构型在旋转与重排下唯一。精确核用 50,267 个节点覆盖全部六类必要点对域，补偿为零，未决为零。 [英文预印本与 DOI](https://doi.org/10.5281/zenodo.24537890) · [十点全局证明](../studies/ten-point-sharp-contacts/README.md) · [完整依赖链与复现](REPRODUCING.md#十点全局范围与局部锐界)

@@ -13,6 +13,28 @@ lake env lean AxiomAudit.lean
 
 构建包含已接入 Lean 的证书及解析证明。各案的覆盖范围和仍需证明的前提见 [Lean 进度](../formalization/README.md)。
 
+## 十三点全局锐界与唯一性
+
+从仓库或[独立验证包](../studies/thirteen-point-global/manuscript/mordell-n13-certificates.zip)解压后的根目录运行。需要 Python 3.10+ 标准库及支持有符号 `__int128` 的 C++20 编译器，默认 `g++`，可用 `CXX` 指定。第一条命令重建根盒、15 个点对域、转矩和曲率的区间界。第二条用有理数复核 28,260 组三元值及端点矩阵的惯性。
+
+```sh
+python -B -S -O studies/thirteen-point-global/verify.py
+python -B -S -O studies/thirteen-point-global/audit.py
+```
+
+[解析证明](../studies/thirteen-point-global/README.md) · [复核细节](../studies/thirteen-point-global/CERTIFICATES.md) · [运行记录](../studies/thirteen-point-global/verification_report.json) · [Zenodo 第 1 版](https://doi.org/10.5281/zenodo.25140902)
+
+## 十一点全局锐界与唯一性
+
+在仓库根目录运行。需要 Python 3.10 以上标准库和支持 `__int128` 的 C++20 编译器。默认为 g++，可设置环境变量 `CXX` 指定编译器路径。程序在临时目录编译细分程序，重放根盒、四个核的 15 个点对域和整段相位证书。
+
+```bash
+python -B -S -O studies/eleven-point-global/verify.py
+python -B -S -O studies/eleven-point-global/audit.py
+```
+
+[解析证明](../studies/eleven-point-global/README.md) · [复核细节](../studies/eleven-point-global/CERTIFICATES.md) · [运行记录](../studies/eleven-point-global/verification_report.json) · [Zenodo 第 1 版](https://doi.org/10.5281/zenodo.25128607)
+
 ## 十点全局范围与局部锐界
 
 从仓库根目录运行。接受器只用 Python 标准库，接触几何还复核固定的 Jacobian 原生结果，无需安装或重启后端。
