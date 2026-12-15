@@ -40,3 +40,13 @@ import Mordell.TenSharpKernel
 import Mordell.TenOuterRecovery
 import Mordell.RingRigidity
 import Mordell.ContinuousPhaseCompatibility
+import Mordell.PackedSWAR
+import Mordell.TwelveInnerNegInit
+import Mordell.TwelveInnerNegCover0
+import Mordell.TwelveInnerNegCover1
+import Mordell.TwelveInnerNegCover2
+import Mordell.TwelveInnerNegCover3
+import Mordell.TwelveInnerNegLocal13Shift
+import Mordell.TwelveInnerNegLocal13
+import Mordell.TwelveInnerNegBridge
+import Mordell.EightNineGlobal

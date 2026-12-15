@@ -478,9 +478,9 @@ private theorem normSqBall_contains (i : Fin 12) :
   simpa [normSqBall, complexComponent, Complex.normSq_apply] using
     DyadicBall.add_sound (DyadicBall.mul_sound h0 h0) (DyadicBall.mul_sound h1 h1)
 
-private def aBall : DyadicBall := ⟨13816125476727242111974972454, 13816125476727242111974972458⟩
-private def bBall : DyadicBall := ⟨85394713693808304501830855269, 85394713693808304501830855275⟩
-private def cBall : DyadicBall := ⟨95646211690883512281260995083, 95646211690883512281260995089⟩
+def aBall : DyadicBall := ⟨13816125476727242111974972454, 13816125476727242111974972458⟩
+def bBall : DyadicBall := ⟨85394713693808304501830855269, 85394713693808304501830855275⟩
+def cBall : DyadicBall := ⟨95646211690883512281260995083, 95646211690883512281260995089⟩
 private def meanBall : Fin 4 → DyadicBall := ![⟨72625815638075642794081954472, 72625815638075642794081954479⟩, ⟨81345878957590952996506041411, 81345878957590952996506041424⟩, ⟨94603311131706049515947584910, 94603311131706049515947584932⟩, ⟨110889900889623335578586174850, 110889900889623335578586174883⟩]
 private def ratio3Ball : Fin 4 → DyadicBall := ![⟨52818775009509558395695965307, 52818775009509558395695968405⟩, ⟨49329360254724926253750754544, 49329360254724926253750757096⟩, ⟨-16141520730089029688860985016, -16141520730089029688860983943⟩, ⟨18836031542412604398150603939, 18836031542412604398150605110⟩]
 
@@ -489,7 +489,7 @@ private def bBallComp : DyadicBall := ((normSqBall 3).mulInt 11).divPos 12
 private def cBallComp : DyadicBall := ((normSqBall 0).mulInt 11).divPos 12
 private theorem abc_ball_eq : aBall = aBallComp ∧ bBall = bBallComp ∧ cBall = cBallComp := by decide +kernel
 
-private theorem abc_ball_contains :
+theorem abc_ball_contains :
     aBall.Contains TwelveRootBox.isolatedTriangleParameters.a ∧
     bBall.Contains TwelveRootBox.isolatedTriangleParameters.b ∧
     cBall.Contains TwelveRootBox.isolatedTriangleParameters.c := by
@@ -1666,7 +1666,7 @@ private theorem MCached_15_encloses (i j : Fin 5) :
   have h2 := List.all_eq_true.mp h1 j (List.mem_finRange j)
   exact of_decide_eq_true h2
 
-private def MCached (b : Fin 16) (i j : Fin 7) : DyadicBall :=
+def MCached (b : Fin 16) (i j : Fin 7) : DyadicBall :=
   match b with
   | ⟨0, _⟩ => if hi : i.val ≤ 6 then if hj : j.val ≤ 6 then MCached_0 ⟨i.val, by omega⟩ ⟨j.val, by omega⟩ else DyadicBall.zero else DyadicBall.zero
   | ⟨1, _⟩ => if hi : i.val ≤ 4 then if hj : j.val ≤ 4 then MCached_1 ⟨i.val, by omega⟩ ⟨j.val, by omega⟩ else DyadicBall.zero else DyadicBall.zero
@@ -1686,7 +1686,7 @@ private def MCached (b : Fin 16) (i j : Fin 7) : DyadicBall :=
   | ⟨15, _⟩ => if hi : i.val ≤ 4 then if hj : j.val ≤ 4 then MCached_15 ⟨i.val, by omega⟩ ⟨j.val, by omega⟩ else DyadicBall.zero else DyadicBall.zero
   | ⟨_ + 16, h⟩ => (by omega : False).elim
 
-private theorem MCached_contains {x : Fin 44 → ℝ}
+theorem MCached_contains {x : Fin 44 → ℝ}
     (hx : ∀ i : Fin 44, |x i - (TwelveContactCert.solNum i : ℝ) / (2 : ℝ) ^ 136| ≤ 1 / (2 : ℝ) ^ 112)
     (b : Fin 16) (i j : Fin 7) : (MCached b i j).Contains (MReal x b i j) := by
   fin_cases b
@@ -1789,7 +1789,7 @@ private theorem MCached_contains {x : Fin 44 → ℝ}
 
 /-! ### Exact monomial coefficient assembly and 602-term lower-bound certification -/
 
-private noncomputable def blockContribReal (M : Fin 16 → Fin 7 → Fin 7 → ℝ) (ea eb ec : ℕ) : ℝ :=
+noncomputable def blockContribReal (M : Fin 16 → Fin 7 → Fin 7 → ℝ) (ea eb ec : ℕ) : ℝ :=
   ∑ b : Fin 16,
     (-((chebPoly (blockHarm b)).map fun e =>
         if h : e.2.2.1 = ec ∧ e.1 ≤ ea ∧ ea - e.1 < 7 ∧ e.2.1 ≤ eb ∧ eb - e.2.1 < 7 then
@@ -1808,7 +1808,7 @@ noncomputable def kernelCoeffReal (x : Fin 44 → ℝ) (ea eb ec : ℕ) : ℝ :=
    else if (ea = 1 ∧ eb = 0 ∧ ec = 0) ∨ (ea = 0 ∧ eb = 1 ∧ ec = 0) then 6 / 11 else 0)
   + blockContribReal (MReal x) ea eb ec
 
-private def blockContribBall (ea eb ec : ℕ) : DyadicBall :=
+def blockContribBall (ea eb ec : ℕ) : DyadicBall :=
   (List.ofFn fun b : Fin 16 =>
     let off := ((chebPoly (blockHarm b)).map fun e =>
       if h : e.2.2.1 = ec ∧ e.1 ≤ ea ∧ ea - e.1 < 7 ∧ e.2.1 ≤ eb ∧ eb - e.2.1 < 7 then
@@ -1826,14 +1826,22 @@ private def blockContribBall (ea eb ec : ℕ) : DyadicBall :=
       else DyadicBall.zero
     ((off.neg).sub diagU).sub diagV).foldl DyadicBall.add DyadicBall.zero
 
-private def kernelCoeffLo (ea eb ec : ℕ) : ℤ :=
+def kernelCoeffLo (ea eb ec : ℕ) : ℤ :=
   let headLo : ℤ :=
     if ea = 0 ∧ eb = 0 ∧ ec = 0 then (bLoInt96 / 66) - scaleInt
     else if (ea = 1 ∧ eb = 0 ∧ ec = 0) ∨ (ea = 0 ∧ eb = 1 ∧ ec = 0) then (DyadicBall.ofRat (6 / 11)).lo
     else 0
   headLo + (blockContribBall ea eb ec).lo
 
-private theorem blockContribBall_contains {x : Fin 44 → ℝ}
+/-- Verified 96-bit upper bound on `kernelCoeffReal x ea eb ec` for every non-constant monomial
+    `(ea, eb, ec) ≠ (0, 0, 0)` (in particular every odd-`t` term and every Hessian term). -/
+def kernelCoeffHi (ea eb ec : ℕ) : ℤ :=
+  let headHi : ℤ :=
+    if (ea = 1 ∧ eb = 0 ∧ ec = 0) ∨ (ea = 0 ∧ eb = 1 ∧ ec = 0) then (DyadicBall.ofRat (6 / 11)).hi
+    else 0
+  headHi + (blockContribBall ea eb ec).hi
+
+theorem blockContribBall_contains {x : Fin 44 → ℝ}
     (hx : ∀ i : Fin 44, |x i - (TwelveContactCert.solNum i : ℝ) / (2 : ℝ) ^ 136| ≤ 1 / (2 : ℝ) ^ 112)
     (ea eb ec : ℕ) : (blockContribBall ea eb ec).Contains (blockContribReal (MReal x) ea eb ec) := by
   have hlist (l : List (ℕ × ℕ × ℕ × ℤ)) (f : ℕ × ℕ × ℕ × ℤ → DyadicBall) (g : ℕ × ℕ × ℕ × ℤ → ℝ)
@@ -1879,7 +1887,7 @@ private theorem blockContribBall_contains {x : Fin 44 → ℝ}
   exact DyadicBall.sub_sound (DyadicBall.sub_sound (DyadicBall.neg_sound hoff)
     (hdiag ea (ec = 0 ∧ eb = 0))) (hdiag eb (ec = 0 ∧ ea = 0))
 
-private theorem kernelCoeffLo_le {x : Fin 44 → ℝ}
+theorem kernelCoeffLo_le {x : Fin 44 → ℝ}
     (hx : ∀ i : Fin 44, |x i - (TwelveContactCert.solNum i : ℝ) / (2 : ℝ) ^ 136| ≤ 1 / (2 : ℝ) ^ 112)
     (ea eb ec : ℕ) : (kernelCoeffLo ea eb ec : ℝ) / (scaleInt : ℝ) ≤ kernelCoeffReal x ea eb ec := by
   have hblk := (blockContribBall_contains hx ea eb ec).1
@@ -1902,18 +1910,126 @@ private theorem kernelCoeffLo_le {x : Fin 44 → ℝ}
   · simpa using (DyadicBall.ofRat_sound (6 / 11)).1
   · simp
 
+theorem kernelCoeffHi_ge {x : Fin 44 → ℝ}
+    (hx : ∀ i : Fin 44, |x i - (TwelveContactCert.solNum i : ℝ) / (2 : ℝ) ^ 136| ≤ 1 / (2 : ℝ) ^ 112)
+    {ea eb ec : ℕ} (hne : ¬ (ea = 0 ∧ eb = 0 ∧ ec = 0)) :
+    kernelCoeffReal x ea eb ec ≤ (kernelCoeffHi ea eb ec : ℝ) / (scaleInt : ℝ) := by
+  have hblk := (blockContribBall_contains hx ea eb ec).2
+  unfold kernelCoeffHi kernelCoeffReal
+  rw [Int.cast_add, add_div, if_neg hne]
+  apply add_le_add _ hblk
+  split_ifs with h1
+  · simpa using (DyadicBall.ofRat_sound (6 / 11)).2
+  · simp
+
+theorem blockContribBall_contains_kernelCoeff {x : Fin 44 → ℝ}
+    (hx : ∀ i : Fin 44, |x i - (TwelveContactCert.solNum i : ℝ) / (2 : ℝ) ^ 136| ≤ 1 / (2 : ℝ) ^ 112)
+    {ea eb ec : ℕ} (hdeg : 2 ≤ ea + eb + ec) :
+    (blockContribBall ea eb ec).Contains (kernelCoeffReal x ea eb ec) := by
+  have h0 : ¬ (ea = 0 ∧ eb = 0 ∧ ec = 0) := by omega
+  have h1 : ¬ ((ea = 1 ∧ eb = 0 ∧ ec = 0) ∨ (ea = 0 ∧ eb = 1 ∧ ec = 0)) := by omega
+  simpa [kernelCoeffReal, h0, h1] using blockContribBall_contains hx ea eb ec
+
+theorem blockMatReal_symm (x : Fin 44 → ℝ) (b : Fin 16) (r s : Fin (blockDim b)) :
+    blockMatReal x b r s = blockMatReal x b s r := by
+  fin_cases b
+  · obtain ⟨hs, hc⟩ := TwelveContactCert.corrected_gram_sym_ok 0 r s
+    simp [blockMatReal, TwelveContactCert.correctedGram, hs, hc]
+  · obtain ⟨hs, hc⟩ := TwelveContactCert.corrected_gram_sym_ok 1 r s
+    simp [blockMatReal, TwelveContactCert.correctedGram, hs, hc]
+  · obtain ⟨hs, hc⟩ := TwelveContactCert.corrected_gram_sym_ok 2 r s
+    simp [blockMatReal, TwelveContactCert.correctedGram, hs, hc]
+  · obtain ⟨hs, hc⟩ := TwelveContactCert.corrected_gram_sym_ok 3 r s
+    simp [blockMatReal, TwelveContactCert.correctedGram, hs, hc]
+  · obtain ⟨hs, hc⟩ := TwelveContactCert.corrected_gram_sym_ok 4 r s
+    simp [blockMatReal, TwelveContactCert.correctedGram, hs, hc]
+  · obtain ⟨hs, hc⟩ := TwelveContactCert.corrected_gram_sym_ok 5 r s
+    simp [blockMatReal, TwelveContactCert.correctedGram, hs, hc]
+  · obtain ⟨hs, hc⟩ := TwelveContactCert.corrected_gram_sym_ok 6 r s
+    simp [blockMatReal, TwelveContactCert.correctedGram, hs, hc]
+  · obtain ⟨hs, hc⟩ := TwelveContactCert.corrected_gram_sym_ok 7 r s
+    simp [blockMatReal, TwelveContactCert.correctedGram, hs, hc]
+  · obtain ⟨hs, hc⟩ := TwelveContactCert.corrected_gram_sym_ok 8 r s
+    simp [blockMatReal, TwelveContactCert.correctedGram, hs, hc]
+  · obtain ⟨hs, hc⟩ := TwelveContactCert.corrected_gram_sym_ok 9 r s
+    simp [blockMatReal, TwelveContactCert.correctedGram, hs, hc]
+  · obtain ⟨hs, hc⟩ := TwelveContactCert.corrected_gram_sym_ok 10 r s
+    simp [blockMatReal, TwelveContactCert.correctedGram, hs, hc]
+  · obtain ⟨hs, hc⟩ := TwelveContactCert.corrected_gram_sym_ok 11 r s
+    simp [blockMatReal, TwelveContactCert.correctedGram, hs, hc]
+  · simp [blockMatReal, wardA1, wardA1Rat_sym r s]
+  · simp [blockMatReal, twelveWardRankTwo]; ring
+  · simp [blockMatReal, twelveWardRankTwo]; ring
+  · simp [blockMatReal, twelveWardRankTwo]; ring
+
+theorem MReal_symm (x : Fin 44 → ℝ) (b : Fin 16) (i j : Fin 7) :
+    MReal x b i j = MReal x b j i := by
+  unfold MReal
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun r _ => Finset.sum_congr rfl fun s _ => ?_
+  rw [blockMatReal_symm x b s r]; ring
+
+private theorem chebPoly_symm_all :
+    (List.finRange 12).all (fun k => (chebPoly k).all fun e => decide (e.1 = e.2.1)) = true := by
+  decide +kernel
+
+theorem kernelCoeffReal_symm (x : Fin 44 → ℝ) (ea eb ec : ℕ) :
+    kernelCoeffReal x ea eb ec = kernelCoeffReal x eb ea ec := by
+  have hhead :
+      (if ea = 0 ∧ eb = 0 ∧ ec = 0 then
+          Real.log (distanceProduct (candidateTwelve TwelveRootBox.isolatedTriangleParameters)) / 66 - 1
+       else if (ea = 1 ∧ eb = 0 ∧ ec = 0) ∨ (ea = 0 ∧ eb = 1 ∧ ec = 0) then (6 / 11 : ℝ) else 0) =
+      (if eb = 0 ∧ ea = 0 ∧ ec = 0 then
+          Real.log (distanceProduct (candidateTwelve TwelveRootBox.isolatedTriangleParameters)) / 66 - 1
+       else if (eb = 1 ∧ ea = 0 ∧ ec = 0) ∨ (eb = 0 ∧ ea = 1 ∧ ec = 0) then (6 / 11 : ℝ) else 0) := by
+    by_cases h0 : ea = 0 ∧ eb = 0 ∧ ec = 0
+    · rcases h0 with ⟨rfl, rfl, rfl⟩; simp
+    · have h0' : ¬ (eb = 0 ∧ ea = 0 ∧ ec = 0) := fun h => h0 ⟨h.2.1, h.1, h.2.2⟩
+      rw [if_neg h0, if_neg h0']
+      have hiff : ((ea = 1 ∧ eb = 0 ∧ ec = 0) ∨ (ea = 0 ∧ eb = 1 ∧ ec = 0)) ↔
+          ((eb = 1 ∧ ea = 0 ∧ ec = 0) ∨ (eb = 0 ∧ ea = 1 ∧ ec = 0)) := by tauto
+      simp [hiff]
+  unfold kernelCoeffReal blockContribReal
+  rw [hhead]
+  congr 1
+  refine Finset.sum_congr rfl fun b _ => ?_
+  have hoff :
+      ((chebPoly (blockHarm b)).map fun e =>
+          if h : e.2.2.1 = ec ∧ e.1 ≤ ea ∧ ea - e.1 < 7 ∧ e.2.1 ≤ eb ∧ eb - e.2.1 < 7 then
+            (e.2.2.2 : ℝ) * MReal x b ⟨ea - e.1, h.2.2.1⟩ ⟨eb - e.2.1, h.2.2.2.2⟩
+          else 0).sum =
+      ((chebPoly (blockHarm b)).map fun e =>
+          if h : e.2.2.1 = ec ∧ e.1 ≤ eb ∧ eb - e.1 < 7 ∧ e.2.1 ≤ ea ∧ ea - e.2.1 < 7 then
+            (e.2.2.2 : ℝ) * MReal x b ⟨eb - e.1, h.2.2.1⟩ ⟨ea - e.2.1, h.2.2.2.2⟩
+          else 0).sum := by
+    congr 1
+    refine List.map_congr_left fun e he => ?_
+    have heq : e.1 = e.2.1 := by
+      have h1 := List.all_eq_true.mp chebPoly_symm_all (blockHarm b) (List.mem_finRange _)
+      exact of_decide_eq_true (List.all_eq_true.mp h1 e he)
+    by_cases h : e.2.2.1 = ec ∧ e.1 ≤ ea ∧ ea - e.1 < 7 ∧ e.2.1 ≤ eb ∧ eb - e.2.1 < 7
+    · have h' : e.2.2.1 = ec ∧ e.1 ≤ eb ∧ eb - e.1 < 7 ∧ e.2.1 ≤ ea ∧ ea - e.2.1 < 7 := by
+        exact ⟨h.1, heq ▸ h.2.2.2.1, heq ▸ h.2.2.2.2, heq.symm ▸ h.2.1, heq.symm ▸ h.2.2.1⟩
+      rw [dif_pos h, dif_pos h', MReal_symm x b]
+      congr 2 <;> ext <;> simp [heq]
+    · have h' : ¬ (e.2.2.1 = ec ∧ e.1 ≤ eb ∧ eb - e.1 < 7 ∧ e.2.1 ≤ ea ∧ ea - e.2.1 < 7) := by
+        intro h'; exact h ⟨h'.1, heq ▸ h'.2.2.2.1, heq ▸ h'.2.2.2.2, heq.symm ▸ h'.2.1, heq.symm ▸ h'.2.2.1⟩
+      rw [dif_neg h, dif_neg h']
+  rw [hoff]
+  ring
+
 /-! ### Exact polynomial identity linking `TwelveSharpKernelData.eval` to the archived basis -/
 
-private def insideExps : List (ℕ × ℕ × ℕ) :=
+def insideExps : List (ℕ × ℕ × ℕ) :=
   (List.finRange 10).flatMap (fun i => (List.finRange 10).flatMap (fun j =>
     (List.finRange 5).map (fun k => (i.val, j.val, k.val))))
 
-private def outsideExps : List (ℕ × ℕ × ℕ) :=
+def outsideExps : List (ℕ × ℕ × ℕ) :=
   InnerCoverData.sourceOutside.map (fun t => (t.1 0, t.1 1, t.1 2))
 
-private def supportList : List (ℕ × ℕ × ℕ) := insideExps ++ outsideExps
+def supportList : List (ℕ × ℕ × ℕ) := insideExps ++ outsideExps
 
-private def supportSet : Finset (ℕ × ℕ × ℕ) := supportList.toFinset
+def supportSet : Finset (ℕ × ℕ × ℕ) := supportList.toFinset
 
 private def sortedStrictNat : List ℕ → Bool
   | [] => true
@@ -1948,7 +2064,7 @@ private theorem insideExps_mem_iff (e : ℕ × ℕ × ℕ) : e ∈ insideExps �
   · rintro ⟨i, j, k, rfl⟩; exact ⟨i.isLt, j.isLt, k.isLt⟩
   · rintro ⟨h1, h2, h3⟩; exact ⟨⟨e.1, h1⟩, ⟨e.2.1, h2⟩, ⟨e.2.2, h3⟩, rfl⟩
 
-private theorem supportList_nodup : supportList.Nodup := by
+theorem supportList_nodup : supportList.Nodup := by
   have h_in : insideExps.Nodup := by
     unfold insideExps
     refine List.nodup_flatMap.mpr ⟨fun i _ => ?_, ?_⟩
@@ -2245,7 +2361,7 @@ private lemma ward_pair_expand (x : Fin 44 → ℝ) (z : Configuration 12) (w : 
     rw [hf]
     exact matrixGram_block_expand (d := 5) (blockMatReal x 15) (blockRadCoeff 15) 3 z l1 l2
 
-private lemma eval_eq_support_sum (x : Fin 44 → ℝ)
+lemma eval_eq_support_sum (x : Fin 44 → ℝ)
     (hx : ∀ i : Fin 44, |x i - (TwelveContactCert.solNum i : ℝ) / (2 : ℝ) ^ 136| ≤ 1 / (2 : ℝ) ^ 112)
     (z : Configuration 12) (i j : Fin 12) :
     (sharpKernel x hx).eval TwelveRootBox.isolatedTriangleParameters z i j =
@@ -2786,6 +2902,43 @@ theorem twelve_sharp_inner_pos_bound
     (fun idx => kernelCoeffReal x (idx 0).val (idx 1).val (idx 2).val)
     (fun t => kernelCoeffReal x (t.1 0) (t.1 1) (t.1 2))
     (inside_all_ge hx) (outside_all_ge hx) hbox hdom
+
+/-- The exact trivariate polynomial `H_x(u, v, t)` represented by `sharpKernel x hx`. -/
+noncomputable def kernelPolyReal (x : Fin 44 → ℝ) (y : Fin 3 → ℝ) : ℝ :=
+  ∑ e ∈ supportSet, kernelCoeffReal x e.1 e.2.1 e.2.2 *
+    y 0 ^ e.1 * y 1 ^ e.2.1 * y 2 ^ e.2.2
+
+theorem eval_eq_kernelPolyReal (x : Fin 44 → ℝ)
+    (hx : ∀ i : Fin 44, |x i - (TwelveContactCert.solNum i : ℝ) / (2 : ℝ) ^ 136| ≤ 1 / (2 : ℝ) ^ 112)
+    (z : Configuration 12) (i j : Fin 12) :
+    (sharpKernel x hx).eval TwelveRootBox.isolatedTriangleParameters z i j =
+      kernelPolyReal x (pairVec z i j) := by
+  simpa [kernelPolyReal, pairVec] using eval_eq_support_sum x hx z i j
+
+private theorem supportSet_symm_all :
+    supportList.all (fun e => inSupportB (e.2.1, e.1, e.2.2)) = true := by
+  decide +kernel
+
+theorem supportSet_mem_swap {e : ℕ × ℕ × ℕ} (he : e ∈ supportSet) :
+    (e.2.1, e.1, e.2.2) ∈ supportSet := by
+  have hl : e ∈ supportList := List.mem_toFinset.mp he
+  exact inSupportB_sound (List.all_eq_true.mp supportSet_symm_all e hl)
+
+theorem kernelPolyReal_symm (x : Fin 44 → ℝ) (u v t : ℝ) :
+    kernelPolyReal x ![u, v, t] = kernelPolyReal x ![v, u, t] := by
+  unfold kernelPolyReal
+  refine Finset.sum_bij (fun e _ => (e.2.1, e.1, e.2.2)) (fun e he => supportSet_mem_swap he) ?_ ?_ ?_
+  · intro a _ b _ h
+    rcases a with ⟨a1, a2, a3⟩; rcases b with ⟨b1, b2, b3⟩
+    simp only [Prod.mk.injEq] at h
+    rcases h with ⟨rfl, rfl, rfl⟩; rfl
+  · intro e he
+    exact ⟨(e.2.1, e.1, e.2.2), supportSet_mem_swap he, by rcases e with ⟨e1, e2, e3⟩; rfl⟩
+  · intro e _
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.tail_cons,
+      Matrix.head_cons]
+    rw [kernelCoeffReal_symm x e.1 e.2.1 e.2.2]
+    ring
 
 end TwelveInnerBridge
 end Mordell

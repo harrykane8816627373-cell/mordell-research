@@ -2,6 +2,7 @@ import Mordell.TwelveKernel
 import Mordell.TwelveContactCert
 import Mordell.TwelveDomainBridge
 import Mordell.TwelveInnerBridge
+import Mordell.TwelveInnerNegBridge
 import Mordell.TwelveLocalBoxes
 import Mordell.TenKernel
 import Mordell.TenContactCert
@@ -14,8 +15,11 @@ import Mordell.TenSharpKernel
     - kernel-checked 44×44 contact-correction linear systems (`TwelveContactCert`, `TenContactCert`),
     - all 26 corrected Gram/variation blocks strictly inside `twelveGramData` / `tenGramData`,
     - exact necessary domain & pair-root bridges (`TwelveDomainBridge`, `TenDomainBridge`),
-    - concrete parameter-free sharp kernel assemblies for both `n = 12` (`TwelveInnerBridge`,
-      discharging the 39-node `1.txt` inner cover end-to-end) and `n = 10` (`TenSharpKernel`),
+    - concrete parameter-free sharp kernel assemblies for both `n = 12` (`TwelveInnerBridge`
+      & `TwelveInnerNegBridge`, discharging BOTH inner-inner signed root boxes `0` (`0.txt`,
+      all 7,595 SWAR nodes + Contact Box 13 `n` Hessian enclosure and `u ↔ v` symmetry) and
+      `1` (`1.txt`, 39 nodes) — all 7,634 inner-inner nodes end-to-end) and `n = 10`
+      (`TenSharpKernel`),
     - exact radial population proofs (`TwelveRadial`, `TenRadial`), and
     - the global uniqueness reductions (`TwelveKernel`, `TenKernel`). -/
 
@@ -97,29 +101,43 @@ private lemma twelveSharpKernel_eval_symm (D : TwelveSharpKernelData) (p : Trian
   ring
 
 /-- **Twelve-Point End-to-End Sharp Master Theorem**: given any 44×44 contact system `(M, b)`
-    enclosed by `TwelveContactCert.cert`, the concrete parameter-free sharp kernel
-    `TwelveInnerBridge.sharpKernel x hx` automatically discharges root box `1`
-    (inner-inner `t ≥ 0`) via Lean's kernel-checked 39-node cover replay and 776-monomial
-    coefficient bridge (`TwelveInnerBridge.twelve_sharp_inner_pos_bound`). Assuming it also
-    dominates `log d` on the remaining 5 signed root boxes (`0, 2, 3, 4, 5`) for banded
-    mass-11 maximizers, `exactTwelveConfiguration` is the **unique global twelve-point maximizer**. -/
+    enclosed by `TwelveContactCert.cert` whose unique solution satisfies the three independent
+    contact-13 equations (`value`, `∂_u`, `∂_t` at `x₁₃ = (a, a, -a/2)`), the concrete
+    parameter-free sharp kernel `TwelveInnerBridge.sharpKernel x hx` automatically discharges
+    BOTH inner-inner signed root boxes inside Lean's kernel:
+    - root box `0` (`0.txt`, inner-inner `t ≤ 0`, all `7,595` bit-packed SWAR Bernstein nodes
+      + Contact Box 13 `n` Hessian enclosure and automatic `u ↔ v` symmetry via
+      `TwelveInnerNegBridge.twelve_sharp_inner_neg_bound`), and
+    - root box `1` (`1.txt`, inner-inner `t ≥ 0`, `39`-node cover replay and 776-monomial
+      coefficient bridge via `TwelveInnerBridge.twelve_sharp_inner_pos_bound`).
+    Assuming it also dominates `log d` on the remaining 4 signed root boxes (`2, 3, 4, 5`) for
+    banded mass-11 maximizers, `exactTwelveConfiguration` is the **unique global twelve-point
+    maximizer**. -/
 theorem twelve_sharp_master
     {M : Matrix (Fin 44) (Fin 44) ℝ} {b : Fin 44 → ℝ}
     (hM : ∀ i j, |M i j - (TwelveContactCert.matMid i j : ℝ) / (2 : ℝ) ^ 136| ≤ 1 / (2 : ℝ) ^ 136)
     (hb : ∀ i, |b i - (TwelveContactCert.rhsMid i : ℝ) / (2 : ℝ) ^ 136| ≤ 1 / (2 : ℝ) ^ 136)
+    (hcontact13 : ∀ x : Fin 44 → ℝ, M *ᵥ x = b →
+      TwelveInnerBridge.kernelPolyReal x TwelveInnerNegLocal13.contact13 =
+          Real.log (3 * TwelveInnerNegLocal13.aReal) ∧
+        TwelveInnerNegLocal13.kernelPolyDerivU x TwelveInnerNegLocal13.contact13 =
+          1 / (3 * TwelveInnerNegLocal13.aReal) ∧
+        TwelveInnerNegLocal13.kernelPolyDerivT x TwelveInnerNegLocal13.contact13 =
+          -2 / (3 * TwelveInnerNegLocal13.aReal))
     (hband : ∀ z : Configuration 12, IsMaximizer 11 z →
       ∀ i : Fin 12, twelveInnerBand (Complex.normSq (z i)) ∨ twelveOuterBand (Complex.normSq (z i)))
     (hcover_other : ∀ (x : Fin 44 → ℝ) (hx : ∀ i, |x i - (TwelveContactCert.solNum i : ℝ) / (2 : ℝ) ^ 136| ≤ 1 / (2 : ℝ) ^ 112)
       (z : Configuration 12), IsMaximizer 11 z → ∀ i j : Fin 12, i ≠ j →
       Complex.normSq (z i) ≤ Complex.normSq (z j) →
-      ∀ idx : Fin 6, idx ≠ 1 → (twelveSignedRoot idx).Contains (pairVec z i j) →
+      ∀ idx : Fin 6, idx ≠ 0 ∧ idx ≠ 1 → (twelveSignedRoot idx).Contains (pairVec z i j) →
       (pairVec z i j 2) ^ 2 ≤ pairVec z i j 0 * pairVec z i j 1 →
       (1 / 3 : ℝ) < gapDistance (pairVec z i j) →
       Real.log (distanceSq z i j) ≤
         (TwelveInnerBridge.sharpKernel x hx).eval TwelveRootBox.isolatedTriangleParameters z i j) :
     IsMaximizer 12 exactTwelveConfiguration ∧
       (∀ z : Configuration 12, IsMaximizer 12 z → SameOrbit z exactTwelveConfiguration) := by
-  obtain ⟨_, x, ⟨_, hx, _⟩, _⟩ := TwelveContactCert.contact_system_and_grams_posDef hM hb
+  obtain ⟨_, x, ⟨hMx, hx, _⟩, _⟩ := TwelveContactCert.contact_system_and_grams_posDef hM hb
+  obtain ⟨hval13, hdu13, hdt13⟩ := hcontact13 x hMx
   let D := TwelveInnerBridge.sharpKernel x hx
   apply TwelveRootBox.isolated_sharp_of_kernel_bound
   intro z hz _
@@ -127,8 +145,8 @@ theorem twelve_sharp_master
   have hord_step (a b : Fin 12) (hab : a ≠ b) (hle : Complex.normSq (z a) ≤ Complex.normSq (z b)) :
       Real.log (distanceSq z a b) ≤ D.eval TwelveRootBox.isolatedTriangleParameters z a b := by
     obtain ⟨⟨idx, hidx⟩, hgram, hdist⟩ := twelve_pair_in_signed_roots hz (hband z hz) hab hle
-    by_cases h1 : idx = 1
-    · subst h1
+    by_cases h0 : idx = 0
+    · subst h0
       have ha_in : twelveInnerBand (Complex.normSq (z a)) := by
         rcases hband z hz a with hin | hout
         · exact hin
@@ -141,12 +159,31 @@ theorem twelve_sharp_master
         · have hmem := (hidx 1).2
           simp [twelveSignedRoot, pairVec, RationalBox.toBox] at hmem
           linarith [hout.1]
-      have ht0 : 0 ≤ realDot (z a) (z b) := by
-        have hmem := (hidx 2).1
+      have ht0 : realDot (z a) (z b) ≤ 0 := by
+        have hmem := (hidx 2).2
         simpa [twelveSignedRoot, pairVec, RationalBox.toBox] using hmem
-      exact TwelveInnerBridge.twelve_sharp_inner_pos_bound x hx hz hab
+      exact TwelveInnerNegBridge.twelve_sharp_inner_neg_bound x hx hval13 hdu13 hdt13 hz hab
         ⟨ha_in.1.le, ha_in.2.le⟩ ⟨hb_in.1.le, hb_in.2.le⟩ hle ht0
-    · exact hcover_other x hx z hz a b hab hle idx h1 hidx hgram hdist
+    · by_cases h1 : idx = 1
+      · subst h1
+        have ha_in : twelveInnerBand (Complex.normSq (z a)) := by
+          rcases hband z hz a with hin | hout
+          · exact hin
+          · have hmem := (hidx 0).2
+            simp [twelveSignedRoot, pairVec, RationalBox.toBox] at hmem
+            linarith [hout.1]
+        have hb_in : twelveInnerBand (Complex.normSq (z b)) := by
+          rcases hband z hz b with hin | hout
+          · exact hin
+          · have hmem := (hidx 1).2
+            simp [twelveSignedRoot, pairVec, RationalBox.toBox] at hmem
+            linarith [hout.1]
+        have ht0 : 0 ≤ realDot (z a) (z b) := by
+          have hmem := (hidx 2).1
+          simpa [twelveSignedRoot, pairVec, RationalBox.toBox] using hmem
+        exact TwelveInnerBridge.twelve_sharp_inner_pos_bound x hx hz hab
+          ⟨ha_in.1.le, ha_in.2.le⟩ ⟨hb_in.1.le, hb_in.2.le⟩ hle ht0
+      · exact hcover_other x hx z hz a b hab hle idx ⟨h0, h1⟩ hidx hgram hdist
   rcases le_total (Complex.normSq (z i)) (Complex.normSq (z j)) with hle | hge
   · exact hord_step i j (ne_of_lt hij) hle
   · have hstep := hord_step j i (ne_of_gt hij) hge

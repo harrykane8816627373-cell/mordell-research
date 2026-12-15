@@ -100,9 +100,9 @@
     },
     {
       "path": "PROOF_STATUS.md",
-      "bytes": 28981,
-      "sha256": "f8098c5a909123b74f0c0327fcd57cacaebe6a9796dc79a8c907c3804a1cc9dd",
-      "git_blob_sha": "c5df9720f8a8d99e8c41fd33dd7c083bc4d37439"
+      "bytes": 30447,
+      "sha256": "1be4144f32467a287544b19ce98532d38ebb528d977d56124d3402a3931583ce",
+      "git_blob_sha": "adce57ed447d64ba6049f0e8c2bd877582d814b2"
     },
     {
       "path": "PROVENANCE.json",
@@ -212,5 +212,5 @@
     "source_manifest.json",
     "verification_report.json"
   ],
-  "current_web_status_updated": "2026-12-06; current web status reflects Lean 4 formalization expansion (59 modules, 90 audited theorems), studies/ root layout organization, and repository portal; historical snapshots unchanged."
+  "current_web_status_updated": "2026-12-15; current web status reflects Lean 4 formalization expansion (85 modules, 234 audited theorems: PackedSWAR, full 7,595-node n=12 root box 0 + Contact Box 13, and n=8/9 global analytic bridges); historical snapshots unchanged."
 }

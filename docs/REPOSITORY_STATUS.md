@@ -1,6 +1,13 @@
 # 仓库整理与状态约定
 
-更新于 **2026-12-13**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [在线门户](index.html)
+更新于 **2026-12-15**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [在线门户](index.html)
+
+## 2026-12-15 Lean 4 形式化推进（75 → 85 模块，234 条公理审计定理）
+
+- **通用位打包 SWAR 3D Bernstein 核内引擎（`PackedSWAR`）**：在 Lean 核内构建基于位打包整数（SWAR / SIMD Within A Register）的三维张量 Bernstein 覆盖回放引擎，证明三轴中点二分 `swarSplitAxis_sound`、Gram 剪枝 `swarPrune_sound`、96-bit 对数上界 `swarDominates_sound`、局部接触盒委派、三阶段根盒初始化 `swarEnvelope_of_threeStage` 及并行路径分区组合定理 `swarPartition_root_sound`。
+- **十二点全内层双根盒端到端核内闭环（`TwelveInnerNegInit`、`TwelveInnerNegCover0..3`、`TwelveInnerNegLocal13Shift`、`TwelveInnerNegLocal13`、`TwelveInnerNegBridge`、`SharpMaster`）**：核内完整回放十二点有符号根盒 0（`0.txt`，全部 **7,595** 个 SWAR 节点，67 个并行 chunk 跨 4 分片）并完成接触盒 13（`n`）的 20 片 96-bit `DyadicBall` 中心化 Taylor 平移、对称上三角 $`W_{13}`$ 预条件 Hessian 区间包络（严格落入 `TwelveLocalBoxes.interiorHessianCert 12`）与自动 $`u \leftrightarrow v`$ 对称闭合，接入 `SharpMaster.twelve_sharp_master` 后两座内层有符号根盒（`0.txt` 7,595 节点 + 接触盒 13 与 `1.txt` 39 节点，共 **7,634** 个内层节点）均已在 Lean 核内端到端消去。
+- **八点与九点全局解析桥接与等号分类（`EightNineGlobal`）**：完整形式化一般中心正多边形距离积与 Newton 幂和轨道唯一性、八点必要域 $`D_8`$ 与 $`M_8 = 8^{28}/7^{21}`$ 及非零矩剩余系统排空，以及九点完整二阶 Hessian 算子范数界 $`\|A\| \le 4`$、质量 8 矩/四次恒等式/半径上端、联合两点必要域 $`D_9`$ 与 $`M_9 = 9^{36}/8^{28}`$ 唯一轨道（保留 Ji–Xu–Yu 原作者署名）。
+- **全库构建与清单同步**：全量 85 模块、234 条公理审计定理零错误、零警告、零 `sorry`、仅依赖标准公理 `[propext, Classical.choice, Quot.sound]`；仅同步更新 `studies/configuration-bounds/source_manifest.json` 中 `PROOF_STATUS.md` 的绑定，全部冻结证书与历史快照原字节零改动。
 
 ## 2026-12-13 十三点与十一点预印本
 

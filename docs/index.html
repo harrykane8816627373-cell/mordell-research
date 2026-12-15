@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mordell Distance Product Research · 莫德尔距离乘积研究</title>
-  <meta name="description" content="Sharp global maxima, uniqueness proofs, exact certificates, and Lean 4 formalization (75 modules, 205 audited theorems) for the planar Mordell distance product problem." />
+  <meta name="description" content="Sharp global maxima, uniqueness proofs, exact certificates, and Lean 4 formalization (85 modules, 234 audited theorems) for the planar Mordell distance product problem." />
   <style>
     :root {
       --bg: #f8f9fb;
@@ -707,10 +707,10 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <div class="eyebrow" data-i18n="hero_eyebrow">平面 Mordell 距离乘积研究 · 蒋丰灿 (Fengcan Jiang) · 更新于 2026-12-13</div>
+        <div class="eyebrow" data-i18n="hero_eyebrow">平面 Mordell 距离乘积研究 · 蒋丰灿 (Fengcan Jiang) · 更新于 2026-12-15</div>
         <h1 data-i18n="hero_title">十至十三点的全局锐界与唯一性</h1>
         <p class="hero-sub" data-i18n-html="hero_sub">
-          在总平方半径固定时，哪些平面点集能使所有点对的平方距离乘积最大？<strong>十一点和十三点预印本</strong>分别给出三内八外和四内九外构型的计算机辅助证明，均待独立复核。<strong>Lean 4</strong> 形式化进度另列，覆盖十点、十二点及一般结构的部分论证。
+          在总平方半径固定时，哪些平面点集能使所有点对的平方距离乘积最大？<strong>十一点和十三点预印本</strong>分别给出三内八外和四内九外构型的计算机辅助证明，均待独立复核。<strong>Lean 4.28.0</strong> 机器验证形式化库（85 模块，234 条审计定理，零 sorry）覆盖八/九点全局解析桥接、十点、十二点（含全部 7,634 个内层节点）及一般结构定理。
         </p>
 
         <div class="formula-banner">
@@ -737,8 +737,8 @@
           </div>
           <div class="stat-card">
             <div class="stat-label"><span data-i18n="stat3_lbl">Lean 4.28.0 形式化</span><span class="badge badge-violet">0 sorry</span></div>
-            <div class="stat-value" data-i18n="stat3_val">75 模块 · 205 审计定理</div>
-            <div class="stat-desc" data-i18n="stat3_desc">核内验证双案无参锐核总装、44×44 系统、38 块 Gram、全 29 接触盒、十点外层恢复与离散、多环刚性及连续相位与全 n 层数界</div>
+            <div class="stat-value" data-i18n="stat3_val">85 模块 · 234 审计定理</div>
+            <div class="stat-desc" data-i18n="stat3_desc">核内验证 SWAR 引擎、十二点全 7,634 内层节点 + 接触盒 13、八/九点全局解析桥接、双案无参锐核总装、44×44 系统、38 块 Gram 与全 29 接触盒</div>
           </div>
           <div class="stat-card">
             <div class="stat-label"><span data-i18n="stat4_lbl">清晰目录与冻结清单</span><span class="badge badge-blue" data-i18n="stat4_badge">5 一级目录</span></div>
@@ -844,7 +844,7 @@
         <div class="section-head">
           <div>
             <h2 data-i18n="lean_title">Lean 4.28.0 形式化架构与进度</h2>
-            <p data-i18n-html="lean_sub">75 个已构建模块，205 条公理审计定理，零 <code>sorry</code>，仅依赖标准公理 <code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code>。</p>
+            <p data-i18n-html="lean_sub">85 个已构建模块，234 条公理审计定理，零 <code>sorry</code>，仅依赖标准公理 <code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code>。</p>
           </div>
           <a class="btn" href="https://github.com/harrykane8816627373-cell/mordell-research/tree/main/formalization" target="_blank" rel="noopener" data-i18n="lean_link">浏览 formalization/ 源码 ↗</a>
         </div>
@@ -876,7 +876,7 @@
         <div class="cmd-grid">
           <div class="cmd-card">
             <div class="cmd-header">
-              <span data-i18n="cmd1_lbl">1. 构建并审计 Lean 4 形式化库（75 模块 · 205 定理）</span>
+              <span data-i18n="cmd1_lbl">1. 构建并审计 Lean 4 形式化库（85 模块 · 234 定理）</span>
               <button class="copy-btn" data-copy="cmd-lean" type="button" data-i18n="btn_copy">复制</button>
             </div>
             <pre id="cmd-lean">cd formalization
@@ -976,15 +976,15 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
         nav_results: "定理总览", nav_viz: "构型可视化", nav_lean: "Lean 4 形式化",
         nav_papers: "论文与复现", nav_explorer: "专题索引", nav_github: "GitHub 仓库",
         theme_light: "浅色模式", theme_dark: "深色模式", lang_btn: "EN",
-        hero_eyebrow: "平面 Mordell 距离乘积研究 · 蒋丰灿 (Fengcan Jiang) · 更新于 2026-12-13",
+        hero_eyebrow: "平面 Mordell 距离乘积研究 · 蒋丰灿 (Fengcan Jiang) · 更新于 2026-12-15",
         hero_title: "十至十三点的全局锐界与唯一性",
-        hero_sub: "在总平方半径固定时，哪些平面点集能使所有点对的平方距离乘积最大？<strong>十一点和十三点预印本</strong>分别给出三内八外和四内九外构型的计算机辅助证明，均待独立复核。<strong>Lean 4</strong> 形式化进度另列，覆盖十点、十二点及一般结构的部分论证。",
+        hero_sub: "在总平方半径固定时，哪些平面点集能使所有点对的平方距离乘积最大？<strong>十一点和十三点预印本</strong>分别给出三内八外和四内九外构型的计算机辅助证明，均待独立复核。<strong>Lean 4.28.0</strong> 机器验证形式化库（85 模块，234 条审计定理，零 sorry）覆盖八/九点全局解析桥接、十点、十二点（含全部 7,634 个内层节点）及一般结构定理。",
         hero_formula_note: "等价质量 n − 1 尺度下驻点乘子 λ = n / 2",
         stat1_lbl: "十点锐值 M₁₀", stat2_lbl: "十二点锐值 M₁₂", stat_unique: "已证唯一",
         stat1_desc: "2-4-4 三层 D₂ 构型 · 50,267 节点零补偿覆盖 · Zenodo DOI 归档",
         stat2_desc: "3-3-6 三层 D₃ 构型 · 728,050 节点零补偿覆盖 · 14 类精确接触",
-        stat3_lbl: "Lean 4.28.0 形式化", stat3_val: "75 模块 · 205 审计定理",
-        stat3_desc: "核内验证双案无参锐核总装、44×44 系统、38 块 Gram、全 29 接触盒、十点外层恢复与离散、多环刚性及连续相位与全 n 层数界",
+        stat3_lbl: "Lean 4.28.0 形式化", stat3_val: "85 模块 · 234 审计定理",
+        stat3_desc: "核内验证 SWAR 引擎、十二点全 7,634 内层节点 + 接触盒 13、八/九点全局解析桥接、双案无参锐核总装、44×44 系统、38 块 Gram 与全 29 接触盒",
         stat4_lbl: "清晰目录与冻结清单", stat4_badge: "5 一级目录", stat4_val: "98 个专题 · 108 清单",
         stat4_desc: "根目录仅保留 docs / formalization / papers / scripts / studies，原字节零改动",
         res_title: "各点数当前证明状态",
@@ -1002,14 +1002,14 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
         viz_probe_empty: "将鼠标悬停在图中的任意顶点，或悬停/点击下方点对距离谱柱条，实时查看精确复坐标、(u, v, t) 接触参数与双向高亮边。",
         btn_clear_lock: "清除锁定",
         lean_title: "Lean 4.28.0 形式化架构与进度",
-        lean_sub: "75 个已构建模块，205 条公理审计定理，零 <code>sorry</code>，仅依赖标准公理 <code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code>。",
+        lean_sub: "85 个已构建模块，234 条公理审计定理，零 <code>sorry</code>，仅依赖标准公理 <code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code>。",
         lean_link: "浏览 formalization/ 源码 ↗",
-        mod_search_ph: "搜索全部 75 个 Lean 模块…",
+        mod_search_ph: "搜索全部 85 个 Lean 模块…",
         mod_empty: "无匹配模块。",
         papers_title: "论文、归档与一键复现命令",
         papers_sub: "十一点和十三点的验证包需要 Python 3.10 以上版本及支持有符号 __int128 的 C++20 编译器。解压后在根目录运行对应命令。",
         papers_link: "论文总目录 papers/ ↗",
-        cmd1_lbl: "1. 构建并审计 Lean 4 形式化库（75 模块 · 205 定理）",
+        cmd1_lbl: "1. 构建并审计 Lean 4 形式化库（85 模块 · 234 定理）",
         cmd2_lbl: "2. 复核十点最终全局锐界证书（50,267 节点）",
         cmd3_lbl: "3. 复核十二点完整全局锐界依赖链（728,050 节点）",
         cmd4_lbl: "4. 维护导航与标准库核心套件检查",
@@ -1027,15 +1027,15 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
         nav_results: "Results", nav_viz: "Visualizer", nav_lean: "Lean 4",
         nav_papers: "Papers & Repro", nav_explorer: "Studies Index", nav_github: "GitHub Repo",
         theme_light: "Light", theme_dark: "Dark", lang_btn: "中文",
-        hero_eyebrow: "Planar Mordell Distance Product · Fengcan Jiang · Updated 2026-12-13",
+        hero_eyebrow: "Planar Mordell Distance Product · Fengcan Jiang · Updated 2026-12-15",
         hero_title: "Sharp bounds and uniqueness for 10 to 13 points",
-        hero_sub: "Which planar configurations maximize the product of squared distances at fixed total squared radius? The <strong>11- and 13-point preprints</strong> give computer-assisted arguments for the 3+8 and 4+9 configurations. Both await independent review. The <strong>Lean 4</strong> library covers parts of the 10- and 12-point arguments and general structural results.",
+        hero_sub: "Which planar configurations maximize the product of squared distances at fixed total squared radius? The <strong>11- and 13-point preprints</strong> give computer-assisted arguments for the 3+8 and 4+9 configurations. Both await independent review. The <strong>Lean 4.28.0</strong> library (85 modules, 234 audited theorems, 0 sorry) formalizes n=8/9 analytic bridges, n=10 &amp; n=12 structures (including all 7,634 n=12 inner nodes) and general-n theorems.",
         hero_formula_note: "Stationary multiplier λ = n / 2 at equivalent mass n − 1",
         stat1_lbl: "Ten-Point Sharp M₁₀", stat2_lbl: "Twelve-Point Sharp M₁₂", stat_unique: "Proved Unique",
         stat1_desc: "2-4-4 three-layer D₂ orbit · 50,267 nodes, zero slack · Zenodo DOI archived",
         stat2_desc: "3-3-6 three-layer D₃ orbit · 728,050 nodes, zero slack · 14 exact contact classes",
-        stat3_lbl: "Lean 4.28.0 Library", stat3_val: "75 Modules · 205 Audited",
-        stat3_desc: "Parameter-free master assemblies, 44×44 certs, 38 Gram blocks, 29 local boxes, n=10 outer recovery, ring rigidity, continuous phases & all-n layer bound",
+        stat3_lbl: "Lean 4.28.0 Library", stat3_val: "85 Modules · 234 Audited",
+        stat3_desc: "Bit-packed SWAR engine, all 7,634 n=12 inner nodes + Contact Box 13, n=8/9 global analytic bridges, parameter-free master assemblies, 44×44 certs & 29 local boxes",
         stat4_lbl: "Clean Layout & Manifests", stat4_badge: "5 Top Folders", stat4_val: "98 Studies · 108 Manifests",
         stat4_desc: "Only docs / formalization / papers / scripts / studies at root; zero frozen bytes changed",
         res_title: "Current Proof Status Across Point Counts",
@@ -1053,14 +1053,14 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
         viz_probe_empty: "Hover any vertex in the plane or hover/click any contact-class bar below to inspect exact coordinates, (u, v, t) contact parameters, and highlighted edges.",
         btn_clear_lock: "Clear Lock",
         lean_title: "Lean 4.28.0 Formalization Architecture & Progress",
-        lean_sub: "75 built modules, 205 axiom-audited theorems, zero <code>sorry</code>, depending only on standard axioms <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>.",
+        lean_sub: "85 built modules, 234 axiom-audited theorems, zero <code>sorry</code>, depending only on standard axioms <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>.",
         lean_link: "Browse formalization/ ↗",
-        mod_search_ph: "Search all 75 Lean modules…",
+        mod_search_ph: "Search all 85 Lean modules…",
         mod_empty: "No matching modules.",
         papers_title: "Manuscripts, Archives & One-Command Reproduction",
         papers_sub: "The 11- and 13-point archives require Python 3.10 or newer and a C++20 compiler with signed __int128 support. Run the corresponding commands at the root of the extracted archive.",
         papers_link: "Papers Directory papers/ ↗",
-        cmd1_lbl: "1. Build & Axiom-Audit Lean 4 Library (75 Modules · 205 Theorems)",
+        cmd1_lbl: "1. Build & Axiom-Audit Lean 4 Library (85 Modules · 234 Theorems)",
         cmd2_lbl: "2. Verify Final n = 10 Global Sharp Certificate (50,267 Nodes)",
         cmd3_lbl: "3. Verify Complete n = 12 Dependency Chain (728,050 Nodes)",
         cmd4_lbl: "4. Run Maintained Link & Core Stdlib Verification Suite",
@@ -1582,8 +1582,18 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
       updateProbeBox();
     }
 
-    /* All 75 Lean 4.28.0 Modules (16 core + 17 n10 + 26 n12 + 16 replay = 75; 23 flagged isNew) */
+    /* All 85 Lean 4.28.0 Modules (17 core + 17 n10 + 34 n12 + 17 replay = 85; 33 flagged isNew) */
     const LEAN_MODULES = [
+      { name: "PackedSWAR", cat: "replay", isNew: true, zh: "通用位打包 SWAR（SIMD Within A Register）三维张量 Bernstein 核内高速回放引擎：三轴二分、Gram 剪枝、96-bit 对数上界、局部盒委派与并行路径分区组合定理", en: "General bit-packed SWAR (SIMD Within A Register) 3D tensor Bernstein kernel replay engine: 3-axis splitting, Gram pruning, 96-bit log bounds, local-box delegation & parallel partition soundness" },
+      { name: "EightNineGlobal", cat: "core", isNew: true, zh: "八点与九点全局解析桥接与唯一正多边形轨道分类：一般中心正多边形距离积与 Newton 幂和唯一性、八点 D₈/M₈ 及非零矩剩余系统为空、九点完整二阶 Hessian ‖A‖ ≤ 4、D₉ 与 M₉", en: "Complete n=8 & n=9 global analytic bridges & unique regular-polygon orbits: centered regular polygon distance product & Newton power-sum rigidity, n=8 D₈/M₈ & empty residual system, n=9 full Hessian ‖A‖ ≤ 4, D₉ & M₉" },
+      { name: "TwelveInnerNegBridge", cat: "n12", isNew: true, zh: "十二点负夹角内层有符号根盒 0（0.txt，全 7,595 SWAR 节点 + 接触盒 13 n）端到端总装桥接并接入 SharpMaster.twelve_sharp_master", en: "End-to-end assembly for n=12 signed root box 0 (0.txt, all 7,595 SWAR nodes + Contact Box 13 n) wired into SharpMaster.twelve_sharp_master" },
+      { name: "TwelveInnerNegLocal13", cat: "n12", isNew: true, zh: "十二点接触盒 13（n，内层对称接触 x₁₃=(a,a,-a/2)）20 片对称 W₁₃ 预条件 Hessian 区间包络、自动 u↔v 对称及局部非负性端到端证明", en: "End-to-end nonnegativity on n=12 Contact Box 13 (n): 20-slice symmetric W₁₃ preconditioned Hessian enclosure inside interiorHessianCert 12 & automatic u↔v symmetry" },
+      { name: "TwelveInnerNegLocal13Shift", cat: "n12", isNew: true, zh: "接触盒 13（n）20 片 96-bit DyadicBall 中心化三阶 Taylor 平移与精确幂表核内认证", en: "20-slice 96-bit DyadicBall centered Taylor shift & recurrence-verified power tables for n=12 Contact Box 13" },
+      { name: "TwelveInnerNegInit", cat: "n12", isNew: true, zh: "十二点有符号根盒 0（0.txt）三阶段可分离整数变换与 48-bit 4,800 通道 SWAR 根包络初始化认证", en: "Three-stage separable root initialization & 48-bit 4,800-lane SWAR root envelope for n=12 signed root box 0 (0.txt)" },
+      { name: "TwelveInnerNegCover0", cat: "n12", isNew: true, zh: "十二点 0.txt 位打包 SWAR 覆盖并行分片 0/4（16 chunks，1,904 节点核内认证）", en: "Parallel SWAR cover shard 0 of 4 for n=12 root box 0 (16 chunks, 1,904 kernel-verified nodes)" },
+      { name: "TwelveInnerNegCover1", cat: "n12", isNew: true, zh: "十二点 0.txt 位打包 SWAR 覆盖并行分片 1/4（16 chunks，1,828 节点核内认证）", en: "Parallel SWAR cover shard 1 of 4 for n=12 root box 0 (16 chunks, 1,828 kernel-verified nodes)" },
+      { name: "TwelveInnerNegCover2", cat: "n12", isNew: true, zh: "十二点 0.txt 位打包 SWAR 覆盖并行分片 2/4（18 chunks，1,896 节点核内认证）", en: "Parallel SWAR cover shard 2 of 4 for n=12 root box 0 (18 chunks, 1,896 kernel-verified nodes)" },
+      { name: "TwelveInnerNegCover3", cat: "n12", isNew: true, zh: "十二点 0.txt 位打包 SWAR 覆盖并行分片 3/4（17 chunks，1,901 节点核内认证）", en: "Parallel SWAR cover shard 3 of 4 for n=12 root box 0 (17 chunks, 1,901 kernel-verified nodes)" },
       { name: "TenSharpKernel", cat: "n10", isNew: true, zh: "十点无自由参数具体锐核 sharpKernel 组装（直接由 seed.json、TenContactCert 与 isolatedParameters 构造并接入 ten_sharp_master）", en: "Concrete parameter-free n=10 sharp kernel TenSharpKernel.sharpKernel built from seed.json, TenContactCert & isolatedParameters, wired into ten_sharp_master" },
       { name: "TenOuterRecovery", cat: "n10", isNew: true, zh: "十点八外点精确恢复两内点（含 B > 77/5 非退化与扰动界）、O(2) 对称延拓及六外力+四全局矩 Vandermonde 等价定理", en: "Exact recovery of the two n=10 inner points from eight outer points (B > 77/5, perturbation bound), O(2) symmetry extension & 6-force + 4-moment Vandermonde equivalence" },
       { name: "RingRigidity", cat: "core", isNew: true, zh: "多环人口刚性（三环必等人口、四环唯一最大且严格小于其余和、(a,s,s,2s) 排除、(s,s,s,m) 倍增律与子集和障碍）、完整 Hessian 旋转阶界及 Gueron–Shafrir 不稳定性", en: "Multi-ring population rigidity (3-ring equality, 4-ring unique max & sum bound, (a,s,s,2s) impossibility, (s,s,s,m) doubling & subset-sum obstruction), full-Hessian rotational-order bound & Gueron–Shafrir instability" },
@@ -1592,7 +1602,7 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
       { name: "TwelveWardCert", cat: "n12", isNew: true, zh: "十二点 Ward 核全部 12 块 Gram 正定认证、4×4 精确有理对偶解与 Ward 能量推出精确内层 3 点人口定理", en: "All 12 n=12 Ward Gram blocks PosDef, exact rational 4×4 dual radial solve & Ward-energy exact inner population = 3 theorem" },
       { name: "SecondOrderSchwarz", cat: "core", isNew: true, zh: "一般二阶 Schwarz 交互多项式不等式、十点/十二点精确整数见证下界及删一点/删两点锐必要域（u<1.5403, q>5.68; u<1.62, q>7.573）", en: "General 2nd-order Schwarz interaction-polynomial inequality, exact n=10/n=12 witness lower bounds & sharp 1-/2-point removal domains" },
       { name: "TenRadialDispersion", cat: "n10", isNew: true, zh: "十点八外点径向离散完整解析证明（多项式插值、向下系数递推与倒数和矛盾），推出 L¹>1/25、最大偏差>1/200、L²>1/5000 与跨度>1/100", en: "Complete analytic proof of n=10 outer radial dispersion (polynomial interpolation, downward recurrence & reciprocal contradiction): L¹>1/25, max>1/200, L²>1/5000, span>1/100" },
-      { name: "SharpMaster", cat: "core", isNew: true, zh: "双案无自由参数端到端锐核总装定理 twelve_sharp_master（接入 TwelveInnerBridge 并自动消去 1.txt 根盒 1）与 ten_sharp_master（接入 TenSharpKernel）", en: "Parameter-free end-to-end master assembly theorems twelve_sharp_master (with TwelveInnerBridge + automatic root-box-1 discharge) & ten_sharp_master (with TenSharpKernel)" },
+      { name: "SharpMaster", cat: "core", isNew: true, zh: "双案无自由参数端到端锐核总装定理 twelve_sharp_master（核内自动消去全部两个内层根盒 0.txt 7,595 节点 + 接触盒 13 与 1.txt 39 节点）与 ten_sharp_master（接入 TenSharpKernel）", en: "Parameter-free end-to-end master assembly theorems twelve_sharp_master (automatically discharging BOTH inner root boxes 0.txt 7,595 nodes + Box 13 & 1.txt 39 nodes) & ten_sharp_master (with TenSharpKernel)" },
       { name: "TenLocalBoxes", cat: "n10", isNew: true, zh: "十点全部 15 个局部接触盒（12 个 3×3 内部盒 + 3 个 2×2 Gram 边界盒及 G_t > 0）精确区间 LDLᵀ 核内认证", en: "All 15 n=10 local contact boxes (12 interior 3×3 + 3 Gram-boundary 2×2 with G_t > 0) certified via interval LDLᵀ" },
       { name: "TenRadial", cat: "n10", isNew: true, zh: "十点 6×6 Ward 径向 Gram 正定性、一维六次 Bernstein 核内检查及精确内层 2 点定理 ten_inner_population_eq_two", en: "n=10 6×6 Ward radial Gram PosDef, 1D degree-6 Bernstein covers & exact inner population = 2 theorem" },
       { name: "TenDomainBridge", cat: "n10", isNew: true, zh: "十点六类精确点对根盒覆盖 ten_pair_in_six_domains 与无序点对计数 (1, 16, 8, 8, 8, 4) 定理", en: "n=10 six exact pair-domain root boxes ten_pair_in_six_domains & exact unordered pair counts (1, 16, 8, 8, 8, 4)" },
@@ -1669,15 +1679,15 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
 
     function renderLeanMeta() {
       const pipeData = lang === "zh" ? [
-        { cls: "step-new", title: "1. 解析、锐域与离散", badge: "badge-emerald", btxt: "NEW", desc: "<strong>SubsetDomain</strong>、<strong>SecondOrderSchwarz</strong>、<strong>TwelveWardCert</strong>、<strong>TenRadial</strong>、<strong>TenRadialDispersion</strong> 与 <strong>TenOuterRecovery</strong> 给出锐域、双案内层人口、十点外层跨度 &gt; 1/100 与八外点恢复。" },
+        { cls: "step-new", title: "1. 解析、八/九点与离散", badge: "badge-emerald", btxt: "NEW", desc: "<strong>EightNineGlobal</strong>（八/九点必要域、九点 ‖A‖ ≤ 4 与唯一轨道）、<strong>SubsetDomain</strong>、<strong>SecondOrderSchwarz</strong>、<strong>TwelveWardCert</strong>、<strong>TenRadial</strong>、<strong>TenRadialDispersion</strong> 与 <strong>TenOuterRecovery</strong>。" },
         { cls: "step-new", title: "2. 多环刚性与连续相位", badge: "badge-emerald", btxt: "NEW", desc: "<strong>RingRigidity</strong>（三/四环刚性、Hessian 旋转阶与 Gueron–Shafrir）与 <strong>ContinuousPhaseCompatibility</strong>（2-进分类、三角形缺额打包界与全 n 层数下界 K &gt; √n/π、n ≥ 4096 排除）。" },
-        { cls: "step-new", title: "3. 无参锐核与 44×44 总装", badge: "badge-emerald", btxt: "NEW", desc: "<strong>TwelveContactCert</strong> / <strong>TenContactCert</strong>、<strong>TwelveInnerBridge</strong> 与 <strong>TenSharpKernel</strong> 核验双案 44×44 系统与 38 块 Gram，双案无参总装接入 <strong>SharpMaster</strong>。" },
-        { cls: "step-new", title: "4. 全 29 接触盒与回放", badge: "badge-emerald", btxt: "NEW", desc: "<strong>TwelveLocalBoxes</strong>（14 盒）与 <strong>TenLocalBoxes</strong>（15 盒）经精确区间 LDLᵀ 认证两案全部 29 个局部接触盒。" }
+        { cls: "step-new", title: "3. SWAR 引擎与全内层双根盒", badge: "badge-emerald", btxt: "NEW", desc: "<strong>PackedSWAR</strong> 与 <strong>TwelveInnerNeg*</strong> / <strong>TwelveInnerBridge</strong> 核内端到端消去十二点全部 7,634 个内层节点（<code>0.txt</code> 7,595 节点 + 接触盒 13 与 <code>1.txt</code> 39 节点），直接接入 <strong>SharpMaster</strong>。" },
+        { cls: "step-new", title: "4. 44×44 系统与全 29 接触盒", badge: "badge-emerald", btxt: "NEW", desc: "<strong>TwelveContactCert</strong> / <strong>TenContactCert</strong> 核验 44×44 系统与 38 块 Gram，<strong>TwelveLocalBoxes</strong>（14 盒）与 <strong>TenLocalBoxes</strong>（15 盒）认证两案全部 29 个局部接触盒。" }
       ] : [
-        { cls: "step-new", title: "1. Domains & Recovery", badge: "badge-emerald", btxt: "NEW", desc: "<strong>SubsetDomain</strong>, <strong>SecondOrderSchwarz</strong>, <strong>TwelveWardCert</strong>, <strong>TenRadial</strong>, <strong>TenRadialDispersion</strong> &amp; <strong>TenOuterRecovery</strong> establish sharp domains, exact inner counts, n=10 outer span &gt; 1/100 &amp; inner recovery." },
+        { cls: "step-new", title: "1. Domains & n=8, 9 Bridges", badge: "badge-emerald", btxt: "NEW", desc: "<strong>EightNineGlobal</strong> (n=8/9 domains, n=9 ‖A‖ ≤ 4 &amp; unique orbits), <strong>SubsetDomain</strong>, <strong>SecondOrderSchwarz</strong>, <strong>TwelveWardCert</strong>, <strong>TenRadial</strong>, <strong>TenRadialDispersion</strong> &amp; <strong>TenOuterRecovery</strong>." },
         { cls: "step-new", title: "2. Ring & Phase Theory", badge: "badge-emerald", btxt: "NEW", desc: "<strong>RingRigidity</strong> (3-/4-ring obstructions, full-Hessian bound &amp; Gueron–Shafrir) and <strong>ContinuousPhaseCompatibility</strong> (2-adic phase iff, triangle-packing deficit, all-n layer bound &amp; n ≥ 4096 exclusion)." },
-        { cls: "step-new", title: "3. Parameter-Free Master", badge: "badge-emerald", btxt: "NEW", desc: "<strong>TwelveContactCert</strong>, <strong>TenContactCert</strong>, <strong>TwelveInnerBridge</strong> &amp; <strong>TenSharpKernel</strong> verify both 44×44 systems &amp; 38 Gram blocks inside parameter-free <strong>SharpMaster</strong> assemblies." },
-        { cls: "step-new", title: "4. All 29 Local Boxes", badge: "badge-emerald", btxt: "NEW", desc: "<strong>TwelveLocalBoxes</strong> (14) &amp; <strong>TenLocalBoxes</strong> (15) kernel-certify all 29 local contact boxes across both n=10 and n=12." }
+        { cls: "step-new", title: "3. SWAR & Full n=12 Inner", badge: "badge-emerald", btxt: "NEW", desc: "<strong>PackedSWAR</strong>, <strong>TwelveInnerNeg*</strong> &amp; <strong>TwelveInnerBridge</strong> discharge ALL 7,634 n=12 inner-inner nodes (<code>0.txt</code> 7,595 + Box 13 &amp; <code>1.txt</code> 39) end-to-end inside <strong>SharpMaster</strong>." },
+        { cls: "step-new", title: "4. 44×44 Certs & 29 Boxes", badge: "badge-emerald", btxt: "NEW", desc: "<strong>TwelveContactCert</strong> / <strong>TenContactCert</strong> verify both 44×44 systems &amp; 38 Gram blocks; <strong>TwelveLocalBoxes</strong> (14) &amp; <strong>TenLocalBoxes</strong> (15) certify all 29 local contact boxes." }
       ];
       document.getElementById("leanPipeline").innerHTML = pipeData.map(p => `<div class="pipe-step ${p.cls}">
         <h4><span>${p.title}</span><span class="badge ${p.badge}">${p.btxt}</span></h4>
@@ -1686,36 +1696,36 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
 
       document.getElementById("leanScope").innerHTML = lang === "zh" ? `
         <div class="scope-box">
-          <h4>近期新增完成的 23 个 Lean 4 模块（75 模块 · 205 定理）</h4>
+          <h4>近期新增完成的 33 个 Lean 4 模块（85 模块 · 234 定理）</h4>
           <ul>
-            <li><code>RingRigidity</code> &amp; <code>ContinuousPhaseCompatibility</code>：完整形式化三环人口刚性、四环代数与子集和障碍、完整 Hessian 旋转阶界与 Gueron–Shafrir 定理（<code>m ≥ 10</code>），以及连续多环 2-进相位取等分类、不相容三角形对数缺额分数打包界、12 点三正方形环精确见证与全 <code>n</code> 通用层数下界（<code>K &gt; n/(π√(n−1)) &gt; √n/π</code>）推得 <code>n ≥ 4096</code> 不存在相容多环全局极大构型。</li>
-            <li><code>TenSharpKernel</code> &amp; <code>TenOuterRecovery</code>：构造十点无自由参数具体锐核 <code>TenSharpKernel.sharpKernel</code> 并升级 <code>SharpMaster.ten_sharp_master</code> 消去全部 15 个自由比值/修正参数；完整形式化十点八外点恢复两内点（<code>B &gt; 77/5</code>、扰动界）、<code>O(2)</code> 对称延拓及六外力 + 四全局矩 Vandermonde 等价性。</li>
-            <li><code>TwelveInnerBridge</code> / <code>TwelveWardCert</code> / <code>TenRadial</code> / <code>SecondOrderSchwarz</code> / <code>TenRadialDispersion</code>：核内完成十二点 <code>1.txt</code> 正夹角内层根盒 1 端到端桥接、双案精确内层人口（十点 <code>= 2</code>、十二点 <code>= 3</code>）、一般二阶 Schwarz 删点锐必要域及十点八外点径向离散（L¹&gt;1/25、最大偏差&gt;1/200、L²&gt;1/5000、跨度&gt;1/100）。</li>
-            <li><code>TenLocalBoxes</code> / <code>TwelveLocalBoxes</code>（全 29 局部接触盒）/ <code>TwelveContactCert</code> / <code>TenContactCert</code>（双案 44×44 系统）/ <code>SharpMaster</code> / <code>TwelveDomainBridge</code> / <code>TenDomainBridge</code> / <code>SubsetDomain</code> / <code>TenOuterCycle</code> / <code>TwelveKernel</code> / <code>TenKernel</code> / <code>LocalContact</code> / <code>ExtendedReplay</code> / <code>IntervalLinear</code>。</li>
+            <li><code>PackedSWAR</code> &amp; <code>TwelveInnerNeg*</code>（<code>Init</code> / <code>Cover0..3</code> / <code>Local13Shift</code> / <code>Local13</code> / <code>Bridge</code>）：通用位打包 SWAR 3D Bernstein 核内引擎，完整回放十二点有符号根盒 0（<code>0.txt</code> 全 7,595 节点、67 chunk 4 分片）并端到端闭合接触盒 13（<code>n</code>，20 片 Taylor 平移 + 对称 <code>W₁₃</code> 预条件 Hessian 包络 + 自动 <code>u ↔ v</code> 对称），接入 <code>SharpMaster.twelve_sharp_master</code> 消去全部 7,634 个内层节点。</li>
+            <li><code>EightNineGlobal</code>：完整形式化一般中心正多边形距离积与 Newton 幂和轨道唯一性、八点必要域 <code>D₈</code> / <code>M₈ = 8²⁸/7²¹</code> 与非零矩剩余系统为空，以及九点完整二阶 Hessian <code>‖A‖ ≤ 4</code>、质量 8 矩/四次恒等式、联合两点域 <code>D₉</code> 与 <code>M₉ = 9³⁶/8²⁸</code> 唯一轨道。</li>
+            <li><code>RingRigidity</code> &amp; <code>ContinuousPhaseCompatibility</code>：三/四环人口刚性与子集和障碍、完整 Hessian 旋转阶界与 Gueron–Shafrir（<code>m ≥ 10</code>）；连续多环 2-进相位取等分类、不相容三角形对数缺额分数打包界、12 点三正方形环见证及全 <code>n</code> 通用层数下界（<code>K &gt; √n/π</code>）推得 <code>n ≥ 4096</code> 排除。</li>
+            <li><code>TenSharpKernel</code> / <code>TenOuterRecovery</code> / <code>TwelveInnerBridge</code> / <code>TwelveWardCert</code> / <code>TenRadial</code> / <code>SecondOrderSchwarz</code> / <code>TenRadialDispersion</code> / <code>TenLocalBoxes</code> / <code>TwelveLocalBoxes</code>（全 29 接触盒）/ <code>TwelveContactCert</code> / <code>TenContactCert</code>（双案 44×44 系统）/ <code>SharpMaster</code> / <code>TwelveDomainBridge</code> / <code>TenDomainBridge</code> / <code>SubsetDomain</code> / <code>TenOuterCycle</code> / <code>TwelveKernel</code> / <code>TenKernel</code> / <code>LocalContact</code> / <code>ExtendedReplay</code> / <code>IntervalLinear</code>。</li>
           </ul>
         </div>
         <div class="scope-box">
           <h4>仍由纯 Python 标准库验收器承担的剩余大规模有限数值树</h4>
           <ul>
-            <li>十点 50,267 节点与十二点 728,050 节点完整覆盖树中，除十二点已端到端消去的 <code>1.txt</code> 根盒 1 与两案全部 29 个局部接触盒外的其余非接触数值叶子分片回放。</li>
-            <li>两案具体径向禁区二维/三维覆盖树（如十二点 99,603 节点与十点 96,752 节点行覆盖树）向 <code>TwelveWardCert</code> / <code>TwelveRadial</code> 与 <code>TenRadial</code> 输入前提的数值树回放。</li>
-            <li>两案全局锐界已由英文论文与纯 Python 标准库精确证书零未决闭环验证。</li>
+            <li>十二点 728,050 节点完整覆盖树中除已端到端消去的全部 7,634 内层节点（根盒 <code>0, 1</code> + 接触盒 13）外的其余 4 个有符号根盒（<code>2..5</code>）与接触盒 13 的三条精确接触方程；十点 50,267 节点中除全 15 局部接触盒外的其余非接触数值叶子。</li>
+            <li>两案具体径向禁区二维/三维覆盖树（如十二点 99,603 节点与十点 96,752 节点行覆盖树）及八/九点在必要域 <code>D₈, D₉</code> 上的连续三变量核覆盖。</li>
+            <li>八/九/十/十二点全局锐界均已由论文与纯 Python 标准库精确证书零未决闭环验证。</li>
           </ul>
         </div>` : `
         <div class="scope-box">
-          <h4>23 Newly Formalized Lean 4 Modules (75 Modules · 205 Audited)</h4>
+          <h4>33 Newly Formalized Lean 4 Modules (85 Modules · 234 Audited)</h4>
           <ul>
-            <li><code>RingRigidity</code> &amp; <code>ContinuousPhaseCompatibility</code>: 3-ring equal-population rigidity, 4-ring algebraic &amp; subset-sum obstructions, full-Hessian rotational-order bound &amp; Gueron–Shafrir instability (<code>m ≥ 10</code>); plus the complete 2-adic continuous phase classification, incompatible-triangle log-deficit &amp; fractional packing bound, 12-point 3-square rational witness, and universal all-<code>n</code> layer bound (<code>K &gt; n/(π√(n−1)) &gt; √n/π</code>) ruling out phase-compatible multi-ring maximizers for all <code>n ≥ 4096</code>.</li>
-            <li><code>TenSharpKernel</code> &amp; <code>TenOuterRecovery</code>: parameter-free concrete <code>TenSharpKernel.sharpKernel</code> upgrading <code>SharpMaster.ten_sharp_master</code> to drop all 15 free ratio/correction parameters; plus exact recovery of the two n=10 inner points from 8 outer points (<code>B &gt; 77/5</code>, perturbation bound), <code>O(2)</code> symmetry extension &amp; 6-force + 4-moment Vandermonde equivalence.</li>
-            <li><code>TwelveInnerBridge</code> / <code>TwelveWardCert</code> / <code>TenRadial</code> / <code>SecondOrderSchwarz</code> / <code>TenRadialDispersion</code>: parameter-free n=12 root-box-1 bridge, exact inner populations for both n=10 (=2) &amp; n=12 (=3), general 2nd-order Schwarz removal cuts, and complete n=10 outer radial dispersion (L¹&gt;1/25, max&gt;1/200, L²&gt;1/5000, span&gt;1/100).</li>
-            <li><code>TenLocalBoxes</code> / <code>TwelveLocalBoxes</code> (all 29 local boxes), <code>TwelveContactCert</code> / <code>TenContactCert</code> (both 44×44 systems), <code>SharpMaster</code>, <code>TwelveDomainBridge</code>, <code>TenDomainBridge</code>, <code>SubsetDomain</code>, <code>TenOuterCycle</code>, <code>TwelveKernel</code>, <code>TenKernel</code>, <code>LocalContact</code>, <code>ExtendedReplay</code>, <code>IntervalLinear</code>.</li>
+            <li><code>PackedSWAR</code> &amp; <code>TwelveInnerNeg*</code> (<code>Init</code> / <code>Cover0..3</code> / <code>Local13Shift</code> / <code>Local13</code> / <code>Bridge</code>): general bit-packed SWAR 3D Bernstein kernel engine verifying ALL 7,595 nodes of n=12 root box 0 (<code>0.txt</code>, 67 chunks across 4 shards) plus end-to-end Contact Box 13 (<code>n</code>, 20-slice Taylor shift, symmetric <code>W₁₃</code> preconditioned Hessian enclosure &amp; automatic <code>u ↔ v</code> symmetry), wired into <code>SharpMaster.twelve_sharp_master</code> to discharge all 7,634 inner-inner nodes.</li>
+            <li><code>EightNineGlobal</code>: general centered regular-polygon distance product &amp; Newton power-sum rigidity; n=8 necessary domain <code>D₈</code>, <code>M₈ = 8²⁸/7²¹</code> &amp; empty non-zero-moment residual system; n=9 full second-order Hessian <code>‖A‖ ≤ 4</code>, mass-8 moments/quartic identity, joint pair domain <code>D₉</code> &amp; <code>M₉ = 9³⁶/8²⁸</code> unique orbit.</li>
+            <li><code>RingRigidity</code> &amp; <code>ContinuousPhaseCompatibility</code>: 3-/4-ring obstructions, full-Hessian rotational-order bound &amp; Gueron–Shafrir (<code>m ≥ 10</code>); 2-adic continuous phase classification, triangle-packing deficit, 12-point 3-square witness &amp; universal all-<code>n</code> layer bound (<code>K &gt; √n/π</code>) ruling out <code>n ≥ 4096</code>.</li>
+            <li><code>TenSharpKernel</code>, <code>TenOuterRecovery</code>, <code>TwelveInnerBridge</code>, <code>TwelveWardCert</code>, <code>TenRadial</code>, <code>SecondOrderSchwarz</code>, <code>TenRadialDispersion</code>, <code>TenLocalBoxes</code> / <code>TwelveLocalBoxes</code> (all 29 boxes), <code>TwelveContactCert</code> / <code>TenContactCert</code> (both 44×44 systems), <code>SharpMaster</code>, <code>TwelveDomainBridge</code>, <code>TenDomainBridge</code>, <code>SubsetDomain</code>, <code>TenOuterCycle</code>, <code>TwelveKernel</code>, <code>TenKernel</code>, <code>LocalContact</code>, <code>ExtendedReplay</code>, <code>IntervalLinear</code>.</li>
           </ul>
         </div>
         <div class="scope-box">
           <h4>Remaining Large Finite Numerical Trees Checked by Pure Python Stdlib</h4>
           <ul>
-            <li>Remaining off-contact numerical leaves of the 50,267-node (n=10) and 728,050-node (n=12) global cover trees beyond the end-to-end discharged <code>1.txt</code> root box 1 and all 29 local contact boxes.</li>
-            <li>Large band-exclusion cover trees (e.g., 99,603-node n=12 radial tree and 96,752-node n=10 row tree) discharging the band/row hypotheses of <code>TwelveWardCert</code> / <code>TwelveRadial</code> and <code>TenRadial</code>.</li>
+            <li>Remaining 4 signed root boxes (<code>2..5</code>) &amp; 3 exact contact-13 equations of the 728,050-node n=12 cover beyond the 7,634 end-to-end discharged inner-inner nodes (root boxes <code>0, 1</code> + Box 13), plus remaining off-contact leaves of the 50,267-node n=10 cover beyond all 15 local contact boxes.</li>
+            <li>Large band-exclusion cover trees (99,603-node n=12 radial tree and 96,752-node n=10 row tree) and the continuous 3D kernel covers for n=8 and n=9 on <code>D₈, D₉</code>.</li>
             <li>Full global sharp bounds &amp; uniqueness are completely verified with zero undecided boxes by the manuscripts and pure-stdlib Python verifiers.</li>
           </ul>
         </div>`;
