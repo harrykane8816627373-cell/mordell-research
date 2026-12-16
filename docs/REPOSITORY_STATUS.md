@@ -1,6 +1,13 @@
 # 仓库整理与状态约定
 
-更新于 **2026-12-15**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [在线门户](index.html)
+更新于 **2026-12-16**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [在线门户](index.html)
+
+## 2026-12-16 一般 n 形式化与三项严格加强推进（85 → 88 模块，296 条公理审计定理）
+
+- **一般 $`n`$ 递推、子集方差恒等式与新最优二次对数折扣（`GeneralNRecurrence`）**：形式化 `RECURRENCE_PROOF.md` 与 `general_n_proof.md` 的精确 $`n=2, 3`$ 锐值（$`M_2 = 4, M_3 = 27`$）、平面四次边和恒等式、子集质量均值与通用方差下界及取等分类；经 4 点平面 Gram 不可等距证明标准化最大值相邻与跨阶严格单调递减 $`D_n \lt D_{n-1}`$（$`n \ge 4`$）；并新证最优区间二次对数常数 `sharpLogQuadConst R = (R - 1 - \log R) / (R - 1)^2`（对全部 $`R > 1`$ 严格强于既有 $`1/(2R)`$，渐近最高提供 2 倍方差折扣）及封闭形式方差折扣上界。
+- **一般 $`n`$ 复 Hadamard、截断指数与精确库仑–Mordell 桥（`GeneralNBounds`）**：从零经矩形复 Gram 矩阵一步 Schur 降阶证明复 Hadamard 行列式不等式，完整形式化截断指数严格对数凹恒等式、一般 $`n`$ Vandermonde–Hadamard 上界、唯一全局最优参数 $`\alpha_n^* > 0`$、精确全局库仑–Mordell 能量等价 $`E_n = A_n - \log M_n`$，以及精确有限 $`n`$ 桥接常数双边挟逼 $`-1/4 - 1/(12(n-1)) \le A_n - n^2/2 \le -1/4 - 1/(12n)`$（所有 $`n \ge 2`$）。
+- **一般 $`n`$ 复稳定矩阵与双加强薄条带谱容量定理（`GeneralNSpectralStrip`）**：证明一般 $`n`$ 复稳定矩阵 $`B`$ 的精确平移核 $`B\mathbf{1}=0`$、全复二次/双线性/$`\ell^2\to\ell^2`$ 算子范数界与局部极大最小平方距 $`2n/(n-1)^2`$；在 `SUBSET_GEOMETRY.md` Theorem 1 基础上从左右两端同时提出严格加强——左端为 **新边界修剪奇跳望远镜恒等式与上界** $`v_k L - v_k(v_k-1)\delta_0`$，右端为 **新 $`\mathbf{1}^\perp`$ 平移核投影二部稳定界**（乘以严格小于 1 的因子 $`\sqrt{(1-|I|/n)(1-|J|/n)}`$）；同时形式化无 $`n`$ 微观条带界、共线长度下界、Mathlib 精确极限 $`a_m/m^3 \to \pi^2/8`$（导出共线密度上界 $`\sqrt{2}/\pi`$），并在核内认证 $`n = 200, m = 20, W = 1/100`$ 的三条具体排除（既有 $`L = 27/10 = 2.70`$，加上严格突破旧理论天花板 $`2.735 / 2.749`$ 的局部 $`L = 14/5 = 2.80`$ 与全局 $`L = 57/20 = 2.85`$）。
+- **全库构建与清单同步**：全量 88 模块、296 条公理审计定理零错误、零警告、零 `sorry`、仅依赖标准公理 `[propext, Classical.choice, Quot.sound]`；仅同步更新 `studies/configuration-bounds/source_manifest.json` 中 `PROOF_STATUS.md` 的绑定，全部冻结证书与历史快照原字节零改动。
 
 ## 2026-12-15 Lean 4 形式化推进（75 → 85 模块，234 条公理审计定理）
 

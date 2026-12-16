@@ -50,3 +50,6 @@ import Mordell.TwelveInnerNegLocal13Shift
 import Mordell.TwelveInnerNegLocal13
 import Mordell.TwelveInnerNegBridge
 import Mordell.EightNineGlobal
+import Mordell.GeneralNRecurrence
+import Mordell.GeneralNBounds
+import Mordell.GeneralNSpectralStrip

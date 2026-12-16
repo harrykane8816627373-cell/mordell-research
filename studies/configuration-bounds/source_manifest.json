@@ -100,9 +100,9 @@
     },
     {
       "path": "PROOF_STATUS.md",
-      "bytes": 30447,
-      "sha256": "1be4144f32467a287544b19ce98532d38ebb528d977d56124d3402a3931583ce",
-      "git_blob_sha": "adce57ed447d64ba6049f0e8c2bd877582d814b2"
+      "bytes": 31717,
+      "sha256": "4793ff19e2185d7a8294078a2dac21ac2ef957bc88974755e7eab066a85a83fd",
+      "git_blob_sha": "9fdb8b3b3d3d42f7887972813f64b07e35be7aee"
     },
     {
       "path": "PROVENANCE.json",
@@ -212,5 +212,5 @@
     "source_manifest.json",
     "verification_report.json"
   ],
-  "current_web_status_updated": "2026-12-15; current web status reflects Lean 4 formalization expansion (85 modules, 234 audited theorems: PackedSWAR, full 7,595-node n=12 root box 0 + Contact Box 13, and n=8/9 global analytic bridges); historical snapshots unchanged."
+  "current_web_status_updated": "2026-12-16; current web status reflects Lean 4 general-n formalization expansion (88 modules, 296 audited theorems: GeneralNRecurrence, GeneralNBounds, and GeneralNSpectralStrip with 3 strictly sharper finite-n/m results); historical snapshots unchanged."
 }
