@@ -1,6 +1,13 @@
 # 仓库整理与状态约定
 
-更新于 **2026-12-16**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [在线门户](index.html)
+更新于 **2026-12-17**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [在线门户](index.html)
+
+## 2026-12-17 一般 n 微观/边缘覆盖、Carathéodory 裕度、径向 CDF 与中心正多边形/共线 Hermite 形式化（88 → 91 模块，364 条公理审计定理）
+
+- **锐化微观与边缘覆盖及圆盘人口界（`GeneralNCovering`）**：完整形式化 `MICROSCOPIC_COVERING.md` 与 `EDGE_COVERING.md` 的 Lagrange–Fekete 高斯插值与 Poisson 尾部界，并证得两项严格加强新结果：（a）Cauchy–Schwarz + Poisson–Markov **新相干高斯采样界** $`\sqrt{n(n-1)/2}\cdot\sqrt{\tau}`$（通用省 $`\sqrt{2}`$ 因子）；（b）基于对径 $`\cosh(2\langle y, v\rangle) \ge 1 + 2\langle y, v\rangle^2`$ 与极坐标 Lebesgue 积分的 **精确对称圆盘均值高斯尾界**（$`R=3`$ 处比旧界紧超 100 倍）。由此将单位盘覆盖从 $`6/\sqrt{n-1}`$（$`n\ge 64`$）锐化至 **$`(17/5)/\sqrt{n-1}`$（全部 $`n\ge 55`$，降 43.3%）** 与 $`4/\sqrt{n-1}`$（$`n\ge 39`$），将全闭背景盘覆盖在三项参数上全面超越原界（$`6\to 18/5, 8n\to 2n, n\ge 64\to n\ge 14`$），并将微观单位圆盘人口密度下界提升超 3.11 倍。
+- **指数级更强 Carathéodory 子集矩裕度与有效径向 CDF / 厚环排除（`GeneralNSubsetMargin`）**：通过有限移位单位根纯初等证明锐常数 $`1/2`$ 导数下界与离散 Carathéodory 系数界 $`\|c_k\|\le 2(1-\operatorname{Re}f(0))\le 4\operatorname{Re}f'(1)`$，导出新通用子集矩正裕度 `caratheodorySubsetMargin n m`，并证明它对**每一对** $`2\le m\lt n`$ 严格大于 `SUBSET_PROOF.md` §3 的 Parseval 裕度 `parsevalSubsetMargin n m`（$`(3,2)`$ 处强 $`>2.34\times`$，一般指数级强 $`\sim B^{m(n-m)/2}`$ 倍）；同时完整形式化 `radial_audit.md` §§2–6 的立方径向 CDF 能量界、全尺度修正经验平方半径 CDF 界、四次中心空洞 $`O(n^{-1/4})`$ 界、有理空单元证书与 $`n\ge 100`$ 厚环排除。
+- **中心正多边形完整二阶稳定谱、全 $`n\ge 10`$ 全局次优构造与共线 Hermite 精确极大值（`GeneralNCenteredPolygon`）**：完整形式化 `general_n_proof.md` §§5–8：中心正 $`m`$ 边形精确值 $`C_n`$、驻定性、全空间正交 Fourier–中心平移平方和二阶变分对角化、$`n\in\{5,6,7,8,9\}`$ 模旋转严格负定（含全局次优 $`n=5`$ 对比）、$`n=10`$ 精确非旋转零模与 `2+8` 两环反例（$`> (113/100)C_{10}`$）、全部 $`n\ge 11`$ 显式无搜索余项改善（统一推出 **全 $`n\ge 10`$ 非全局极大**），以及全部 $`n\ge 2`$ 共线子类精确最大 $`R_n = (\prod_{k=1}^n k^k)/(n-1)^{n(n-1)/2}`$（自动零和/质量 $`n`$、Hermite ODE、一阶全局严格凹上界、IVT 交错实根、resultant 判别式递推及 $`R_6/C_6 = 2/729`$）。
+- **全库构建与清单同步**：全量 91 模块、364 条公理审计定理零错误、零警告、零 `sorry`、仅依赖标准公理 `[propext, Classical.choice, Quot.sound]`；仅同步更新 `studies/configuration-bounds/source_manifest.json` 中 `PROOF_STATUS.md` 的绑定，全部冻结证书与历史快照原字节零改动。
 
 ## 2026-12-16 一般 n 形式化与三项严格加强推进（85 → 88 模块，296 条公理审计定理）
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mordell Distance Product Research · 莫德尔距离乘积研究</title>
-  <meta name="description" content="Sharp global maxima, uniqueness proofs, exact certificates, and Lean 4 formalization (88 modules, 296 audited theorems) for the planar Mordell distance product problem." />
+  <meta name="description" content="Sharp global maxima, uniqueness proofs, exact certificates, and Lean 4 formalization (91 modules, 364 audited theorems) for the planar Mordell distance product problem." />
   <style>
     :root {
       --bg: #f8f9fb;
@@ -707,10 +707,10 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <div class="eyebrow" data-i18n="hero_eyebrow">平面 Mordell 距离乘积研究 · 蒋丰灿 (Fengcan Jiang) · 更新于 2026-12-16</div>
+        <div class="eyebrow" data-i18n="hero_eyebrow">平面 Mordell 距离乘积研究 · 蒋丰灿 (Fengcan Jiang) · 更新于 2026-12-17</div>
         <h1 data-i18n="hero_title">十至十三点的全局锐界与唯一性</h1>
         <p class="hero-sub" data-i18n-html="hero_sub">
-          在总平方半径固定时，哪些平面点集能使所有点对的平方距离乘积最大？<strong>十一点和十三点预印本</strong>分别给出三内八外和四内九外构型的计算机辅助证明，均待独立复核。<strong>Lean 4.28.0</strong> 机器验证形式化库（88 模块，296 条审计定理，零 sorry）覆盖一般 n 递推/库仑桥/双加强薄条带谱容量、八/九点全局解析桥接、十点、十二点（含全部 7,634 个内层节点）及多环刚性定理。
+          在总平方半径固定时，哪些平面点集能使所有点对的平方距离乘积最大？<strong>十一点和十三点预印本</strong>分别给出三内八外和四内九外构型的计算机辅助证明，均待独立复核。<strong>Lean 4.28.0</strong> 机器验证形式化库（91 模块，364 条审计定理，零 sorry）覆盖一般 n 递推/库仑桥/薄条带谱容量/锐化微观与边缘覆盖/Carathéodory 子集矩裕度/中心正多边形稳定谱与共线 Hermite 极大值、八/九点全局解析桥接、十点、十二点（含全部 7,634 个内层节点）及多环刚性定理。
         </p>
 
         <div class="formula-banner">
@@ -737,8 +737,8 @@
           </div>
           <div class="stat-card">
             <div class="stat-label"><span data-i18n="stat3_lbl">Lean 4.28.0 形式化</span><span class="badge badge-violet">0 sorry</span></div>
-            <div class="stat-value" data-i18n="stat3_val">88 模块 · 296 审计定理</div>
-            <div class="stat-desc" data-i18n="stat3_desc">核内验证一般 n 严格递减/库仑桥/双加强薄条带谱容量、SWAR 引擎、十二点全 7,634 内层节点 + 接触盒 13、八/九点解析桥接、44×44 系统与全 29 接触盒</div>
+            <div class="stat-value" data-i18n="stat3_val">91 模块 · 364 审计定理</div>
+            <div class="stat-desc" data-i18n="stat3_desc">核内验证一般 n 锐化覆盖/Carathéodory 裕度/中心正多边形与共线 Hermite/递推/库仑桥/薄条带谱容量、SWAR 引擎、十二点全 7,634 内层节点 + 接触盒 13、八/九点解析桥接、44×44 系统与全 29 接触盒</div>
           </div>
           <div class="stat-card">
             <div class="stat-label"><span data-i18n="stat4_lbl">清晰目录与冻结清单</span><span class="badge badge-blue" data-i18n="stat4_badge">5 一级目录</span></div>
@@ -844,7 +844,7 @@
         <div class="section-head">
           <div>
             <h2 data-i18n="lean_title">Lean 4.28.0 形式化架构与进度</h2>
-            <p data-i18n-html="lean_sub">88 个已构建模块，296 条公理审计定理，零 <code>sorry</code>，仅依赖标准公理 <code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code>。</p>
+            <p data-i18n-html="lean_sub">91 个已构建模块，364 条公理审计定理，零 <code>sorry</code>，仅依赖标准公理 <code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code>。</p>
           </div>
           <a class="btn" href="https://github.com/harrykane8816627373-cell/mordell-research/tree/main/formalization" target="_blank" rel="noopener" data-i18n="lean_link">浏览 formalization/ 源码 ↗</a>
         </div>
@@ -876,7 +876,7 @@
         <div class="cmd-grid">
           <div class="cmd-card">
             <div class="cmd-header">
-              <span data-i18n="cmd1_lbl">1. 构建并审计 Lean 4 形式化库（88 模块 · 296 定理）</span>
+              <span data-i18n="cmd1_lbl">1. 构建并审计 Lean 4 形式化库（91 模块 · 364 定理）</span>
               <button class="copy-btn" data-copy="cmd-lean" type="button" data-i18n="btn_copy">复制</button>
             </div>
             <pre id="cmd-lean">cd formalization
@@ -976,15 +976,15 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
         nav_results: "定理总览", nav_viz: "构型可视化", nav_lean: "Lean 4 形式化",
         nav_papers: "论文与复现", nav_explorer: "专题索引", nav_github: "GitHub 仓库",
         theme_light: "浅色模式", theme_dark: "深色模式", lang_btn: "EN",
-        hero_eyebrow: "平面 Mordell 距离乘积研究 · 蒋丰灿 (Fengcan Jiang) · 更新于 2026-12-16",
+        hero_eyebrow: "平面 Mordell 距离乘积研究 · 蒋丰灿 (Fengcan Jiang) · 更新于 2026-12-17",
         hero_title: "十至十三点的全局锐界与唯一性",
-        hero_sub: "在总平方半径固定时，哪些平面点集能使所有点对的平方距离乘积最大？<strong>十一点和十三点预印本</strong>分别给出三内八外和四内九外构型的计算机辅助证明，均待独立复核。<strong>Lean 4.28.0</strong> 机器验证形式化库（88 模块，296 条审计定理，零 sorry）覆盖一般 n 递推/库仑桥/双加强薄条带谱容量、八/九点全局解析桥接、十点、十二点（含全部 7,634 个内层节点）及多环刚性定理。",
+        hero_sub: "在总平方半径固定时，哪些平面点集能使所有点对的平方距离乘积最大？<strong>十一点和十三点预印本</strong>分别给出三内八外和四内九外构型的计算机辅助证明，均待独立复核。<strong>Lean 4.28.0</strong> 机器验证形式化库（91 模块，364 条审计定理，零 sorry）覆盖一般 n 递推/库仑桥/薄条带谱容量/锐化微观与边缘覆盖/Carathéodory 子集矩裕度/中心正多边形稳定谱与共线 Hermite 极大值、八/九点全局解析桥接、十点、十二点（含全部 7,634 个内层节点）及多环刚性定理。",
         hero_formula_note: "等价质量 n − 1 尺度下驻点乘子 λ = n / 2",
         stat1_lbl: "十点锐值 M₁₀", stat2_lbl: "十二点锐值 M₁₂", stat_unique: "已证唯一",
         stat1_desc: "2-4-4 三层 D₂ 构型 · 50,267 节点零补偿覆盖 · Zenodo DOI 归档",
         stat2_desc: "3-3-6 三层 D₃ 构型 · 728,050 节点零补偿覆盖 · 14 类精确接触",
-        stat3_lbl: "Lean 4.28.0 形式化", stat3_val: "88 模块 · 296 审计定理",
-        stat3_desc: "核内验证一般 n 严格递减/库仑桥/双加强薄条带谱容量、SWAR 引擎、十二点全 7,634 内层节点 + 接触盒 13、八/九点解析桥接、44×44 系统与全 29 接触盒",
+        stat3_lbl: "Lean 4.28.0 形式化", stat3_val: "91 模块 · 364 审计定理",
+        stat3_desc: "核内验证一般 n 锐化覆盖/Carathéodory 裕度/中心正多边形与共线 Hermite/递推/库仑桥/薄条带谱容量、SWAR 引擎、十二点全 7,634 内层节点 + 接触盒 13、八/九点解析桥接、44×44 系统与全 29 接触盒",
         stat4_lbl: "清晰目录与冻结清单", stat4_badge: "5 一级目录", stat4_val: "98 个专题 · 108 清单",
         stat4_desc: "根目录仅保留 docs / formalization / papers / scripts / studies，原字节零改动",
         res_title: "各点数当前证明状态",
@@ -1002,14 +1002,14 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
         viz_probe_empty: "将鼠标悬停在图中的任意顶点，或悬停/点击下方点对距离谱柱条，实时查看精确复坐标、(u, v, t) 接触参数与双向高亮边。",
         btn_clear_lock: "清除锁定",
         lean_title: "Lean 4.28.0 形式化架构与进度",
-        lean_sub: "88 个已构建模块，296 条公理审计定理，零 <code>sorry</code>，仅依赖标准公理 <code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code>。",
+        lean_sub: "91 个已构建模块，364 条公理审计定理，零 <code>sorry</code>，仅依赖标准公理 <code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code>。",
         lean_link: "浏览 formalization/ 源码 ↗",
-        mod_search_ph: "搜索全部 88 个 Lean 模块…",
+        mod_search_ph: "搜索全部 91 个 Lean 模块…",
         mod_empty: "无匹配模块。",
         papers_title: "论文、归档与一键复现命令",
         papers_sub: "十一点和十三点的验证包需要 Python 3.10 以上版本及支持有符号 __int128 的 C++20 编译器。解压后在根目录运行对应命令。",
         papers_link: "论文总目录 papers/ ↗",
-        cmd1_lbl: "1. 构建并审计 Lean 4 形式化库（88 模块 · 296 定理）",
+        cmd1_lbl: "1. 构建并审计 Lean 4 形式化库（91 模块 · 364 定理）",
         cmd2_lbl: "2. 复核十点最终全局锐界证书（50,267 节点）",
         cmd3_lbl: "3. 复核十二点完整全局锐界依赖链（728,050 节点）",
         cmd4_lbl: "4. 维护导航与标准库核心套件检查",
@@ -1027,15 +1027,15 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
         nav_results: "Results", nav_viz: "Visualizer", nav_lean: "Lean 4",
         nav_papers: "Papers & Repro", nav_explorer: "Studies Index", nav_github: "GitHub Repo",
         theme_light: "Light", theme_dark: "Dark", lang_btn: "中文",
-        hero_eyebrow: "Planar Mordell Distance Product · Fengcan Jiang · Updated 2026-12-16",
+        hero_eyebrow: "Planar Mordell Distance Product · Fengcan Jiang · Updated 2026-12-17",
         hero_title: "Sharp bounds and uniqueness for 10 to 13 points",
-        hero_sub: "Which planar configurations maximize the product of squared distances at fixed total squared radius? The <strong>11- and 13-point preprints</strong> give computer-assisted arguments for the 3+8 and 4+9 configurations. Both await independent review. The <strong>Lean 4.28.0</strong> library (88 modules, 296 audited theorems, 0 sorry) formalizes general-n recurrence/Coulomb/double-sharp strip capacity, n=8/9 analytic bridges, n=10 &amp; n=12 structures (including all 7,634 n=12 inner nodes) and ring-rigidity theorems.",
+        hero_sub: "Which planar configurations maximize the product of squared distances at fixed total squared radius? The <strong>11- and 13-point preprints</strong> give computer-assisted arguments for the 3+8 and 4+9 configurations. Both await independent review. The <strong>Lean 4.28.0</strong> library (91 modules, 364 audited theorems, 0 sorry) formalizes general-n recurrence/Coulomb/strip capacity/sharpened covering/Carathéodory subset margin/centered polygon stability &amp; collinear Hermite benchmark, n=8/9 analytic bridges, n=10 &amp; n=12 structures (including all 7,634 n=12 inner nodes) and ring-rigidity theorems.",
         hero_formula_note: "Stationary multiplier λ = n / 2 at equivalent mass n − 1",
         stat1_lbl: "Ten-Point Sharp M₁₀", stat2_lbl: "Twelve-Point Sharp M₁₂", stat_unique: "Proved Unique",
         stat1_desc: "2-4-4 three-layer D₂ orbit · 50,267 nodes, zero slack · Zenodo DOI archived",
         stat2_desc: "3-3-6 three-layer D₃ orbit · 728,050 nodes, zero slack · 14 exact contact classes",
-        stat3_lbl: "Lean 4.28.0 Library", stat3_val: "88 Modules · 296 Audited",
-        stat3_desc: "General-n strict monotonicity/Coulomb bridge/double-sharp strip capacity, bit-packed SWAR engine, all 7,634 n=12 inner nodes + Box 13, n=8/9 bridges, 44×44 certs & 29 local boxes",
+        stat3_lbl: "Lean 4.28.0 Library", stat3_val: "91 Modules · 364 Audited",
+        stat3_desc: "General-n sharpened covering/Carathéodory margin/centered polygon & collinear Hermite/monotonicity/Coulomb/strip capacity, bit-packed SWAR engine, all 7,634 n=12 inner nodes + Box 13, n=8/9 bridges, 44×44 certs & 29 local boxes",
         stat4_lbl: "Clean Layout & Manifests", stat4_badge: "5 Top Folders", stat4_val: "98 Studies · 108 Manifests",
         stat4_desc: "Only docs / formalization / papers / scripts / studies at root; zero frozen bytes changed",
         res_title: "Current Proof Status Across Point Counts",
@@ -1053,14 +1053,14 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
         viz_probe_empty: "Hover any vertex in the plane or hover/click any contact-class bar below to inspect exact coordinates, (u, v, t) contact parameters, and highlighted edges.",
         btn_clear_lock: "Clear Lock",
         lean_title: "Lean 4.28.0 Formalization Architecture & Progress",
-        lean_sub: "88 built modules, 296 axiom-audited theorems, zero <code>sorry</code>, depending only on standard axioms <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>.",
+        lean_sub: "91 built modules, 364 axiom-audited theorems, zero <code>sorry</code>, depending only on standard axioms <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>.",
         lean_link: "Browse formalization/ ↗",
-        mod_search_ph: "Search all 88 Lean modules…",
+        mod_search_ph: "Search all 91 Lean modules…",
         mod_empty: "No matching modules.",
         papers_title: "Manuscripts, Archives & One-Command Reproduction",
         papers_sub: "The 11- and 13-point archives require Python 3.10 or newer and a C++20 compiler with signed __int128 support. Run the corresponding commands at the root of the extracted archive.",
         papers_link: "Papers Directory papers/ ↗",
-        cmd1_lbl: "1. Build & Axiom-Audit Lean 4 Library (88 Modules · 296 Theorems)",
+        cmd1_lbl: "1. Build & Axiom-Audit Lean 4 Library (91 Modules · 364 Theorems)",
         cmd2_lbl: "2. Verify Final n = 10 Global Sharp Certificate (50,267 Nodes)",
         cmd3_lbl: "3. Verify Complete n = 12 Dependency Chain (728,050 Nodes)",
         cmd4_lbl: "4. Run Maintained Link & Core Stdlib Verification Suite",
@@ -1582,8 +1582,11 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
       updateProbeBox();
     }
 
-    /* All 88 Lean 4.28.0 Modules (20 core + 17 n10 + 34 n12 + 17 replay = 88; 36 flagged isNew) */
+    /* All 91 Lean 4.28.0 Modules (23 core + 17 n10 + 34 n12 + 17 replay = 91; 39 flagged isNew) */
     const LEAN_MODULES = [
+      { name: "GeneralNCovering", cat: "core", isNew: true, zh: "一般 n Lagrange–Fekete 高斯插值、新相干采样 √(n(n-1)/2)·√τ（省 √2 因子）与新对径 cosh 精确圆盘均值高斯尾界（R=3 处紧超 100 倍）：单位盘覆盖锐化至 (17/5)/√(n-1)（n≥55，降 43.3%）、全闭背景盘覆盖全面加强（18/5, 2n, n≥14）及超 3.11 倍更强微观圆盘人口下界", en: "General-n Lagrange–Fekete Gaussian interpolation, NEW coherent sampling √(n(n-1)/2)·√τ (√2× tighter) & NEW antipodal cosh exact disk-averaged Gaussian tail (>100× tighter at R=3): sharp unit-disk covering (17/5)/√(n-1) (n≥55, 43.3% tighter), all-parameter stronger closed background-disk covering (18/5, 2n, n≥14) & >3.11× stronger disk population lower bound" },
+      { name: "GeneralNSubsetMargin", cat: "core", isNew: true, zh: "有限移位单位根纯初等 Carathéodory 系数界与指数级更强通用子集矩正裕度 caratheodorySubsetMargin n m（对全部 2≤m<n 严格大于原 Parseval 裕度，一般强 ~B^{m(n-m)/2} 倍）；并完整形式化立方径向 CDF 能量界、全尺度修正经验平方半径 CDF 界、四次中心空洞 O(n⁻¹ᐟ⁴) 界与 n≥100 厚环排除", en: "Elementary shifted-roots-of-unity Carathéodory coefficient bound & NEW exponentially stronger universal subset-moment margin caratheodorySubsetMargin n m (strictly beating Parseval margin for every 2≤m<n, ~B^{m(n-m)/2}× larger); plus cubic radial CDF energy bound, full scale-corrected empirical squared-radius CDF bound, quartic center-hole O(n⁻¹ᐟ⁴) bound & n≥100 thick-ring exclusion" },
+      { name: "GeneralNCenteredPolygon", cat: "core", isNew: true, zh: "中心正 m 边形精确值 Cₙ、驻定性、全空间正交 Fourier–平方和二阶变分对角化、n∈{5..9} 模旋转严格负定（含全局次优 n=5）、n=10 精确零模与 2+8 两环反例（>(113/100)C₁₀）、全 n≥11 无搜索显式余项改善（全 n≥10 非全局极大），及全 n≥2 共线子类 Hermite 精确最大 Rₙ（IVT 交错实根、resultant 判别式与 R₆/C₆ = 2/729）", en: "Centered regular m-gon exact Cₙ, stationarity, full orthogonal Fourier sum-of-squares second-variation diagonalization, strict negative definiteness mod rotation for n∈{5..9} (incl. globally suboptimal n=5), exact n=10 zero mode & 2+8 two-ring counterexample (>(113/100)C₁₀), explicit all-n≥11 strict improvement (all n≥10 non-maximality), plus complete all-n≥2 collinear Hermite sharp maximum Rₙ (IVT interlacing roots, resultant discriminant & R₆/C₆ = 2/729)" },
       { name: "GeneralNRecurrence", cat: "core", isNew: true, zh: "一般 n 精确 n=2,3 锐值、平面四次边和恒等式、子集质量均值与通用方差下界、经 4 点平面 Gram 不可等距证得标准化最大值严格递减 Dₙ < Dₙ₋₁（n≥4），以及新最优区间二次对数常数 sharpLogQuadConst R = (R-1-log R)/(R-1)² > 1/(2R) 与方差折扣上界", en: "General-n exact n=2,3 sharp values, planar fourth-distance identities, subset-mass mean & universal variance floor, strict monotonicity Dₙ < Dₙ₋₁ (n≥4) via 4-point planar Gram impossibility, plus NEW optimal interval quadratic-log constant sharpLogQuadConst R > 1/(2R) & variance-discounted bound" },
       { name: "GeneralNBounds", cat: "core", isNew: true, zh: "从零经复 Gram Schur 降阶证得复 Hadamard 行列式不等式、截断指数严格对数凹性与唯一最优参数 αₙ* > 0、一般 n Vandermonde–Hadamard 上界、精确全局库仑–Mordell 能量等价 Eₙ = Aₙ - log Mₙ 及有限 n 桥接常数双边挟逼", en: "Complex Hadamard inequality via rectangular Gram Schur reduction, strict log-concavity of truncated exponentials & unique optimal parameter αₙ* > 0, general-n Vandermonde–Hadamard bound, exact Coulomb–Mordell equivalence Eₙ = Aₙ - log Mₙ & exact finite-n bridge constant bounds" },
       { name: "GeneralNSpectralStrip", cat: "core", isNew: true, zh: "一般 n 复稳定矩阵平移核 B·1=0 与全复算子范数界、局部极大最小平方距 2n/(n-1)²、新边界修剪奇跳望远镜界与新 1^⊥ 投影二部稳定界、双加强薄条带谱容量定理、共线极限 aₘ/m³ → π²/8 及 n=200, m=20, W=1/100 三条核内排除（L=2.70 及突破旧上限的局部 L=2.80 / 全局 L=2.85）", en: "General-n stability matrix translation kernel B·1=0 & full complex operator norm bound, local min squared distance 2n/(n-1)², NEW boundary-trimmed odd-hop telescope & 1^⊥-projected bipartite bound, double-sharp thin-strip spectral capacity, collinear limit aₘ/m³ → π²/8 & 3 kernel-checked n=200, m=20 exclusions (L=2.70 & extended local L=2.80 / global L=2.85)" },
@@ -1682,12 +1685,12 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
 
     function renderLeanMeta() {
       const pipeData = lang === "zh" ? [
-        { cls: "step-new", title: "1. 一般 n 与八/九点解析", badge: "badge-emerald", btxt: "NEW", desc: "<strong>GeneralNRecurrence</strong> / <strong>GeneralNBounds</strong> / <strong>GeneralNSpectralStrip</strong>（严格递减与最优方差折扣、复 Hadamard/库仑桥、双加强薄条带谱容量与 n=200 扩展排除）及 <strong>EightNineGlobal</strong>。" },
+        { cls: "step-new", title: "1. 一般 n 核心理论与八/九点", badge: "badge-emerald", btxt: "NEW", desc: "<strong>GeneralNCovering</strong> / <strong>GeneralNSubsetMargin</strong> / <strong>GeneralNCenteredPolygon</strong>（锐化微观与边缘覆盖、指数级 Carathéodory 子集裕度与径向 CDF、中心正多边形稳定谱与共线 Hermite 极大值）、<strong>GeneralNRecurrence</strong> / <strong>GeneralNBounds</strong> / <strong>GeneralNSpectralStrip</strong> 及 <strong>EightNineGlobal</strong>。" },
         { cls: "step-new", title: "2. 多环刚性与连续相位", badge: "badge-emerald", btxt: "NEW", desc: "<strong>RingRigidity</strong>（三/四环刚性、Hessian 旋转阶与 Gueron–Shafrir）、<strong>ContinuousPhaseCompatibility</strong>（2-进分类与全 n 层数下界 K &gt; √n/π）与 <strong>SecondOrderSchwarz</strong> / <strong>TenOuterRecovery</strong>。" },
         { cls: "step-new", title: "3. SWAR 引擎与全内层双根盒", badge: "badge-emerald", btxt: "NEW", desc: "<strong>PackedSWAR</strong> 与 <strong>TwelveInnerNeg*</strong> / <strong>TwelveInnerBridge</strong> 核内端到端消去十二点全部 7,634 个内层节点（<code>0.txt</code> 7,595 节点 + 接触盒 13 与 <code>1.txt</code> 39 节点），直接接入 <strong>SharpMaster</strong>。" },
         { cls: "step-new", title: "4. 44×44 系统与全 29 接触盒", badge: "badge-emerald", btxt: "NEW", desc: "<strong>TwelveContactCert</strong> / <strong>TenContactCert</strong> 核验 44×44 系统与 38 块 Gram，<strong>TwelveLocalBoxes</strong>（14 盒）与 <strong>TenLocalBoxes</strong>（15 盒）认证两案全部 29 个局部接触盒。" }
       ] : [
-        { cls: "step-new", title: "1. General-n & n=8, 9 Theory", badge: "badge-emerald", btxt: "NEW", desc: "<strong>GeneralNRecurrence</strong>, <strong>GeneralNBounds</strong> &amp; <strong>GeneralNSpectralStrip</strong> (strict monotonicity &amp; optimal variance discount, Hadamard/Coulomb bridge, double-sharp strip capacity &amp; extended n=200 exclusions) + <strong>EightNineGlobal</strong>." },
+        { cls: "step-new", title: "1. General-n & n=8, 9 Theory", badge: "badge-emerald", btxt: "NEW", desc: "<strong>GeneralNCovering</strong>, <strong>GeneralNSubsetMargin</strong>, <strong>GeneralNCenteredPolygon</strong> (sharpened covering, exponential Carathéodory margin &amp; radial CDF, centered polygon stability &amp; collinear Hermite max), <strong>GeneralNRecurrence</strong>, <strong>GeneralNBounds</strong>, <strong>GeneralNSpectralStrip</strong> + <strong>EightNineGlobal</strong>." },
         { cls: "step-new", title: "2. Ring & Phase Theory", badge: "badge-emerald", btxt: "NEW", desc: "<strong>RingRigidity</strong> (3-/4-ring obstructions, full-Hessian bound &amp; Gueron–Shafrir), <strong>ContinuousPhaseCompatibility</strong> (2-adic phase iff &amp; all-n layer bound) + <strong>SecondOrderSchwarz</strong> / <strong>TenOuterRecovery</strong>." },
         { cls: "step-new", title: "3. SWAR & Full n=12 Inner", badge: "badge-emerald", btxt: "NEW", desc: "<strong>PackedSWAR</strong>, <strong>TwelveInnerNeg*</strong> &amp; <strong>TwelveInnerBridge</strong> discharge ALL 7,634 n=12 inner-inner nodes (<code>0.txt</code> 7,595 + Box 13 &amp; <code>1.txt</code> 39) end-to-end inside <strong>SharpMaster</strong>." },
         { cls: "step-new", title: "4. 44×44 Certs & 29 Boxes", badge: "badge-emerald", btxt: "NEW", desc: "<strong>TwelveContactCert</strong> / <strong>TenContactCert</strong> verify both 44×44 systems &amp; 38 Gram blocks; <strong>TwelveLocalBoxes</strong> (14) &amp; <strong>TenLocalBoxes</strong> (15) certify all 29 local contact boxes." }
@@ -1699,8 +1702,9 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
 
       document.getElementById("leanScope").innerHTML = lang === "zh" ? `
         <div class="scope-box">
-          <h4>近期新增完成的 36 个 Lean 4 模块（88 模块 · 296 定理）</h4>
+          <h4>近期新增完成的 39 个 Lean 4 模块（91 模块 · 364 定理）</h4>
           <ul>
+            <li><code>GeneralNCovering</code> / <code>GeneralNSubsetMargin</code> / <code>GeneralNCenteredPolygon</code>：<strong>新相干采样 √(n(n-1)/2)·√τ + 新对径 cosh 圆盘均值高斯尾界</strong> 将单位盘覆盖锐化至 <code>(17/5)/√(n-1)</code>（<code>n ≥ 55</code>）、全闭背景盘覆盖全参数加强（<code>18/5, 2n, n ≥ 14</code>）；有限单位根 Carathéodory 系数界给出对全部 <code>2 ≤ m &lt; n</code> 严格占优的 <strong>指数级子集矩裕度</strong> 与立方径向 CDF / <code>n ≥ 100</code> 厚环排除；中心正多边形全空间正交 Fourier–平方和二阶稳定谱（<code>n ∈ {5..9}</code> 模旋转严格负定、<code>n = 10</code> 零模与 <code>2+8</code> 反例、全 <code>n ≥ 11</code> 显式改善 → <strong>全 <code>n ≥ 10</code> 非全局极大</strong>）与全 <code>n ≥ 2</code> 共线 Hermite 精确极大值 <code>Rₙ</code>（<code>R₆/C₆ = 2/729</code>）。</li>
             <li><code>GeneralNRecurrence</code> / <code>GeneralNBounds</code> / <code>GeneralNSpectralStrip</code>：一般 <code>n</code> 精确 <code>M₂=4, M₃=27</code>、子集方差恒等式、标准化最大值严格递减 <code>Dₙ &lt; Dₙ₋₁</code> 与 <strong>新最优区间二次对数常数</strong> <code>sharpLogQuadConst R &gt; 1/(2R)</code>；从零复 Hadamard、截断指数唯一最优参数 <code>αₙ*</code> 与精确库仑–Mordell 桥；复稳定矩阵平移核 <code>B·1=0</code>、<strong>新边界修剪奇跳望远镜界 + 新 <code>1^⊥</code> 投影二部稳定界</strong>、双加强薄条带谱容量定理、共线极限 <code>aₘ/m³ → π²/8</code> 及 <code>n=200, m=20</code> 三条核内排除（原 <code>L=2.70</code> 及突破旧天花板的局部 <code>2.80</code> / 全局 <code>2.85</code>）。</li>
             <li><code>PackedSWAR</code> &amp; <code>TwelveInnerNeg*</code>（<code>Init</code> / <code>Cover0..3</code> / <code>Local13Shift</code> / <code>Local13</code> / <code>Bridge</code>）：通用位打包 SWAR 3D Bernstein 核内引擎，完整回放十二点有符号根盒 0（<code>0.txt</code> 全 7,595 节点、67 chunk 4 分片）并端到端闭合接触盒 13（<code>n</code>，20 片 Taylor 平移 + 对称 <code>W₁₃</code> 预条件 Hessian 包络 + 自动 <code>u ↔ v</code> 对称），接入 <code>SharpMaster.twelve_sharp_master</code> 消去全部 7,634 个内层节点。</li>
             <li><code>EightNineGlobal</code> / <code>RingRigidity</code> / <code>ContinuousPhaseCompatibility</code>：八/九点全局解析桥接（含九点 <code>‖A‖ ≤ 4</code> 与唯一正多边形轨道）；三/四环人口刚性与子集和障碍、完整 Hessian 旋转阶界与 Gueron–Shafrir（<code>m ≥ 10</code>）；连续多环 2-进相位分类、三角形缺额打包界与全 <code>n</code> 层数下界（<code>K &gt; √n/π</code>）推得 <code>n ≥ 4096</code> 排除。</li>
@@ -1716,8 +1720,9 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
           </ul>
         </div>` : `
         <div class="scope-box">
-          <h4>36 Newly Formalized Lean 4 Modules (88 Modules · 296 Audited)</h4>
+          <h4>39 Newly Formalized Lean 4 Modules (91 Modules · 364 Audited)</h4>
           <ul>
+            <li><code>GeneralNCovering</code>, <code>GeneralNSubsetMargin</code> &amp; <code>GeneralNCenteredPolygon</code>: <strong>NEW coherent sampling √(n(n-1)/2)·√τ + antipodal cosh exact disk-averaged Gaussian tail</strong> sharpening unit-disk covering to <code>(17/5)/√(n-1)</code> (<code>n ≥ 55</code>) and closed background-disk covering across all parameters (<code>18/5, 2n, n ≥ 14</code>); elementary shifted-roots Carathéodory bound giving an <strong>exponentially stronger subset-moment margin</strong> for every <code>2 ≤ m &lt; n</code> plus cubic radial CDF &amp; <code>n ≥ 100</code> thick-ring exclusion; full orthogonal Fourier sum-of-squares centered-polygon Hessian spectrum (<code>n ∈ {5..9}</code> neg-def mod rotation, <code>n = 10</code> zero mode &amp; <code>2+8</code> counterexample, explicit all-<code>n ≥ 11</code> improvement → <strong>all <code>n ≥ 10</code> non-maximality</strong>) &amp; complete all-<code>n ≥ 2</code> collinear Hermite maximum <code>Rₙ</code> (<code>R₆/C₆ = 2/729</code>).</li>
             <li><code>GeneralNRecurrence</code>, <code>GeneralNBounds</code> &amp; <code>GeneralNSpectralStrip</code>: general-<code>n</code> exact <code>M₂=4, M₃=27</code>, subset variance identity, strict monotonicity <code>Dₙ &lt; Dₙ₋₁</code> &amp; <strong>NEW optimal interval quadratic-log constant</strong> <code>sharpLogQuadConst R &gt; 1/(2R)</code>; complex Hadamard from scratch, unique optimal truncated-exponential parameter <code>αₙ*</code> &amp; exact Coulomb–Mordell bridge; stability-matrix translation kernel <code>B·1=0</code>, <strong>NEW boundary-trimmed odd-hop telescope + <code>1^⊥</code>-projected bipartite bound</strong>, double-sharp thin-strip spectral capacity, collinear limit <code>aₘ/m³ → π²/8</code> &amp; 3 kernel-checked <code>n=200, m=20</code> exclusions (old <code>L=2.70</code> + extended local <code>2.80</code> / global <code>2.85</code>).</li>
             <li><code>PackedSWAR</code> &amp; <code>TwelveInnerNeg*</code> (<code>Init</code> / <code>Cover0..3</code> / <code>Local13Shift</code> / <code>Local13</code> / <code>Bridge</code>): general bit-packed SWAR 3D Bernstein kernel engine verifying ALL 7,595 nodes of n=12 root box 0 (<code>0.txt</code>, 67 chunks across 4 shards) plus end-to-end Contact Box 13 (<code>n</code>, 20-slice Taylor shift, symmetric <code>W₁₃</code> preconditioned Hessian enclosure &amp; automatic <code>u ↔ v</code> symmetry), wired into <code>SharpMaster.twelve_sharp_master</code> to discharge all 7,634 inner-inner nodes.</li>
             <li><code>EightNineGlobal</code>, <code>RingRigidity</code> &amp; <code>ContinuousPhaseCompatibility</code>: n=8/9 global analytic bridges (including n=9 <code>‖A‖ ≤ 4</code> &amp; unique regular-polygon orbits); 3-/4-ring obstructions, full-Hessian rotational-order bound &amp; Gueron–Shafrir (<code>m ≥ 10</code>); 2-adic continuous phase classification, triangle-packing deficit &amp; universal all-<code>n</code> layer bound (<code>K &gt; √n/π</code>) ruling out <code>n ≥ 4096</code>.</li>

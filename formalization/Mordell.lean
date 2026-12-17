@@ -53,3 +53,6 @@ import Mordell.EightNineGlobal
 import Mordell.GeneralNRecurrence
 import Mordell.GeneralNBounds
 import Mordell.GeneralNSpectralStrip
+import Mordell.GeneralNCovering
+import Mordell.GeneralNSubsetMargin
+import Mordell.GeneralNCenteredPolygon

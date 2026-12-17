@@ -100,9 +100,9 @@
     },
     {
       "path": "PROOF_STATUS.md",
-      "bytes": 31717,
-      "sha256": "4793ff19e2185d7a8294078a2dac21ac2ef957bc88974755e7eab066a85a83fd",
-      "git_blob_sha": "9fdb8b3b3d3d42f7887972813f64b07e35be7aee"
+      "bytes": 33329,
+      "sha256": "ef5024ca2fbc629787b4cc2a31943cab60f9eaf4f6b225bbed0509e742ca8ff8",
+      "git_blob_sha": "46330f16a80a24ad75e707663b51b7f70c2f43ea"
     },
     {
       "path": "PROVENANCE.json",
@@ -212,5 +212,5 @@
     "source_manifest.json",
     "verification_report.json"
   ],
-  "current_web_status_updated": "2026-12-16; current web status reflects Lean 4 general-n formalization expansion (88 modules, 296 audited theorems: GeneralNRecurrence, GeneralNBounds, and GeneralNSpectralStrip with 3 strictly sharper finite-n/m results); historical snapshots unchanged."
+  "current_web_status_updated": "2026-12-17; current web status reflects Lean 4 general-n formalization expansion (91 modules, 364 audited theorems: GeneralNCovering, GeneralNSubsetMargin, and GeneralNCenteredPolygon with 3 strictly sharper finite-n results); historical snapshots unchanged."
 }
