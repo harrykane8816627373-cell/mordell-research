@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+  <link rel="icon" href="data:," />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mordell Distance Product Research · 莫德尔距离乘积研究</title>
@@ -707,10 +708,10 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <div class="eyebrow" data-i18n="hero_eyebrow">平面 Mordell 距离乘积研究 · 蒋丰灿 (Fengcan Jiang) · 更新于 2026-12-17</div>
-        <h1 data-i18n="hero_title">十至十三点的全局锐界与唯一性</h1>
+        <div class="eyebrow" data-i18n="hero_eyebrow">平面 Mordell 距离乘积研究 · 蒋丰灿 (Fengcan Jiang) · 更新于 2026-12-19</div>
+        <h1 data-i18n="hero_title">十至十五点的全局锐界与唯一性</h1>
         <p class="hero-sub" data-i18n-html="hero_sub">
-          在总平方半径固定时，哪些平面点集能使所有点对的平方距离乘积最大？<strong>十一点和十三点预印本</strong>分别给出三内八外和四内九外构型的计算机辅助证明，均待独立复核。<strong>Lean 4.28.0</strong> 机器验证形式化库（91 模块，364 条审计定理，零 sorry）覆盖一般 n 递推/库仑桥/薄条带谱容量/锐化微观与边缘覆盖/Carathéodory 子集矩裕度/中心正多边形稳定谱与共线 Hermite 极大值、八/九点全局解析桥接、十点、十二点（含全部 7,634 个内层节点）及多环刚性定理。
+          在总平方半径固定时，哪些平面点集能使所有点对的平方距离乘积最大？<strong>十一点和十三点预印本</strong>分别给出三内八外和四内九外构型的计算机辅助证明，另有<strong>十四点与十五点证明草稿</strong>，分别给出四内十外与四内十一外构型。四份工作均待独立复核。<strong>Lean 4.28.0</strong> 机器验证形式化库（91 模块，364 条审计定理，零 sorry）覆盖一般 n 递推/库仑桥/薄条带谱容量/锐化微观与边缘覆盖/Carathéodory 子集矩裕度/中心正多边形稳定谱与共线 Hermite 极大值、八/九点全局解析桥接、十点、十二点（含全部 7,634 个内层节点）及多环刚性定理。
         </p>
 
         <div class="formula-banner">
@@ -742,7 +743,7 @@
           </div>
           <div class="stat-card">
             <div class="stat-label"><span data-i18n="stat4_lbl">清晰目录与冻结清单</span><span class="badge badge-blue" data-i18n="stat4_badge">5 一级目录</span></div>
-            <div class="stat-value" data-i18n="stat4_val">98 个专题 · 108 清单</div>
+            <div class="stat-value" data-i18n="stat4_val">100 个专题 · 108 清单</div>
             <div class="stat-desc" data-i18n="stat4_desc">根目录仅保留 docs / formalization / papers / scripts / studies，原字节零改动</div>
           </div>
         </div>
@@ -755,7 +756,7 @@
         <div class="section-head">
           <div>
             <h2 data-i18n="res_title">各点数当前证明状态</h2>
-            <p data-i18n="res_sub">比较各点数的极值、构型与证明状态。十一点、十三点的数值为近似值，精确界见预印本。</p>
+            <p data-i18n="res_sub">比较各点数的极值、构型与证明状态。十四点和十五点的数值为近似值，精确区间见相应证明草稿。</p>
           </div>
           <a class="btn" href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/configuration-bounds/PROOF_STATUS.md" target="_blank" rel="noopener" data-i18n="res_link">完整证明状态总表 ↗</a>
         </div>
@@ -783,7 +784,7 @@
         <div class="section-head">
           <div>
             <h2 data-i18n="viz_sec_title">极值构型交互可视化与接触类谱</h2>
-            <p data-i18n="viz_sec_sub">基于 Lean 仓库中的精确有理根数据绘制最优构型（n = 10 五变量代数根，n = 12 256-bit 规范 D₃ 根）。悬停顶点或点击下方点对距离谱柱条，即可双向高亮复平面上的精确接触边。</p>
+            <p data-i18n="viz_sec_sub">十四点和十五点图形取自证明草稿的驻点盒中心。选择点数，悬停顶点查看坐标，点击距离谱中的条目可高亮对应边。</p>
           </div>
         </div>
 
@@ -936,7 +937,7 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
         <div class="section-head">
           <div>
             <h2 data-i18n-html="exp_title">专题目录与冻结证书索引 (<code>studies/</code>)</h2>
-            <p data-i18n-html="exp_sub"><code>studies/</code> 收录 98 个专题，可按点数、目录名或研究方向搜索。</p>
+            <p data-i18n-html="exp_sub"><code>studies/</code> 收录 100 个专题，可按点数、目录名或研究方向搜索。</p>
           </div>
           <div style="display:flex;align-items:center;gap:0.5rem;">
             <span class="badge badge-blue" id="dirCountBadge"></span>
@@ -976,23 +977,23 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
         nav_results: "定理总览", nav_viz: "构型可视化", nav_lean: "Lean 4 形式化",
         nav_papers: "论文与复现", nav_explorer: "专题索引", nav_github: "GitHub 仓库",
         theme_light: "浅色模式", theme_dark: "深色模式", lang_btn: "EN",
-        hero_eyebrow: "平面 Mordell 距离乘积研究 · 蒋丰灿 (Fengcan Jiang) · 更新于 2026-12-17",
-        hero_title: "十至十三点的全局锐界与唯一性",
-        hero_sub: "在总平方半径固定时，哪些平面点集能使所有点对的平方距离乘积最大？<strong>十一点和十三点预印本</strong>分别给出三内八外和四内九外构型的计算机辅助证明，均待独立复核。<strong>Lean 4.28.0</strong> 机器验证形式化库（91 模块，364 条审计定理，零 sorry）覆盖一般 n 递推/库仑桥/薄条带谱容量/锐化微观与边缘覆盖/Carathéodory 子集矩裕度/中心正多边形稳定谱与共线 Hermite 极大值、八/九点全局解析桥接、十点、十二点（含全部 7,634 个内层节点）及多环刚性定理。",
+        hero_eyebrow: "平面 Mordell 距离乘积研究 · 蒋丰灿 (Fengcan Jiang) · 更新于 2026-12-19",
+        hero_title: "十至十五点的全局锐界与唯一性",
+        hero_sub: "在总平方半径固定时，哪些平面点集能使所有点对的平方距离乘积最大？<strong>十一点和十三点预印本</strong>分别给出三内八外和四内九外构型的计算机辅助证明，另有<strong>十四点与十五点证明草稿</strong>，分别给出四内十外与四内十一外构型。四份工作均待独立复核。<strong>Lean 4.28.0</strong> 机器验证形式化库（91 模块，364 条审计定理，零 sorry）覆盖一般 n 递推/库仑桥/薄条带谱容量/锐化微观与边缘覆盖/Carathéodory 子集矩裕度/中心正多边形稳定谱与共线 Hermite 极大值、八/九点全局解析桥接、十点、十二点（含全部 7,634 个内层节点）及多环刚性定理。",
         hero_formula_note: "等价质量 n − 1 尺度下驻点乘子 λ = n / 2",
         stat1_lbl: "十点锐值 M₁₀", stat2_lbl: "十二点锐值 M₁₂", stat_unique: "已证唯一",
         stat1_desc: "2-4-4 三层 D₂ 构型 · 50,267 节点零补偿覆盖 · Zenodo DOI 归档",
         stat2_desc: "3-3-6 三层 D₃ 构型 · 728,050 节点零补偿覆盖 · 14 类精确接触",
         stat3_lbl: "Lean 4.28.0 形式化", stat3_val: "91 模块 · 364 审计定理",
         stat3_desc: "核内验证一般 n 锐化覆盖/Carathéodory 裕度/中心正多边形与共线 Hermite/递推/库仑桥/薄条带谱容量、SWAR 引擎、十二点全 7,634 内层节点 + 接触盒 13、八/九点解析桥接、44×44 系统与全 29 接触盒",
-        stat4_lbl: "清晰目录与冻结清单", stat4_badge: "5 一级目录", stat4_val: "98 个专题 · 108 清单",
+        stat4_lbl: "清晰目录与冻结清单", stat4_badge: "5 一级目录", stat4_val: "100 个专题 · 108 清单",
         stat4_desc: "根目录仅保留 docs / formalization / papers / scripts / studies，原字节零改动",
         res_title: "各点数当前证明状态",
-        res_sub: "比较各点数的极值、构型与证明状态。十一点、十三点的数值为近似值，精确界见预印本。",
+        res_sub: "比较各点数的极值、构型与证明状态。十四点和十五点的数值为近似值，精确区间见相应证明草稿。",
         res_link: "完整证明状态总表 ↗",
         th_n: "点数 n", th_val: "全局最大值 Mₙ", th_cfg: "唯一极值构型", th_status: "状态", th_entry: "入口与说明",
         viz_sec_title: "极值构型交互可视化与接触类谱",
-        viz_sec_sub: "基于 Lean 仓库中的精确有理根数据绘制最优构型（n = 10 五变量代数根，n = 12 256-bit 规范 D₃ 根）。悬停顶点或点击下方点对距离谱柱条，即可双向高亮复平面上的精确接触边。",
+        viz_sec_sub: "十四点和十五点图形取自证明草稿的驻点盒中心。选择点数，悬停顶点查看坐标，点击距离谱中的条目可高亮对应边。",
         ctrl_mass_n: "质量 n 归一化", ctrl_mass_n1: "质量 n−1（驻点尺度）",
         ctrl_rings: "同心圆层", ctrl_poly: "层对称连线", ctrl_edges: "全部点对边", ctrl_labels: "顶点编号",
         kv_sym: "对称群与人口分层", kv_mass: "总平方质量 ∑|zᵢ|²", kv_delta: "距离平方乘积 Δₙ(z)",
@@ -1017,8 +1018,8 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
         cmd6_lbl: "6. 复核十一点预印本的覆盖证书与有理数计算",
         btn_copy: "复制", btn_copied: "已复制", btn_copy_fail: "请手动复制",
         exp_title: "专题目录与冻结证书索引 (<code>studies/</code>)",
-        exp_sub: "<code>studies/</code> 收录 98 个专题，可按点数、目录名或研究方向搜索。",
-        dir_search_ph: "搜索全部 98 个专题目录…",
+        exp_sub: "<code>studies/</code> 收录 100 个专题，可按点数、目录名或研究方向搜索。",
+        dir_search_ph: "搜索全部 100 个专题目录…",
         dir_expand_all: "展开全部分组", dir_collapse_all: "折叠全部分组", dir_empty: "无匹配专题目录。",
         footer_copy: "© 2026 蒋丰灿 (Fengcan Jiang) · Mordell Distance Product Research · 零依赖双语静态门户",
         ft_studies: "专题总索引", ft_index: "研究索引", ft_repro: "复现指南", ft_status: "仓库状态约定"
@@ -1027,23 +1028,23 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
         nav_results: "Results", nav_viz: "Visualizer", nav_lean: "Lean 4",
         nav_papers: "Papers & Repro", nav_explorer: "Studies Index", nav_github: "GitHub Repo",
         theme_light: "Light", theme_dark: "Dark", lang_btn: "中文",
-        hero_eyebrow: "Planar Mordell Distance Product · Fengcan Jiang · Updated 2026-12-17",
-        hero_title: "Sharp bounds and uniqueness for 10 to 13 points",
-        hero_sub: "Which planar configurations maximize the product of squared distances at fixed total squared radius? The <strong>11- and 13-point preprints</strong> give computer-assisted arguments for the 3+8 and 4+9 configurations. Both await independent review. The <strong>Lean 4.28.0</strong> library (91 modules, 364 audited theorems, 0 sorry) formalizes general-n recurrence/Coulomb/strip capacity/sharpened covering/Carathéodory subset margin/centered polygon stability &amp; collinear Hermite benchmark, n=8/9 analytic bridges, n=10 &amp; n=12 structures (including all 7,634 n=12 inner nodes) and ring-rigidity theorems.",
+        hero_eyebrow: "Planar Mordell Distance Product · Fengcan Jiang · Updated 2026-12-19",
+        hero_title: "Sharp bounds and uniqueness for 10 to 15 points",
+        hero_sub: "Which planar configurations maximize the product of squared distances at fixed total squared radius? The <strong>11- and 13-point preprints</strong> give computer-assisted arguments for the 3+8 and 4+9 configurations. New drafts cover the 4+10 and 4+11 configurations for 14 and 15 points. All four arguments await independent review. The <strong>Lean 4.28.0</strong> library (91 modules, 364 audited theorems, 0 sorry) formalizes general-n recurrence/Coulomb/strip capacity/sharpened covering/Carathéodory subset margin/centered polygon stability &amp; collinear Hermite benchmark, n=8/9 analytic bridges, n=10 &amp; n=12 structures (including all 7,634 n=12 inner nodes) and ring-rigidity theorems.",
         hero_formula_note: "Stationary multiplier λ = n / 2 at equivalent mass n − 1",
         stat1_lbl: "Ten-Point Sharp M₁₀", stat2_lbl: "Twelve-Point Sharp M₁₂", stat_unique: "Proved Unique",
         stat1_desc: "2-4-4 three-layer D₂ orbit · 50,267 nodes, zero slack · Zenodo DOI archived",
         stat2_desc: "3-3-6 three-layer D₃ orbit · 728,050 nodes, zero slack · 14 exact contact classes",
         stat3_lbl: "Lean 4.28.0 Library", stat3_val: "91 Modules · 364 Audited",
         stat3_desc: "General-n sharpened covering/Carathéodory margin/centered polygon & collinear Hermite/monotonicity/Coulomb/strip capacity, bit-packed SWAR engine, all 7,634 n=12 inner nodes + Box 13, n=8/9 bridges, 44×44 certs & 29 local boxes",
-        stat4_lbl: "Clean Layout & Manifests", stat4_badge: "5 Top Folders", stat4_val: "98 Studies · 108 Manifests",
+        stat4_lbl: "Clean Layout & Manifests", stat4_badge: "5 Top Folders", stat4_val: "100 Studies · 108 Manifests",
         stat4_desc: "Only docs / formalization / papers / scripts / studies at root; zero frozen bytes changed",
         res_title: "Current Proof Status Across Point Counts",
-        res_sub: "Compare extremal values, configurations and proof status. The preprints give rigorous bounds for the rounded values shown for 11 and 13 points.",
+        res_sub: "Compare extremal values, configurations and proof status. The linked proof drafts include precise intervals for the rounded 14- and 15-point values.",
         res_link: "Full Proof Status Table ↗",
         th_n: "Points n", th_val: "Global Maximum Mₙ", th_cfg: "Unique Extremal Orbit", th_status: "Status", th_entry: "Links & Notes",
         viz_sec_title: "Interactive Extremal Visualizer & Contact-Class Spectrum",
-        viz_sec_sub: "Rendered from exact rational root coordinates in the Lean library (n = 10 five-variable root; n = 12 256-bit gauge D₃ root). Hover vertices or click any bar in the pair-distance spectrum below to highlight exact contact edges.",
+        viz_sec_sub: "The 14- and 15-point diagrams use the stationary box centers from the proof drafts. Choose a size, hover over vertices and select distance bars to highlight pairs.",
         ctrl_mass_n: "Mass n scale", ctrl_mass_n1: "Mass n−1 (stationary)",
         ctrl_rings: "Concentric rings", ctrl_poly: "Layer polygons", ctrl_edges: "All pair edges", ctrl_labels: "Labels",
         kv_sym: "Symmetry & Layers", kv_mass: "Total Mass ∑|zᵢ|²", kv_delta: "Distance Product Δₙ(z)",
@@ -1068,8 +1069,8 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
         cmd6_lbl: "6. Check the 11-point cover and rational computations",
         btn_copy: "Copy", btn_copied: "Copied", btn_copy_fail: "Copy manually",
         exp_title: "Frozen Studies & Exact Certificates (<code>studies/</code>)",
-        exp_sub: "Search 98 studies in <code>studies/</code> by point count, directory name or topic.",
-        dir_search_ph: "Search all 98 study directories…",
+        exp_sub: "Search 100 studies in <code>studies/</code> by point count, directory name or topic.",
+        dir_search_ph: "Search all 100 study directories…",
         dir_expand_all: "Expand All Groups", dir_collapse_all: "Collapse All Groups", dir_empty: "No matching study directories.",
         footer_copy: "© 2026 Fengcan Jiang · Mordell Distance Product Research · Zero-dependency Bilingual Portal",
         ft_studies: "Studies Index", ft_index: "Research Index", ft_repro: "Reproducing", ft_status: "Repository Status"
@@ -1115,6 +1116,16 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
         `${p.nodes} ${zh ? "节点" : "nodes"} · <a href="${url}" target="_blank" rel="noopener">${zh ? "证明与证书" : "Proof & certificates"}</a> · <a href="https://doi.org/${p.doi}" target="_blank" rel="noopener">Zenodo</a>`];
     }
 
+    function draftRow(n) {
+      const zh = lang === "zh", a = n === 14;
+      const dir = a ? "fourteen" : "fifteen";
+      const root = `${REPO}/blob/main/studies/${dir}-point-global`;
+      return [String(n), a ? "≈ 3.163671705335224×10¹⁸" : "≈ 4.620677150028792×10²⁰",
+        zh ? (a ? "四内十外 · D₂" : "四内十一外 · 一条镜轴") : (a ? "4 + 10 · D₂" : "4 + 11 · one mirror axis"),
+        "badge-blue", zh ? "证明稿待复核" : "Draft · review pending",
+        `${a ? "349,800" : "563,213"} ${zh ? "节点" : "nodes"} · <a href="${root}/README.md" target="_blank" rel="noopener">${zh ? "证明" : "Proof"}</a> · <a href="${root}/verification_report.json" target="_blank" rel="noopener">${zh ? "报告" : "Report"}</a>`];
+    }
+
     function renderResultsTable() {
       const rows = lang === "zh" ? [
         ["2 – 5", "nⁿ", "单位正 n 边形", "badge-emerald", "已证", `<a href="${REPO}/blob/main/studies/earlier-results/README.md" target="_blank" rel="noopener">五点与既有证明</a>`],
@@ -1125,6 +1136,7 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
         preprintRow(11),
         ["12", "C₁₂ ≈ 2.599464093232166×10¹⁴", "3-3-6 · D₃（内中正三角形 + 外双正三角形）", "badge-emerald", "已证全局锐界", `728,050 节点零未决 · <a href="${REPO}/blob/main/studies/twelve-point-sharp-global/README.md" target="_blank" rel="noopener">证明与证书</a>`],
         preprintRow(13),
+        draftRow(14), draftRow(15),
         ["一般 n", "渐近与严格结构界", "多环层数 K > 0.51√n、相位相容、局部极大", "badge-violet", "持续研究", `<a href="${REPO}/blob/main/studies/general-structure/README.md" target="_blank" rel="noopener">一般结构</a> · <a href="${REPO}/blob/main/studies/annular-layer/README.md" target="_blank" rel="noopener">环带层数</a>`]
       ] : [
         ["2 – 5", "nⁿ", "Unit regular n-gon", "badge-emerald", "Proved", `<a href="${REPO}/blob/main/studies/earlier-results/README.md" target="_blank" rel="noopener">Five-point & classical proofs</a>`],
@@ -1135,6 +1147,7 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
         preprintRow(11),
         ["12", "C₁₂ ≈ 2.599464093232166×10¹⁴", "3-3-6 · D₃ (2 triangles + twin outer triangles)", "badge-emerald", "Proved Sharp", `728,050 nodes, 0 undecided · <a href="${REPO}/blob/main/studies/twelve-point-sharp-global/README.md" target="_blank" rel="noopener">Proof & cert</a>`],
         preprintRow(13),
+        draftRow(14), draftRow(15),
         ["General n", "Asymptotic & structural bounds", "Layers K > 0.51√n, phase packing, stability", "badge-violet", "Ongoing", `<a href="${REPO}/blob/main/studies/general-structure/README.md" target="_blank" rel="noopener">General structure</a> · <a href="${REPO}/blob/main/studies/annular-layer/README.md" target="_blank" rel="noopener">Annular layers</a>`]
       ];
       document.getElementById("resultsTbody").innerHTML = rows.map(r => `<tr>
@@ -1252,10 +1265,65 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
       };
     }
 
+    // Certified box centers, in the order used by the proof drafts.
+    function fromProofDraft(coords) {
+      const n = coords.length, a = n === 14;
+      const radii = coords.map(([x,y]) => Math.hypot(x,y).toFixed(10));
+      const levels = [...new Set(radii)].sort((x,y) => Number(x)-Number(y));
+      const pts = coords.map(([x,y],i) => ({ x, y, layer: levels.indexOf(radii[i]) }));
+      const layers = levels.map((r,i) => {
+        const count = radii.filter(t => t === r).length;
+        return {
+          name: { zh: `第 ${i+1} 层（${count} 点）`, en: `Radius ${i+1} (${count})` },
+          color: Number(r) < .8 ? "#dc2626" : "#2563eb",
+          poly: i === 0 ? [0,1,2,3] : i === levels.length-1 ? coords.slice(4).map((_,j)=>j+4) : []
+        };
+      });
+      return { n, layers, pts,
+        title: { zh: `n = ${n} · 四内${a ? "十" : "十一"}外`, en: `n = ${n} · 4 inner and ${n-4} outer points` },
+        sub: { zh: "计算机辅助证明草稿，待独立复核。红色为内组，蓝色为外组。连线按组内极角顺序绘制。",
+               en: "Computer-assisted draft awaiting independent review. Red and blue mark the inner and outer groups. Lines follow angular order." },
+        sym: { zh: a ? "D₂ · 五种半径" : "一条镜轴 · 九种半径", en: a ? "D₂ · five radii" : "One mirror axis · nine radii" }
+      };
+    }
+
     const CONFIGS = {
       3: regPoly(3), 4: regPoly(4), 5: regPoly(5),
       6: centeredPoly(6), 7: centeredPoly(7), 8: centeredPoly(8), 9: centeredPoly(9),
-      10: buildTen(), 12: buildTwelve()
+      10: buildTen(), 12: buildTwelve(),
+      14: fromProofDraft([
+        [0.48115368936142033, 0.0],
+        [0.0, 0.48718608498435306],
+        [-0.48115368936142033, 0.0],
+        [0.0, -0.48718608498435306],
+        [1.1703991594319105, 0.0],
+        [0.9014542938559067, 0.6614437465732474],
+        [0.36892053380514295, 1.0928967438194321],
+        [-0.36892053380514295, 1.0928967438194321],
+        [-0.9014542938559067, 0.6614437465732474],
+        [-1.1703991594319105, 0.0],
+        [-0.9014542938559067, -0.6614437465732474],
+        [-0.36892053380514295, -1.0928967438194321],
+        [0.36892053380514295, -1.0928967438194321],
+        [0.9014542938559067, -0.6614437465732474]
+      ]),
+      15: fromProofDraft([
+        [0.46635422508836244, 0.0],
+        [0.0021306213098899918, 0.46660114418967025],
+        [-0.46672203734879597, 0.0],
+        [0.0021306213098899918, -0.46660114418967025],
+        [1.1636406131897308, 0.0],
+        [0.9320448047451592, 0.6067650474317748],
+        [0.47737902738144544, 1.0259738120357957],
+        [-0.17246877309513833, 1.1467646030052903],
+        [-0.7213625726116537, 0.828216166066772],
+        [-1.0993595081943512, 0.33240796244887144],
+        [-1.0993595081943512, -0.33240796244887144],
+        [-0.7213625726116537, -0.828216166066772],
+        [-0.17246877309513833, -1.1467646030052903],
+        [0.47737902738144544, -1.0259738120357957],
+        [0.9320448047451592, -0.6067650474317748]
+      ])
     };
 
     const PAIR_TYPE_STYLE = {
@@ -1290,13 +1358,13 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
           const l2 = Math.max(pts[i].layer, pts[j].layer);
           const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
           const d2 = dx * dx + dy * dy;
-          const key = `${l1}-${l2}:${d2.toFixed(4)}`;
+          const key = `${l1}-${l2}:${d2.toFixed(pts.length >= 14 ? 10 : 4)}`;
           if (!map.has(key)) {
             const u = pts[i].x * pts[i].x + pts[i].y * pts[i].y;
             const v = pts[j].x * pts[j].x + pts[j].y * pts[j].y;
             const t = pts[i].x * pts[j].x + pts[i].y * pts[j].y;
             map.set(key, {
-              typeKey: `${l1}-${l2}`, l1, l2, d2,
+              typeKey: pts.length >= 14 ? (j < 4 ? "0-0" : i < 4 ? "0-2" : "2-2") : `${l1}-${l2}`, l1, l2, d2,
               u: Math.min(u, v), v: Math.max(u, v), t,
               pairs: []
             });
@@ -1388,7 +1456,7 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
         return `<div class="spec-row${isActive ? " active" : ""}${isVertexHit ? " vertex-hit" : ""}" data-cidx="${idx}">
           <div class="spec-top">
             <span class="spec-tag"><span class="legend-swatch" style="background:${st.color}"></span>#${idx + 1} · ${st[lang]}</span>
-            <span class="spec-meta">d²=${c.d2.toFixed(4)} · ×${c.pairs.length}</span>
+            <span class="spec-meta">d²=${c.d2.toFixed(currentN >= 14 ? 7 : 4)} · ×${c.pairs.length}</span>
           </div>
           <div class="spec-track"><div class="spec-fill" style="width:${pct}%;background:${st.color}"></div></div>
         </div>`;
@@ -1885,8 +1953,15 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
       </article>`).join("");
     }
 
-    /* Grouped Collapsible Accordion Catalog (all 98 studies under studies/) */
+    /* Grouped Collapsible Accordion Catalog (all 100 studies under studies/) */
     const STUDY_GROUPS = [
+      {
+        id: "new-drafts", label: { zh: "十四点和十五点证明草稿", en: "Proof drafts (n = 14, 15)" }, badgeClass: "badge-blue",
+        items: [
+          { dir: "fifteen-point-global", title: "n = 15 · 十五点全局锐界与唯一性 · 4 + 11 · 563,213 nodes" },
+          { dir: "fourteen-point-global", title: "n = 14 · 十四点全局锐界与唯一性 · 4 + 10 · 349,800 nodes" }
+        ]
+      },
       {
         id: "odd-preprints", label: { zh: "十一点与十三点 n = 11, 13", en: "Preprints (n = 11, 13)" }, badgeClass: "badge-blue",
         items: [
@@ -2117,7 +2192,7 @@ python -B -S -O studies/eleven-point-global/audit.py</pre>
     /* Wire up controls */
     (function initAll() {
       const sel = document.getElementById("nSelector");
-      [3, 4, 5, 6, 7, 8, 9, 10, 12].forEach(n => {
+      [3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15].forEach(n => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "pill" + (n === 10 || n === 12 ? " pill-star" : "") + (n === currentN ? " active" : "");

@@ -1,5 +1,9 @@
 # 研究索引
 
+## 十五点全局锐界与唯一性
+
+[十五点证明稿](../studies/fifteen-point-global/README.md)区分两个接近的四内十一外驻点，给出点数分裂、相位排除与三次局部刚性论证。[数值证书](../studies/fifteen-point-global/CERTIFICATES.md) · [一般点数的统一逼近与有限判据](../studies/fifteen-point-global/GENERAL.md) · [复核命令](REPRODUCING.md#十五点全局锐界与唯一性)
+
 ## 十四点全局锐界与唯一性
 
 [十四点证明稿](../studies/fourteen-point-global/README.md)通过多尺度圆盘切割、Ward 恒等式和三次消去定位四内十外构型。[数值证书](../studies/fourteen-point-global/CERTIFICATES.md) · [一般点数的判据与限制](../studies/fourteen-point-global/GENERAL.md) · [复核命令](REPRODUCING.md#十四点全局锐界与唯一性)
