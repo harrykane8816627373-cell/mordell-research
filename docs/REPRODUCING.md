@@ -13,6 +13,18 @@ lake env lean AxiomAudit.lean
 
 构建包含已接入 Lean 的证书及解析证明。各案的覆盖范围和仍需证明的前提见 [Lean 进度](../formalization/README.md)。
 
+## 十四点全局锐界与唯一性
+
+从仓库根目录运行，使用 Python 3.11+ 标准库和支持 `__int128` 的 C++20 编译器。默认使用 `g++`，可用 `CXX` 指定其他兼容编译器。
+
+```sh
+python -B -S -O studies/fourteen-point-global/verify.py
+python -B -S -O studies/fourteen-point-global/audit.py
+python -B -S -O studies/fourteen-point-global/transfer.py
+```
+
+依次复核[主证明](../studies/fourteen-point-global/README.md)、23,610 组网格恒等式和[跨点数局部界](../studies/fourteen-point-global/GENERAL.md)。第三项独立于十四点全局证明。
+
 ## 十三点全局锐界与唯一性
 
 从仓库或[独立验证包](../studies/thirteen-point-global/manuscript/mordell-n13-certificates.zip)解压后的根目录运行。需要 Python 3.10+ 标准库及支持有符号 `__int128` 的 C++20 编译器，默认 `g++`，可用 `CXX` 指定。第一条命令重建根盒、15 个点对域、转矩和曲率的区间界。第二条用有理数复核 28,260 组三元值及端点矩阵的惯性。

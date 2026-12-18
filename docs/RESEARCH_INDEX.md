@@ -1,5 +1,9 @@
 # 研究索引
 
+## 十四点全局锐界与唯一性
+
+[十四点证明稿](../studies/fourteen-point-global/README.md)通过多尺度圆盘切割、Ward 恒等式和三次消去定位四内十外构型。[数值证书](../studies/fourteen-point-global/CERTIFICATES.md) · [一般点数的判据与限制](../studies/fourteen-point-global/GENERAL.md) · [复核命令](REPRODUCING.md#十四点全局锐界与唯一性)
+
 ## 十三点全局锐界与唯一性
 
 [十三点证明稿](../studies/thirteen-point-global/README.md)将最大构型限制到四内九外，再用相位曲线和端点凹性证明唯一性。[英文预印本与 DOI](https://doi.org/10.5281/zenodo.25140902) · [数值引理](../studies/thirteen-point-global/CERTIFICATES.md) · [复核命令](REPRODUCING.md#十三点全局锐界与唯一性)

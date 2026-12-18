@@ -1,0 +1,105 @@
+[
+  {
+    "n": 10,
+    "inside": 2,
+    "outside": 8,
+    "min_distance_lower": "707323/1000000",
+    "mu_lower": "8427105299/200000000000",
+    "cubic_radius": "2^-12"
+  },
+  {
+    "n": 11,
+    "inside": 3,
+    "outside": 8,
+    "min_distance_lower": "3621/5000",
+    "mu_lower": "308103717/500000000000",
+    "cubic_radius": "2^-19"
+  },
+  {
+    "n": 12,
+    "inside": 3,
+    "outside": 9,
+    "min_distance_lower": "746421/1000000",
+    "mu_lower": "15560614311/250000000000",
+    "cubic_radius": "2^-12"
+  },
+  {
+    "n": 13,
+    "inside": 4,
+    "outside": 9,
+    "min_distance_lower": "683639/1000000",
+    "mu_lower": "8136857/1000000000000",
+    "cubic_radius": "2^-25"
+  },
+  {
+    "n": 14,
+    "inside": 4,
+    "outside": 10,
+    "min_distance_lower": "171183/250000",
+    "mu_lower": "510117031/250000000000",
+    "cubic_radius": "2^-17"
+  },
+  {
+    "n": 15,
+    "inside": 4,
+    "outside": 11,
+    "min_distance_lower": "617853/1000000",
+    "unstable": true
+  },
+  {
+    "n": 17,
+    "inside": 6,
+    "outside": 11,
+    "min_distance_lower": "591681/1000000",
+    "mu_lower": "4862181/1000000000000",
+    "cubic_radius": "2^-27"
+  },
+  {
+    "n": 18,
+    "inside": 7,
+    "outside": 11,
+    "min_distance_lower": "113199/200000",
+    "mu_lower": "108229/1000000000000",
+    "cubic_radius": "2^-33"
+  },
+  {
+    "n": 19,
+    "inside": 7,
+    "outside": 12,
+    "min_distance_lower": "143631/250000",
+    "mu_lower": "42569695789/1000000000000",
+    "cubic_radius": "2^-14"
+  },
+  {
+    "n": 25,
+    "inside": 11,
+    "outside": 14,
+    "min_distance_lower": "240801/500000",
+    "mu_lower": "2493142663/500000000000",
+    "cubic_radius": "2^-19"
+  },
+  {
+    "n": 35,
+    "inside": 7,
+    "outside": 28,
+    "min_distance_lower": "10277/25000",
+    "mu_lower": "11291104303/1000000000000",
+    "cubic_radius": "2^-19"
+  },
+  {
+    "n": 42,
+    "inside": 8,
+    "outside": 34,
+    "min_distance_lower": "377567/1000000",
+    "mu_lower": "129737/250000000000",
+    "cubic_radius": "2^-34"
+  },
+  {
+    "n": 46,
+    "inside": 12,
+    "outside": 34,
+    "min_distance_lower": "354797/1000000",
+    "mu_lower": "2105025639/100000000000",
+    "cubic_radius": "2^-19"
+  }
+]

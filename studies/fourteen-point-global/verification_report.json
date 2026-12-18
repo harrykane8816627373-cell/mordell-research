@@ -1,0 +1,153 @@
+{
+  "product_interval": [
+    "3163671705335223847.03904496156452519192613582348918380274923948871218",
+    "3163671705335223847.03904496156452519192613582348918380274923948871220"
+  ],
+  "bootstrap": {
+    "tube_radius": "7/50",
+    "phase_upper": "1e-28",
+    "endpoint_radius": "7e-6"
+  },
+  "ward_test": {
+    "ex": {
+      "full_margin_lower_millionths": 602,
+      "removed_deficit_lower_millionths": 30093
+    },
+    "rad": {
+      "full_margin_lower_millionths": 66,
+      "removed_deficit_lower_millionths": 61009
+    },
+    "angle": {
+      "full_margin_lower_millionths": 4,
+      "removed_deficit_lower_millionths": 6642
+    },
+    "mix": {
+      "full_margin_lower_millionths": 3,
+      "removed_deficit_lower_millionths": 6888
+    }
+  },
+  "trees": [
+    {
+      "kernel": "ex",
+      "domain": 0,
+      "nodes": 8297,
+      "excluded": 3,
+      "accepted": 4146,
+      "depth": 17
+    },
+    {
+      "kernel": "ex",
+      "domain": 1,
+      "nodes": 7209,
+      "excluded": 1,
+      "accepted": 3604,
+      "depth": 19
+    },
+    {
+      "kernel": "ex",
+      "domain": 2,
+      "nodes": 13433,
+      "excluded": 15,
+      "accepted": 6702,
+      "depth": 19
+    },
+    {
+      "kernel": "rad",
+      "domain": 0,
+      "nodes": 15419,
+      "excluded": 3,
+      "accepted": 7707,
+      "depth": 21
+    },
+    {
+      "kernel": "rad",
+      "domain": 1,
+      "nodes": 94239,
+      "excluded": 16079,
+      "accepted": 31041,
+      "depth": 43
+    },
+    {
+      "kernel": "rad",
+      "domain": 2,
+      "nodes": 28765,
+      "excluded": 19,
+      "accepted": 14364,
+      "depth": 25
+    },
+    {
+      "kernel": "angle",
+      "domain": 0,
+      "nodes": 11395,
+      "excluded": 1,
+      "accepted": 5697,
+      "depth": 21
+    },
+    {
+      "kernel": "angle",
+      "domain": 1,
+      "nodes": 22575,
+      "excluded": 0,
+      "accepted": 11288,
+      "depth": 24
+    },
+    {
+      "kernel": "angle",
+      "domain": 2,
+      "nodes": 53521,
+      "excluded": 24,
+      "accepted": 26737,
+      "depth": 25
+    },
+    {
+      "kernel": "mix",
+      "domain": 0,
+      "nodes": 13639,
+      "excluded": 1,
+      "accepted": 6819,
+      "depth": 22
+    },
+    {
+      "kernel": "mix",
+      "domain": 1,
+      "nodes": 24439,
+      "excluded": 1,
+      "accepted": 12219,
+      "depth": 25
+    },
+    {
+      "kernel": "mix",
+      "domain": 2,
+      "nodes": 56869,
+      "excluded": 20,
+      "accepted": 28415,
+      "depth": 27
+    }
+  ],
+  "total_nodes": 349800,
+  "residual_power_upper": -130,
+  "template_millionths_upper": 9702,
+  "root_halfwidth": "2^-240",
+  "torque_intervals": 1000,
+  "phase_intervals": 256,
+  "curve_degree": 100,
+  "force_error_upper": "1e-34",
+  "unresolved": 0,
+  "sha256": {
+    "fourteen-point-global/ex.json": "d34f9d37f37b2c5c894ed4847004ec959d31c07781c83084a37253ff6d93b070",
+    "fourteen-point-global/rad.json": "38be30717dcc7cd87ea7a79a912a6fc73f6c20bd0a257be8680ad98ea627f770",
+    "fourteen-point-global/angle.json": "c5387039753b60597efd6c950edb5cb5378998107b1231a48a1517af3c0ab3b8",
+    "fourteen-point-global/mix.json": "981d5a259510c0eabf5899805d19e88d2d8b5fe7cfd048607988fd9fb002d9e0",
+    "fourteen-point-global/path.json": "49002fffaab93c00ee9707fe766a4086712bd36f5f7eb7a3780aa8a357e9829c",
+    "fourteen-point-global/kernels.py": "6b512c72f22c883bc2172bffb964c48d1e6cc6569edc0a25bee81748bc138af7",
+    "fourteen-point-global/bounds.py": "166e7853baea6a921df58ca9d56e3bbabe130ea51380868805e831be17efd81a",
+    "fourteen-point-global/cover.cpp": "cd724fd2ecc80a9ad14e6c134c7a1106095ac5a59224a96ff20281e3f4b1a1aa",
+    "fourteen-point-global/phase.py": "97f220d0d162fbfe375dd35be5e93f07fec655cb50448b6ea1d8f2c40bf4d99a",
+    "fourteen-point-global/verify.py": "cc560a10ef4f761565a43825dd98de460504a9cb122655b0cdb2691963526f43",
+    "fourteen-point-global/ward_test.py": "f3600f0fcfda8d75d7bc02f4fb206775531509e091784193ecda7e727d9a3e7a",
+    "fourteen-point-global/audit.py": "a99a0f716bf7ebbe01fedbb1422e17dc8924165bb768c4ea5db5fa9867acf948",
+    "validated-maxima/dyadic.py": "94ab5e20011cf2742566e7aaf0af71c41e7fc4254e2320dfb4b3af97fcf07ccc",
+    "validated-maxima/verify_all.py": "4875024b8eacdc48fefdb83b447655270c2fbf8bcf785ddf53337526d5dcc6e0",
+    "validated-maxima/certificates.json": "d7c5348ea57a65dc49be8437993aa0b23a14a0f0bb5e2e5f0e7c9d84a959df7d"
+  }
+}
