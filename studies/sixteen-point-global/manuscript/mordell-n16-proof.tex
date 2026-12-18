@@ -1,0 +1,412 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\usepackage[margin=27mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{153650}
+\definecolor{accent}{HTML}{007975}
+\usepackage[colorlinks=true,allcolors=accent]{hyperref}
+\hypersetup{pdftitle={The Sharp Sixteen-Point Bound for Mordell's Distance Product},
+ pdfauthor={Fengcan Jiang, Xi'an Jiaotong University},
+ pdfsubject={A computer-assisted proof of the sharp bound and uniqueness for sixteen points}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Fengcan Jiang}
+\fancyhead[R]{\small\color{ink}Mordell's distance product for sixteen points}
+\fancyfoot[C]{\thepage}
+\setlength{\headsep}{8mm}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\proj}{\Pi}
+\newcommand{\repo}{https://github.com/harrykane8816627373-cell/mordell-research}
+\newcommand{\rev}{4d5a1af754e44254ec165f90461a2c4da4a4f52f}
+\newcommand{\study}[2]{\href{\repo/tree/\rev/studies/#1}{#2}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\half}{\tfrac12}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{accent}\sffamily RESEARCH DRAFT\quad $\cdot$\quad 19 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} The Sharp Sixteen-Point Bound for\\[4pt]
+Mordell's Distance Product}\\[11pt]
+{\large Fengcan Jiang}\\[3pt]
+{\normalsize\color{ink!80} Xi'an Jiaotong University}
+\end{center}
+
+\begin{abstract}
+We determine the maximum product of the 120 squared pairwise distances among sixteen planar points whose squared radii sum to sixteen. Up to rotation and relabeling, the maximizing configuration is unique: it consists of five inner points and eleven outer points occupying nine distinct radii, with a single reflection axis whose two axial points lie on opposite sides of the origin. The competing reflection-symmetric stationary orbit with both axial points on the same side has a certified positive second variation and a logarithmic distance product lower by approximately $2.905\times 10^{-12}$. Four global polynomial pair inequalities localize every maximizer near a degree-100 comparison curve; cubic cancellation controls transverse displacement, a torque integral selects the endpoint, and a cubic squared-ratio bound closes equality.
+\end{abstract}
+
+\section{The sharp value}
+For $z=(z_0,\ldots,z_{15})\in\C^{16}$, define
+\[
+ Q(z)=\sum_{i=0}^{15}|z_i|^2,\qquad
+ \Delta(z)=\prod_{0\le i<j\le 15}|z_i-z_j|^2,\qquad
+ M_{16}=\max_{Q(z)=16}\Delta(z).
+\]
+We equip $\C^{16}\simeq\R^{32}$ with the real Euclidean inner product. Finite decimals used in proof bounds denote exact rational numbers; table entries are rounded for display.
+
+\begin{theorem}\label{main}
+Let $z^*$ be the isolated algebraic stationary point specified in Section~\ref{root}. Then $M_{16}=\Delta(z^*)$ and
+\[\begin{aligned}
+ M_{16} &> 90844905139167775997644.90133215304090926961664850437094,\\
+ M_{16} &< 90844905139167775997644.90133215304090926961664850437095 .
+\end{aligned}\]
+The global maximizers are exactly the rotations and permutations of $z^*$. The maximizing set has five inner points, eleven outer points, nine distinct radii, a single reflection axis with its two axial points on opposite sides of the origin, and no nonidentity rotational symmetry.
+\end{theorem}
+
+\begin{center}
+\begin{minipage}{.40\linewidth}\centering
+\begin{tikzpicture}[scale=1.72]
+\draw[gray!55,dashed] (-1.42,0)--(1.42,0);
+\draw[gray!45] (0,0) circle (.8);
+\draw[gray] (-.045,0)--(.045,0) (0,-.045)--(0,.045);
+\fill[ink] (1.132916993,0) circle (2.65pt);
+\foreach \x/\y in {.988944283/.632959660,.468897238/1.035214198,-.160646462/1.157005926,-.754941056/.861904366,-1.108729490/.332848414}{
+ \fill[ink] (\x,\y) circle (2.65pt) (\x,-\y) circle (2.65pt);}
+\fill[accent] (-.517938760,0) circle (2.65pt);
+\foreach \x/\y in {-.160062108/.492610460,.419048479/.304461212}{
+ \fill[accent] (\x,\y) circle (2.65pt) (\x,-\y) circle (2.65pt);}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.58\linewidth}\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Group & Real part & Imaginary part\\
+\midrule
+Inner & $-0.517938760098$ & $0$\\
+      & $-0.160062108092$ & $\pm 0.492610459844$\\
+      & $0.419048478735$ & $\pm 0.304461212035$\\
+\addlinespace
+Outer & $1.132916992953$ & $0$\\
+      & $0.988944282712$ & $\pm 0.632959659553$\\
+      & $0.468897238039$ & $\pm 1.035214197828$\\
+      & $-0.160646461666$ & $\pm 1.157005926265$\\
+      & $-0.754941055701$ & $\pm 0.861904366279$\\
+      & $-1.108729490454$ & $\pm 0.332848414089$\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+\smallskip
+{\small Figure 1. The maximizing sixteen-point configuration with horizontal reflection axis (dashed). The circle has radius $0.8$. Each row with nonzero imaginary part represents a conjugate pair; both inner and outer groups span multiple distinct radii. Coordinates are rounded for display.}
+\end{center}
+
+This proof extends the fourteen- and fifteen-point method~\cite{local} (following~\cite{eleven,thirteen}) to the first maximizing configuration with five inner points. No symmetry, labeling or radial count is assumed of a maximizer.
+
+\section{Search context and two nearly degenerate branches}\label{root}
+Set $\lambda=15/2$, $f(z)=\log\Delta(z)-\lambda Q(z)$ and $\nabla f=2F$, where
+\begin{equation}\label{force}
+ F_i(z)=\sum_{j\ne i}\frac{1}{\overline{z_i-z_j}}-\lambda z_i .
+\end{equation}
+Compactness of $\{Q=16\}$ and positivity of $M_{16}$ ensure a collision-free global maximizer $X$. For any collision-free $z$ with $Q(z)=16$ and $s>0$, $f(sz)-f(z)=120(2\log s-s^2+1)\le 0$. Hence $X$ maximizes $f$ unconditionally on $\C^{16}$, so $F(X)=0$. Conversely, any collision-free stationary point satisfies $\sum_i z_i=0$ and $Q(z)=16$.
+
+\paragraph{Numerical discovery context.}
+The optional script \file{search.py} runs $1{,}800$ BFGS optimizations (seed $421786$; $600$ each from Gaussian, perturbed regular polygon pairs and uniform disk starts; NumPy~2.3.5 / SciPy~1.18.1), grouping by $120+f$ rounded to eight decimal places with inner count defined by $|z_i|<.8$:
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Inner count & Outer count & Grouped value of $120+f$ & Runs\\
+\midrule
+$5$ & $11$ & $52.86344067$ & $1{,}392$\\
+$6$ & $10$ & $52.71812167$ & $272$\\
+$4$ & $12$ & $52.68461185$ & $136$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Eight-digit rounding merges two opposite-phase $5+11$ branches. Solving the projected equilibrium equations from opposite-side and same-side axial starts (\file{curve.py}) and releasing the phase under high-precision Newton iteration (\file{roots.py}) separates them. The global proof below starts strictly from the exact contraction boxes and an arbitrary maximizer.
+
+\paragraph{Algebraic specification and rival branch.}
+In \file{roots.json} (located in \nolinkurl{studies/sixteen-point-global/}), the two rows correspond to the opposite-side and same-side stationary points, with outer points listed first (zero-based). Fixing $\Im z_0=0$ and $\Re z_0>0$ leaves 31 free real coordinates. With $c=2^{-256}\cdot\file{center\_numerators}$, box half-width $h=2^{-240}$, reduced force $F_r$ (omitting $\Im F_0$) and stored matrix $C$ (scaled by $2^{-192}$), \file{verify.py} invokes \nolinkurl{studies/validated-maxima/verify_all.py} to verify collision freedom, $\Re z_0>0$ and
+\[
+ \norm{CF_r(c)}_\infty < h/4,\qquad
+ \sup_{\norm{x-c}_\infty\le h}\norm{\Id-C\,DF_r(x)}_\infty < 1/4 .
+\]
+Thus $C$ is invertible, $x\mapsto x-CF_r(x)$ contracts each box into itself, and $\langle F,\ii z\rangle=0$ restores $\Im F_0=0$. Let $z^*$ and $z_-$ be the unique algebraic roots in the first and second boxes, respectively. The first row also passes contraction and strict negative curvature verification at half-width $2^{-80}$. For the second row, \file{verify.py} certifies a vector $v$ with $v^\mathsf T DF_r v>0$, so perturbing along $v$ and renormalizing mass strictly increases $\Delta$. Direct interval products on the two $2^{-240}$ boxes and $1-1/x\le\log x\le x-1$ yield
+\[
+ 2.90499\cdot 10^{-12} < \log\frac{\Delta(z^*)}{\Delta(z_-)} < 2.90500\cdot 10^{-12}.
+\]
+The first box gives the interval in Theorem~\ref{main}. Put $B=52.863440666223$. Summing $\exp B$ through degree $160$ plus the degree-$161$ term times $(1-B/162)^{-1}$ certifies
+\begin{equation}\label{base}
+ \log\Delta(X)\ge\log\Delta(z^*)>B .
+\end{equation}
+
+\section{Multiscale representation and the four pair bounds}\label{localize}
+Scaling any $m$-point subset of $X$ around its centroid by $t\in\C$ gives Vandermonde product $t^{\binom m2}P(t)$ with $|P|$ maximized on $|t|=1$ at $t=1$. The maximum modulus principle yields $(\log|P|)'(1)\ge 0$ from the left along $\R$, and stationarity of $f$ gives $\lambda q\ge\binom m2$ for the centered squared-norm sum $q$. Applying this to $m=2$ and $m=15$ gives
+\begin{equation}\label{apriori}
+ |X_i-X_j|^2\ge\frac{4}{15},\qquad
+ 16-\frac{16}{15}|X_i|^2\ge 14,\qquad
+ |X_i|^2\le\frac{30}{16}<1.37^2 .
+\end{equation}
+
+\paragraph{Multiscale tensor representation and Ward correction.}
+Equipping every edge of the complete graph with an independent binary shared index $e_0\otimes e_0+e_1\otimes e_1$, the bipartition induced by a disk containing $k$ points flattens the tensor to a matrix of rank $2^{k(16-k)}$~\cite{atg}. Integrating $\log_2(\text{rank})/(2\pi R^2)$ over centers of radius-$R$ disks assigns $1-q_0(\sqrt d/R)$ to an edge of squared length $d$, where $q_0(s)$ is the intersection area of two unit disks at center distance $s$ divided by $\pi$. As before,
+\[
+ \log d = 2\int_0^\infty\bigl[q_0(1/R)-q_0(\sqrt d/R)\bigr]\frac{dR}{R},\qquad
+ \frac{1}{d} = 2\int_0^\infty q_0(\sqrt d/R)\frac{dR}{R^3}.
+\]
+With $r=|X_i|$, $s=|X_j|$, $t=\Re(X_i\bar X_j)$ and $\omega=A(r)(r^2-t)+A(s)(s^2-t)$ for a radial function $A$, summing $A(r_i)\langle F_i,X_i\rangle=0$ yields
+\[
+ \sum_{i<j}\left[\frac{\omega}{d}-\frac{A(r)r^2+A(s)s^2}{2}\right]=0 .
+\]
+Multiplying the second overlap kernel by $1+\omega/R^2$ and restoring the half-sum leaves $\log\Delta$ invariant and produces the signed radial Ward term used in Appendix~\ref{kernel} (equivalently derived directly from \eqref{force}).
+
+\paragraph{Population count and radial bands.}
+Define $I=\{i:|X_i|<.8\}$, $O=\{i:|X_i|\ge .8\}$ and $m=|I|$ (with arbitrary polar angle at $0$). Write $c$ for the angle-difference cosine, $T_k(c)=\cos(k\arccos c)$, and $s$ for the outer radius on mixed edges. When $m=5$, put
+\[
+\begin{aligned}
+ L^2 &= \sum_I(r-.518)^2,&
+ M^2 &= \tfrac15\sum_{IO}\bigl(s-1.154-.021\,T_5(c)\bigr)^2,\\
+ U &= \sum_{II}(1-T_5(c)),&
+ Y &= .0015\sum_{OO}(1-T_{11}(c)),&
+ C_5 &= \tfrac15\sum_{IO}T_5(c).
+\end{aligned}
+\]
+
+\begin{lemma}\label{pair}
+Under the assumptions of each row below, every global maximizer $X$ satisfies $\log\Delta(X)+\kappa E<B+\eta$.
+\end{lemma}
+\begin{center}\small
+\begin{tabular}{@{}lllrr@{}}
+\toprule
+File & Assumptions & $E$ & $\kappa$ & $\eta$\\
+\midrule
+\file{ex} & $m\ne 5$ & $0$ & $0$ & $-.005$\\
+\file{rad} & $m=5$ & $L^2+M^2+.0008U+.1Y$ & $.095$ & $.0022$\\
+\file{angle} & $m=5$ and \eqref{bands} & $.006U+Y$ & $.12$ & $.00064$\\
+\file{mix} & $m=5$ and \eqref{bands} & $L^2+M^2+.005U+Y+.0024C_5+.000198$ & $.14$ & $.00070$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Appendices~\ref{kernel} and~\ref{cover} prove Lemma~\ref{pair} over $[-1,1]$ in $c$. Row \file{ex} and \eqref{base} force $m=5$. Row \file{rad} gives $L^2+M^2<.0022/.095<.153^2$. Averaging the five mixed edges at each outer point yields $|s-1.154|\le M+.021$, so
+\begin{equation}\label{bands}
+ .36\le r\le .68\quad(i\in I),\qquad
+ .97\le s\le 1.34\quad(j\in O).
+\end{equation}
+
+\section{Angular labeling, relative phase and slice}\label{frames}
+Row \file{angle} gives $.006U+Y<.00064/.12$. For $k\in\{5,11\}$, let $m_k$ be the modulus of the mean of $e^{\ii k\theta_j}$. From $\sum_{j<l}(1-T_k)=k^2(1-m_k^2)/2$ we obtain $m_5>.963$ and $m_{11}>.968$. Letting $\xi_j$ be the principal arguments relative to the mean direction and setting $\delta_5=.18$, $\delta_{11}=.11$,
+\[
+ \sum_j(1-\cos\xi_j)=k(1-m_k)<(k\delta_k/2)^2-(k\delta_k/2)^4/12<1.
+\]
+Hence $|\xi_j|<\pi/2$, any two terms sum to at least $2(1-\cos((\xi_j-\xi_l)/2))$, and monotonicity gives $|\xi_j-\xi_l|/k<\delta_k$. Dividing the mean direction by $k$ gives $k$ rays; two points sharing a ray inside $[l,h]$ would have squared distance at most $(h-l)^2+h^2\delta_k^2<4/15$, contradicting \eqref{apriori}. Thus each ray holds one point. Absorbing mean offsets into $\alpha,\beta$, we write
+\[
+ \theta_i=\alpha+\frac{2\pi i}{5}+x_i\quad(0\le i\le 4),\qquad
+ \phi_j=\beta+\frac{2\pi j}{11}+y_j\quad(0\le j\le 10),\qquad
+ \sum x_i=\sum y_j=0.
+\]
+With $a=\norm{x}_2$ and $b=\norm{y}_2$, the diameter bounds, $1-\cos v\ge v^2/2-v^4/24$ and $\sum_{i<l}(x_i-x_l)^2=5a^2$ (and $11b^2$ on $O$) yield
+\[
+ .005U\ge .29a^2,\qquad Y\ge .875b^2,\qquad b<.079 .
+\]
+
+Set $D_j=\beta+2\pi j/11-\alpha$, $S_{ij}=\sin(5(D_j-x_i))$ and $h^2=\tfrac15\sum_i\norm{y-.006S_{i\bullet}}_2^2$. Since $11$ divides neither $5$ nor $10$, each row satisfies $\sum_j\cos(5(D_j-x_i))=0$ and $\sum_j S_{ij}^2=11/2$. Expanding $\cos(5(D_j-x_i+y_j))$ in $y_j$ with quadratic remainder bounded by $25y_j^2/2$ yields
+\[
+ .0024\,C_5\ge -\frac{.012}{5}\sum_{i,j}S_{ij}y_j-.030b^2,\qquad
+ h^2=b^2-\frac{.012}{5}\sum_{i,j}S_{ij}y_j+.000198 .
+\]
+Substituting into \file{mix} gives
+\[
+ \sigma^2 := L^2+.29a^2+M^2+h^2 < .005+.155b^2 < .078^2,\qquad a < .145 .
+\]
+
+\paragraph{Template and frame alignment.}
+Put $R_j=1.154+.021\cos(5D_j)$ and $\delta_j=.006\sin(5D_j)$. Averaging the five rows in $M$ and $h$, removing $5y_j$ and expanding in $x_i$ (using $\sum x_i=0$ and second-derivative norm $25\sqrt{11/2}$ of the sine vector) gives
+\[\begin{aligned}
+ \norm{s-R}_2&\le M+.105b+.0525\sqrt{11}\,a^2 < M+.0121,\\
+ \norm{y-\delta}_2&\le h+.015\sqrt{11/2}\,a^2 < h+.00075 .
+\end{aligned}\]
+In the polygon frames, the inner squared error to $.518$ is at most $L^2+.518\cdot.68\,a^2$, and the outer squared error to $R_j e^{\ii\delta_j}$ is at most $\norm{s-R}_2^2+1.34\cdot 1.175\norm{y-\delta}_2^2$. By the triangle inequality, the total distance is below $1.255(\sigma+.00075)+.0121<.112$. Replacing $R_j e^{\ii\delta_j}$ by
+\[
+ P(D)=1.154+.021\cos(5D)+.006924\,\ii\sin(5D)
+\]
+adds at most $\sqrt{11}(.021\cdot.006+1.175\cdot.006^2/2)<.00075$.
+
+Shift $\alpha,\beta$ by $\arg\sum_i r_i e^{\ii x_i}$ and $\arg\sum_j s_j e^{\ii y_j}$ to $\alpha',\beta'$ so that local imaginary sums vanish in each group. Applying $(de+r_0e^3/6)/(kr_0-\sqrt k\,d-r_0e^2/2)$ to $(.518,.078,.145)$ ($k=5$) and $(1.154,.078+.021\sqrt{11},.079)$ ($k=11$) bounds the shifts by $.008$ and $.002$. Turning group means to the positive real axis does not increase mean errors; $P-1.154$ has norm below $.055$ and phase-derivative norm below $5\cdot.055$, so adjusting the template adds less than $.055(.002+5\cdot.010)<.0029$.
+
+Since $\gcd(5,11)=1$, cyclic relabeling within the two groups shifts $\alpha'-\beta'$ by any multiple of $2\pi/55$, with inner shifts by $2\pi/5$ preserving $P$ and outer shifts permuting it. Conjugation with reversed indexing negates the relative angle ($P(-D)=\overline{P(D)}$). After global rotation we may set $\beta'=0$ and $t=\alpha'-\beta'-\pi\in[0,\pi/55]$, covered by $t=2\arctan(.029u)$ ($0\le u\le 1$) since $2(.029-.029^3/3)>(22/7)/55$, with $.057<t'(u)\le.058$. Let $w(u)$ combine the inner directions $-e^{\ii(t+2\pi i/5)}$ ($0\le i\le 4$) and the outer directions $e^{2\pi\ii j/11}$ ($0\le j\le 10$), and set
+\[
+ \mathcal S_u = \Bigl\{z\in\C^{16}:\sum_{i\in G}\Im(\bar w_i z_i)=0,\quad G\in\{I,O\}\Bigr\}.
+\]
+Every maximizer $X$ therefore admits $u\in[0,1]$ with $X\in\mathcal S_u$ and $(\bar w_i X_i)$ within distance $.112+.00075+.0029$ of the template $(.518, P(2\pi j/11-\pi-t))$.
+
+\section{Transverse cubic cancellation, torque and uniqueness}\label{compare}
+Appendices~\ref{phase} and~\ref{matrix} construct degree-100 complex polynomials $q_i(u)$ and real polynomials $\tau_I(u),\tau_O(u)$ defining $Z_i(u)=w_i(u)q_i(u)$. Let $\proj_u$ be the orthogonal projector onto $\mathcal S_u^\perp$ and put $A_u=-\nabla^2 f(Z)/2+15\proj_u$.
+
+\begin{lemma}\label{comparison}
+On the entire interval $0\le u\le 1$:
+\begin{enumerate}
+\item $Z(u)\in\mathcal S_u$, the distance from $q(u)$ to the Section~\ref{frames} template is below $.004$, every edge length exceeds $.60$, $2.5<\sum_I\Re q_i<2.7$, and $\norm{Z'}_2<3$.
+\item With $\epsilon=10^{-60}$ and $g(i)\in\{I,O\}$ the group of $i$,
+\[
+ \sum_{i=0}^{15}\bigl|F_i(Z)-\ii\tau_{g(i)}w_i\bigr|<\epsilon,
+\]
+with $\tau_I(u)\le -2\cdot 10^{-11}u$ on $[0,.6]$ and $\tau_I(u)\le 10^{-12}$ on $[.6,1]$.
+\item For every $v\in\C^{16}\simeq\R^{32}$,
+\begin{equation}\label{quartic}
+ A_u\succeq\tfrac14 I_{32},\qquad
+ \sum_{i<j}\left|\frac{v_i-v_j}{Z_i-Z_j}\right|^4
+ \le 44\norm{v}_2^2\,v^\mathsf T A_u v .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\paragraph{Transverse cubic cancellation.}
+Take $u$ from Section~\ref{frames} and put $v=X-Z(u)\in\mathcal S_u$, $R=\norm{v}_2<.112+.00075+.0029+.004<.125$. Set $G(s)=f(Z+sv)$, $\ell=G'(0)$, $D=v^\mathsf T A_u v$ and $\zeta_{ij}=(v_i-v_j)/(Z_i-Z_j)$. Then $|\ell|\le 2\epsilon R$ and $|\zeta_{ij}|\le\sqrt2\,R/.60<.295$. Using $G(1)\ge G(0)$, $G'(1)=0$ and canceling the cubic term via $3(G(1)-G(0))-G'(1)$ gives, with $x=.295$ and \eqref{quartic},
+\[
+ 0\le 3\bigl(G(1)-G(0)\bigr)
+ \le 2\ell-D+\left(.5+.8x+\frac{2x^2}{1-x}\right)\sum_{i<j}|\zeta_{ij}|^4
+ \le 4\epsilon R - .30 D .
+\]
+Since $D\ge R^2/4$, we obtain $R<10^{-58}$ and $0\le f(X)-f(Z(u))<2\cdot 10^{-118}$.
+
+\paragraph{Torque bound and cubic equality closure.}
+Put $J(u)=f(Z(u))$. As $\sum_{i\in G}\Im q'_i=0$, $w'_i=\ii t'w_i$ on $I$ and $w'_i=0$ on $O$,
+\[
+ \left|J'(u)-2t'(u)\tau_I(u)\sum_I\Re q_i(u)\right|<6\epsilon .
+\]
+Integrating on $[0,.6]$ yields $J(u)-J(0)\le -2.8\cdot 10^{-12}u^2+6\epsilon u$. On $[.6,1]$, $J'(u)<3.2\cdot 10^{-13}$, whence $J(u)<J(0)-8\cdot 10^{-13}$ throughout $[.6,1]$. Since $f(X)\ge J(0)$ and $J(0)-J(u)<2\cdot 10^{-118}$, the interval $[.6,1]$ is impossible, and on $[0,.6]$ any $u\ge 10^{-47}$ gives $u(2.8\cdot 10^{-12}u-6\epsilon)>2\cdot 10^{-118}$, contradiction. Hence $u<10^{-47}$.
+
+Reindex $z^*$ by the zero-based permutation $(11,12,13,14,15,0,1,\ldots,10)$ and use this ordering henceforth. Appendix~\ref{matrix} certifies $\norm{Z(0)-z^*}_2<10^{-60}$, so
+\[
+ \norm{X-z^*}_2 < 10^{-58} + 3\cdot 10^{-47} + 10^{-60} < 10^{-46}.
+\]
+Point $5$ is original point $0$, with $(z^*)_5>1$ positive real. Rotating $X$ to make $X_5$ positive real uses a unit factor within $2\cdot 10^{-46}$ of $1$; since $\norm{X}_2=4$, the rotated vector satisfies $R_*=\norm{X-z^*}_2<9\cdot 10^{-46}<3\cdot 10^{-12}$.
+
+On the slice $\Im z_5=0$, Appendix~\ref{matrix} certifies $-\nabla^2 f(z^*)/2\succeq\mu I$ with $\mu=1.5\cdot 10^{-9}$ and minimum edge length $>\rho=.60$. Setting $P_3(x)=(x-1)-(x-1)^2/2+(x-1)^3/3$, $v=X-z^*$, $w=(v_i-v_j)/((z^*)_i-(z^*)_j)$ and $t=|w|\le\sqrt2\,R_*/\rho<1/8$ gives
+\[
+ P_3(|1+w|^2)\le 2\Re w-\Re(w^2)+\left(\frac{2}{3(1-t)}+\frac{t(2+t)^4}{4(1-t)^2}\right)t^3
+ \le 2\Re w-\Re(w^2)+2t^3 .
+\]
+Summing over all $120$ edges, subtracting $\lambda(Q(X)-Q(z^*))$, using stationarity and $\sum_{i<j}|v_i-v_j|^2\le 16R_*^2$,
+\[
+ f(X)-f(z^*)\le -\mu R_*^2+\frac{2\sqrt2\cdot 16}{\rho^3}R_*^3
+ \le -\tfrac12\mu R_*^2,
+\]
+since $3\cdot 10^{-12}<\min(\rho/12,\mu\rho^3/96)$. Maximality forces $X=z^*$.
+
+\paragraph{Symmetry and uniqueness.}
+The integer center coordinates of the root box are invariant under complex conjugation composed with
+\[
+ \pi=(1\ 4)(2\ 3)(6\ 15)(7\ 14)(8\ 13)(9\ 12)(10\ 11),
+\]
+preserving both the box and the slice $\Im z_5=0$; uniqueness ensures that $z^*$ is fixed by this reflection. Interval comparisons strictly separate the nine radial classes in increasing order:
+\[
+ \{0\},\quad \{1,4\},\quad \{2,3\},\quad \{5\},\quad \{7,14\},\quad \{9,12\},\quad \{10,11\},\quad \{8,13\},\quad \{6,15\}.
+\]
+The unique innermost point $\{0\}$ is nonzero (with $\Re(z^*)_0<0$ while $\Re(z^*)_5>1$, placing the two axial points on opposite sides of the origin). This excludes any nonidentity rotation; since the centroid is at the origin, two distinct reflections would generate a nonidentity rotation, so the reflection axis is unique. Conjugation in Section~\ref{frames} is absorbed by relabeling, completing the proof of Theorem~\ref{main}.
+
+\appendix
+\section{The four pair inequalities}\label{kernel}
+Using $a,b\in\{0,1\}$ ($a\le b$), $u=r^2$, $v=s^2$, $t=rsc$, $d=u+v-2t$, and Chebyshev radial features $V(r)$ (degree $p$) and $H(r)$ (degree $p+1$) zeroed on the inactive label block, the parameters are:
+\begin{center}\small
+\begin{tabular}{@{}lllrr@{}}
+\toprule
+File & Radial bands & $p$ & Max.\ harmonic $K$ & Count assumption\\
+\midrule
+\file{ex} & $[0,.8],\ [.8,1.37]$ & $3$ & $15$ & $m\ne 5$\\
+\file{rad} & $[0,.8],\ [.8,1.37]$ & $3$ & $15$ & $m=5$\\
+\file{angle}, \file{mix} & $[.36,.68],\ [.97,1.34]$ & $2$ & $16$ & $m=5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Adding $\Id/50000000$ to each stored block \file{Q[k]} gives $66$ symmetric rational matrices $Q_k$, all certified positive definite by rational Schur complements in \file{kernels.py}. Define $K(z,w)=\sum_{k=0}^K T_k(c)V(r)^\mathsf T Q_k V(s)$, omit $x_0$, and initialize
+\[
+ h(z,w)=\frac{B+\eta}{120}+\bigl(\half+x_1\bigr)(u+v-2)-K(z,w)-\frac{K(z,z)+K(w,w)}{30}.
+\]
+As $Q(X)=16$ and each diagonal appears $15$ times, $\sum_{i<j}h(X_i,X_j)\le B+\eta$.
+
+\paragraph{Zero-sum terms and single-step count exclusion.}
+From $\sum_{j\ne i}(z_i-z_j)^{-1}=\tfrac{15}{2}\bar z_i$, multiplying by $z_i^{k+1}$ and summing yields
+\[
+ \frac{15}{2}\sum_i |z_i|^2 z_i^k=\left(16-\frac{k+1}{2}\right)p_k+\frac12\sum_{j=1}^{k-1}p_j p_{k-j},\qquad k\ge 1.
+\]
+Using $p_1=0$ and $Q=16$, $\sum_i g(r_i)e^{\ii k\theta_i}=0$ holds for
+\[
+ (0,r^2-1),\quad (1,r),\quad (1,r^3),\quad
+ \bigl(2,r^2(r^2-29/15)\bigr),\quad \bigl(3,r^3(r^2-28/15)\bigr).
+\]
+Set $\gamma(z)=11/16-a=\mathbf 1_I(z)-5/16$. For $m=5$, append $(0,\gamma)$. Starting from $x_2$, add one coefficient per $(k,g)$ and $H_l$ multiplying $[g(r)T_k(c)+g(s)/15]H_l(s)+[g(s)T_k(c)+g(r)/15]H_l(r)$ (zero sum), followed by the radial Ward term $A(r)((u-t)/d-u/2)+A(s)((v-t)/d-v/2)$. When $m=5$, add the last coefficient times $\gamma(z)+\gamma(w)$. In \file{ex}, omit $(0,\gamma)$ and $\gamma(z)+\gamma(w)$, verify that the final coefficient is nonnegative, and subtract it times
+\[
+ 2\gamma(z)\gamma(w)+\frac{\gamma(z)^2+\gamma(w)^2}{15}-\frac{1}{120},
+\]
+whose unordered sum is $(\sum_i\gamma_i)^2-1=(m-5)^2-1\ge 0$ for all integers $m\ne 5$.
+
+\paragraph{Per-edge costs and radial ablation check.}
+Put $A_0=((r-.518)^2+(s-.518)^2)/4$ and $D_0=(s-1.154-.021T_5(c))^2$. The following costs $e$ sum over unordered pairs to $E$ in Lemma~\ref{pair}:
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+File & Inner pair ($II$) & Mixed pair ($IO$) & Outer pair ($OO$)\\
+\midrule
+\file{ex} & $0$ & $0$ & $0$\\
+\file{rad} & $A_0+.0008(1-T_5)$ & $D_0/5$ & $.00015(1-T_{11})$\\
+\file{angle} & $.006(1-T_5)$ & $0$ & $.0015(1-T_{11})$\\
+\file{mix} & $A_0+.005(1-T_5)$ & $(D_0+.0024T_5+.000018)/5$ & $.0015(1-T_{11})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Clearing denominators gives $P=d(h-\kappa e)$. Appendix~\ref{cover} verifies $P>d\log d$ for $d\ge 4/15$. In \file{ward\_test.py}, testing the inner pair $r=s=.518$, $c=0$ in rational arithmetic shows positive margins for all four kernels, while omitting $A(r)(1-r^2)$ alone drops all four margins below $-.004$.
+
+\section{Integer subdivision}\label{cover}
+All four files are checked on $II,IO,OO$ over $[-1,1]$ in $c$. Affine mapping to $[0,1]^3$, Bernstein conversion, scaling by $S=2^{42}$ rounded down, de Casteljau bisection in \file{cover.cpp} (max degree $23$, max depth $75$, error $<2048/S$), distance exclusion below $\lfloor 4S/15\rfloor$, quadratic tangent upper bound $d\log d\le d\log a+d^2/(2a)-a/2$ with 149-degree odd series for $\log a$ ($|y|<.78$), and margin deduction $300000/S$ use exact 64-bit/128-bit integer arithmetic.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+File & Domains & Nodes & Excluded leaves & Verified leaves & Max.\ depth\\
+\midrule
+\file{ex} & $3$ & $47{,}091$ & $73$ & $23{,}474$ & $21$\\
+\file{rad} & $3$ & $94{,}447$ & $75$ & $47{,}150$ & $25$\\
+\file{angle} & $3$ & $178{,}103$ & $142$ & $88{,}911$ & $28$\\
+\file{mix} & $3$ & $188{,}121$ & $146$ & $93{,}916$ & $28$\\
+\midrule
+Total & $12$ & $507{,}762$ & $436$ & $253{,}451$ & $28$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every tree satisfies $\text{nodes}=2(\text{excluded}+\text{verified})-1$ with zero unresolved leaves. Independently, \file{audit.py} evaluates $(P,d,d^2)$ directly via binomial expansions of complex powers on rational tensor grids with degree bounds $(11,11,16)$ for \file{ex}, \file{rad} and $(10,10,17)$ for \file{angle}, \file{mix}, verifying all $27{,}756$ triples and Bernstein rounding bounds.
+
+\section{Validation of the curve}\label{phase}
+In \file{phase.py}, arithmetic uses $2^{-384}$ outward dyadic intervals. Inner reference directions start from the negative real axis using $\cos(2\pi/5)=(\sqrt5-1)/4$ and the positive square root for $\sin(2\pi/5)$. Outer directions come from $\omega=e^{2\pi\ii/11}$, isolating $\cos(2\pi/11)$ as the unique root of $1+2\sum_{k=1}^5 T_k(x)$ in $[.84,.85]$ via integer sign checks and bisection, with positive square root for $\sin(2\pi/11)$.
+
+Set $p=.029$ and $\rho(u)=(1+\ii pu)/(1-\ii pu)$. In \file{path.json}, divide \file{Q[k][i]} and \file{T[k]} ($0\le k\le 100$) by $2^{280}$, resetting the last imaginary coordinate of each group at every degree to maintain $Z(u)\in\mathcal S_u$ identically. Coefficient sums verify $\sum|q|<18$ and $\sum|q'|<1$, giving $\norm{Z'}_2<1+18\cdot.058<3$. Let $U_i=(1-\ii pu)w_i$ and $D_{ij}=U_i q_i-U_j q_j$. Then
+\[
+ w_i\overline{F_i(Z)}+\ii\tau_{g(i)}=\sum_{j\ne i}\frac{U_i}{D_{ij}}-\frac{15}{2}\bar q_i+\ii\tau_{g(i)}.
+\]
+Computing formal inverses $b$ through degree $100$, checking all coefficients of $D_{ij}b-1$ through degree $201$ with $|D_{ij}|>.60$ and $|U_i|<1.01$, and summing the degree-$101$ and accumulated lower-degree errors certifies a uniform force residual below $2^{-266}<10^{-60}$ on $[0,1]$. Checking $\tau_I(0)=0$ and evaluating $\tau_I(u)/u$ on $1{,}000$ equal closed subintervals gives upper bounds $-1/50000000000=-2\cdot 10^{-11}$ on the first $600$ and $1/1000000000000=10^{-12}$ on the remaining $400$.
+
+\section{Curvature, fourth powers and the endpoint}\label{matrix}
+On $192$ equal closed subintervals of $[0,1]$, outward Horner evaluation certifies edge lengths $>.60$, $\sum_I\Re q_i\in(2.5,2.7)$ and template distance $<.001567<.004$. Ordering real coordinates before imaginary on $\R^{32}$, with $L_{ij}v=v_i-v_j$, $d_{ij}=|Z_i-Z_j|^2$ and $a+\ii b=(Z_i-Z_j)^{-2}$,
+\[
+ A_u = \frac{15}{2}I_{32}+\sum_{i<j}L_{ij}^\mathsf T\begin{pmatrix}a&-b\\-b&-a\end{pmatrix}L_{ij}+15\proj_u .
+\]
+Scaling interval enclosures by $s=2^{56}$, flooring midpoints and subtracting row sums of $\lfloor s\cdot\text{half-width}\rfloor+2$ from the diagonal yields an integer matrix $T$ with $B_0=T/s\preceq A_u$. Fraction-free elimination checks $T-sI_{32}/4\succ 0$ and verifies $TV=b_0 I_{32}$. Upper-bounding $\lambda_{\max}(L_{ij}B_0^{-1}L_{ij}^\mathsf T)/d_{ij}^2$ to multiples of $1/s$ gives a weighted graph Laplacian $W$ for which exact elimination verifies $44sI_{16}-sW\succ 0$, proving \eqref{quartic}.
+
+At the endpoint, \file{verify.py} constructs the unprojected curvature matrix on the small root box with $\Im z_5$ deleted, subtracts $\lceil 3s/2000000000\rceil I_{31}$ and confirms $31$ positive pivots. Independently, \file{verify\_all.py} certifies $W_0^\mathsf T(-DF_r)W_0\succeq gI$ on the large box with $g/\norm{W_0}_F^2>1.5\cdot 10^{-9}$, and \file{bounds.py} verifies all rational scalar implications in the proof.
+
+\newpage
+\section*{Verification and sources}
+Extract \file{mordell-n16-certificates.zip} and run the following commands from its root using Python~3.11+ (standard library only) and a C++20 compiler supporting signed 128-bit integers (default \file{g++}, or set \file{CXX}):
+\begin{verbatim}
+python -B -S -O studies/sixteen-point-global/verify.py
+python -B -S -O studies/sixteen-point-global/audit.py
+\end{verbatim}
+The optional scripts \file{search.py}, \file{curve.py}, \file{series.py} and \file{roots.py} are independent of verification. AI tools assisted with the derivation, computation, verification and manuscript preparation. The proof awaits independent review and has not been formalized in a proof assistant.
+
+\small\begin{thebibliography}{9}
+\bibitem{eleven} F. Jiang. \emph{The Sharp Eleven-Point Bound for Mordell's Distance Product}. Zenodo, version~1 (2026). \href{https://doi.org/10.5281/zenodo.25128607}{doi:10.5281/zenodo.25128607}.
+\bibitem{thirteen} F. Jiang. \emph{The Sharp Thirteen-Point Bound for Mordell's Distance Product}. Zenodo, version~1 (2026). \href{https://doi.org/10.5281/zenodo.25140902}{doi:10.5281/zenodo.25140902}.
+\bibitem{local} F. Jiang. \emph{Mordell distance product research}. \study{fourteen-point-global}{Fourteen-point proof}, \study{fifteen-point-global}{fifteen-point proof}, \study{sixteen-point-global}{sixteen-point certificates}, and \study{validated-maxima}{local root verifier}. \href{\repo/commit/\rev}{Repository revision \texttt{4d5a1af754e4}} (2026).
+\bibitem{atg} OpenAI Math. \emph{Arithmetic tensor geometry} (December 11, 2026), shared-index cost model. \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L234-L296}{Preprint source lines 234--296}.
+\end{thebibliography}
+\end{document}

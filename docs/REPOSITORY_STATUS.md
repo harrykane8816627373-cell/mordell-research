@@ -2,9 +2,13 @@
 
 更新于 **2026-12-19**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [构型图册](index.html)
 
-## 2026-12-19 十四至十六点与双语构型图册
+## 2026-12-19 十四至十六点英文预印本与双语构型图册
 
-[十四点](../studies/fourteen-point-global/README.md)、[十五点](../studies/fifteen-point-global/README.md)和[十六点](../studies/sixteen-point-global/README.md)的计算机辅助证明稿与精确复核程序均已入库，待独立复核，未纳入下述 Lean 形式化统计。[静态图册](index.html)直接显示二至十六点的中英文说明和各点数的构型，提供[坐标表](configurations.csv)与[数据来源](CONFIGURATIONS.md)。此前交互门户的记录保留在下方历史条目中。
+- [十四点第 1 版](https://doi.org/10.5281/zenodo.25393356)给出四内十外 $D_2$ 构型的全局锐界与唯一性论证（349,800 节点，256 个曲率区间）。[论文、独立验证包与 SHA-256](../studies/fourteen-point-global/manuscript/README.md)
+- [十五点第 1 版](https://doi.org/10.5281/zenodo.25393453)区分两个接近的四内十一外驻点并给出全局锐界与唯一性论证（563,213 节点，192 个曲率区间）。[论文、独立验证包与 SHA-256](../studies/fifteen-point-global/manuscript/README.md)
+- [十六点第 1 版](https://doi.org/10.5281/zenodo.25393491)给出五内十一外异侧轴向驻点的全局锐界与唯一性论证（507,762 节点，192 个曲率区间）。[论文、独立验证包与 SHA-256](../studies/sixteen-point-global/manuscript/README.md)
+
+三篇英文预印本（作者 Fengcan Jiang，西安交通大学 / Xi'an Jiaotong University）及其独立验证包均已发布至 Zenodo 并同步入库，待独立复核，未纳入下述 Lean 形式化统计。[静态图册](index.html)直接显示二至十六点的中英文说明和各点数的构型，提供[坐标表](configurations.csv)与[数据来源](CONFIGURATIONS.md)。此前交互门户的记录保留在下方历史条目中。
 
 ## 2026-12-17 一般 n 微观/边缘覆盖、Carathéodory 裕度、径向 CDF 与中心正多边形/共线 Hermite 形式化（88 → 91 模块，364 条公理审计定理）
 

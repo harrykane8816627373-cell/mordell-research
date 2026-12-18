@@ -14,9 +14,9 @@
 | **十一点全局锐界与唯一性** | [`eleven-point-global/`](eleven-point-global/README.md) · [DOI](https://doi.org/10.5281/zenodo.25128607) | 三内八外，216,889 节点，128 个相位区间，待独立复核 |
 | **十二点全局锐界与唯一性** | [`twelve-point-sharp-global/`](twelve-point-sharp-global/README.md) | $`M_{12}=C_{12}`$，728,050 节点零未决，含英文论文 PDF/TeX |
 | **十三点全局锐界与唯一性** | [`thirteen-point-global/`](thirteen-point-global/README.md) · [DOI](https://doi.org/10.5281/zenodo.25140902) | 四内九外，332,727 节点，128 个相位区间，待独立复核 |
-| **十四点全局锐界与唯一性** | [`fourteen-point-global/`](fourteen-point-global/README.md) | 四内十外，349,800 节点，256 个曲率区间，待独立复核 |
-| **十五点全局锐界与唯一性** | [`fifteen-point-global/`](fifteen-point-global/README.md) | 四内十一外，563,213 节点，192 个曲率区间，待独立复核 |
-| **十六点全局锐界与唯一性** | [`sixteen-point-global/`](sixteen-point-global/README.md) | 五内十一外，507,762 节点，192 个曲率区间，待独立复核 |
+| **十四点全局锐界与唯一性** | [`fourteen-point-global/`](fourteen-point-global/README.md) · [DOI](https://doi.org/10.5281/zenodo.25393356) | 四内十外，349,800 节点，256 个曲率区间，含英文预印本与验证包，待独立复核 |
+| **十五点全局锐界与唯一性** | [`fifteen-point-global/`](fifteen-point-global/README.md) · [DOI](https://doi.org/10.5281/zenodo.25393453) | 四内十一外，563,213 节点，192 个曲率区间，含英文预印本与验证包，待独立复核 |
+| **十六点全局锐界与唯一性** | [`sixteen-point-global/`](sixteen-point-global/README.md) · [DOI](https://doi.org/10.5281/zenodo.25393491) | 五内十一外，507,762 节点，192 个曲率区间，含英文预印本与验证包，待独立复核 |
 | **当前证明状态总表** | [`configuration-bounds/PROOF_STATUS.md`](configuration-bounds/PROOF_STATUS.md) | 全项目定理边界、Lean 进度与构型上下界总表 |
 | **八点与九点全局重放** | [`eight-point-global/`](eight-point-global/README.md) · [`nine-point-global/`](nine-point-global/README.md) | Ji–Xu–Yu 外部全局核证书重放与严格子集桥接 |
 | **一般点数结构与层数** | [`general-structure/`](general-structure/README.md) · [`annular-layer/`](annular-layer/README.md) | 连续相位相容性、严格环对缺额与 $`K > 0.51\sqrt{n}`$ 层数定理 |

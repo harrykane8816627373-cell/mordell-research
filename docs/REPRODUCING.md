@@ -15,7 +15,7 @@ lake env lean AxiomAudit.lean
 
 ## 十六点全局锐界与唯一性
 
-从仓库根目录运行，使用 Python 3.11+ 标准库和支持 `__int128` 的 C++20 编译器。默认使用 `g++`，可用 `CXX` 指定兼容编译器。
+从仓库或[独立验证包](../studies/sixteen-point-global/manuscript/mordell-n16-certificates.zip)解压后的根目录运行，使用 Python 3.11+ 标准库和支持 `__int128` 的 C++20 编译器。默认使用 `g++`，可用 `CXX` 指定兼容编译器。
 
 ```sh
 python -B -S -O studies/sixteen-point-global/verify.py
@@ -23,11 +23,13 @@ python -B -S -O studies/sixteen-point-global/audit.py
 python -B -S -O scripts/build_gallery.py --check
 ```
 
-第一条检查[十六点证明](../studies/sixteen-point-global/README.md)中的两个根盒、四组点对上界、曲率与转矩。第二条精确复算 27,756 组网格恒等式。第三条核对[二至十六点静态图册和坐标](CONFIGURATIONS.md)，去掉 `--check` 可重新生成网页与 CSV。
+第一条检查[十六点证明](../studies/sixteen-point-global/README.md)中的两个根盒、四组点对上界、曲率与转矩。第二条精确复算 27,756 组网格恒等式。第三条在仓库根目录核对[二至十六点静态图册和坐标](CONFIGURATIONS.md)，去掉 `--check` 可重新生成网页与 CSV。
+
+[解析证明](../studies/sixteen-point-global/README.md) · [复核细节](../studies/sixteen-point-global/CERTIFICATES.md) · [运行记录](../studies/sixteen-point-global/verification_report.json) · [英文论文与 SHA-256](../studies/sixteen-point-global/manuscript/README.md) · [Zenodo 第 1 版](https://doi.org/10.5281/zenodo.25393491)
 
 ## 十五点全局锐界与唯一性
 
-从仓库根目录运行，使用 Python 3.11+ 标准库和支持 `__int128` 的 C++20 编译器。默认使用 `g++`，可用 `CXX` 指定其他兼容编译器。
+从仓库或[独立验证包](../studies/fifteen-point-global/manuscript/mordell-n15-certificates.zip)解压后的根目录运行，使用 Python 3.11+ 标准库和支持 `__int128` 的 C++20 编译器。默认使用 `g++`，可用 `CXX` 指定其他兼容编译器。
 
 ```sh
 python -B -S -O studies/fifteen-point-global/verify.py
@@ -37,9 +39,11 @@ python -B -S -O studies/fifteen-point-global/grid.py
 
 第一条验证[十五点证明](../studies/fifteen-point-global/README.md)中的有限不等式，第二条检查 34,374 组网格恒等式。第三条复算[一般逼近界的小规模实例](../studies/fifteen-point-global/GENERAL.md)，与十五点证明相互独立。
 
+[解析证明](../studies/fifteen-point-global/README.md) · [复核细节](../studies/fifteen-point-global/CERTIFICATES.md) · [运行记录](../studies/fifteen-point-global/verification_report.json) · [英文论文与 SHA-256](../studies/fifteen-point-global/manuscript/README.md) · [Zenodo 第 1 版](https://doi.org/10.5281/zenodo.25393453)
+
 ## 十四点全局锐界与唯一性
 
-从仓库根目录运行，使用 Python 3.11+ 标准库和支持 `__int128` 的 C++20 编译器。默认使用 `g++`，可用 `CXX` 指定其他兼容编译器。
+从仓库或[独立验证包](../studies/fourteen-point-global/manuscript/mordell-n14-certificates.zip)解压后的根目录运行，使用 Python 3.11+ 标准库和支持 `__int128` 的 C++20 编译器。默认使用 `g++`，可用 `CXX` 指定其他兼容编译器。
 
 ```sh
 python -B -S -O studies/fourteen-point-global/verify.py
@@ -48,6 +52,8 @@ python -B -S -O studies/fourteen-point-global/transfer.py
 ```
 
 依次复核[主证明](../studies/fourteen-point-global/README.md)、23,610 组网格恒等式和[跨点数局部界](../studies/fourteen-point-global/GENERAL.md)。第三项独立于十四点全局证明。
+
+[解析证明](../studies/fourteen-point-global/README.md) · [复核细节](../studies/fourteen-point-global/CERTIFICATES.md) · [运行记录](../studies/fourteen-point-global/verification_report.json) · [英文论文与 SHA-256](../studies/fourteen-point-global/manuscript/README.md) · [Zenodo 第 1 版](https://doi.org/10.5281/zenodo.25393356)
 
 ## 十三点全局锐界与唯一性
 

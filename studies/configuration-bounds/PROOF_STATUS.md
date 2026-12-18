@@ -17,15 +17,15 @@
 
 ## 十六点全局锐值与等号
 
-[计算机辅助证明稿](../sixteen-point-global/README.md)给出 M₁₆ ≈ 9.084490513916778 × 10²²。旋转与重排下唯一的五内十一外构型有九种半径和一条镜轴。镜轴上两点分居原点两侧，另一同侧驻点有上升方向。[本地复核报告](../sixteen-point-global/verification_report.json)覆盖 507,762 个节点、192 个曲率区间和 1,000 个转矩区间。待独立复核，尚未完成 Lean 形式化。
+[计算机辅助证明稿](../sixteen-point-global/README.md)给出 M₁₆ ≈ 9.084490513916778 × 10²²。旋转与重排下唯一的五内十一外构型有九种半径和一条镜轴。镜轴上两点分居原点两侧，另一同侧驻点有上升方向。[本地复核报告](../sixteen-point-global/verification_report.json)覆盖 507,762 个节点、192 个曲率区间和 1,000 个转矩区间。英文预印本第 1 版已由 Zenodo 归档：[DOI 10.5281/zenodo.25393491](https://doi.org/10.5281/zenodo.25393491) · [英文 PDF](../sixteen-point-global/manuscript/mordell-n16-proof.pdf) · [引用与验证包](../sixteen-point-global/manuscript/README.md)。待独立复核，尚未完成 Lean 形式化。
 
 ## 十五点全局锐值与等号
 
-[计算机辅助证明稿](../fifteen-point-global/README.md)给出 M₁₅ ≈ 4.620677150028792 × 10²⁰。新的四内十一外驻点有九种半径和一条镜轴，旋转与重排下唯一。旧档案中的十五点驻点仍为不稳定分支。[本地复核报告](../fifteen-point-global/verification_report.json)覆盖 563,213 个节点、192 个曲率区间和 1,000 个转矩区间。待独立复核，尚未完成 Lean 形式化。
+[计算机辅助证明稿](../fifteen-point-global/README.md)给出 M₁₅ ≈ 4.620677150028792 × 10²⁰。新的四内十一外驻点有九种半径和一条镜轴，旋转与重排下唯一。旧档案中的十五点驻点仍为不稳定分支。[本地复核报告](../fifteen-point-global/verification_report.json)覆盖 563,213 个节点、192 个曲率区间和 1,000 个转矩区间。英文预印本第 1 版已由 Zenodo 归档：[DOI 10.5281/zenodo.25393453](https://doi.org/10.5281/zenodo.25393453) · [英文 PDF](../fifteen-point-global/manuscript/mordell-n15-proof.pdf) · [引用与验证包](../fifteen-point-global/manuscript/README.md)。待独立复核，尚未完成 Lean 形式化。
 
 ## 十四点全局锐值与等号
 
-[计算机辅助证明稿](../fourteen-point-global/README.md)给出 M₁₄ ≈ 3.163671705335223848 × 10¹⁸。四内十外构型有五种半径和两条镜轴，旋转与重排下唯一。[本地复核报告](../fourteen-point-global/verification_report.json)覆盖 349,800 个节点、256 个曲率区间和 1,000 个转矩区间。待独立复核，尚未完成 Lean 形式化。
+[计算机辅助证明稿](../fourteen-point-global/README.md)给出 M₁₄ ≈ 3.163671705335223848 × 10¹⁸。四内十外构型有五种半径和两条镜轴，旋转与重排下唯一。[本地复核报告](../fourteen-point-global/verification_report.json)覆盖 349,800 个节点、256 个曲率区间和 1,000 个转矩区间。英文预印本第 1 版已由 Zenodo 归档：[DOI 10.5281/zenodo.25393356](https://doi.org/10.5281/zenodo.25393356) · [英文 PDF](../fourteen-point-global/manuscript/mordell-n14-proof.pdf) · [引用与验证包](../fourteen-point-global/manuscript/README.md)。待独立复核，尚未完成 Lean 形式化。
 
 ## 十三点全局锐值与等号
 
@@ -126,9 +126,9 @@ M_n=\max_{\sum_i|z_i|^2=n}\prod_{i\lt j}|z_i-z_j|^2,\qquad N=\frac{n(n-1)}2.
 |十一点|三内八外，全局锐值与唯一等号轨道|[证明稿](../eleven-point-global/README.md) · [独立复核方法](../eleven-point-global/CERTIFICATES.md)|
 |十二点|M₁₂=C₁₂，三层人口3、3、6的D₃构型|[零补偿覆盖及唯一性](../twelve-point-sharp-global/README.md)|
 |十三点|四内九外，全局锐值与唯一等号轨道|[证明稿](../thirteen-point-global/README.md) · [独立复核方法](../thirteen-point-global/CERTIFICATES.md)|
-|十四点|四内十外，五种半径，两条镜轴|[证明稿](../fourteen-point-global/README.md) · [复核](../fourteen-point-global/CERTIFICATES.md)|
-|十五点|四内十一外，九种半径，一条镜轴|[证明稿](../fifteen-point-global/README.md) · [复核](../fifteen-point-global/CERTIFICATES.md)|
-|十六点|五内十一外，九种半径，一条镜轴|[证明稿](../sixteen-point-global/README.md) · [复核](../sixteen-point-global/CERTIFICATES.md)|
+|十四点|四内十外，五种半径，两条镜轴|[证明稿](../fourteen-point-global/README.md) · [英文预印本](https://doi.org/10.5281/zenodo.25393356) · [复核](../fourteen-point-global/CERTIFICATES.md)|
+|十五点|四内十一外，九种半径，一条镜轴|[证明稿](../fifteen-point-global/README.md) · [英文预印本](https://doi.org/10.5281/zenodo.25393453) · [复核](../fifteen-point-global/CERTIFICATES.md)|
+|十六点|五内十一外，九种半径，一条镜轴|[证明稿](../sixteen-point-global/README.md) · [英文预印本](https://doi.org/10.5281/zenodo.25393491) · [复核](../sixteen-point-global/CERTIFICATES.md)|
 |n≥10|中心正 (n−1) 边形严格全局次优|[十点整数比较与转换证明](../../docs/TEN_POINT_TRANSITION.md)、[Ji–Xu–Yu §5](https://arxiv.org/pdf/2611.03088v1)；n≥11 使用 Gueron–Shafrir 不稳定性定理；十点实际最优者见本页全局锐界|
 |中心正多边形类|5≤n≤10模旋转严格局部最大；n=10使用四阶项，n≥11有显式增益扰动|[一般 n 审核第6、7节](../earlier-results/general_n_proof.md)；五点中心正方形、十点中心正九边形仍全局次优|
 |一般 n|已有有限上下界、全局网格包围、结构与渐近定理|没有得到所有有限 n 的简洁锐值公式；有限代数刻画不代表已执行巨大消元或枚举|

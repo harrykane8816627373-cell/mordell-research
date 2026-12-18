@@ -100,9 +100,9 @@
     },
     {
       "path": "PROOF_STATUS.md",
-      "bytes": 35213,
-      "sha256": "027f7e2345d92abb060425db1ae04ba360f19656e104d86e72f2664e8680a089",
-      "git_blob_sha": "4a2445f08cab927ab88e1d6cbc6d575c27c4d602"
+      "bytes": 36193,
+      "sha256": "71b254e0a439d7d2ea6e48e6cae88d161f6ec1f61bb2c9fc59e5deee811a560f",
+      "git_blob_sha": "445f143320006058d823bbac32e1fec2f35d01f0"
     },
     {
       "path": "PROVENANCE.json",
@@ -212,5 +212,5 @@
     "source_manifest.json",
     "verification_report.json"
   ],
-  "current_web_status_updated": "2026-12-17; current web status reflects Lean 4 general-n formalization expansion (91 modules, 364 audited theorems: GeneralNCovering, GeneralNSubsetMargin, and GeneralNCenteredPolygon with 3 strictly sharper finite-n results); historical snapshots unchanged."
+  "current_web_status_updated": "2026-12-19; published n=14 (10.5281/zenodo.25393356), n=15 (10.5281/zenodo.25393453), and n=16 (10.5281/zenodo.25393491) English preprints and standalone verification archives on Zenodo; historical snapshots unchanged."
 }

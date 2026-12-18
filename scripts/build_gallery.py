@@ -125,10 +125,8 @@ def card(n, data):
         status = "依赖外部分类 · External classification"
     elif n in (8, 9):
         status = "证书重放 · Ji–Xu–Yu"
-    elif n in (11, 13):
+    elif n in (11, 13, 14, 15, 16):
         status = "预印本待复核 · Preprint"
-    elif n > 13:
-        status = "证明稿待复核 · Draft"
     else:
         status = "证明 · Proof"
     return f"""<article id="n{n}">
@@ -268,9 +266,10 @@ def page(data):
 <p><strong>十六点</strong>　五个内点与十一个外点共有九种半径。唯一镜轴上的两个点分居原点两侧。整体旋转和重排视为同一构型。</p>
 <p lang="en"><strong>Sixteen points.</strong> Five inner and eleven outer points occupy nine radii. The two points on the sole mirror axis lie on opposite sides of the origin. Rotations and relabelings are equivalent.</p>
 <div class="featured"><i>M</i><sub>16</sub> {value}</div>
-<p>计算机辅助证明稿，待独立复核。</p>
-<p lang="en">Computer-assisted draft awaiting independent review.</p>
+<p>英文预印本已发布至 Zenodo，待独立复核。</p>
+<p lang="en">English preprint published on Zenodo; awaiting independent review.</p>
 <div class="links"><a href="{BLOB}{PROOFS[16]}">十六点证明 · Proof</a>
+<a href="https://doi.org/10.5281/zenodo.25393491">Zenodo DOI ↗</a>
 <a href="{BLOB}studies/sixteen-point-global/verification_report.json">验证报告 · Report</a></div>
 </div>
 <figure>{plot(16,z,tags)}
