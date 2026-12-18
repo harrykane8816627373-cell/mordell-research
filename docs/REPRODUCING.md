@@ -13,6 +13,18 @@ lake env lean AxiomAudit.lean
 
 构建包含已接入 Lean 的证书及解析证明。各案的覆盖范围和仍需证明的前提见 [Lean 进度](../formalization/README.md)。
 
+## 十六点全局锐界与唯一性
+
+从仓库根目录运行，使用 Python 3.11+ 标准库和支持 `__int128` 的 C++20 编译器。默认使用 `g++`，可用 `CXX` 指定兼容编译器。
+
+```sh
+python -B -S -O studies/sixteen-point-global/verify.py
+python -B -S -O studies/sixteen-point-global/audit.py
+python -B -S -O scripts/build_gallery.py --check
+```
+
+第一条检查[十六点证明](../studies/sixteen-point-global/README.md)中的两个根盒、四组点对上界、曲率与转矩。第二条精确复算 27,756 组网格恒等式。第三条核对[二至十六点静态图册和坐标](CONFIGURATIONS.md)，去掉 `--check` 可重新生成网页与 CSV。
+
 ## 十五点全局锐界与唯一性
 
 从仓库根目录运行，使用 Python 3.11+ 标准库和支持 `__int128` 的 C++20 编译器。默认使用 `g++`，可用 `CXX` 指定其他兼容编译器。

@@ -1,6 +1,10 @@
 # 仓库整理与状态约定
 
-更新于 **2026-12-17**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [在线门户](index.html)
+更新于 **2026-12-19**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [构型图册](index.html)
+
+## 2026-12-19 十四至十六点与双语构型图册
+
+[十四点](../studies/fourteen-point-global/README.md)、[十五点](../studies/fifteen-point-global/README.md)和[十六点](../studies/sixteen-point-global/README.md)的计算机辅助证明稿与精确复核程序均已入库，待独立复核，未纳入下述 Lean 形式化统计。[静态图册](index.html)直接显示二至十六点的中英文说明和各点数的构型，提供[坐标表](configurations.csv)与[数据来源](CONFIGURATIONS.md)。此前交互门户的记录保留在下方历史条目中。
 
 ## 2026-12-17 一般 n 微观/边缘覆盖、Carathéodory 裕度、径向 CDF 与中心正多边形/共线 Hermite 形式化（88 → 91 模块，364 条公理审计定理）
 

@@ -1,0 +1,323 @@
+"""Emit the bilingual static gallery and CSV from formulae and certified centers."""
+
+from pathlib import Path
+import argparse
+import cmath
+import json
+import math
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = "https://github.com/harrykane8816627373-cell/mordell-research"
+BLOB = BASE + "/blob/main/"
+PROOFS = {
+    **{n: "docs/CONFIGURATIONS.md" for n in range(2, 5)},
+    5: "studies/earlier-results/five_point_method.md",
+    6: "studies/earlier-results/six_seven_verification.md",
+    7: "studies/earlier-results/six_seven_verification.md",
+    8: "studies/eight-point-global/README.md",
+    9: "studies/nine-point-global/README.md",
+    10: "studies/ten-point-sharp-contacts/README.md",
+    11: "studies/eleven-point-global/README.md",
+    12: "studies/twelve-point-sharp-global/README.md",
+    13: "studies/thirteen-point-global/README.md",
+    14: "studies/fourteen-point-global/README.md",
+    15: "studies/fifteen-point-global/README.md",
+    16: "studies/sixteen-point-global/README.md",
+}
+VALUES = {10: "5.382302589566", 11: "3.188832084932", 12: "2.599464093232",
+          13: "2.457338543554", 14: "3.163671705335", 15: "4.620677150029",
+          16: "9.084490513917"}
+# Each entry is a population, or a radial level for n = 10, 12.
+GROUPS = {10: (2, 4, 4), 11: (3, 8), 12: (3, 3, 6), 13: (4, 9),
+          14: (4, 10), 15: (4, 11), 16: (5, 11)}
+NAMES = {
+    2: ("一对对径点", "Antipodal pair"),
+    3: ("正三角形", "Equilateral triangle"),
+    4: ("正方形", "Square"),
+    5: ("正五边形", "Regular pentagon"),
+    6: ("原点与正五边形", "Centre and pentagon"),
+    7: ("原点与正六边形", "Centre and hexagon"),
+    8: ("原点与正七边形", "Centre and heptagon"),
+    9: ("原点与正八边形", "Centre and octagon"),
+    10: ("三层 · 两条镜轴", "Three radii · two axes"),
+    11: ("七种半径 · 一条镜轴", "Seven radii · one axis"),
+    12: ("三层 · 三条镜轴", "Three radii · three axes"),
+    13: ("七种半径 · 一条镜轴", "Seven radii · one axis"),
+    14: ("五种半径 · 两条镜轴", "Five radii · two axes"),
+    15: ("九种半径 · 一条镜轴", "Nine radii · one axis"),
+    16: ("九种半径 · 一条镜轴", "Nine radii · one axis"),
+}
+
+
+def need(ok, what):
+    if not ok:
+        raise ValueError(what)
+
+
+def config(n):
+    if n < 10:
+        m = n if n <= 5 else n - 1
+        z = [0j] * (n - m) + [math.sqrt(n/m)*cmath.exp(2j*math.pi*k/m) for k in range(m)]
+        groups = (n,) if n <= 5 else (1, n - 1)
+    else:
+        file = {15: "fifteen-point-global/root.json", 16: "sixteen-point-global/roots.json"}.get(
+            n, "validated-maxima/certificates.json")
+        data = json.loads((ROOT / "studies" / file).read_bytes())
+        rows = [r for r in data["rows"] if r["n"] == n and
+                r["classification"] == "strict_local_maximum_mod_rotation"]
+        need(len(rows) == 1, ("root", n))
+        xy = rows[0]["center_numerators"][:]
+        xy.insert(1, 0)
+        z = [complex(a, b) / 2**data["center_exponent"] for a, b in zip(xy[::2], xy[1::2])]
+        groups = GROUPS[n]
+        need(sum(abs(v) < .8 for v in z) == groups[0], ("inner count", n))
+        if n in (10, 12):
+            need(sum(.8 < abs(v) < 1.10 for v in z) == groups[1], ("middle count", n))
+    need(len(z) == n == sum(groups) and abs(sum(z)) < 1e-12, ("centering", n))
+    need(abs(sum(abs(v)**2 for v in z)-n) < 1e-12, ("mass", n))
+    product = math.prod(abs(v-w)**2 for k, v in enumerate(z) for w in z[:k])
+    if n <= 5:
+        ref = n**n
+        value = f"= {ref}"
+    elif n <= 9:
+        a, b = n*(n-1)//2, (n-1)*(n-2)//2
+        ref = n**a/(n-1)**b
+        value = f"= {n}<sup>{a}</sup> / {n-1}<sup>{b}</sup>"
+    else:
+        p = 2*n - 10
+        ref = float(VALUES[n])*10**p
+        value = f"≈ {VALUES[n]} × 10<sup>{p}</sup>"
+    need(abs(product/ref-1) < 5e-13, ("distance product", n, product, ref))
+    # Labels, orientation and location of every plotted vertex are retained in the CSV.
+    order = sorted(range(n), key=lambda k: abs(z[k]))
+    tags = [None]*n
+    palette = {1: ("outer",), 2: ("inner", "outer"), 3: ("inner", "middle", "outer")}
+    for size, tag in zip(groups, palette[len(groups)]):
+        for i in order[:size]:
+            tags[i] = tag
+        order = order[size:]
+    return z, tags, value
+
+
+def plot(n, z, tags):
+    title = f"{n} 点 · {NAMES[n][0]} / {n} points · {NAMES[n][1]}"
+    svg = [f'<svg viewBox="-126 -126 252 252" role="img" aria-labelledby="title{n}">',
+           f'<title id="title{n}">{title}</title>',
+           '<circle class="unit" r="92"/>',
+           '<path class="axis" d="M-121 0H121 M0 -121V121"/>']
+    xy = [(f"{v.real*92:.4f}", f"{-v.imag*92:.4f}") for v in z]
+    for tag in ("outer", "middle", "inner"):
+        indices = sorted([k for k, t in enumerate(tags) if t == tag], key=lambda k: cmath.phase(z[k]))
+        if len(indices) > 1:
+            coords = " ".join(",".join(xy[k]) for k in indices)
+            svg.append(f'<polyline class="{tag}" points="{coords} {",".join(xy[indices[0]])}"/>')
+        for k in indices:
+            x, y = xy[k]
+            svg.append(f'<circle class="vertex {tag}" cx="{x}" cy="{y}" r="5.8"/>')
+    return "\n".join([*svg, '</svg>'])
+
+
+def card(n, data):
+    z, tags, value = data
+    cn, en = NAMES[n]
+    label = " + ".join(map(str, GROUPS[n])) if n >= 10 else ("1 + " + str(n-1) if n >= 6 else "")
+    if n in (6, 7):
+        status = "依赖外部分类 · External classification"
+    elif n in (8, 9):
+        status = "证书重放 · Ji–Xu–Yu"
+    elif n in (11, 13):
+        status = "预印本待复核 · Preprint"
+    elif n > 13:
+        status = "证明稿待复核 · Draft"
+    else:
+        status = "证明 · Proof"
+    return f"""<article id="n{n}">
+  <h3><span><i>n</i> = {n}</span><small>{label}</small></h3>
+  {plot(n, z, tags)}
+  <div class="name">{cn}<span lang="en">{en}</span></div>
+  <div class="value"><i>M</i><sub>{n}</sub> {value}</div>
+  <a href="{BLOB}{PROOFS[n]}">{status} ↗</a>
+</article>"""
+
+
+def section(start, stop, cn, en, data):
+    content = "\n".join(card(n, data[n]) for n in range(start, stop+1))
+    return f"""<section>
+<h2><span>{start}–{stop}</span>{cn} <em lang="en">{en}</em></h2>
+<div class="grid cols{stop-start+1}">{content}</div>
+</section>"""
+
+STYLE = """
+*{box-sizing:border-box}
+:root{--ink:#192f3a;--sea:#006f68;--rust:#bc472c;--ochre:#936211;--line:#d3dcd6;--muted:#48606b;--paper:#faf9f5}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main,header,footer{max-width:1260px;margin:auto;padding:0 4%}
+a{color:var(--sea);text-decoration:underline;text-underline-offset:.26em;text-decoration-thickness:1px}
+a:hover,a:focus{color:var(--rust)}
+header,footer,.links,h3{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header,footer{font-size:14px;padding-block:22px}
+.brand{font-weight:650;letter-spacing:.045em}
+.links{gap:9px 22px}
+.intro{border-block:1px solid var(--ink);display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:4%;padding:38px 0}
+h1,h2,h3,.value,.formula,.featured{font-family:Georgia,"Times New Roman","Songti SC","SimSun",serif}
+h1{font-size:clamp(36px,4.2vw,62px);line-height:1.16;margin:14px 0 22px;letter-spacing:-.025em}
+h1 em,h2 em{display:block;font-weight:400;font-size:.58em;letter-spacing:0;color:var(--muted);margin-top:6px}
+.kicker{color:var(--sea);font-weight:650;letter-spacing:.14em;font-size:13px}
+p{margin:6px 0}
+p[lang=en],.name span{color:var(--muted);font-size:.92em}
+.formula,.featured{font-size:clamp(20px,2vw,28px);line-height:1.6}
+.formula{margin:0 0 17px}
+sub,sup{font-size:.65em;line-height:0}
+.featured{margin:12px 0 6px;color:var(--sea)}
+.summary .links{justify-content:flex-start;font-size:14px;margin-top:14px}
+figure{margin:0;text-align:center}
+figcaption{font-size:14px}
+svg{display:block;width:100%;max-width:254px;margin:4px auto 10px;overflow:visible}
+figure svg{max-width:372px;margin-block:0 6px}
+.axis,.unit{fill:none;stroke:#ccd6d2;stroke-width:.85}
+.unit{stroke:#a6b7ae;stroke-dasharray:2 3}
+polyline{fill:none;stroke:currentColor;stroke-width:1.4;opacity:.68}
+.inner{color:var(--rust)}.outer{color:var(--sea)}.middle{color:var(--ochre)}
+.vertex{fill:currentColor;stroke:var(--paper);stroke-width:1.4}
+.legend{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;font-size:14px;padding:18px 0}
+.legend b,figcaption b{font-weight:600}
+.legend span{display:flex;flex-wrap:wrap;gap:4px 20px}
+h2{font-weight:600;font-size:26px;line-height:1.25;margin:24px 0 14px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+h2 span{color:var(--sea);font-size:21px;font-weight:400}
+h2 em{font-size:19px;margin:0}
+.grid{display:grid;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+article{padding:14px clamp(10px,1.45vw,20px) 18px;text-align:center;border-right:1px solid var(--line)}
+article:last-child{border-right:0}
+h3{margin:0;font-size:23px;font-weight:400}
+h3 small{color:var(--muted);font:14px system-ui}
+.name{font-weight:600}
+.name span{display:block;font-weight:400}
+.value{font-size:19px;margin:8px 0;font-variant-numeric:tabular-nums}
+article a{font-size:13px}
+.notes{padding:24px 0;font-size:15px}
+footer{border-top:1px solid var(--ink);padding-block:24px 42px}
+@media(max-width:960px){
+.cols4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols4 article:nth-child(even){border-right:0}
+.cols4 article:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.intro{gap:2%}
+}
+@media(max-width:780px){
+.intro{grid-template-columns:1fr;padding:22px 0;gap:16px}
+figure svg{max-width:316px}
+.cols3{grid-template-columns:1fr}
+.cols3 article{border-right:0;border-bottom:1px solid var(--line)}
+h2 em{flex-basis:100%}
+h2{gap:5px 12px}
+}
+@media(max-width:550px){
+.cols4{grid-template-columns:1fr}
+article{border:0;border-bottom:1px solid var(--line)}
+article:last-child{border-bottom:0}
+.links{font-size:13px;gap:8px 14px}
+.formula,.featured{font-size:19px}
+h1{font-size:34px}
+}
+@media print{
+body{background:white;font-size:11pt}
+header,footer,.legend{display:none}
+.intro{grid-template-columns:1.25fr 1fr}
+.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+article,.intro,section{break-inside:avoid}
+h2{break-after:avoid}
+article{padding:6px}
+.value,.name,article a{font-size:10pt}
+svg{max-width:160px}
+}
+"""
+
+
+def page(data):
+    groups = [
+        (2, 5, "单位圆上的点", "Points on the unit circle"),
+        (6, 9, "中心点与正多边形", "A central point and a regular polygon"),
+        (10, 12, "多重半径", "Multiple radii"),
+        (13, 15, "四个内点", "Four inner points"),
+    ]
+    gallery = "\n".join(section(*g, data) for g in groups)
+    z, tags, value = data[16]
+    return f"""<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23006f68'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23faf9f5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23bc472c'/%3E%3C/svg%3E">
+<title>Mordell 距离乘积 · Extremal configurations, n = 2–16</title>
+<style>{STYLE}</style>
+</head>
+<body>
+<!-- Generated by scripts/build_gallery.py from formulas and stationary point boxes. -->
+<header><div class="brand">蒋丰灿 · Fengcan Jiang</div>
+<nav class="links"><a href="{BLOB}studies/configuration-bounds/PROOF_STATUS.md">证明状态 · Status</a>
+<a href="{BLOB}docs/REPRODUCING.md">复核 · Reproduction</a>
+<a href="{BASE}">GitHub ↗</a></nav></header>
+<main id="results">
+<section class="intro" id="n16">
+<div class="summary">
+<div class="kicker">极值构型图册　/　<i>n</i> = 2–16</div>
+<h1>Mordell 距离乘积<em lang="en">Mordell distance product</em></h1>
+<div class="formula"><i>M</i><sub>n</sub> = max ∏<sub>i &lt; j</sub> |z<sub>i</sub> − z<sub>j</sub>|²　 ∑ |z<sub>i</sub>|² = n</div>
+<p><strong>十六点</strong>　五个内点与十一个外点共有九种半径。唯一镜轴上的两个点分居原点两侧。整体旋转和重排视为同一构型。</p>
+<p lang="en"><strong>Sixteen points.</strong> Five inner and eleven outer points occupy nine radii. The two points on the sole mirror axis lie on opposite sides of the origin. Rotations and relabelings are equivalent.</p>
+<div class="featured"><i>M</i><sub>16</sub> {value}</div>
+<p>计算机辅助证明稿，待独立复核。</p>
+<p lang="en">Computer-assisted draft awaiting independent review.</p>
+<div class="links"><a href="{BLOB}{PROOFS[16]}">十六点证明 · Proof</a>
+<a href="{BLOB}studies/sixteen-point-global/verification_report.json">验证报告 · Report</a></div>
+</div>
+<figure>{plot(16,z,tags)}
+<figcaption><b class="inner">5 内点 · Inner</b>　+　<b class="outer">11 外点 · Outer</b></figcaption></figure>
+</section>
+<div class="legend" id="visualizer"><span>
+<b class="inner">● 内 · Inner</b><b class="middle">● 中 · Middle</b><b class="outer">● 外 · Outer</b>
+</span><span>虚线为单位圆 · Dashed unit circle</span>
+<a href="configurations.csv" download>全部坐标 · Coordinates CSV</a></div>
+{gallery}
+<div class="notes">
+<p>每幅图给出一个代表构型。颜色表示点组，同组点的半径可以不同。连线只用于标示组内顺序。坐标经过舍入，精确值与证明条件见各图下方链接。</p>
+<p lang="en">Each plot shows one representative. Colours group points, which may have different radii. Lines show their order within each group. Coordinates are rounded. The links give the mathematical definitions and proof assumptions.</p>
+<p>六、七点依赖外部分类。八、九点采用 Ji、Xu、Yu 的证书。十一、十三至十六点的证明仍待独立复核。</p>
+<p lang="en">The six- and seven-point arguments use an external classification. The eight- and nine-point certificates are due to Ji, Xu and Yu. The cases n = 11 and 13–16 await independent review.</p>
+</div>
+</main>
+<footer><div class="links"><a href="{BLOB}docs/CONFIGURATIONS.md">构型来源 · Data</a>
+<a id="papers" href="{BLOB}papers/README.md">论文 · Papers</a>
+<a id="lean" href="{BLOB}formalization/README.md">形式化 · Lean</a>
+<a id="explorer" href="{BLOB}docs/RESEARCH_INDEX.md">研究索引 · Research</a></div>
+<div>蒋丰灿 · Fengcan Jiang　/　AI 协作 · AI-assisted</div></footer>
+</body></html>
+"""
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--check", action="store_true", help="verify without writing")
+    check = ap.parse_args().check
+    data = {n: config(n) for n in range(2, 17)}
+    for name in PROOFS.values():
+        need((ROOT / name).is_file(), name)
+    rows = ["n,index,group,x,y"]
+    for n, (z, tags, _) in data.items():
+        for j, (v, tag) in enumerate(zip(z, tags)):
+            x, y = (0. if abs(t) < 1e-14 else t for t in (v.real, v.imag))
+            rows.append(f"{n},{j},{tag},{x:.14f},{y:.14f}")
+    files = {"index.html": page(data), "configurations.csv": "\n".join(rows) + "\n"}
+    for name, content in files.items():
+        path = ROOT / "docs" / name
+        if check:
+            need(path.read_text(encoding="utf8") == content, f"stale file: {name}")
+        else:
+            path.write_bytes(content.encode("utf8"))
+    print(f"PASS {len(data)} configurations, {len(rows)-1} points")
+
+
+if __name__ == "__main__":
+    main()

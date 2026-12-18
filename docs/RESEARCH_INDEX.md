@@ -1,5 +1,9 @@
 # 研究索引
 
+## 十六点全局锐界与唯一性
+
+[十六点证明稿](../studies/sixteen-point-global/README.md)用多尺度张量表示和 Ward 恒等式定位五内十一外构型，通过三次消去和转矩积分区分对数乘积只差约 $2.905\times10^{-12}$ 的两个驻点。[有限证书](../studies/sixteen-point-global/CERTIFICATES.md) · [复核命令](REPRODUCING.md#十六点全局锐界与唯一性) · [二至十六点中英文构型图册](index.html) · [坐标与来源](CONFIGURATIONS.md)
+
 ## 十五点全局锐界与唯一性
 
 [十五点证明稿](../studies/fifteen-point-global/README.md)区分两个接近的四内十一外驻点，给出点数分裂、相位排除与三次局部刚性论证。[数值证书](../studies/fifteen-point-global/CERTIFICATES.md) · [一般点数的统一逼近与有限判据](../studies/fifteen-point-global/GENERAL.md) · [复核命令](REPRODUCING.md#十五点全局锐界与唯一性)

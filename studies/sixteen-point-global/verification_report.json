@@ -1,0 +1,157 @@
+{
+  "product_interval": [
+    "90844905139167775997644.90133215304090926961664850437094993327641611190",
+    "90844905139167775997644.90133215304090926961664850437094993327641611196"
+  ],
+  "bootstrap": {
+    "tube_radius": "1/8",
+    "phase_upper": "1e-47",
+    "endpoint_radius": "3e-12"
+  },
+  "ward_test": {
+    "ex": {
+      "full_margin_lower_millionths": 4883,
+      "removed_deficit_floor_millionths": 30487
+    },
+    "rad": {
+      "full_margin_lower_millionths": 4821,
+      "removed_deficit_floor_millionths": 84052
+    },
+    "angle": {
+      "full_margin_lower_millionths": 1293,
+      "removed_deficit_floor_millionths": 4676
+    },
+    "mix": {
+      "full_margin_lower_millionths": 1952,
+      "removed_deficit_floor_millionths": 4035
+    }
+  },
+  "trees": [
+    {
+      "kernel": "ex",
+      "domain": 0,
+      "nodes": 12315,
+      "excluded": 4,
+      "accepted": 6154,
+      "depth": 18
+    },
+    {
+      "kernel": "ex",
+      "domain": 1,
+      "nodes": 13725,
+      "excluded": 0,
+      "accepted": 6863,
+      "depth": 20
+    },
+    {
+      "kernel": "ex",
+      "domain": 2,
+      "nodes": 21051,
+      "excluded": 69,
+      "accepted": 10457,
+      "depth": 21
+    },
+    {
+      "kernel": "rad",
+      "domain": 0,
+      "nodes": 14763,
+      "excluded": 4,
+      "accepted": 7378,
+      "depth": 24
+    },
+    {
+      "kernel": "rad",
+      "domain": 1,
+      "nodes": 30819,
+      "excluded": 0,
+      "accepted": 15410,
+      "depth": 24
+    },
+    {
+      "kernel": "rad",
+      "domain": 2,
+      "nodes": 48865,
+      "excluded": 71,
+      "accepted": 24362,
+      "depth": 25
+    },
+    {
+      "kernel": "angle",
+      "domain": 0,
+      "nodes": 21149,
+      "excluded": 7,
+      "accepted": 10568,
+      "depth": 24
+    },
+    {
+      "kernel": "angle",
+      "domain": 1,
+      "nodes": 49835,
+      "excluded": 0,
+      "accepted": 24918,
+      "depth": 26
+    },
+    {
+      "kernel": "angle",
+      "domain": 2,
+      "nodes": 107119,
+      "excluded": 135,
+      "accepted": 53425,
+      "depth": 28
+    },
+    {
+      "kernel": "mix",
+      "domain": 0,
+      "nodes": 21007,
+      "excluded": 7,
+      "accepted": 10497,
+      "depth": 23
+    },
+    {
+      "kernel": "mix",
+      "domain": 1,
+      "nodes": 58829,
+      "excluded": 0,
+      "accepted": 29415,
+      "depth": 26
+    },
+    {
+      "kernel": "mix",
+      "domain": 2,
+      "nodes": 108285,
+      "excluded": 139,
+      "accepted": 54004,
+      "depth": 28
+    }
+  ],
+  "total_nodes": 507762,
+  "residual_power_upper": -266,
+  "template_millionths_upper": 1567,
+  "root_halfwidth": "2^-240",
+  "torque_intervals": 1000,
+  "phase_intervals": 192,
+  "curve_degree": 100,
+  "force_error_upper": "1e-60",
+  "rival_log_gap": [
+    "2.90499e-12",
+    "2.90500e-12"
+  ],
+  "unresolved": 0,
+  "sha256": {
+    "sixteen-point-global/ex.json": "f1f8993aed93a857581c2167bbbd690a42782023a7b258de19b28229a12175a2",
+    "sixteen-point-global/roots.json": "e5515d04f5c1dae5beced3c77a09fae505c9f0108622d7832268488387fb78fe",
+    "sixteen-point-global/rad.json": "4270fcd8d7893784033e4d5a4dc1c05d7bc634565209508cb517af5614f9fbee",
+    "sixteen-point-global/angle.json": "0e54d94cd1f85b796e5b68b45c7737507fd6ae780ed03dbcd48512dde0d8efd3",
+    "sixteen-point-global/mix.json": "a99bf5b210bf2f99913d954e81255c85fbca9868b0735a2ea73bf1185a97e2e6",
+    "sixteen-point-global/path.json": "73cfa10acce383653bb8c74cc29aa5c23184b4708e33a0d1e1696b6c0fc96f47",
+    "sixteen-point-global/kernels.py": "4d70caa62e6b76ab53ca1490f9194aba7b6706fcf730fe97b51f3b5da5ecfd66",
+    "sixteen-point-global/bounds.py": "5d135fb3076be56d6c31cac5007a214cae9d9b37eb44c0df4837217641f7808f",
+    "sixteen-point-global/cover.cpp": "cff0f0b27c66cbd8a9a680498199da8047f9844ea976f4fdf678022490bff578",
+    "sixteen-point-global/phase.py": "55b2c07eb2aeda62a8a91b542fc963446de77baa93ee756028969012a7cbe5f2",
+    "sixteen-point-global/verify.py": "1036737975cfe392a24f7f9c3aec2c285190225c7ddaa264d32acfe01f5e05a8",
+    "sixteen-point-global/ward_test.py": "162f2453363dc1f52d91765c7b3d07e01a9491a7ca270ccf61743d6adab2e1e5",
+    "sixteen-point-global/audit.py": "421450e0c025e4ae5bf7920a4a2568c00c2eb27c8fa7b62113039c3faefdd944",
+    "validated-maxima/dyadic.py": "94ab5e20011cf2742566e7aaf0af71c41e7fc4254e2320dfb4b3af97fcf07ccc",
+    "validated-maxima/verify_all.py": "4875024b8eacdc48fefdb83b447655270c2fbf8bcf785ddf53337526d5dcc6e0"
+  }
+}

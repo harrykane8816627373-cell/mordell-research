@@ -28,6 +28,7 @@ def main():
     parser.add_argument('--global-eight', action='store_true', help='fresh full attributed n8 global proof replay; needs the pinned numerical dependencies')
     parser.add_argument('--global-eleven', action='store_true', help='replay n11 including the C++20 cover and rational audit')
     parser.add_argument('--global-thirteen', action='store_true', help='replay n13 including the C++20 cover and rational audit')
+    parser.add_argument('--global-sixteen', action='store_true', help='replay n16 including the C++20 cover and rational audit')
     parser.add_argument('--global-nine', action='store_true', help='fresh full attributed n9 global proof replay; needs the pinned numerical dependencies')
     parser.add_argument('--jacobian', action='store_true', help='also run native Jacobian checks and regenerate the rational Ward kernel gradient')
     parser.add_argument('--jacobian-python', type=Path, help='optional Jacobian interpreter; implies --jacobian')
@@ -56,6 +57,9 @@ def main():
              *sorted((STUDIES/'eleven-point-global').glob('*.md')),
              STUDIES/'eleven-point-global/manuscript/README.md',
              *sorted((STUDIES/'thirteen-point-global').glob('*.md')),
+             *sorted((STUDIES/'fourteen-point-global').glob('*.md')),
+             *sorted((STUDIES/'fifteen-point-global').glob('*.md')),
+             *sorted((STUDIES/'sixteen-point-global').glob('*.md')),
              STUDIES/'thirteen-point-global/manuscript/README.md',
              *sorted((STUDIES/'twelve-point-kernel-upper').glob('*.md')),
              *sorted((STUDIES/'twelve-point-kernel-refinement').glob('*.md')),
@@ -82,6 +86,10 @@ def main():
                     'missing or escaping local link: '+str(page.relative_to(ROOT))+' -> '+target)
             links += 1
     print('PASS maintained navigation: '+str(len(pages))+' pages, '+str(links)+' local links', flush=True)
+    subprocess.run([sys.executable, '-B', '-S', '-O', str(ROOT/'scripts/build_gallery.py'), '--check'], check=True)
+    if args.global_sixteen:
+        for entry in ('verify.py', 'audit.py'):
+            subprocess.run([sys.executable, '-B', '-S', '-O', str(STUDIES/'sixteen-point-global'/entry)], check=True)
     if args.global_eleven:
         for entry in ('verify.py', 'audit.py'):
             subprocess.run([sys.executable, '-B', '-S', '-O', str(STUDIES/'eleven-point-global'/entry)], check=True)

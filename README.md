@@ -4,18 +4,18 @@
 [![n = 13 DOI](https://img.shields.io/badge/n%3D13_DOI-10.5281%2Fzenodo.25140902-1d4ed8?style=flat-square)](https://doi.org/10.5281/zenodo.25140902)
 [![n = 11 DOI](https://img.shields.io/badge/n%3D11_DOI-10.5281%2Fzenodo.25128607-1d4ed8?style=flat-square)](https://doi.org/10.5281/zenodo.25128607)
 [![n = 10 DOI](https://img.shields.io/badge/n%3D10_DOI-10.5281%2Fzenodo.24537890-1d4ed8?style=flat-square)](https://doi.org/10.5281/zenodo.24537890)
-[![Interactive Portal](https://img.shields.io/badge/Web_Portal-GitHub_Pages-6d28d9?style=flat-square)](https://harrykane8816627373-cell.github.io/mordell-research/)
+[![Bilingual Gallery](https://img.shields.io/badge/Configurations-GitHub_Pages-6d28d9?style=flat-square)](https://harrykane8816627373-cell.github.io/mordell-research/)
 [![Python and C++20](https://img.shields.io/badge/Certificates-Python_%2B_C%2B%2B20-334155?style=flat-square)](docs/REPRODUCING.md)
 
 蒋丰灿（Fengcan Jiang）研究项目，推导、精确证书与代码包含 AI 协作。更新于 **2026-12-19**。
 
-> **交互式门户与构型可视化**：[在线门户（GitHub Pages）](https://harrykane8816627373-cell.github.io/mordell-research/) · [门户源码](docs/index.html)
+> **二至十六点极值构型 · Extremal configurations**：[中英文图册（GitHub Pages）](https://harrykane8816627373-cell.github.io/mordell-research/) · [135 个点的坐标](docs/configurations.csv) · [构型说明](docs/CONFIGURATIONS.md) · [十六点证明稿](studies/sixteen-point-global/README.md)
 >
 > **快速导航**：[当前证明状态](studies/configuration-bounds/PROOF_STATUS.md) · [Lean 4 形式化（91 模块）](formalization/README.md) · [复现指南](docs/REPRODUCING.md) · [研究索引](docs/RESEARCH_INDEX.md) · [仓库状态约定](docs/REPOSITORY_STATUS.md)
 
 ---
 
-## 核心问题与十至十五点的全局锐界
+## 核心问题与十至十六点的全局锐界
 
 在质量归一化下，研究复平面上 $`n`$ 点平方距离乘积的最大值与唯一极值构型：
 
@@ -31,6 +31,7 @@ $$
 | **十三点（n = 13）** | $M_{13}\approx 2.457338543553704\times10^{16}$，四内九外，七个半径，一条镜轴，旋转与重排下唯一 | 332,727 节点，128 个相位区间，零未决 | [英文论文 PDF](studies/thirteen-point-global/manuscript/mordell-n13-proof.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25140902) · [引用与校验值](studies/thirteen-point-global/manuscript/README.md#citation) · [计算机辅助证明稿，待独立复核](studies/thirteen-point-global/README.md) · [数值引理](studies/thirteen-point-global/CERTIFICATES.md) · [复核报告](studies/thirteen-point-global/verification_report.json) |
 | **十四点（n = 14）** | $M_{14}\approx 3.163671705335223848\times10^{18}$，四内十外，五个半径，$D_2$ 对称，旋转与重排下唯一 | 349,800 节点，256 个曲率区间，零未决 | [计算机辅助证明稿，待独立复核](studies/fourteen-point-global/README.md) · [数值引理](studies/fourteen-point-global/CERTIFICATES.md) · [复核报告](studies/fourteen-point-global/verification_report.json) · [一般点数](studies/fourteen-point-global/GENERAL.md) |
 | **十五点（n = 15）** | $M_{15}\approx 4.620677150028792\times10^{20}$，四内十一外，九个半径，一条镜轴，旋转与重排下唯一 | 563,213 节点，192 个曲率区间，零未决 | [计算机辅助证明稿，待独立复核](studies/fifteen-point-global/README.md) · [数值引理](studies/fifteen-point-global/CERTIFICATES.md) · [复核报告](studies/fifteen-point-global/verification_report.json) · [一般点数的统一逼近界](studies/fifteen-point-global/GENERAL.md) |
+| **十六点（n = 16）** | $M_{16}\approx 9.084490513916778\times10^{22}$，五内十一外，九种半径，一条镜轴，旋转与重排下唯一 | 507,762 节点，192 个曲率区间，零未决 | [计算机辅助证明稿，待独立复核](studies/sixteen-point-global/README.md) · [有限证书](studies/sixteen-point-global/CERTIFICATES.md) · [复核报告](studies/sixteen-point-global/verification_report.json) |
 
 ---
 
@@ -56,7 +57,7 @@ $$
 
 | 范围 | 结论与入口 |
 | --- | --- |
-| **2 至 5 点** | $`M_n = n^n`$，等号为单位正 $`n`$ 边形。[五点与既有证明](studies/earlier-results/README.md) |
+| **2 至 5 点** | $`M_n = n^n`$，等号为单位正 $`n`$ 边形。[二至四点](docs/CONFIGURATIONS.md) · [五点与既有证明](studies/earlier-results/README.md) |
 | **6、7 点** | $`M_6 = 6^{15}/5^{10}`$，$`M_7 = 7^{21}/6^{15}`$，等号为原点加相应正多边形（引用 Faugère–Svarts 物理驻点分类）。[证明与依赖审计](studies/earlier-results/six_seven_coverage_audit.md) |
 | **8 点** | $`M_8 = 8^{28}/7^{21}`$，等号为原点加半径 $`\sqrt{8/7}`$ 正七边形。[证书复现](studies/eight-point-global/README.md) · [解析桥接](studies/eight-point-global/PROOF_BRIDGE.md) |
 | **9 点** | $`M_9 = 9^{36}/8^{28}`$，等号为原点加半径 $`\sqrt{9/8}`$ 正八边形。[证明与证书复现](studies/nine-point-global/README.md) |
@@ -64,6 +65,9 @@ $$
 | **11 点** | 三内八外，旋转与重排下唯一。[全局锐界与唯一性证明稿](studies/eleven-point-global/README.md) · [原局部根证书](studies/validated-maxima/README.md) |
 | **12 点** | $`M_{12} = C_{12}`$，3-3-6 真实 $`D_3`$ 构型的全局锐值及唯一性。[英文论文与复现](studies/twelve-point-sharp-global/manuscript/README.md) |
 | **13 点** | 四内九外，旋转与重排下唯一。[全局锐界与唯一性证明稿](studies/thirteen-point-global/README.md) · [独立验证包](studies/thirteen-point-global/manuscript/mordell-n13-certificates.zip) |
+| **14 点** | 四内十外，两条镜轴。[全局锐界与唯一性证明稿](studies/fourteen-point-global/README.md) |
+| **15 点** | 四内十一外，一条镜轴。[全局锐界与唯一性证明稿](studies/fifteen-point-global/README.md) |
+| **16 点** | 五内十一外，一条镜轴。[全局锐界与唯一性证明稿](studies/sixteen-point-global/README.md) · [两个驻点的根盒](studies/sixteen-point-global/roots.json) |
 | **一般 n 与结构** | 一般锐值仍开放；已有严格可达下界、真子集必要域、环人口刚性、连续相位相容性、层数界与局部稳定性证书。[证明状态总表](studies/configuration-bounds/PROOF_STATUS.md) · [一般结构](studies/general-structure/README.md) |
 
 八、九点的全局核与计算机辅助证明归于 **Xiang Ji、Tiancheng Xu、Wensheng Yu**。本仓库保留固定来源、许可与署名，并独立重放其证书。[原预印本](https://arxiv.org/abs/2611.03088v1)
@@ -72,11 +76,12 @@ $$
 
 ## 快速复现
 
-十一点和十三点复核使用 Python 标准库与支持 `__int128` 的 C++20 编译器（默认 g++）。Windows 上建议使用 `-c core.autocrlf=false` 检出以保护冻结证书的 SHA-256 字节：
+十一点、十三至十六点复核使用 Python 标准库与支持 `__int128` 的 C++20 编译器（默认 g++）。Windows 上建议使用 `-c core.autocrlf=false` 检出以保护冻结证书的 SHA-256 字节：
 
 ```bash
 # 1. 构建并审计 Lean 4 形式化（91 模块，364 条公理检查）
 cd formalization && lake exe cache get && lake build && lake env lean AxiomAudit.lean
+cd ..
 
 # 2. 复核十点最终全局锐界（50,267 节点）
 python -B -S -O studies/ten-point-sharp-contacts/verify_sharp.py
@@ -94,7 +99,15 @@ python -B -S -O studies/twelve-point-sharp-global/verify_all.py
 python -B -S -O studies/thirteen-point-global/verify.py
 python -B -S -O studies/thirteen-point-global/audit.py
 
-# 6. 运行维护导航与标准库核心套件检查
+# 6. 复核十四、十五、十六点证明与多项式恒等式
+python -B -S -O studies/fourteen-point-global/verify.py
+python -B -S -O studies/fourteen-point-global/audit.py
+python -B -S -O studies/fifteen-point-global/verify.py
+python -B -S -O studies/fifteen-point-global/audit.py
+python -B -S -O studies/sixteen-point-global/verify.py
+python -B -S -O studies/sixteen-point-global/audit.py
+
+# 7. 核对静态构型图册、导航与标准库核心套件
 python -B -S -O scripts/verify_current.py
 ```
 
@@ -107,16 +120,16 @@ python -B -S -O scripts/verify_current.py
 ```text
 mordell-research/
 ├── README.md          # 项目总览与快速入口
-├── docs/              # 交互式 GitHub Pages 门户 (index.html)、复现指南、研究索引与仓库约定
+├── docs/              # 中英文静态构型图册 (index.html)、复现指南、研究索引与仓库约定
 ├── formalization/     # Lean 4.28.0 形式化库（91 模块，364 条公理审计定理，零 sorry）
 ├── papers/            # 论文与预印本汇总入口（十至十三点及小点数 PDF/LaTeX）
 ├── scripts/           # 统一验证与依赖链重放脚本
-└── studies/           # 原 96 个专题与十一点、十三点全局证明稿（见 studies/README.md 分类索引）
+└── studies/           # 原 96 个专题与十一点、十三至十六点全局证明稿（见 studies/README.md 分类索引）
 ```
 
 | 我想找 | 入口 |
 | --- | --- |
-| 交互式构型可视化、Lean 模块与全目录检索 | [在线门户](https://harrykane8816627373-cell.github.io/mordell-research/) · [docs/index.html](docs/index.html) |
+| 查看二至十六点的中英文极值构型与坐标 | [静态图册](https://harrykane8816627373-cell.github.io/mordell-research/) · [docs/index.html](docs/index.html) |
 | 读论文、下载 PDF 或编译 LaTeX | [论文总目录](papers/README.md) · [十点论文](studies/ten-point-sharp-contacts/manuscript/README.md) · [十二点论文](studies/twelve-point-sharp-global/manuscript/README.md) |
 | 构建 Lean 4 形式化、查看全部 91 个模块 | [Lean 形式化说明](formalization/README.md) · [AxiomAudit.lean](formalization/AxiomAudit.lean) |
 | 核对定理、适用范围与外部依赖 | [证明状态总表](studies/configuration-bounds/PROOF_STATUS.md) |
@@ -127,4 +140,4 @@ mordell-research/
 
 ---
 
-**English Summary.** This repository studies the planar Mordell distance product problem $`M_n = \max_{\sum |z_i|^2 = n} \prod_{1 \le i \lt j \le n} |z_i - z_j|^2`$. The [fifteen-point draft](studies/fifteen-point-global/README.md) separates two close stationary branches and gives a unique 4+11 maximizer up to rotation and relabeling, pending independent review. The [fourteen-point computer-assisted proof draft](studies/fourteen-point-global/README.md) gives a unique orbit with four inner and ten outer points and awaits independent review. The [thirteen-point preprint](https://doi.org/10.5281/zenodo.25140902) gives a unique orbit of maximizers with four inner and nine outer points. All 332,727 subdivision nodes were resolved locally. The [eleven-point preprint](https://doi.org/10.5281/zenodo.25128607) combines four pair bounds with a one-parameter comparison curve and identifies a unique reflection-symmetric maximizer up to rotation and permutation. Both preprints include verification code and await independent review. Exact, zero-undecided computer-assisted proofs establish the sharp values and unique maximizing orbits for both $`n=10`$ (50,267 nodes, 2-4-4 $`D_2`$, [Paper](studies/ten-point-sharp-contacts/manuscript/README.md) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24537890)) and $`n=12`$ (728,050 nodes, 3-3-6 $`D_3`$, [Paper](studies/twelve-point-sharp-global/manuscript/README.md)), alongside a zero-`sorry` Lean 4.28.0 formalization library (91 modules, 364 audited theorems, including sharpened general-`n` microscopic/edge covering via new coherent Gaussian sampling and antipodal `cosh` disk-averaged tail bounds yielding `(17/5)/√(n-1)` unit-disk covering for `n ≥ 55` and all-parameter stronger closed-disk covering for `n ≥ 14`, exponentially stronger Carathéodory subset-moment margins beating the Parseval margin for every `2 ≤ m < n` plus cubic radial CDF / quartic center-hole `O(n^{-1/4})` / `n ≥ 100` thick-ring exclusions, full centered regular-polygon Fourier Hessian diagonalization proving strict local maximality for `n ∈ {5,6,7,8,9}` and non-maximality for all `n ≥ 10` together with the exact all-`n ≥ 2` collinear Hermite maximum `R_n = (∏_{k=1}^n k^k)/(n-1)^{n(n-1)/2}`, general-`n` strict monotonicity `D_n < D_{n-1}` with a new optimal interval quadratic-log variance discount, complex Hadamard / truncated-exponential / exact Coulomb–Mordell bridge bounds, a double-strengthened general-`n` thin-strip spectral capacity theorem combining a new boundary-trimmed odd-hop telescope and `1^⊥` translation-kernel projection with extended `n = 200, m = 20` exclusions up to `L = 2.80 / 2.85` and the collinear limit `a_m / m^3 → π^2 / 8`, a general bit-packed SWAR 3D Bernstein replay engine, end-to-end kernel verification of BOTH n=12 inner-inner root boxes — all 7,595 nodes of `0.txt` + Contact Box 13 `n` Hessian enclosure & `u ↔ v` symmetry plus all 39 nodes of `1.txt` = 7,634 inner-inner nodes — wired into parameter-free n=10 & n=12 sharp master assemblies, full n=8 & n=9 global analytic bridges including `‖A‖ ≤ 4` and unique regular-polygon orbits, kernel-checked 44×44 contact systems, 38 positive-definite Gram/variation blocks, all 29 local contact boxes, n=10 outer recovery & dispersion, 2nd-order Schwarz removal cuts, multi-ring rigidity & Gueron–Shafrir instability, continuous 2-adic phase classification & triangle-packing deficits, and the universal all-n layer lower bound $`K > \sqrt{n}/\pi`$) in [`formalization/`](formalization/README.md) and a bilingual interactive web explorer at [`docs/index.html`](docs/index.html).
+**English Summary.** This repository studies the planar Mordell distance product problem $`M_n = \max_{\sum |z_i|^2 = n} \prod_{1 \le i \lt j \le n} |z_i - z_j|^2`$. The [sixteen-point draft](studies/sixteen-point-global/README.md) identifies a 5+11 maximizer with a single reflection axis, unique up to rotation and relabeling. The log product exceeds that of the competing stationary branch by about $2.905\times10^{-12}$. The 507,762-node certificate has been replayed locally and awaits independent review. The [fifteen-point draft](studies/fifteen-point-global/README.md) separates two close stationary branches and gives a unique 4+11 maximizer up to rotation and relabeling, pending independent review. The [fourteen-point computer-assisted proof draft](studies/fourteen-point-global/README.md) gives a unique orbit with four inner and ten outer points and awaits independent review. The [thirteen-point preprint](https://doi.org/10.5281/zenodo.25140902) gives a unique orbit of maximizers with four inner and nine outer points. All 332,727 subdivision nodes were resolved locally. The [eleven-point preprint](https://doi.org/10.5281/zenodo.25128607) combines four pair bounds with a one-parameter comparison curve and identifies a unique reflection-symmetric maximizer up to rotation and permutation. Both preprints include verification code and await independent review. Exact, zero-undecided computer-assisted proofs establish the sharp values and unique maximizing orbits for both $`n=10`$ (50,267 nodes, 2-4-4 $`D_2`$, [Paper](studies/ten-point-sharp-contacts/manuscript/README.md) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24537890)) and $`n=12`$ (728,050 nodes, 3-3-6 $`D_3`$, [Paper](studies/twelve-point-sharp-global/manuscript/README.md)), alongside a zero-`sorry` Lean 4.28.0 formalization library (91 modules, 364 audited theorems, including sharpened general-`n` microscopic/edge covering via new coherent Gaussian sampling and antipodal `cosh` disk-averaged tail bounds yielding `(17/5)/√(n-1)` unit-disk covering for `n ≥ 55` and all-parameter stronger closed-disk covering for `n ≥ 14`, exponentially stronger Carathéodory subset-moment margins beating the Parseval margin for every `2 ≤ m < n` plus cubic radial CDF / quartic center-hole `O(n^{-1/4})` / `n ≥ 100` thick-ring exclusions, full centered regular-polygon Fourier Hessian diagonalization proving strict local maximality for `n ∈ {5,6,7,8,9}` and non-maximality for all `n ≥ 10` together with the exact all-`n ≥ 2` collinear Hermite maximum `R_n = (∏_{k=1}^n k^k)/(n-1)^{n(n-1)/2}`, general-`n` strict monotonicity `D_n < D_{n-1}` with a new optimal interval quadratic-log variance discount, complex Hadamard / truncated-exponential / exact Coulomb–Mordell bridge bounds, a double-strengthened general-`n` thin-strip spectral capacity theorem combining a new boundary-trimmed odd-hop telescope and `1^⊥` translation-kernel projection with extended `n = 200, m = 20` exclusions up to `L = 2.80 / 2.85` and the collinear limit `a_m / m^3 → π^2 / 8`, a general bit-packed SWAR 3D Bernstein replay engine, end-to-end kernel verification of BOTH n=12 inner-inner root boxes — all 7,595 nodes of `0.txt` + Contact Box 13 `n` Hessian enclosure & `u ↔ v` symmetry plus all 39 nodes of `1.txt` = 7,634 inner-inner nodes — wired into parameter-free n=10 & n=12 sharp master assemblies, full n=8 & n=9 global analytic bridges including `‖A‖ ≤ 4` and unique regular-polygon orbits, kernel-checked 44×44 contact systems, 38 positive-definite Gram/variation blocks, all 29 local contact boxes, n=10 outer recovery & dispersion, 2nd-order Schwarz removal cuts, multi-ring rigidity & Gueron–Shafrir instability, continuous 2-adic phase classification & triangle-packing deficits, and the universal all-n layer lower bound $`K > \sqrt{n}/\pi`$) in [`formalization/`](formalization/README.md) and a [static bilingual gallery](https://harrykane8816627373-cell.github.io/mordell-research/) with [coordinates for n = 2–16](docs/configurations.csv).
