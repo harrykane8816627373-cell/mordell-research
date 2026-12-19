@@ -1,5 +1,9 @@
 # 研究索引
 
+## 十八点全局锐界与唯一性
+
+[十八点证明稿](../studies/eighteen-point-global/README.md)用有序角误差平方和的点对公式确定外组标号。结合多尺度张量表示、Ward 项和固定步长角和，再用三次消去、线段上的积分余项和相位转矩区分对数乘积相差约 $2.76808\times10^{-10}$ 的两个驻点。[有限证书](../studies/eighteen-point-global/CERTIFICATES.md) · [复核命令](REPRODUCING.md#十八点全局锐界与唯一性) · [坐标](CONFIGURATIONS.md)
+
 ## 十七点全局锐界与唯一性
 
 [十七点证明稿](../studies/seventeen-point-global/README.md)保留近心点的两个自由坐标，用多尺度张量表示、Ward 恒等式和固定步长角和限制任意最大点，再用三次消去和相位转矩区分对数乘积相差约 $1.84629\times10^{-8}$ 的两个驻点。[有限证书](../studies/seventeen-point-global/CERTIFICATES.md) · [复核命令](REPRODUCING.md#十七点全局锐界与唯一性) · [坐标](CONFIGURATIONS.md)

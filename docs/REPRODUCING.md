@@ -13,6 +13,20 @@ lake env lean AxiomAudit.lean
 
 构建包含已接入 Lean 的证书及解析证明。各案的覆盖范围和仍需证明的前提见 [Lean 进度](../formalization/README.md)。
 
+## 十八点全局锐界与唯一性
+
+从仓库根目录运行，使用 Python 3.11+ 标准库和支持 `__int128` 的 C++20 编译器。默认使用 `g++`，可用 `CXX` 指定兼容编译器。
+
+```sh
+python -B -S -O studies/eighteen-point-global/verify.py
+python -B -S -O studies/eighteen-point-global/audit.py
+python -B -S -O scripts/build_gallery.py --check
+```
+
+第一条重新计算两个驻点根盒、十组点对上界、相位曲线、曲率、666 阶四次型和转矩，附加 `--record` 可重写[报告](../studies/eighteen-point-global/verification_report.json)。第二条另用标量公式复算 310,126 组有理网格值和 210,912 组角度网格值。第三条核对[二至十八点图册和坐标](CONFIGURATIONS.md)，去掉 `--check` 可重新生成。前两项无需运行浮点搜索。
+
+[主证明](../studies/eighteen-point-global/README.md) · [复核细节](../studies/eighteen-point-global/CERTIFICATES.md)
+
 ## 十七点全局锐界与唯一性
 
 从仓库根目录运行，使用 Python 3.11+ 标准库和支持 `__int128` 的 C++20 编译器。默认使用 `g++`，可用 `CXX` 指定兼容编译器。
@@ -23,7 +37,7 @@ python -B -S -O studies/seventeen-point-global/audit.py
 python -B -S -O scripts/build_gallery.py --check
 ```
 
-第一条重新计算两个驻点根盒、八组点对上界、相位曲线、曲率与转矩，附加 `--record` 可重写[报告](../studies/seventeen-point-global/verification_report.json)。第二条另用标量公式复算 144,710 组有理网格值和 62,208 组角度网格值。第三条核对[二至十七点图册和坐标](CONFIGURATIONS.md)，去掉 `--check` 可重新生成。前两项无需运行浮点搜索。
+第一条重新计算两个驻点根盒、八组点对上界、相位曲线、曲率与转矩，附加 `--record` 可重写[报告](../studies/seventeen-point-global/verification_report.json)。第二条另用标量公式复算 144,710 组有理网格值和 62,208 组角度网格值。第三条核对[二至十八点图册和坐标](CONFIGURATIONS.md)，去掉 `--check` 可重新生成。前两项无需运行浮点搜索。
 
 [主证明](../studies/seventeen-point-global/README.md) · [复核细节](../studies/seventeen-point-global/CERTIFICATES.md)
 
@@ -37,7 +51,7 @@ python -B -S -O studies/sixteen-point-global/audit.py
 python -B -S -O scripts/build_gallery.py --check
 ```
 
-第一条检查[十六点证明](../studies/sixteen-point-global/README.md)中的两个根盒、四组点对上界、曲率与转矩。第二条精确复算 27,756 组网格恒等式。第三条在仓库根目录核对[二至十七点静态图册和坐标](CONFIGURATIONS.md)，去掉 `--check` 可重新生成网页与 CSV。
+第一条检查[十六点证明](../studies/sixteen-point-global/README.md)中的两个根盒、四组点对上界、曲率与转矩。第二条精确复算 27,756 组网格恒等式。第三条在仓库根目录核对[二至十八点静态图册和坐标](CONFIGURATIONS.md)，去掉 `--check` 可重新生成网页与 CSV。
 
 [解析证明](../studies/sixteen-point-global/README.md) · [复核细节](../studies/sixteen-point-global/CERTIFICATES.md) · [运行记录](../studies/sixteen-point-global/verification_report.json) · [英文论文与 SHA-256](../studies/sixteen-point-global/manuscript/README.md) · [Zenodo 第 1 版](https://doi.org/10.5281/zenodo.25393491)
 

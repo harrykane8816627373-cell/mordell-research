@@ -1,0 +1,837 @@
+{
+  "product_interval": [
+    "6458758177121349859461064577.75288072872811185495515559789841664275415",
+    "6458758177121349859461064577.75288072872811185495515559789841664275416"
+  ],
+  "bootstrap": {
+    "tube_radius": "1/5",
+    "phase_upper": "1e-42",
+    "endpoint_halfwidth": "2^-80"
+  },
+  "ward_test": {
+    "count": {
+      "full_margin_lower_millionths": 9632,
+      "removed_deficit_floor_millionths": 35334
+    },
+    "sixhole": {
+      "full_margin_lower_millionths": 1751,
+      "removed_deficit_floor_millionths": 37517
+    },
+    "sixcore": {
+      "full_margin_lower_millionths": 35720,
+      "removed_deficit_floor_millionths": 133942
+    },
+    "hole": {
+      "full_margin_lower_millionths": 10529,
+      "removed_deficit_floor_millionths": 28853
+    },
+    "offset": {
+      "full_margin_lower_millionths": 13361,
+      "removed_deficit_floor_millionths": 199802
+    },
+    "radial": {
+      "full_margin_lower_millionths": 9884,
+      "removed_deficit_floor_millionths": 247585
+    },
+    "inner": {
+      "full_margin_lower_millionths": 65194,
+      "removed_deficit_floor_millionths": 285626
+    },
+    "outer": {
+      "full_margin_lower_millionths": 6096,
+      "removed_deficit_floor_millionths": 287253
+    },
+    "radius": {
+      "full_margin_lower_millionths": 52446,
+      "removed_deficit_floor_millionths": 260938
+    }
+  },
+  "angle_test": {
+    "full_margin_lower_millionths": 444,
+    "removed_deficit_floor_millionths": 62343
+  },
+  "trees": [
+    {
+      "kernel": "count",
+      "domain": 0,
+      "nodes": 22423,
+      "excluded": 1,
+      "accepted": 11211,
+      "depth": 21
+    },
+    {
+      "kernel": "count",
+      "domain": 1,
+      "nodes": 28623,
+      "excluded": 1,
+      "accepted": 14311,
+      "depth": 24
+    },
+    {
+      "kernel": "count",
+      "domain": 2,
+      "nodes": 42973,
+      "excluded": 85,
+      "accepted": 21402,
+      "depth": 25
+    },
+    {
+      "kernel": "sixhole",
+      "domain": 0,
+      "nodes": 12525,
+      "excluded": 5,
+      "accepted": 6258,
+      "depth": 17
+    },
+    {
+      "kernel": "sixhole",
+      "domain": 1,
+      "nodes": 18237,
+      "excluded": 1,
+      "accepted": 9118,
+      "depth": 19
+    },
+    {
+      "kernel": "sixhole",
+      "domain": 2,
+      "nodes": 23937,
+      "excluded": 100,
+      "accepted": 11869,
+      "depth": 22
+    },
+    {
+      "kernel": "sixcore",
+      "domain": 0,
+      "nodes": 14555,
+      "excluded": 3,
+      "accepted": 7275,
+      "depth": 19
+    },
+    {
+      "kernel": "sixcore",
+      "domain": 1,
+      "nodes": 31487,
+      "excluded": 1,
+      "accepted": 15743,
+      "depth": 22
+    },
+    {
+      "kernel": "sixcore",
+      "domain": 2,
+      "nodes": 32077,
+      "excluded": 106,
+      "accepted": 15933,
+      "depth": 22
+    },
+    {
+      "kernel": "sixcore",
+      "domain": 3,
+      "nodes": 4817,
+      "excluded": 3,
+      "accepted": 2406,
+      "depth": 17
+    },
+    {
+      "kernel": "sixcore",
+      "domain": 4,
+      "nodes": 3455,
+      "excluded": 0,
+      "accepted": 1728,
+      "depth": 17
+    },
+    {
+      "kernel": "hole",
+      "domain": 0,
+      "nodes": 10849,
+      "excluded": 3,
+      "accepted": 5422,
+      "depth": 16
+    },
+    {
+      "kernel": "hole",
+      "domain": 1,
+      "nodes": 12843,
+      "excluded": 2,
+      "accepted": 6420,
+      "depth": 19
+    },
+    {
+      "kernel": "hole",
+      "domain": 2,
+      "nodes": 16539,
+      "excluded": 77,
+      "accepted": 8193,
+      "depth": 19
+    },
+    {
+      "kernel": "offset",
+      "domain": 0,
+      "nodes": 19071,
+      "excluded": 3,
+      "accepted": 9533,
+      "depth": 18
+    },
+    {
+      "kernel": "offset",
+      "domain": 1,
+      "nodes": 21799,
+      "excluded": 2,
+      "accepted": 10898,
+      "depth": 22
+    },
+    {
+      "kernel": "offset",
+      "domain": 2,
+      "nodes": 25563,
+      "excluded": 68,
+      "accepted": 12714,
+      "depth": 22
+    },
+    {
+      "kernel": "offset",
+      "domain": 3,
+      "nodes": 9043,
+      "excluded": 1294,
+      "accepted": 3228,
+      "depth": 33
+    },
+    {
+      "kernel": "offset",
+      "domain": 4,
+      "nodes": 3219,
+      "excluded": 0,
+      "accepted": 1610,
+      "depth": 15
+    },
+    {
+      "kernel": "radial",
+      "domain": 0,
+      "nodes": 36931,
+      "excluded": 5,
+      "accepted": 18461,
+      "depth": 23
+    },
+    {
+      "kernel": "radial",
+      "domain": 1,
+      "nodes": 77161,
+      "excluded": 4,
+      "accepted": 38577,
+      "depth": 27
+    },
+    {
+      "kernel": "radial",
+      "domain": 2,
+      "nodes": 60435,
+      "excluded": 71,
+      "accepted": 30147,
+      "depth": 28
+    },
+    {
+      "kernel": "radial",
+      "domain": 3,
+      "nodes": 13083,
+      "excluded": 3,
+      "accepted": 6539,
+      "depth": 21
+    },
+    {
+      "kernel": "radial",
+      "domain": 4,
+      "nodes": 25265,
+      "excluded": 0,
+      "accepted": 12633,
+      "depth": 19
+    },
+    {
+      "kernel": "inner",
+      "domain": 0,
+      "nodes": 22391,
+      "excluded": 7,
+      "accepted": 11189,
+      "depth": 21
+    },
+    {
+      "kernel": "inner",
+      "domain": 1,
+      "nodes": 73465,
+      "excluded": 4,
+      "accepted": 36729,
+      "depth": 25
+    },
+    {
+      "kernel": "inner",
+      "domain": 2,
+      "nodes": 46585,
+      "excluded": 106,
+      "accepted": 23187,
+      "depth": 25
+    },
+    {
+      "kernel": "inner",
+      "domain": 3,
+      "nodes": 7789,
+      "excluded": 0,
+      "accepted": 3895,
+      "depth": 17
+    },
+    {
+      "kernel": "inner",
+      "domain": 4,
+      "nodes": 6605,
+      "excluded": 0,
+      "accepted": 3303,
+      "depth": 16
+    },
+    {
+      "kernel": "outer",
+      "domain": 0,
+      "nodes": 20341,
+      "excluded": 7,
+      "accepted": 10164,
+      "depth": 19
+    },
+    {
+      "kernel": "outer",
+      "domain": 1,
+      "nodes": 56999,
+      "excluded": 1,
+      "accepted": 28499,
+      "depth": 24
+    },
+    {
+      "kernel": "outer",
+      "domain": 2,
+      "nodes": 5867,
+      "excluded": 0,
+      "accepted": 2934,
+      "depth": 17
+    },
+    {
+      "kernel": "outer",
+      "domain": 3,
+      "nodes": 4037,
+      "excluded": 0,
+      "accepted": 2019,
+      "depth": 15
+    },
+    {
+      "kernel": "outer",
+      "domain": 4,
+      "nodes": 939,
+      "excluded": 0,
+      "accepted": 470,
+      "depth": 12
+    },
+    {
+      "kernel": "outer",
+      "domain": 5,
+      "nodes": 1075,
+      "excluded": 0,
+      "accepted": 538,
+      "depth": 12
+    },
+    {
+      "kernel": "outer",
+      "domain": 6,
+      "nodes": 1249,
+      "excluded": 0,
+      "accepted": 625,
+      "depth": 12
+    },
+    {
+      "kernel": "outer",
+      "domain": 7,
+      "nodes": 1153,
+      "excluded": 0,
+      "accepted": 577,
+      "depth": 12
+    },
+    {
+      "kernel": "outer",
+      "domain": 8,
+      "nodes": 889,
+      "excluded": 0,
+      "accepted": 445,
+      "depth": 12
+    },
+    {
+      "kernel": "outer",
+      "domain": 9,
+      "nodes": 1533,
+      "excluded": 0,
+      "accepted": 767,
+      "depth": 12
+    },
+    {
+      "kernel": "outer",
+      "domain": 10,
+      "nodes": 1199,
+      "excluded": 0,
+      "accepted": 600,
+      "depth": 12
+    },
+    {
+      "kernel": "outer",
+      "domain": 11,
+      "nodes": 849,
+      "excluded": 0,
+      "accepted": 425,
+      "depth": 12
+    },
+    {
+      "kernel": "outer",
+      "domain": 12,
+      "nodes": 973,
+      "excluded": 0,
+      "accepted": 487,
+      "depth": 12
+    },
+    {
+      "kernel": "outer",
+      "domain": 13,
+      "nodes": 1451,
+      "excluded": 0,
+      "accepted": 726,
+      "depth": 12
+    },
+    {
+      "kernel": "outer",
+      "domain": 14,
+      "nodes": 1117,
+      "excluded": 0,
+      "accepted": 559,
+      "depth": 13
+    },
+    {
+      "kernel": "outer",
+      "domain": 15,
+      "nodes": 1265,
+      "excluded": 0,
+      "accepted": 633,
+      "depth": 12
+    },
+    {
+      "kernel": "outer",
+      "domain": 16,
+      "nodes": 1497,
+      "excluded": 0,
+      "accepted": 749,
+      "depth": 13
+    },
+    {
+      "kernel": "outer",
+      "domain": 17,
+      "nodes": 471,
+      "excluded": 0,
+      "accepted": 236,
+      "depth": 12
+    },
+    {
+      "kernel": "outer",
+      "domain": 18,
+      "nodes": 167,
+      "excluded": 0,
+      "accepted": 84,
+      "depth": 10
+    },
+    {
+      "kernel": "outer",
+      "domain": 19,
+      "nodes": 413,
+      "excluded": 0,
+      "accepted": 207,
+      "depth": 14
+    },
+    {
+      "kernel": "outer",
+      "domain": 20,
+      "nodes": 875,
+      "excluded": 0,
+      "accepted": 438,
+      "depth": 15
+    },
+    {
+      "kernel": "outer",
+      "domain": 21,
+      "nodes": 1,
+      "excluded": 0,
+      "accepted": 1,
+      "depth": 0
+    },
+    {
+      "kernel": "outer",
+      "domain": 22,
+      "nodes": 1,
+      "excluded": 0,
+      "accepted": 1,
+      "depth": 0
+    },
+    {
+      "kernel": "outer",
+      "domain": 23,
+      "nodes": 1,
+      "excluded": 1,
+      "accepted": 0,
+      "depth": 0
+    },
+    {
+      "kernel": "radius",
+      "domain": 0,
+      "nodes": 30035,
+      "excluded": 7,
+      "accepted": 15011,
+      "depth": 22
+    },
+    {
+      "kernel": "radius",
+      "domain": 1,
+      "nodes": 95971,
+      "excluded": 2,
+      "accepted": 47984,
+      "depth": 28
+    },
+    {
+      "kernel": "radius",
+      "domain": 2,
+      "nodes": 66239,
+      "excluded": 134,
+      "accepted": 32986,
+      "depth": 28
+    },
+    {
+      "kernel": "radius",
+      "domain": 3,
+      "nodes": 8445,
+      "excluded": 0,
+      "accepted": 4223,
+      "depth": 20
+    },
+    {
+      "kernel": "radius",
+      "domain": 4,
+      "nodes": 8753,
+      "excluded": 0,
+      "accepted": 4377,
+      "depth": 17
+    },
+    {
+      "kernel": "cycle",
+      "domain": 0,
+      "nodes": 113051,
+      "excluded": 0,
+      "accepted": 56526,
+      "depth": 26
+    },
+    {
+      "kernel": "cycle",
+      "domain": 1,
+      "nodes": 6363,
+      "excluded": 0,
+      "accepted": 3182,
+      "depth": 19
+    },
+    {
+      "kernel": "cycle",
+      "domain": 2,
+      "nodes": 10235,
+      "excluded": 0,
+      "accepted": 5118,
+      "depth": 17
+    },
+    {
+      "kernel": "cycle",
+      "domain": 3,
+      "nodes": 279,
+      "excluded": 0,
+      "accepted": 140,
+      "depth": 17
+    },
+    {
+      "kernel": "cycle",
+      "domain": 4,
+      "nodes": 1581,
+      "excluded": 0,
+      "accepted": 791,
+      "depth": 17
+    },
+    {
+      "kernel": "cycle",
+      "domain": 5,
+      "nodes": 2395,
+      "excluded": 0,
+      "accepted": 1198,
+      "depth": 17
+    },
+    {
+      "kernel": "cycle",
+      "domain": 6,
+      "nodes": 779,
+      "excluded": 0,
+      "accepted": 390,
+      "depth": 17
+    },
+    {
+      "kernel": "cycle",
+      "domain": 7,
+      "nodes": 2201,
+      "excluded": 0,
+      "accepted": 1101,
+      "depth": 17
+    },
+    {
+      "kernel": "cycle",
+      "domain": 8,
+      "nodes": 4165,
+      "excluded": 0,
+      "accepted": 2083,
+      "depth": 17
+    },
+    {
+      "kernel": "cycle",
+      "domain": 9,
+      "nodes": 6031,
+      "excluded": 0,
+      "accepted": 3016,
+      "depth": 17
+    },
+    {
+      "kernel": "cycle",
+      "domain": 10,
+      "nodes": 3749,
+      "excluded": 0,
+      "accepted": 1875,
+      "depth": 17
+    },
+    {
+      "kernel": "cycle",
+      "domain": 11,
+      "nodes": 2317,
+      "excluded": 0,
+      "accepted": 1159,
+      "depth": 15
+    },
+    {
+      "kernel": "cycle",
+      "domain": 12,
+      "nodes": 3233,
+      "excluded": 0,
+      "accepted": 1617,
+      "depth": 15
+    },
+    {
+      "kernel": "cycle",
+      "domain": 13,
+      "nodes": 3233,
+      "excluded": 0,
+      "accepted": 1617,
+      "depth": 15
+    },
+    {
+      "kernel": "cycle",
+      "domain": 14,
+      "nodes": 2317,
+      "excluded": 0,
+      "accepted": 1159,
+      "depth": 15
+    },
+    {
+      "kernel": "cycle",
+      "domain": 15,
+      "nodes": 371,
+      "excluded": 1,
+      "accepted": 185,
+      "depth": 18
+    },
+    {
+      "kernel": "cycle",
+      "domain": 16,
+      "nodes": 2147,
+      "excluded": 0,
+      "accepted": 1074,
+      "depth": 17
+    },
+    {
+      "kernel": "cycle",
+      "domain": 17,
+      "nodes": 585,
+      "excluded": 0,
+      "accepted": 293,
+      "depth": 16
+    },
+    {
+      "kernel": "cycle",
+      "domain": 18,
+      "nodes": 313,
+      "excluded": 0,
+      "accepted": 157,
+      "depth": 15
+    },
+    {
+      "kernel": "cycle",
+      "domain": 19,
+      "nodes": 173,
+      "excluded": 0,
+      "accepted": 87,
+      "depth": 15
+    },
+    {
+      "kernel": "cycle",
+      "domain": 20,
+      "nodes": 1413,
+      "excluded": 0,
+      "accepted": 707,
+      "depth": 15
+    },
+    {
+      "kernel": "cycle",
+      "domain": 21,
+      "nodes": 507,
+      "excluded": 0,
+      "accepted": 254,
+      "depth": 15
+    },
+    {
+      "kernel": "cycle",
+      "domain": 22,
+      "nodes": 331,
+      "excluded": 0,
+      "accepted": 166,
+      "depth": 15
+    },
+    {
+      "kernel": "cycle",
+      "domain": 23,
+      "nodes": 821,
+      "excluded": 0,
+      "accepted": 411,
+      "depth": 14
+    },
+    {
+      "kernel": "cycle",
+      "domain": 24,
+      "nodes": 1679,
+      "excluded": 0,
+      "accepted": 840,
+      "depth": 15
+    },
+    {
+      "kernel": "cycle",
+      "domain": 25,
+      "nodes": 785,
+      "excluded": 0,
+      "accepted": 393,
+      "depth": 14
+    },
+    {
+      "kernel": "cycle",
+      "domain": 26,
+      "nodes": 361,
+      "excluded": 0,
+      "accepted": 181,
+      "depth": 14
+    },
+    {
+      "kernel": "cycle",
+      "domain": 27,
+      "nodes": 1679,
+      "excluded": 0,
+      "accepted": 840,
+      "depth": 14
+    },
+    {
+      "kernel": "cycle",
+      "domain": 28,
+      "nodes": 2095,
+      "excluded": 0,
+      "accepted": 1048,
+      "depth": 14
+    },
+    {
+      "kernel": "cycle",
+      "domain": 29,
+      "nodes": 1127,
+      "excluded": 0,
+      "accepted": 564,
+      "depth": 14
+    },
+    {
+      "kernel": "cycle",
+      "domain": 30,
+      "nodes": 593,
+      "excluded": 0,
+      "accepted": 297,
+      "depth": 14
+    },
+    {
+      "kernel": "cycle",
+      "domain": 31,
+      "nodes": 1263,
+      "excluded": 0,
+      "accepted": 632,
+      "depth": 14
+    },
+    {
+      "kernel": "cycle",
+      "domain": 32,
+      "nodes": 2519,
+      "excluded": 0,
+      "accepted": 1260,
+      "depth": 14
+    },
+    {
+      "kernel": "cycle",
+      "domain": 33,
+      "nodes": 1785,
+      "excluded": 0,
+      "accepted": 893,
+      "depth": 14
+    },
+    {
+      "kernel": "cycle",
+      "domain": 34,
+      "nodes": 1227,
+      "excluded": 0,
+      "accepted": 614,
+      "depth": 14
+    }
+  ],
+  "total_nodes": 1221253,
+  "residual_power_upper": -238,
+  "template_millionths_upper": 10594,
+  "root_halfwidth": "2^-240",
+  "torque_intervals": 1000,
+  "phase_intervals": 128,
+  "curve_degree": 100,
+  "quartic_matrix_dimension": 666,
+  "force_error_upper": "1e-53",
+  "rival_log_gap": [
+    "2.76808e-10",
+    "2.76809e-10"
+  ],
+  "unresolved": 0,
+  "sha256": {
+    "eighteen-point-global/count.json": "e2f110e646b829b5f3a4cba748c9d8bde036dbff9310b63a5cc618fdcce42d95",
+    "eighteen-point-global/sixhole.json": "cf7f840719764ad5f95e92ee72410d92608e2d3232d8d447ad2b88ec21dfcec1",
+    "eighteen-point-global/sixcore.json": "ec70b984c80c0a75b9393c7cec472a86efa3bd0ad26ed5544eecee35869e342a",
+    "eighteen-point-global/hole.json": "cbf2ed9e64bc074d740a9d62c34e652c94a9a55524528554b62925d2015da44d",
+    "eighteen-point-global/offset.json": "a308719290e6bf8fa52afa000e691e477feb1d87790734f7dfd510df2915c2db",
+    "eighteen-point-global/radial.json": "e416de8c8a1e2e2cb97917a3ac94e2a4688bdb72b0c26d6aabdaf5fc619100fd",
+    "eighteen-point-global/inner.json": "2c4023ae2647c81324fb6a96b6ca8483e2c282a710b2c4295c1447cdfd3cb44a",
+    "eighteen-point-global/outer.json": "9598ecf58772fa5e8c639e93e47cb2727247fb977917f523c01eceb1620b502f",
+    "eighteen-point-global/radius.json": "65cc18a1b7ee91d0cc5e333706808eb75a6aa4b0f71cc2327203be69036bc118",
+    "eighteen-point-global/cycle.json": "df284275bbe5b0c3a6047c72cf005f45b80961f30bc12f6c88c47822e05f9b59",
+    "eighteen-point-global/roots.json": "d5032f24ea927288434900d97cf3694b2ad3ba75b71e1ca1eaca89a4be5a8e70",
+    "eighteen-point-global/arcs.py": "c988537175aeb4e07e1e61ce2eb41f4eedcc6377ff5e92f9173777a7d14ee3ef",
+    "eighteen-point-global/path.json": "8645292ec04c04deaea8d4f367e1fcc799db3eb62f51994f261681b659b33b95",
+    "eighteen-point-global/kernels.py": "a4425c1a3d0e5bc744bc36e5fc2031aead405696712f2339ee74cf7e76f557bf",
+    "eighteen-point-global/bounds.py": "f05cb9f5a480e8405ca67e95857d452c45edace73a8fb9fd8adb79e4e201be2a",
+    "eighteen-point-global/cover.cpp": "2d8286d5b19b1987774379b908352b890ef466a527614158045dc18b242b5cae",
+    "eighteen-point-global/phase.py": "8fc585ecafd00790374d6d9fde6de9925b674f0406d330ff72f9da93b0e04689",
+    "eighteen-point-global/verify.py": "196bf1e393c441ca52a50c54a7fa01aa1c1e0e5b25acdfdced2b3ad33aaaa600",
+    "eighteen-point-global/ward_test.py": "ab229224045ddd00370b5ae82628a24c95f9dd5f0baaa79672aeb85fb577be2b",
+    "eighteen-point-global/audit.py": "5e46a273022494f0baede421c5e01a173c49653a3e2c743e74fe516cfd2e339d",
+    "validated-maxima/dyadic.py": "94ab5e20011cf2742566e7aaf0af71c41e7fc4254e2320dfb4b3af97fcf07ccc",
+    "validated-maxima/verify_all.py": "4875024b8eacdc48fefdb83b447655270c2fbf8bcf785ddf53337526d5dcc6e0"
+  }
+}

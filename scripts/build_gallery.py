@@ -25,13 +25,14 @@ PROOFS = {
     15: "studies/fifteen-point-global/README.md",
     16: "studies/sixteen-point-global/README.md",
     17: "studies/seventeen-point-global/README.md",
+    18: "studies/eighteen-point-global/README.md",
 }
 VALUES = {10: "5.382302589566", 11: "3.188832084932", 12: "2.599464093232",
           13: "2.457338543554", 14: "3.163671705335", 15: "4.620677150029",
-          16: "9.084490513917", 17: "2.065764737911"}
+          16: "9.084490513917", 17: "2.065764737911", 18: "6.458758177121"}
 # Each entry is a population, or a radial level for n = 10, 12.
 GROUPS = {10: (2, 4, 4), 11: (3, 8), 12: (3, 3, 6), 13: (4, 9),
-          14: (4, 10), 15: (4, 11), 16: (5, 11), 17: (1, 5, 11)}
+          14: (4, 10), 15: (4, 11), 16: (5, 11), 17: (1, 5, 11), 18: (1, 6, 11)}
 NAMES = {
     2: ("一对对径点", "Antipodal pair"),
     3: ("正三角形", "Equilateral triangle"),
@@ -49,6 +50,7 @@ NAMES = {
     15: ("九种半径 · 一条镜轴", "Nine radii · one axis"),
     16: ("九种半径 · 一条镜轴", "Nine radii · one axis"),
     17: ("十种半径 · 一条镜轴", "Ten radii · one axis"),
+    18: ("十一种半径 · 一条镜轴", "Eleven radii · one axis"),
 }
 
 
@@ -65,7 +67,8 @@ def config(n):
     else:
         file = {15: "fifteen-point-global/root.json",
                 16: "sixteen-point-global/roots.json",
-                17: "seventeen-point-global/roots.json"}.get(n, "validated-maxima/certificates.json")
+                17: "seventeen-point-global/roots.json",
+                18: "eighteen-point-global/roots.json"}.get(n, "validated-maxima/certificates.json")
         data = json.loads((ROOT / "studies" / file).read_bytes())
         rows = [r for r in data["rows"] if r["n"] == n and
                 r["classification"] == "strict_local_maximum_mod_rotation"]
@@ -74,10 +77,12 @@ def config(n):
         xy.insert(1, 0)
         z = [complex(a, b) / 2**data["center_exponent"] for a, b in zip(xy[::2], xy[1::2])]
         groups = GROUPS[n]
-        if n == 17:
+        if n in (17, 18):
             centre, = (v for v in z if abs(v) < .25)
             need(-.006 < centre.real < -.005 and centre.imag == 0, "near-centre point")
-            need(sum(.25 <= abs(v) < .8 for v in z) == 5, "five middle points")
+            need(sum(.25 <= abs(v) < .8 for v in z) == n-12, "middle points")
+            need(sum(v.imag == 0 for v in z) == n-14, "axial count")
+            need(all(v.conjugate() in z for v in z), "reflection")
         else:
             need(sum(abs(v) < .8 for v in z) == groups[0], ("inner count", n))
         if n in (10, 12):
@@ -93,7 +98,7 @@ def config(n):
         ref = n**a/(n-1)**b
         value = f"= {n}<sup>{a}</sup> / {n-1}<sup>{b}</sup>"
     else:
-        p = 25 if n == 17 else 2*n - 10
+        p = {17: 25, 18: 27}.get(n, 2*n - 10)
         ref = float(VALUES[n])*10**p
         value = f"≈ {VALUES[n]} × 10<sup>{p}</sup>"
     need(abs(product/ref-1) < 5e-13, ("distance product", n, product, ref))
@@ -123,7 +128,7 @@ def plot(n, z, tags):
         for k in indices:
             x, y = xy[k]
             svg.append(f'<circle class="vertex {tag}" cx="{x}" cy="{y}" r="5.8"/>')
-    if n == 17:
+    if n in (17, 18):
         # A 50x enlargement of the displacement, with the same axis orientation.
         point = z[tags.index("inner")]
         svg.extend([
@@ -146,6 +151,8 @@ def card(n, data):
         status = "证书重放 · Ji–Xu–Yu"
     elif n in (11, 13, 14, 15, 16):
         status = "预印本待复核 · Preprint"
+    elif n == 17:
+        status = "证明稿待复核 · Draft"
     else:
         status = "证明 · Proof"
     return f"""<article id="n{n}">
@@ -262,18 +269,18 @@ def page(data):
     groups = [
         (2, 5, "单位圆上的点", "Points on the unit circle"),
         (6, 9, "中心点与正多边形", "A central point and a regular polygon"),
-        (10, 12, "多重半径", "Multiple radii"),
-        (13, 16, "四或五个内点", "Four or five inner points"),
+        (10, 13, "多重半径", "Multiple radii"),
+        (14, 17, "从双镜轴到单镜轴", "From two reflection axes to one"),
     ]
     gallery = "\n".join(section(*g, data) for g in groups)
-    z, tags, value = data[17]
+    z, tags, value = data[18]
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23006f68'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23faf9f5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23bc472c'/%3E%3C/svg%3E">
-<title>Mordell 距离乘积 · Extremal configurations, n = 2–17</title>
+<title>Mordell 距离乘积 · Extremal configurations, n = 2–18</title>
 <style>{STYLE}</style>
 </head>
 <body>
@@ -283,22 +290,22 @@ def page(data):
 <a href="{BLOB}docs/REPRODUCING.md">复核 · Reproduction</a>
 <a href="{BASE}">GitHub ↗</a></nav></header>
 <main id="results">
-<section class="intro" id="n17">
+<section class="intro" id="n18">
 <div class="summary">
-<div class="kicker">极值构型图册　/　<i>n</i> = 2–17</div>
+<div class="kicker">极值构型图册　/　<i>n</i> = 2–18</div>
 <h1>Mordell 距离乘积<em lang="en">Mordell distance product</em></h1>
 <div class="formula"><i>M</i><sub>n</sub> = max ∏<sub>i &lt; j</sub> |z<sub>i</sub> − z<sub>j</sub>|²　 ∑ |z<sub>i</sub>|² = n</div>
-<p><strong>十七点</strong>　构型有十种半径，唯一的镜轴上有三个点。近心点距原点约 0.00585，右上图将偏移放大 50 倍。</p>
-<p lang="en"><strong>Seventeen points.</strong> The 1 + 5 + 11 configuration has ten distinct radii and three points on its only mirror axis. The innermost point lies about 0.00585 from the origin. The inset magnifies this offset 50 times.</p>
-<div class="featured"><i>M</i><sub>17</sub> {value}</div>
+<p><strong>十八点</strong>　六个中间点中有两个落在镜轴上。加上近心点和一个外点，轴上共有四点，原点两侧各两个。全图有十一种半径。右上角将近心点约 0.00538 的偏移放大 50 倍。</p>
+<p lang="en"><strong>Eighteen points.</strong> Two middle points, the innermost point and one outer point lie on the sole mirror axis, two on each side of the origin. The configuration has eleven distinct radii. The inset magnifies the central offset of about 0.00538 by 50×.</p>
+<div class="featured"><i>M</i><sub>18</sub> {value}</div>
 <p>计算机辅助证明稿给出旋转和重排下的唯一性，待独立复核。</p>
 <p lang="en">The computer-assisted proof of uniqueness up to rotation and permutation awaits independent review.</p>
-<div class="links"><a href="{BLOB}{PROOFS[17]}">十七点证明 · Proof</a>
-<a href="{BLOB}studies/seventeen-point-global/CERTIFICATES.md">证书 · Certificates</a>
-<a href="{BLOB}studies/seventeen-point-global/verification_report.json">验证报告 · Report</a></div>
+<div class="links"><a href="{BLOB}{PROOFS[18]}">十八点证明稿 · Proof draft</a>
+<a href="{BLOB}studies/eighteen-point-global/CERTIFICATES.md">证书 · Certificates</a>
+<a href="{BLOB}studies/eighteen-point-global/verification_report.json">验证报告 · Report</a></div>
 </div>
-<figure>{plot(17,z,tags)}
-<figcaption><b class="inner">1 近心 · Inner</b>　+　<b class="middle">5 中间 · Middle</b>　+　<b class="outer">11 外 · Outer</b></figcaption></figure>
+<figure>{plot(18,z,tags)}
+<figcaption><b class="inner">1 近心 · Inner</b>　+　<b class="middle">6 中间 · Middle</b>　+　<b class="outer">11 外 · Outer</b></figcaption></figure>
 </section>
 <div class="legend" id="visualizer"><span>
 <b class="inner">● 内 · Inner</b><b class="middle">● 中 · Middle</b><b class="outer">● 外 · Outer</b>
@@ -308,8 +315,8 @@ def page(data):
 <div class="notes">
 <p>每幅图给出一个代表构型。颜色表示点组，同组点的半径可以不同。连线只用于标示组内顺序。坐标经过舍入，精确值与证明条件见各图下方链接。</p>
 <p lang="en">Each plot shows one representative. Colours group points, which may have different radii. Lines show their order within each group. Coordinates are rounded. The links give the mathematical definitions and proof assumptions.</p>
-<p>六、七点依赖外部分类。八、九点采用 Ji、Xu、Yu 的证书。十一、十三至十七点的证明仍待独立复核。</p>
-<p lang="en">The six- and seven-point arguments use an external classification. The eight- and nine-point certificates are due to Ji, Xu and Yu. The cases n = 11 and 13–17 await independent review.</p>
+<p>六、七点依赖外部分类。八、九点采用 Ji、Xu、Yu 的证书。十一、十三至十八点的证明仍待独立复核。</p>
+<p lang="en">The six- and seven-point arguments use an external classification. The eight- and nine-point certificates are due to Ji, Xu and Yu. The cases n = 11 and 13–18 await independent review.</p>
 </div>
 </main>
 <footer><div class="links"><a href="{BLOB}docs/CONFIGURATIONS.md">构型来源 · Data</a>
@@ -322,27 +329,25 @@ def page(data):
 """
 
 
-def check_rounded_seventeen(rows):
-    # Work with the actual decimal coordinates. The common scale cancels
-    # on multiplying the squared-distance product by (17 / mass)^136.
-    coords = [tuple(map(Fraction, row.split(",")[-2:])) for row in rows if row.startswith("17,")]
-    need(len(coords) == 17, "seventeen CSV rows")
+def check_rounded(rows, n, source, gap_lo, gap_hi, relative):
+    coords = [tuple(map(Fraction, row.split(",")[-2:])) for row in rows if row.startswith(f"{n},")]
+    need(len(coords) == n, ("CSV count", n))
     mass = sum(x*x + y*y for x, y in coords)
     product = math.prod((x-a)**2 + (y-b)**2
                         for j, (x, y) in enumerate(coords) for a, b in coords[:j])
-    normalized = product * (17/mass)**136
-    report = ROOT / "studies/seventeen-point-global/verification_report.json"
+    normalized = product * (n/mass)**(n*(n-1)//2)
+    report = ROOT / f"studies/{source}-point-global/verification_report.json"
     lo, hi = map(Fraction, json.loads(report.read_bytes())["product_interval"])
-    need(Fraction(".03738911") < lo-normalized <= hi-normalized < Fraction(".03738912"),
-         "normalized CSV product")
-    need(1-normalized/hi < Fraction("1.81e-27"), "relative CSV rounding loss")
+    need(Fraction(gap_lo) < lo-normalized <= hi-normalized < Fraction(gap_hi),
+         ("normalized CSV product", n))
+    need(1-normalized/hi < Fraction(relative), ("relative rounding loss", n))
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true", help="verify without writing")
     check = ap.parse_args().check
-    data = {n: config(n) for n in range(2, 18)}
+    data = {n: config(n) for n in range(2, 19)}
     for name in PROOFS.values():
         need((ROOT / name).is_file(), name)
     rows = ["n,index,group,x,y"]
@@ -350,7 +355,8 @@ def main():
         for j, (v, tag) in enumerate(zip(z, tags)):
             x, y = (0. if abs(t) < 1e-14 else t for t in (v.real, v.imag))
             rows.append(f"{n},{j},{tag},{x:.14f},{y:.14f}")
-    check_rounded_seventeen(rows)
+    check_rounded(rows, 17, "seventeen", ".03738911", ".03738912", "1.81e-27")
+    check_rounded(rows, 18, "eighteen", "16.45265130", "16.45265131", "2.55e-27")
     files = {"index.html": page(data), "configurations.csv": "\n".join(rows) + "\n"}
     for name, content in files.items():
         path = ROOT / "docs" / name
