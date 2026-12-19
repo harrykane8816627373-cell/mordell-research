@@ -1,0 +1,252 @@
+{
+  "bootstrap": {
+    "angular_budget": "13/8750",
+    "reference_radius": "7/50",
+    "local_radius": "59/500",
+    "gain_numerator_upper": "92257/1250000000"
+  },
+  "baseline": "1400717305943/20000000000",
+  "trees": [
+    {
+      "kernel": "count",
+      "domain": 0,
+      "nodes": 20523,
+      "excluded": 3,
+      "accepted": 10259,
+      "depth": 20
+    },
+    {
+      "kernel": "count",
+      "domain": 1,
+      "nodes": 27331,
+      "excluded": 1,
+      "accepted": 13665,
+      "depth": 23
+    },
+    {
+      "kernel": "count",
+      "domain": 2,
+      "nodes": 61099,
+      "excluded": 122,
+      "accepted": 30428,
+      "depth": 25
+    },
+    {
+      "kernel": "hole",
+      "domain": 0,
+      "nodes": 14495,
+      "excluded": 5,
+      "accepted": 7243,
+      "depth": 17
+    },
+    {
+      "kernel": "hole",
+      "domain": 1,
+      "nodes": 20695,
+      "excluded": 2,
+      "accepted": 10346,
+      "depth": 20
+    },
+    {
+      "kernel": "hole",
+      "domain": 2,
+      "nodes": 27705,
+      "excluded": 76,
+      "accepted": 13777,
+      "depth": 22
+    },
+    {
+      "kernel": "offset",
+      "domain": 0,
+      "nodes": 23241,
+      "excluded": 3,
+      "accepted": 11618,
+      "depth": 18
+    },
+    {
+      "kernel": "offset",
+      "domain": 1,
+      "nodes": 23163,
+      "excluded": 2,
+      "accepted": 11580,
+      "depth": 22
+    },
+    {
+      "kernel": "offset",
+      "domain": 2,
+      "nodes": 28203,
+      "excluded": 99,
+      "accepted": 14003,
+      "depth": 22
+    },
+    {
+      "kernel": "offset",
+      "domain": 3,
+      "nodes": 24121,
+      "excluded": 4997,
+      "accepted": 7064,
+      "depth": 35
+    },
+    {
+      "kernel": "offset",
+      "domain": 4,
+      "nodes": 3557,
+      "excluded": 0,
+      "accepted": 1779,
+      "depth": 15
+    },
+    {
+      "kernel": "radial",
+      "domain": 0,
+      "nodes": 33829,
+      "excluded": 5,
+      "accepted": 16910,
+      "depth": 23
+    },
+    {
+      "kernel": "radial",
+      "domain": 1,
+      "nodes": 79969,
+      "excluded": 3,
+      "accepted": 39982,
+      "depth": 27
+    },
+    {
+      "kernel": "radial",
+      "domain": 2,
+      "nodes": 58959,
+      "excluded": 87,
+      "accepted": 29393,
+      "depth": 28
+    },
+    {
+      "kernel": "radial",
+      "domain": 3,
+      "nodes": 10557,
+      "excluded": 3,
+      "accepted": 5276,
+      "depth": 20
+    },
+    {
+      "kernel": "radial",
+      "domain": 4,
+      "nodes": 29307,
+      "excluded": 0,
+      "accepted": 14654,
+      "depth": 19
+    },
+    {
+      "kernel": "radius",
+      "domain": 0,
+      "nodes": 22707,
+      "excluded": 5,
+      "accepted": 11349,
+      "depth": 24
+    },
+    {
+      "kernel": "radius",
+      "domain": 1,
+      "nodes": 72317,
+      "excluded": 1,
+      "accepted": 36158,
+      "depth": 28
+    },
+    {
+      "kernel": "radius",
+      "domain": 2,
+      "nodes": 72669,
+      "excluded": 125,
+      "accepted": 36210,
+      "depth": 28
+    },
+    {
+      "kernel": "radius",
+      "domain": 3,
+      "nodes": 5495,
+      "excluded": 0,
+      "accepted": 2748,
+      "depth": 20
+    },
+    {
+      "kernel": "radius",
+      "domain": 4,
+      "nodes": 10171,
+      "excluded": 0,
+      "accepted": 5086,
+      "depth": 19
+    },
+    {
+      "kernel": "angles",
+      "domain": 0,
+      "nodes": 25241,
+      "excluded": 8,
+      "accepted": 12613,
+      "depth": 25
+    },
+    {
+      "kernel": "angles",
+      "domain": 1,
+      "nodes": 110845,
+      "excluded": 0,
+      "accepted": 55423,
+      "depth": 28
+    },
+    {
+      "kernel": "angles",
+      "domain": 2,
+      "nodes": 139059,
+      "excluded": 201,
+      "accepted": 69329,
+      "depth": 28
+    },
+    {
+      "kernel": "angles",
+      "domain": 3,
+      "nodes": 5429,
+      "excluded": 0,
+      "accepted": 2715,
+      "depth": 20
+    },
+    {
+      "kernel": "angles",
+      "domain": 4,
+      "nodes": 9525,
+      "excluded": 0,
+      "accepted": 4763,
+      "depth": 17
+    }
+  ],
+  "total_nodes": 960212,
+  "product_interval": [
+    "2607292971257129080321843468407.35236926229601740239695169314967597504072300120736",
+    "2607292971257129080321843468407.35236926229601740239695169314967597504072300120737"
+  ],
+  "radial_halfwidth": "2^-300",
+  "unresolved": 0,
+  "phase_cells": 256,
+  "far_cells": 208,
+  "near_cells": 48,
+  "projected_error_upper": "1e-8",
+  "quartic_matrix_dimension": 741,
+  "quartic_multipliers": [
+    18,
+    70
+  ],
+  "sha256_lf": {
+    "nineteen-point-global/verify.py": "a9f8711a02f25ac5de135d75dde499806c84f5c834d22d17ec06f7f394499158",
+    "nineteen-point-global/kernels.py": "504012d28ad9252ab84a0026c3ddd316a069adabc43f681fc1f9dd36c9ec36b1",
+    "nineteen-point-global/cover.cpp": "2ea7460b38c3cd801c96e2623055d0596d74b7f0dd97e38431d1585b043c3f05",
+    "nineteen-point-global/bounds.py": "d17d1aea7f526ce1dfb70e6e7fd0779b7a9bbe2905b1c59f0dd526ce227629a3",
+    "nineteen-point-global/phase.py": "355ece134e5c0c7f2b90ca08b8c02a0a749644a484eec9dd2451760c145ac872",
+    "nineteen-point-global/audit.py": "2e0a685bf9a49cec47a5a0001840d193607af6f5e80de98451f4188ca54ca12d",
+    "nineteen-point-global/references.json": "10c1105926f61d71f73e550b0c0ac573e3824fb58dc53a5a4dfc0d619eb064c9",
+    "nineteen-point-global/radii.json": "d1d3c1bc45d34b63c15e9c4a806eb4620f297ab4927f7a15ec58bab1fc2fa765",
+    "nineteen-point-global/count.json": "b60b022f944aa81aa4ec4db1ad350b1700df79d22040d6de80239f01bbb2d518",
+    "nineteen-point-global/hole.json": "1d9ab97fb9255112f095fa6c760fa545a1590244565e8f4276e5f2e46e158c49",
+    "nineteen-point-global/offset.json": "0552a0ab02d07e754380adc67bf747e5fa2db5ea6c91ea4011b1d50bfc4ac052",
+    "nineteen-point-global/radial.json": "52f90796dd1e04541f6129f250ef58b61986600028dfedd99aaa65047c68f1c3",
+    "nineteen-point-global/radius.json": "befc3a638d7726303d3ad0e8d022cc73582ddae897d8ce30b79c12bead447240",
+    "nineteen-point-global/angles.json": "3ff04ed2e11b8194016ef43e8b50f78088d4a831a222dddf669d62f10b651fd0",
+    "validated-maxima/dyadic.py": "94ab5e20011cf2742566e7aaf0af71c41e7fc4254e2320dfb4b3af97fcf07ccc"
+  }
+}

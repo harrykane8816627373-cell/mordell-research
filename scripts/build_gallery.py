@@ -26,13 +26,16 @@ PROOFS = {
     16: "studies/sixteen-point-global/README.md",
     17: "studies/seventeen-point-global/README.md",
     18: "studies/eighteen-point-global/README.md",
+    19: "studies/nineteen-point-global/README.md",
 }
 VALUES = {10: "5.382302589566", 11: "3.188832084932", 12: "2.599464093232",
           13: "2.457338543554", 14: "3.163671705335", 15: "4.620677150029",
-          16: "9.084490513917", 17: "2.065764737911", 18: "6.458758177121"}
+          16: "9.084490513917", 17: "2.065764737911", 18: "6.458758177121",
+          19: "2.607292971257"}
 # Each entry is a population, or a radial level for n = 10, 12.
 GROUPS = {10: (2, 4, 4), 11: (3, 8), 12: (3, 3, 6), 13: (4, 9),
-          14: (4, 10), 15: (4, 11), 16: (5, 11), 17: (1, 5, 11), 18: (1, 6, 11)}
+          14: (4, 10), 15: (4, 11), 16: (5, 11), 17: (1, 5, 11), 18: (1, 6, 11),
+          19: (1, 6, 6, 6)}
 NAMES = {
     2: ("一对对径点", "Antipodal pair"),
     3: ("正三角形", "Equilateral triangle"),
@@ -51,6 +54,7 @@ NAMES = {
     16: ("九种半径 · 一条镜轴", "Nine radii · one axis"),
     17: ("十种半径 · 一条镜轴", "Ten radii · one axis"),
     18: ("十一种半径 · 一条镜轴", "Eleven radii · one axis"),
+    19: ("原点与三个正六边形", "Origin and three regular hexagons"),
 }
 
 
@@ -64,6 +68,17 @@ def config(n):
         m = n if n <= 5 else n - 1
         z = [0j] * (n - m) + [math.sqrt(n/m)*cmath.exp(2j*math.pi*k/m) for k in range(m)]
         groups = (n,) if n <= 5 else (1, n - 1)
+    elif n == 19:
+        file = ROOT / "studies/nineteen-point-global/radii.json"
+        a, b, c = [float(t) for t in json.loads(file.read_bytes())]
+        need(0 < a < b < c, "ordered hexagons")
+        # Same ordering as in the proof, with opposite and reflected rays paired.
+        u = math.sqrt(3)/2
+        first = [1, complex(u,.5), complex(.5,u), 1j, complex(-.5,u), complex(-u,.5)]
+        rays = first + [-v for v in first]
+        z = [a*v for v in rays[::2]] + [(c if j%2 == 0 else b)*v for j,v in enumerate(rays)] + [0j]
+        need(all(v.conjugate() in z and -v in z for v in z), "hexagon symmetry")
+        groups = GROUPS[n]
     else:
         file = {15: "fifteen-point-global/root.json",
                 16: "sixteen-point-global/roots.json",
@@ -98,14 +113,15 @@ def config(n):
         ref = n**a/(n-1)**b
         value = f"= {n}<sup>{a}</sup> / {n-1}<sup>{b}</sup>"
     else:
-        p = {17: 25, 18: 27}.get(n, 2*n - 10)
+        p = {17: 25, 18: 27, 19: 30}.get(n, 2*n - 10)
         ref = float(VALUES[n])*10**p
         value = f"≈ {VALUES[n]} × 10<sup>{p}</sup>"
     need(abs(product/ref-1) < 5e-13, ("distance product", n, product, ref))
     # Labels, orientation and location of every plotted vertex are retained in the CSV.
     order = sorted(range(n), key=lambda k: abs(z[k]))
     tags = [None]*n
-    palette = {1: ("outer",), 2: ("inner", "outer"), 3: ("inner", "middle", "outer")}
+    palette = {1: ("outer",), 2: ("inner", "outer"), 3: ("inner", "middle", "outer"),
+               4: ("centre", "inner", "middle", "outer")}
     for size, tag in zip(groups, palette[len(groups)]):
         for i in order[:size]:
             tags[i] = tag
@@ -120,7 +136,7 @@ def plot(n, z, tags):
            '<circle class="unit" r="92"/>',
            '<path class="axis" d="M-121 0H121 M0 -121V121"/>']
     xy = [(f"{v.real*92:.4f}", f"{-v.imag*92:.4f}") for v in z]
-    for tag in ("outer", "middle", "inner"):
+    for tag in ("outer", "middle", "inner", "centre"):
         indices = sorted([k for k, t in enumerate(tags) if t == tag], key=lambda k: cmath.phase(z[k]))
         if len(indices) > 1:
             coords = " ".join(",".join(xy[k]) for k in indices)
@@ -151,7 +167,7 @@ def card(n, data):
         status = "证书重放 · Ji–Xu–Yu"
     elif n in (11, 13, 14, 15, 16):
         status = "预印本待复核 · Preprint"
-    elif n == 17:
+    elif n in (17, 18):
         status = "证明稿待复核 · Draft"
     else:
         status = "证明 · Proof"
@@ -197,11 +213,13 @@ sub,sup{font-size:.65em;line-height:0}
 figure{margin:0;text-align:center}
 figcaption{font-size:14px}
 svg{display:block;width:100%;max-width:254px;margin:4px auto 10px;overflow:visible}
-figure svg{max-width:372px;margin-block:0 6px}
+figure svg{max-width:396px;margin-block:0 6px}
+figcaption{display:flex;flex-wrap:wrap;gap:3px 16px;justify-content:center}
+figcaption b{white-space:nowrap}
 .axis,.unit{fill:none;stroke:#ccd6d2;stroke-width:.85}
 .unit{stroke:#a6b7ae;stroke-dasharray:2 3}
 polyline{fill:none;stroke:currentColor;stroke-width:1.4;opacity:.68}
-.inner{color:var(--rust)}.outer{color:var(--sea)}.middle{color:var(--ochre)}
+.centre{color:var(--ink)}.inner{color:var(--rust)}.outer{color:var(--sea)}.middle{color:var(--ochre)}
 .vertex{fill:currentColor;stroke:var(--paper);stroke-width:1.4}
 .legend{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;font-size:14px;padding:18px 0}
 .legend b,figcaption b{font-weight:600}
@@ -234,7 +252,7 @@ footer{border-top:1px solid var(--ink);padding-block:24px 42px}
 .summary p,.summary .formula,.summary .featured,.summary .links{margin:0}
 .summary h1{margin:0 0 6px}
 .intro figure{grid-row:4;margin-block:4px 12px}
-.intro figcaption{font-size:13px}
+.intro figcaption{font-size:13px;display:grid;grid-template-columns:repeat(2,max-content);column-gap:22px;text-align:left}
 .summary .links{margin-top:6px;gap:8px 14px}
 figure svg{max-width:316px}
 .cols3{grid-template-columns:1fr}
@@ -269,18 +287,19 @@ def page(data):
     groups = [
         (2, 5, "单位圆上的点", "Points on the unit circle"),
         (6, 9, "中心点与正多边形", "A central point and a regular polygon"),
-        (10, 13, "多重半径", "Multiple radii"),
-        (14, 17, "从双镜轴到单镜轴", "From two reflection axes to one"),
+        (10, 12, "多重半径", "Multiple radii"),
+        (13, 15, "四个内点", "Four inner points"),
+        (16, 18, "从双镜轴到单镜轴", "From two reflection axes to one"),
     ]
     gallery = "\n".join(section(*g, data) for g in groups)
-    z, tags, value = data[18]
+    z, tags, value = data[19]
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23006f68'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23faf9f5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23bc472c'/%3E%3C/svg%3E">
-<title>Mordell 距离乘积 · Extremal configurations, n = 2–18</title>
+<title>Mordell 距离乘积 · Extremal configurations, n = 2–19</title>
 <style>{STYLE}</style>
 </head>
 <body>
@@ -290,22 +309,22 @@ def page(data):
 <a href="{BLOB}docs/REPRODUCING.md">复核 · Reproduction</a>
 <a href="{BASE}">GitHub ↗</a></nav></header>
 <main id="results">
-<section class="intro" id="n18">
+<section class="intro" id="n19">
 <div class="summary">
-<div class="kicker">极值构型图册　/　<i>n</i> = 2–18</div>
+<div class="kicker">极值构型图册　/　<i>n</i> = 2–19</div>
 <h1>Mordell 距离乘积<em lang="en">Mordell distance product</em></h1>
 <div class="formula"><i>M</i><sub>n</sub> = max ∏<sub>i &lt; j</sub> |z<sub>i</sub> − z<sub>j</sub>|²　 ∑ |z<sub>i</sub>|² = n</div>
-<p><strong>十八点</strong>　六个中间点中有两个落在镜轴上。加上近心点和一个外点，轴上共有四点，原点两侧各两个。全图有十一种半径。右上角将近心点约 0.00538 的偏移放大 50 倍。</p>
-<p lang="en"><strong>Eighteen points.</strong> Two middle points, the innermost point and one outer point lie on the sole mirror axis, two on each side of the origin. The configuration has eleven distinct radii. The inset magnifies the central offset of about 0.00538 by 50×.</p>
-<div class="featured"><i>M</i><sub>18</sub> {value}</div>
+<p><strong>十九点</strong>　原点周围有三个正六边形。最内圈与最外圈同向，中间一圈转过 30°。外侧十二点等角排列，半径在 1.15504 与 1.20037 之间交替。</p>
+<p lang="en"><strong>Nineteen points.</strong> Three regular hexagons surround the origin. The smallest and largest align. The other turns by 30°, so the outer twelve points alternate between radii 1.15504 and 1.20037 at equal angular steps.</p>
+<div class="featured"><i>M</i><sub>19</sub> {value}</div>
 <p>计算机辅助证明稿给出旋转和重排下的唯一性，待独立复核。</p>
 <p lang="en">The computer-assisted proof of uniqueness up to rotation and permutation awaits independent review.</p>
-<div class="links"><a href="{BLOB}{PROOFS[18]}">十八点证明稿 · Proof draft</a>
-<a href="{BLOB}studies/eighteen-point-global/CERTIFICATES.md">证书 · Certificates</a>
-<a href="{BLOB}studies/eighteen-point-global/verification_report.json">验证报告 · Report</a></div>
+<div class="links"><a href="{BLOB}{PROOFS[19]}">十九点证明稿 · Proof draft</a>
+<a href="{BLOB}studies/nineteen-point-global/CERTIFICATES.md">证书 · Certificates</a>
+<a href="{BLOB}studies/nineteen-point-global/verification_report.json">验证报告 · Report</a></div>
 </div>
-<figure>{plot(18,z,tags)}
-<figcaption><b class="inner">1 近心 · Inner</b>　+　<b class="middle">6 中间 · Middle</b>　+　<b class="outer">11 外 · Outer</b></figcaption></figure>
+<figure>{plot(19,z,tags)}
+<figcaption><b class="centre">1 原点 · Origin</b><b class="inner">6 内 · Inner</b><b class="middle">6 中 · Middle</b><b class="outer">6 外 · Outer</b></figcaption></figure>
 </section>
 <div class="legend" id="visualizer"><span>
 <b class="inner">● 内 · Inner</b><b class="middle">● 中 · Middle</b><b class="outer">● 外 · Outer</b>
@@ -315,8 +334,8 @@ def page(data):
 <div class="notes">
 <p>每幅图给出一个代表构型。颜色表示点组，同组点的半径可以不同。连线只用于标示组内顺序。坐标经过舍入，精确值与证明条件见各图下方链接。</p>
 <p lang="en">Each plot shows one representative. Colours group points, which may have different radii. Lines show their order within each group. Coordinates are rounded. The links give the mathematical definitions and proof assumptions.</p>
-<p>六、七点依赖外部分类。八、九点采用 Ji、Xu、Yu 的证书。十一、十三至十八点的证明仍待独立复核。</p>
-<p lang="en">The six- and seven-point arguments use an external classification. The eight- and nine-point certificates are due to Ji, Xu and Yu. The cases n = 11 and 13–18 await independent review.</p>
+<p>六、七点依赖外部分类。八、九点采用 Ji、Xu、Yu 的证书。十一、十三至十九点的证明仍待独立复核。</p>
+<p lang="en">The six- and seven-point arguments use an external classification. The eight- and nine-point certificates are due to Ji, Xu and Yu. The cases n = 11 and 13–19 await independent review.</p>
 </div>
 </main>
 <footer><div class="links"><a href="{BLOB}docs/CONFIGURATIONS.md">构型来源 · Data</a>
@@ -347,7 +366,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true", help="verify without writing")
     check = ap.parse_args().check
-    data = {n: config(n) for n in range(2, 19)}
+    data = {n: config(n) for n in range(2, 20)}
     for name in PROOFS.values():
         need((ROOT / name).is_file(), name)
     rows = ["n,index,group,x,y"]
@@ -357,6 +376,7 @@ def main():
             rows.append(f"{n},{j},{tag},{x:.14f},{y:.14f}")
     check_rounded(rows, 17, "seventeen", ".03738911", ".03738912", "1.81e-27")
     check_rounded(rows, 18, "eighteen", "16.45265130", "16.45265131", "2.55e-27")
+    check_rounded(rows, 19, "nineteen", "3529.26463874", "3529.26463875", "1.36e-27")
     files = {"index.html": page(data), "configurations.csv": "\n".join(rows) + "\n"}
     for name, content in files.items():
         path = ROOT / "docs" / name

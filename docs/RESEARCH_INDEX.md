@@ -1,5 +1,9 @@
 # 研究索引
 
+## 十九点全局锐界与唯一性
+
+[十九点证明稿](../studies/nineteen-point-global/README.md)从自由搜索发现三个同心正六边形。六个点对上界、分组转矩和两次三次项消去给出全局唯一性。将相位分成 256 段，用统一误差界从中点推至整段。[有限证书](../studies/nineteen-point-global/CERTIFICATES.md) · [复核命令](REPRODUCING.md#十九点全局锐界与唯一性) · [坐标](CONFIGURATIONS.md)
+
 ## 十八点全局锐界与唯一性
 
 [十八点证明稿](../studies/eighteen-point-global/README.md)用有序角误差平方和的点对公式确定外组标号。结合多尺度张量表示、Ward 项和固定步长角和，再用三次消去、线段上的积分余项和相位转矩区分对数乘积相差约 $2.76808\times10^{-10}$ 的两个驻点。[有限证书](../studies/eighteen-point-global/CERTIFICATES.md) · [复核命令](REPRODUCING.md#十八点全局锐界与唯一性) · [坐标](CONFIGURATIONS.md)

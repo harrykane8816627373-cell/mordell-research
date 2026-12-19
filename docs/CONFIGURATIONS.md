@@ -15,6 +15,7 @@ The CSV lists one representative for each size under the normalization $\sum_i |
 |16|五内十一外 · five inner, eleven outer|[第一行 / First row](../studies/sixteen-point-global/roots.json)|
 |17|一近心、五中、十一外 · one near the centre, five middle, eleven outer|[第一行 / First row](../studies/seventeen-point-global/roots.json) · [证明 / Proof](../studies/seventeen-point-global/README.md)|
 |18|一近心、六中、十一外 · one near the centre, six middle, eleven outer|[第一行 / First row](../studies/eighteen-point-global/roots.json) · [证明稿 / Proof draft](../studies/eighteen-point-global/README.md)|
+|19|原点和三个正六边形 · origin and three regular hexagons|[半径 / Radii](../studies/nineteen-point-global/radii.json) · [证明稿 / Proof draft](../studies/nineteen-point-global/README.md)|
 
 十七点图中，第 16 号点位于实轴负半轴，离原点约 $0.0058498707804$。右上角小图以相同方向把位移放大 50 倍。十六点图的两个轴上点分处原点两侧，十七点图的三个轴上点有两个在原点左侧。
 
@@ -24,9 +25,13 @@ For $n=17$, point 16 lies on the negative real axis about $0.0058498707804$ from
 
 For $n=18$, point 17 is about $0.005376320961$ to the left of the origin. It shares the negative real axis with middle point 14. Middle point 11 and outer point 0 lie on the positive real axis. The four axial points and seven conjugate pairs give eleven distinct radii.
 
-对 $n\ge10$，取 `strict_local_maximum_mod_rotation` 行的 `center_numerators`，在第一个分量后插入 0，按实、虚交替除以 $2^{256}$。这些数据用于绘图。全局性与唯一性由各篇证明单独论证。十一、十三至十八点待独立复核。
+十九点图中，第 18 号点精确位于原点。0 至 5 号点构成最小正六边形。6 至 17 号点按角度顺序排列，偶数号为最外圈，奇数号为中间圈。图册按半径分色，证明中的外组包含这两圈。
 
-For $n\ge10$ the generator reads the strict local maximum, inserts zero for the first imaginary coordinate and divides the interleaved integers by $2^{256}$. These centres are for plotting. The arguments for global optimality and uniqueness are separate. The proofs for $n=11$ and $13$ through $18$ await independent review.
+For $n=19$, point 18 is exactly at the origin. Points 0–5 form the smallest regular hexagon. Points 6–17 are ordered by angle. The even indices form the largest hexagon and the odd indices form the intermediate one. The proof groups both as the twelve outer points. The plot distinguishes them by radius.
+
+对 $10\le n\le18$，取 `strict_local_maximum_mod_rotation` 行的 `center_numerators`，在第一个分量后插入 0，按实、虚交替除以 $2^{256}$。这些数据用于绘图。全局性与唯一性由各篇证明单独论证。十一、十三至十九点待独立复核。
+
+For $10\le n\le18$ the generator reads the strict local maximum, inserts zero for the first imaginary coordinate and divides the interleaved integers by $2^{256}$. These centres are for plotting. The arguments for global optimality and uniqueness are separate. The proofs for $n=11$ and $13$ through $19$ await independent review.
 
 ### 十七点的舍入误差 · Rounding at seventeen points
 
@@ -51,6 +56,18 @@ $$
 相对损失小于 $2.55\times10^{-27}$。
 
 After rescaling the printed coordinates to mass 18, the product is between 16.45265130 and 16.45265131 below the certified value. The relative loss is below $2.55\times10^{-27}$.
+
+### 十九点的舍入误差 · Rounding at nineteen points
+
+图册按三个半径和十二次单位根构造点集。用 CSV 的十进坐标及[乘积区间](../studies/nineteen-point-global/verification_report.json)精确核对，得
+
+$$
+3529.26463874<M_{19}-(19/q)^{171}\prod_{i<j}|w_i-w_j|^2<3529.26463875.
+$$
+
+相对损失小于 $1.36\times10^{-27}$。
+
+The generator uses the three radii and twelfth roots of unity. After rescaling the rounded CSV to mass 19, the relative loss is below $1.36\times10^{-27}$.
 
 ## 二至四点 · Two to four points
 
@@ -80,9 +97,9 @@ If one variable vanishes, say $C=0$, then $|AB|\le4$ and $|A-B|\le4$. Equality r
 
 ## 复现 · Reproduction
 
-从仓库根目录运行。第一条重建 HTML 和 CSV，第二条只检查文件、质心、质量及距离乘积。除上面的十七、十八点舍入检验外，图册检查使用浮点近似，精确证书另见[复现指南](REPRODUCING.md)。
+从仓库根目录运行。第一条重建 HTML 和 CSV，第二条只检查文件、质心、质量及距离乘积。除上面的十七至十九点舍入检验外，图册检查使用浮点近似，精确证书另见[复现指南](REPRODUCING.md)。
 
-From the repository root, the first command rebuilds the static files. The second checks them, the centroid, mass and product without writing. Gallery checks use floating point except for the two rational calculations above. See the [reproduction guide](REPRODUCING.md) for exact certificates.
+From the repository root, the first command rebuilds the static files. The second checks them, the centroid, mass and product without writing. Gallery checks use floating point except for the three rational calculations above. See the [reproduction guide](REPRODUCING.md) for exact certificates.
 
 ```sh
 python -B -S -O scripts/build_gallery.py

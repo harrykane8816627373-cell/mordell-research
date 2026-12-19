@@ -2,9 +2,13 @@
 
 更新于 **2026-12-19**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [构型图册](index.html)
 
+## 2026-12-19 十九点计算机辅助证明稿
+
+[十九点研究](../studies/nineteen-point-global/README.md)给出原点和三个正六边形的全局最优性与唯一性论证。[验证报告](../studies/nineteen-point-global/verification_report.json)记录 960,212 个细分节点、256 个相位区间，未决数为零。待独立复核，未计入 Lean 统计。中英文[图册](index.html#n19)与[坐标表](configurations.csv)已覆盖二至十九点，共 189 个点。
+
 ## 2026-12-19 十八点计算机辅助证明稿
 
-[十八点研究](../studies/eighteen-point-global/README.md)给出一近心、六中、十一外构型的全局最优性与唯一性论证。[验证报告](../studies/eighteen-point-global/verification_report.json)记录 1,221,253 个节点，未决数为零。待独立复核，未计入 Lean 统计。中英文[图册](index.html)与[坐标表](configurations.csv)现覆盖二至十八点，共 170 个点。
+[十八点研究](../studies/eighteen-point-global/README.md)给出一近心、六中、十一外构型的全局最优性与唯一性论证。[验证报告](../studies/eighteen-point-global/verification_report.json)记录 1,221,253 个节点，未决数为零。待独立复核，未计入 Lean 统计。中英文[图册](index.html)与[坐标表](configurations.csv)当时覆盖二至十八点，共 170 个点。
 
 ## 2026-12-19 十七点计算机辅助证明稿
 
