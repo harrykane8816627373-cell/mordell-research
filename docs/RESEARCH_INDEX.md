@@ -1,8 +1,12 @@
 # 研究索引
 
+## 十七点全局锐界与唯一性
+
+[十七点证明稿](../studies/seventeen-point-global/README.md)保留近心点的两个自由坐标，用多尺度张量表示、Ward 恒等式和固定步长角和限制任意最大点，再用三次消去和相位转矩区分对数乘积相差约 $1.84629\times10^{-8}$ 的两个驻点。[有限证书](../studies/seventeen-point-global/CERTIFICATES.md) · [复核命令](REPRODUCING.md#十七点全局锐界与唯一性) · [坐标](CONFIGURATIONS.md)
+
 ## 十六点全局锐界与唯一性
 
-[十六点证明稿](../studies/sixteen-point-global/README.md)用多尺度张量表示和 Ward 恒等式定位五内十一外构型，通过三次消去和转矩积分区分对数乘积只差约 $2.905\times10^{-12}$ 的两个驻点。[英文预印本与 DOI](https://doi.org/10.5281/zenodo.25393491) · [有限证书](../studies/sixteen-point-global/CERTIFICATES.md) · [复核命令](REPRODUCING.md#十六点全局锐界与唯一性) · [二至十六点中英文构型图册](index.html) · [坐标与来源](CONFIGURATIONS.md)
+[十六点证明稿](../studies/sixteen-point-global/README.md)用多尺度张量表示和 Ward 恒等式定位五内十一外构型，通过三次消去和转矩积分区分对数乘积只差约 $2.905\times10^{-12}$ 的两个驻点。[英文预印本与 DOI](https://doi.org/10.5281/zenodo.25393491) · [有限证书](../studies/sixteen-point-global/CERTIFICATES.md) · [复核命令](REPRODUCING.md#十六点全局锐界与唯一性) · [二至十七点中英文构型图册](index.html) · [坐标与来源](CONFIGURATIONS.md)
 
 ## 十五点全局锐界与唯一性
 

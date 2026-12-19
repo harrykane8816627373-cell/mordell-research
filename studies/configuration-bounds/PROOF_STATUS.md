@@ -15,6 +15,10 @@
 
 两案的无自由参数端到端总装定理（`SharpMaster.twelve_sharp_master` 与 `SharpMaster.ten_sharp_master`）及八/九点全局解析桥接（`EightNineGlobal`）已闭合全部 44×44 接触线性系统、38 块 Gram/变分矩阵正定性（双案接触核 26 块 + 十二点 Ward 核 12 块）、**十二点全部两个内层根盒端到端桥接（`0.txt` 全 7,595 个 SWAR 节点 + 接触盒 13 `n` 与 `1.txt` 39 节点，共 7,634 节点）**、**十点无自由参数具体锐核 `TenSharpKernel.sharpKernel`**、**全部 29/29 个局部接触盒（十点 15 个 + 十二点 14 个）**、双案精确内层人口（十点 `= 2`、十二点 `= 3`）、二阶 Schwarz 删点锐必要域、十点八外点径向离散与外层恢复、八/九点必要域（含九点 `‖A‖ ≤ 4`）与唯一正多边形轨道、一般 `n` 严格递减/最优方差折扣/复 Hadamard–库仑桥/双加强薄条带谱容量/锐化微观与边缘覆盖/指数级 Carathéodory 子集矩裕度/径向 CDF 与厚环排除/中心正多边形完整稳定谱与全 `n ≥ 10` 全局次优/共线 Hermite 精确极大值（`GeneralNRecurrence`、`GeneralNBounds`、`GeneralNSpectralStrip`、`GeneralNCovering`、`GeneralNSubsetMargin`、`GeneralNCenteredPolygon`）及一般 `n` 多环刚性与连续相位/层数界，目前仅保留以下显式前提：十二点 728,050 节点完整覆盖树中除已消去的全部 7,634 内层节点（根盒 `0, 1` + 接触盒 13）外的其余 4 个有符号根盒（`2..5`）及接触盒 13 的三条精确接触方程，十点 50,267 节点中除全 15 局部接触盒外的其余非接触数值叶子，大规模径向分带禁区覆盖树，以及八/九点在 `D₈, D₉` 上的连续三变量核覆盖。下方的全局锐界由论文与现有的 Python 标准库精确证书给出。 [Lean 构建与公理审计](../../formalization/README.md) · [在线门户](../../docs/index.html)
 
+## 十七点全局锐值与等号
+
+[计算机辅助证明稿](../seventeen-point-global/README.md)给出 M₁₇ ≈ 2.065764737911370782 × 10²⁵。极值构型在旋转与重排下唯一，十种半径分为一近心、五中、十一外，唯一的镜轴上有三个点。近心点半径严格大于零。固定步长的角偏差零和约束、三次消去和相位转矩界区分了两个相近的驻点。[本地复核报告](../seventeen-point-global/verification_report.json)覆盖 50 个点对定义域、1,050,702 个节点、192 个曲率区间和 1,000 个转矩区间。待独立复核，尚未完成 Lean 形式化。
+
 ## 十六点全局锐值与等号
 
 [计算机辅助证明稿](../sixteen-point-global/README.md)给出 M₁₆ ≈ 9.084490513916778 × 10²²。旋转与重排下唯一的五内十一外构型有九种半径和一条镜轴。镜轴上两点分居原点两侧，另一同侧驻点有上升方向。[本地复核报告](../sixteen-point-global/verification_report.json)覆盖 507,762 个节点、192 个曲率区间和 1,000 个转矩区间。英文预印本第 1 版已由 Zenodo 归档：[DOI 10.5281/zenodo.25393491](https://doi.org/10.5281/zenodo.25393491) · [英文 PDF](../sixteen-point-global/manuscript/mordell-n16-proof.pdf) · [引用与验证包](../sixteen-point-global/manuscript/README.md)。待独立复核，尚未完成 Lean 形式化。
@@ -129,6 +133,7 @@ M_n=\max_{\sum_i|z_i|^2=n}\prod_{i\lt j}|z_i-z_j|^2,\qquad N=\frac{n(n-1)}2.
 |十四点|四内十外，五种半径，两条镜轴|[证明稿](../fourteen-point-global/README.md) · [英文预印本](https://doi.org/10.5281/zenodo.25393356) · [复核](../fourteen-point-global/CERTIFICATES.md)|
 |十五点|四内十一外，九种半径，一条镜轴|[证明稿](../fifteen-point-global/README.md) · [英文预印本](https://doi.org/10.5281/zenodo.25393453) · [复核](../fifteen-point-global/CERTIFICATES.md)|
 |十六点|五内十一外，九种半径，一条镜轴|[证明稿](../sixteen-point-global/README.md) · [英文预印本](https://doi.org/10.5281/zenodo.25393491) · [复核](../sixteen-point-global/CERTIFICATES.md)|
+|十七点|一近心、五中、十一外，十种半径，一条镜轴|[证明稿](../seventeen-point-global/README.md) · [复核](../seventeen-point-global/CERTIFICATES.md) · [根盒](../seventeen-point-global/roots.json)|
 |n≥10|中心正 (n−1) 边形严格全局次优|[十点整数比较与转换证明](../../docs/TEN_POINT_TRANSITION.md)、[Ji–Xu–Yu §5](https://arxiv.org/pdf/2611.03088v1)；n≥11 使用 Gueron–Shafrir 不稳定性定理；十点实际最优者见本页全局锐界|
 |中心正多边形类|5≤n≤10模旋转严格局部最大；n=10使用四阶项，n≥11有显式增益扰动|[一般 n 审核第6、7节](../earlier-results/general_n_proof.md)；五点中心正方形、十点中心正九边形仍全局次优|
 |一般 n|已有有限上下界、全局网格包围、结构与渐近定理|没有得到所有有限 n 的简洁锐值公式；有限代数刻画不代表已执行巨大消元或枚举|

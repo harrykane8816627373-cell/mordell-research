@@ -1,8 +1,8 @@
 # 冻结证书与研究专题目录 (`studies/`)
 
-本目录集中存放原有 **96 个研究与精确证书专题** 和新增的十一点、十三至十六点全局证明稿。为 **100% 保持全部 108 份 SHA-256 清单、硬编码哈希检查与 377 个 Python 精确验收脚本原字节不变**，所有专题目录作为平级子目录统一归档于 `studies/` 下（原扁平根目录快照已永久标记于 Git Tag `archive-flat-layout-2026-12-06`）。
+本目录集中存放原有 **96 个研究与精确证书专题** 和新增的十一点、十三至十七点全局证明稿。为 **100% 保持全部 108 份 SHA-256 清单、硬编码哈希检查与 377 个 Python 精确验收脚本原字节不变**，所有专题目录作为平级子目录统一归档于 `studies/` 下（原扁平根目录快照已永久标记于 Git Tag `archive-flat-layout-2026-12-06`）。
 
-> 建议通过 [中英文静态图册](../docs/index.html) 或下方按主题分组的快捷入口查找，新增的十一点、十三至十六点证明稿见下表。
+> 建议通过 [中英文静态图册](../docs/index.html) 或下方按主题分组的快捷入口查找，新增的十一点、十三至十七点证明稿见下表。
 
 ---
 
@@ -17,6 +17,7 @@
 | **十四点全局锐界与唯一性** | [`fourteen-point-global/`](fourteen-point-global/README.md) · [DOI](https://doi.org/10.5281/zenodo.25393356) | 四内十外，349,800 节点，256 个曲率区间，含英文预印本与验证包，待独立复核 |
 | **十五点全局锐界与唯一性** | [`fifteen-point-global/`](fifteen-point-global/README.md) · [DOI](https://doi.org/10.5281/zenodo.25393453) | 四内十一外，563,213 节点，192 个曲率区间，含英文预印本与验证包，待独立复核 |
 | **十六点全局锐界与唯一性** | [`sixteen-point-global/`](sixteen-point-global/README.md) · [DOI](https://doi.org/10.5281/zenodo.25393491) | 五内十一外，507,762 节点，192 个曲率区间，含英文预印本与验证包，待独立复核 |
+| **十七点全局锐界与唯一性** | [`seventeen-point-global/`](seventeen-point-global/README.md) | 一近心、五中、十一外，1,050,702 节点，192 个曲率区间，待独立复核 |
 | **当前证明状态总表** | [`configuration-bounds/PROOF_STATUS.md`](configuration-bounds/PROOF_STATUS.md) | 全项目定理边界、Lean 进度与构型上下界总表 |
 | **八点与九点全局重放** | [`eight-point-global/`](eight-point-global/README.md) · [`nine-point-global/`](nine-point-global/README.md) | Ji–Xu–Yu 外部全局核证书重放与严格子集桥接 |
 | **一般点数结构与层数** | [`general-structure/`](general-structure/README.md) · [`annular-layer/`](annular-layer/README.md) | 连续相位相容性、严格环对缺额与 $`K > 0.51\sqrt{n}`$ 层数定理 |

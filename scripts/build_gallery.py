@@ -1,5 +1,6 @@
 """Emit the bilingual static gallery and CSV from formulae and certified centers."""
 
+from fractions import Fraction
 from pathlib import Path
 import argparse
 import cmath
@@ -23,13 +24,14 @@ PROOFS = {
     14: "studies/fourteen-point-global/README.md",
     15: "studies/fifteen-point-global/README.md",
     16: "studies/sixteen-point-global/README.md",
+    17: "studies/seventeen-point-global/README.md",
 }
 VALUES = {10: "5.382302589566", 11: "3.188832084932", 12: "2.599464093232",
           13: "2.457338543554", 14: "3.163671705335", 15: "4.620677150029",
-          16: "9.084490513917"}
+          16: "9.084490513917", 17: "2.065764737911"}
 # Each entry is a population, or a radial level for n = 10, 12.
 GROUPS = {10: (2, 4, 4), 11: (3, 8), 12: (3, 3, 6), 13: (4, 9),
-          14: (4, 10), 15: (4, 11), 16: (5, 11)}
+          14: (4, 10), 15: (4, 11), 16: (5, 11), 17: (1, 5, 11)}
 NAMES = {
     2: ("一对对径点", "Antipodal pair"),
     3: ("正三角形", "Equilateral triangle"),
@@ -46,6 +48,7 @@ NAMES = {
     14: ("五种半径 · 两条镜轴", "Five radii · two axes"),
     15: ("九种半径 · 一条镜轴", "Nine radii · one axis"),
     16: ("九种半径 · 一条镜轴", "Nine radii · one axis"),
+    17: ("十种半径 · 一条镜轴", "Ten radii · one axis"),
 }
 
 
@@ -60,8 +63,9 @@ def config(n):
         z = [0j] * (n - m) + [math.sqrt(n/m)*cmath.exp(2j*math.pi*k/m) for k in range(m)]
         groups = (n,) if n <= 5 else (1, n - 1)
     else:
-        file = {15: "fifteen-point-global/root.json", 16: "sixteen-point-global/roots.json"}.get(
-            n, "validated-maxima/certificates.json")
+        file = {15: "fifteen-point-global/root.json",
+                16: "sixteen-point-global/roots.json",
+                17: "seventeen-point-global/roots.json"}.get(n, "validated-maxima/certificates.json")
         data = json.loads((ROOT / "studies" / file).read_bytes())
         rows = [r for r in data["rows"] if r["n"] == n and
                 r["classification"] == "strict_local_maximum_mod_rotation"]
@@ -70,7 +74,12 @@ def config(n):
         xy.insert(1, 0)
         z = [complex(a, b) / 2**data["center_exponent"] for a, b in zip(xy[::2], xy[1::2])]
         groups = GROUPS[n]
-        need(sum(abs(v) < .8 for v in z) == groups[0], ("inner count", n))
+        if n == 17:
+            centre, = (v for v in z if abs(v) < .25)
+            need(-.006 < centre.real < -.005 and centre.imag == 0, "near-centre point")
+            need(sum(.25 <= abs(v) < .8 for v in z) == 5, "five middle points")
+        else:
+            need(sum(abs(v) < .8 for v in z) == groups[0], ("inner count", n))
         if n in (10, 12):
             need(sum(.8 < abs(v) < 1.10 for v in z) == groups[1], ("middle count", n))
     need(len(z) == n == sum(groups) and abs(sum(z)) < 1e-12, ("centering", n))
@@ -84,7 +93,7 @@ def config(n):
         ref = n**a/(n-1)**b
         value = f"= {n}<sup>{a}</sup> / {n-1}<sup>{b}</sup>"
     else:
-        p = 2*n - 10
+        p = 25 if n == 17 else 2*n - 10
         ref = float(VALUES[n])*10**p
         value = f"≈ {VALUES[n]} × 10<sup>{p}</sup>"
     need(abs(product/ref-1) < 5e-13, ("distance product", n, product, ref))
@@ -114,6 +123,16 @@ def plot(n, z, tags):
         for k in indices:
             x, y = xy[k]
             svg.append(f'<circle class="vertex {tag}" cx="{x}" cy="{y}" r="5.8"/>')
+    if n == 17:
+        # A 50x enlargement of the displacement, with the same axis orientation.
+        point = z[tags.index("inner")]
+        svg.extend([
+            '<g class="inset" aria-label="原点附近放大 50 倍 · Near the origin, 50×">',
+            '<rect x="72" y="-124" width="52" height="43" rx="3" fill="none" stroke="#b9c7c2"/>',
+            '<text x="77" y="-111" font-size="10" fill="#48606b">×50</text>',
+            '<path d="M76 -96H120 M112 -109V-85" stroke="#82958e" fill="none"/>',
+            f'<circle cx="{112+4600*point.real:.4f}" cy="-96" r="4" fill="var(--rust)"/>',
+            '</g>'])
     return "\n".join([*svg, '</svg>'])
 
 
@@ -186,13 +205,13 @@ h2 em{font-size:19px;margin:0}
 .grid{display:grid;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .cols4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
-article{padding:14px clamp(10px,1.45vw,20px) 18px;text-align:center;border-right:1px solid var(--line)}
+article{container-type:inline-size;padding:14px clamp(10px,1.45vw,20px) 18px;text-align:center;border-right:1px solid var(--line)}
 article:last-child{border-right:0}
 h3{margin:0;font-size:23px;font-weight:400}
 h3 small{color:var(--muted);font:14px system-ui}
 .name{font-weight:600}
 .name span{display:block;font-weight:400}
-.value{font-size:19px;margin:8px 0;font-variant-numeric:tabular-nums}
+.value{font-size:17px;font-size:clamp(14px,7.4cqw,19px);margin:8px 0;font-variant-numeric:tabular-nums}
 article a{font-size:13px}
 .notes{padding:24px 0;font-size:15px}
 footer{border-top:1px solid var(--ink);padding-block:24px 42px}
@@ -203,7 +222,13 @@ footer{border-top:1px solid var(--ink);padding-block:24px 42px}
 .intro{gap:2%}
 }
 @media(max-width:780px){
-.intro{grid-template-columns:1fr;padding:22px 0;gap:16px}
+.intro{grid-template-columns:1fr;padding:22px 0;gap:8px}
+.summary{display:contents}
+.summary p,.summary .formula,.summary .featured,.summary .links{margin:0}
+.summary h1{margin:0 0 6px}
+.intro figure{grid-row:4;margin-block:4px 12px}
+.intro figcaption{font-size:13px}
+.summary .links{margin-top:6px;gap:8px 14px}
 figure svg{max-width:316px}
 .cols3{grid-template-columns:1fr}
 .cols3 article{border-right:0;border-bottom:1px solid var(--line)}
@@ -214,7 +239,7 @@ h2{gap:5px 12px}
 .cols4{grid-template-columns:1fr}
 article{border:0;border-bottom:1px solid var(--line)}
 article:last-child{border-bottom:0}
-.links{font-size:13px;gap:8px 14px}
+.links,.summary .links{font-size:13px;gap:8px 12px}
 .formula,.featured{font-size:19px}
 h1{font-size:34px}
 }
@@ -238,17 +263,17 @@ def page(data):
         (2, 5, "单位圆上的点", "Points on the unit circle"),
         (6, 9, "中心点与正多边形", "A central point and a regular polygon"),
         (10, 12, "多重半径", "Multiple radii"),
-        (13, 15, "四个内点", "Four inner points"),
+        (13, 16, "四或五个内点", "Four or five inner points"),
     ]
     gallery = "\n".join(section(*g, data) for g in groups)
-    z, tags, value = data[16]
+    z, tags, value = data[17]
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23006f68'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23faf9f5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23bc472c'/%3E%3C/svg%3E">
-<title>Mordell 距离乘积 · Extremal configurations, n = 2–16</title>
+<title>Mordell 距离乘积 · Extremal configurations, n = 2–17</title>
 <style>{STYLE}</style>
 </head>
 <body>
@@ -258,22 +283,22 @@ def page(data):
 <a href="{BLOB}docs/REPRODUCING.md">复核 · Reproduction</a>
 <a href="{BASE}">GitHub ↗</a></nav></header>
 <main id="results">
-<section class="intro" id="n16">
+<section class="intro" id="n17">
 <div class="summary">
-<div class="kicker">极值构型图册　/　<i>n</i> = 2–16</div>
+<div class="kicker">极值构型图册　/　<i>n</i> = 2–17</div>
 <h1>Mordell 距离乘积<em lang="en">Mordell distance product</em></h1>
 <div class="formula"><i>M</i><sub>n</sub> = max ∏<sub>i &lt; j</sub> |z<sub>i</sub> − z<sub>j</sub>|²　 ∑ |z<sub>i</sub>|² = n</div>
-<p><strong>十六点</strong>　五个内点与十一个外点共有九种半径。唯一镜轴上的两个点分居原点两侧。整体旋转和重排视为同一构型。</p>
-<p lang="en"><strong>Sixteen points.</strong> Five inner and eleven outer points occupy nine radii. The two points on the sole mirror axis lie on opposite sides of the origin. Rotations and relabelings are equivalent.</p>
-<div class="featured"><i>M</i><sub>16</sub> {value}</div>
-<p>英文预印本已发布至 Zenodo，待独立复核。</p>
-<p lang="en">English preprint published on Zenodo; awaiting independent review.</p>
-<div class="links"><a href="{BLOB}{PROOFS[16]}">十六点证明 · Proof</a>
-<a href="https://doi.org/10.5281/zenodo.25393491">Zenodo DOI ↗</a>
-<a href="{BLOB}studies/sixteen-point-global/verification_report.json">验证报告 · Report</a></div>
+<p><strong>十七点</strong>　构型有十种半径，唯一的镜轴上有三个点。近心点距原点约 0.00585，右上图将偏移放大 50 倍。</p>
+<p lang="en"><strong>Seventeen points.</strong> The 1 + 5 + 11 configuration has ten distinct radii and three points on its only mirror axis. The innermost point lies about 0.00585 from the origin. The inset magnifies this offset 50 times.</p>
+<div class="featured"><i>M</i><sub>17</sub> {value}</div>
+<p>计算机辅助证明稿给出旋转和重排下的唯一性，待独立复核。</p>
+<p lang="en">The computer-assisted proof of uniqueness up to rotation and permutation awaits independent review.</p>
+<div class="links"><a href="{BLOB}{PROOFS[17]}">十七点证明 · Proof</a>
+<a href="{BLOB}studies/seventeen-point-global/CERTIFICATES.md">证书 · Certificates</a>
+<a href="{BLOB}studies/seventeen-point-global/verification_report.json">验证报告 · Report</a></div>
 </div>
-<figure>{plot(16,z,tags)}
-<figcaption><b class="inner">5 内点 · Inner</b>　+　<b class="outer">11 外点 · Outer</b></figcaption></figure>
+<figure>{plot(17,z,tags)}
+<figcaption><b class="inner">1 近心 · Inner</b>　+　<b class="middle">5 中间 · Middle</b>　+　<b class="outer">11 外 · Outer</b></figcaption></figure>
 </section>
 <div class="legend" id="visualizer"><span>
 <b class="inner">● 内 · Inner</b><b class="middle">● 中 · Middle</b><b class="outer">● 外 · Outer</b>
@@ -283,11 +308,12 @@ def page(data):
 <div class="notes">
 <p>每幅图给出一个代表构型。颜色表示点组，同组点的半径可以不同。连线只用于标示组内顺序。坐标经过舍入，精确值与证明条件见各图下方链接。</p>
 <p lang="en">Each plot shows one representative. Colours group points, which may have different radii. Lines show their order within each group. Coordinates are rounded. The links give the mathematical definitions and proof assumptions.</p>
-<p>六、七点依赖外部分类。八、九点采用 Ji、Xu、Yu 的证书。十一、十三至十六点的证明仍待独立复核。</p>
-<p lang="en">The six- and seven-point arguments use an external classification. The eight- and nine-point certificates are due to Ji, Xu and Yu. The cases n = 11 and 13–16 await independent review.</p>
+<p>六、七点依赖外部分类。八、九点采用 Ji、Xu、Yu 的证书。十一、十三至十七点的证明仍待独立复核。</p>
+<p lang="en">The six- and seven-point arguments use an external classification. The eight- and nine-point certificates are due to Ji, Xu and Yu. The cases n = 11 and 13–17 await independent review.</p>
 </div>
 </main>
 <footer><div class="links"><a href="{BLOB}docs/CONFIGURATIONS.md">构型来源 · Data</a>
+<a href="https://doi.org/10.5281/zenodo.25393491">十六点 · n = 16 DOI ↗</a>
 <a id="papers" href="{BLOB}papers/README.md">论文 · Papers</a>
 <a id="lean" href="{BLOB}formalization/README.md">形式化 · Lean</a>
 <a id="explorer" href="{BLOB}docs/RESEARCH_INDEX.md">研究索引 · Research</a></div>
@@ -296,11 +322,27 @@ def page(data):
 """
 
 
+def check_rounded_seventeen(rows):
+    # Work with the actual decimal coordinates. The common scale cancels
+    # on multiplying the squared-distance product by (17 / mass)^136.
+    coords = [tuple(map(Fraction, row.split(",")[-2:])) for row in rows if row.startswith("17,")]
+    need(len(coords) == 17, "seventeen CSV rows")
+    mass = sum(x*x + y*y for x, y in coords)
+    product = math.prod((x-a)**2 + (y-b)**2
+                        for j, (x, y) in enumerate(coords) for a, b in coords[:j])
+    normalized = product * (17/mass)**136
+    report = ROOT / "studies/seventeen-point-global/verification_report.json"
+    lo, hi = map(Fraction, json.loads(report.read_bytes())["product_interval"])
+    need(Fraction(".03738911") < lo-normalized <= hi-normalized < Fraction(".03738912"),
+         "normalized CSV product")
+    need(1-normalized/hi < Fraction("1.81e-27"), "relative CSV rounding loss")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true", help="verify without writing")
     check = ap.parse_args().check
-    data = {n: config(n) for n in range(2, 17)}
+    data = {n: config(n) for n in range(2, 18)}
     for name in PROOFS.values():
         need((ROOT / name).is_file(), name)
     rows = ["n,index,group,x,y"]
@@ -308,6 +350,7 @@ def main():
         for j, (v, tag) in enumerate(zip(z, tags)):
             x, y = (0. if abs(t) < 1e-14 else t for t in (v.real, v.imag))
             rows.append(f"{n},{j},{tag},{x:.14f},{y:.14f}")
+    check_rounded_seventeen(rows)
     files = {"index.html": page(data), "configurations.csv": "\n".join(rows) + "\n"}
     for name, content in files.items():
         path = ROOT / "docs" / name

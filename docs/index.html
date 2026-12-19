@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23006f68'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23faf9f5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23bc472c'/%3E%3C/svg%3E">
-<title>Mordell 距离乘积 · Extremal configurations, n = 2–16</title>
+<title>Mordell 距离乘积 · Extremal configurations, n = 2–17</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#192f3a;--sea:#006f68;--rust:#bc472c;--ochre:#936211;--line:#d3dcd6;--muted:#48606b;--paper:#faf9f5}
@@ -46,13 +46,13 @@ h2 em{font-size:19px;margin:0}
 .grid{display:grid;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .cols4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
-article{padding:14px clamp(10px,1.45vw,20px) 18px;text-align:center;border-right:1px solid var(--line)}
+article{container-type:inline-size;padding:14px clamp(10px,1.45vw,20px) 18px;text-align:center;border-right:1px solid var(--line)}
 article:last-child{border-right:0}
 h3{margin:0;font-size:23px;font-weight:400}
 h3 small{color:var(--muted);font:14px system-ui}
 .name{font-weight:600}
 .name span{display:block;font-weight:400}
-.value{font-size:19px;margin:8px 0;font-variant-numeric:tabular-nums}
+.value{font-size:17px;font-size:clamp(14px,7.4cqw,19px);margin:8px 0;font-variant-numeric:tabular-nums}
 article a{font-size:13px}
 .notes{padding:24px 0;font-size:15px}
 footer{border-top:1px solid var(--ink);padding-block:24px 42px}
@@ -63,7 +63,13 @@ footer{border-top:1px solid var(--ink);padding-block:24px 42px}
 .intro{gap:2%}
 }
 @media(max-width:780px){
-.intro{grid-template-columns:1fr;padding:22px 0;gap:16px}
+.intro{grid-template-columns:1fr;padding:22px 0;gap:8px}
+.summary{display:contents}
+.summary p,.summary .formula,.summary .featured,.summary .links{margin:0}
+.summary h1{margin:0 0 6px}
+.intro figure{grid-row:4;margin-block:4px 12px}
+.intro figcaption{font-size:13px}
+.summary .links{margin-top:6px;gap:8px 14px}
 figure svg{max-width:316px}
 .cols3{grid-template-columns:1fr}
 .cols3 article{border-right:0;border-bottom:1px solid var(--line)}
@@ -74,7 +80,7 @@ h2{gap:5px 12px}
 .cols4{grid-template-columns:1fr}
 article{border:0;border-bottom:1px solid var(--line)}
 article:last-child{border-bottom:0}
-.links{font-size:13px;gap:8px 14px}
+.links,.summary .links{font-size:13px;gap:8px 12px}
 .formula,.featured{font-size:19px}
 h1{font-size:34px}
 }
@@ -99,44 +105,51 @@ svg{max-width:160px}
 <a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/docs/REPRODUCING.md">复核 · Reproduction</a>
 <a href="https://github.com/harrykane8816627373-cell/mordell-research">GitHub ↗</a></nav></header>
 <main id="results">
-<section class="intro" id="n16">
+<section class="intro" id="n17">
 <div class="summary">
-<div class="kicker">极值构型图册　/　<i>n</i> = 2–16</div>
+<div class="kicker">极值构型图册　/　<i>n</i> = 2–17</div>
 <h1>Mordell 距离乘积<em lang="en">Mordell distance product</em></h1>
 <div class="formula"><i>M</i><sub>n</sub> = max ∏<sub>i &lt; j</sub> |z<sub>i</sub> − z<sub>j</sub>|²　 ∑ |z<sub>i</sub>|² = n</div>
-<p><strong>十六点</strong>　五个内点与十一个外点共有九种半径。唯一镜轴上的两个点分居原点两侧。整体旋转和重排视为同一构型。</p>
-<p lang="en"><strong>Sixteen points.</strong> Five inner and eleven outer points occupy nine radii. The two points on the sole mirror axis lie on opposite sides of the origin. Rotations and relabelings are equivalent.</p>
-<div class="featured"><i>M</i><sub>16</sub> ≈ 9.084490513917 × 10<sup>22</sup></div>
-<p>英文预印本已发布至 Zenodo，待独立复核。</p>
-<p lang="en">English preprint published on Zenodo; awaiting independent review.</p>
-<div class="links"><a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/sixteen-point-global/README.md">十六点证明 · Proof</a>
-<a href="https://doi.org/10.5281/zenodo.25393491">Zenodo DOI ↗</a>
-<a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/sixteen-point-global/verification_report.json">验证报告 · Report</a></div>
+<p><strong>十七点</strong>　构型有十种半径，唯一的镜轴上有三个点。近心点距原点约 0.00585，右上图将偏移放大 50 倍。</p>
+<p lang="en"><strong>Seventeen points.</strong> The 1 + 5 + 11 configuration has ten distinct radii and three points on its only mirror axis. The innermost point lies about 0.00585 from the origin. The inset magnifies this offset 50 times.</p>
+<div class="featured"><i>M</i><sub>17</sub> ≈ 2.065764737911 × 10<sup>25</sup></div>
+<p>计算机辅助证明稿给出旋转和重排下的唯一性，待独立复核。</p>
+<p lang="en">The computer-assisted proof of uniqueness up to rotation and permutation awaits independent review.</p>
+<div class="links"><a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/seventeen-point-global/README.md">十七点证明 · Proof</a>
+<a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/seventeen-point-global/CERTIFICATES.md">证书 · Certificates</a>
+<a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/seventeen-point-global/verification_report.json">验证报告 · Report</a></div>
 </div>
-<figure><svg viewBox="-126 -126 252 252" role="img" aria-labelledby="title16">
-<title id="title16">16 点 · 九种半径 · 一条镜轴 / 16 points · Nine radii · one axis</title>
+<figure><svg viewBox="-126 -126 252 252" role="img" aria-labelledby="title17">
+<title id="title17">17 点 · 十种半径 · 一条镜轴 / 17 points · Ten radii · one axis</title>
 <circle class="unit" r="92"/>
 <path class="axis" d="M-121 0H121 M0 -121V121"/>
-<polyline class="outer" points="-102.0031,30.6221 -69.4546,79.2952 -14.7795,106.4445 43.1385,95.2397 90.9829,58.2323 104.2284,-0.0000 90.9829,-58.2323 43.1385,-95.2397 -14.7795,-106.4445 -69.4546,-79.2952 -102.0031,-30.6221 -102.0031,30.6221"/>
-<circle class="vertex outer" cx="-102.0031" cy="30.6221" r="5.8"/>
-<circle class="vertex outer" cx="-69.4546" cy="79.2952" r="5.8"/>
-<circle class="vertex outer" cx="-14.7795" cy="106.4445" r="5.8"/>
-<circle class="vertex outer" cx="43.1385" cy="95.2397" r="5.8"/>
-<circle class="vertex outer" cx="90.9829" cy="58.2323" r="5.8"/>
-<circle class="vertex outer" cx="104.2284" cy="-0.0000" r="5.8"/>
-<circle class="vertex outer" cx="90.9829" cy="-58.2323" r="5.8"/>
-<circle class="vertex outer" cx="43.1385" cy="-95.2397" r="5.8"/>
-<circle class="vertex outer" cx="-14.7795" cy="-106.4445" r="5.8"/>
-<circle class="vertex outer" cx="-69.4546" cy="-79.2952" r="5.8"/>
-<circle class="vertex outer" cx="-102.0031" cy="-30.6221" r="5.8"/>
-<polyline class="inner" points="-14.7257,45.3202 38.5525,28.0104 38.5525,-28.0104 -14.7257,-45.3202 -47.6504,-0.0000 -14.7257,45.3202"/>
-<circle class="vertex inner" cx="-14.7257" cy="45.3202" r="5.8"/>
-<circle class="vertex inner" cx="38.5525" cy="28.0104" r="5.8"/>
-<circle class="vertex inner" cx="38.5525" cy="-28.0104" r="5.8"/>
-<circle class="vertex inner" cx="-14.7257" cy="-45.3202" r="5.8"/>
-<circle class="vertex inner" cx="-47.6504" cy="-0.0000" r="5.8"/>
+<polyline class="outer" points="-103.4917,32.1327 -70.5021,80.0648 -13.7711,108.8808 43.4583,95.6758 93.4683,59.0625 104.3608,-0.0000 93.4683,-59.0625 43.4583,-95.6758 -13.7711,-108.8808 -70.5021,-80.0648 -103.4917,-32.1327 -103.4917,32.1327"/>
+<circle class="vertex outer" cx="-103.4917" cy="32.1327" r="5.8"/>
+<circle class="vertex outer" cx="-70.5021" cy="80.0648" r="5.8"/>
+<circle class="vertex outer" cx="-13.7711" cy="108.8808" r="5.8"/>
+<circle class="vertex outer" cx="43.4583" cy="95.6758" r="5.8"/>
+<circle class="vertex outer" cx="93.4683" cy="59.0625" r="5.8"/>
+<circle class="vertex outer" cx="104.3608" cy="-0.0000" r="5.8"/>
+<circle class="vertex outer" cx="93.4683" cy="-59.0625" r="5.8"/>
+<circle class="vertex outer" cx="43.4583" cy="-95.6758" r="5.8"/>
+<circle class="vertex outer" cx="-13.7711" cy="-108.8808" r="5.8"/>
+<circle class="vertex outer" cx="-70.5021" cy="-80.0648" r="5.8"/>
+<circle class="vertex outer" cx="-103.4917" cy="-32.1327" r="5.8"/>
+<polyline class="middle" points="-17.9389,54.0399 45.4919,33.3448 45.4919,-33.3448 -17.9389,-54.0399 -57.2522,-0.0000 -17.9389,54.0399"/>
+<circle class="vertex middle" cx="-17.9389" cy="54.0399" r="5.8"/>
+<circle class="vertex middle" cx="45.4919" cy="33.3448" r="5.8"/>
+<circle class="vertex middle" cx="45.4919" cy="-33.3448" r="5.8"/>
+<circle class="vertex middle" cx="-17.9389" cy="-54.0399" r="5.8"/>
+<circle class="vertex middle" cx="-57.2522" cy="-0.0000" r="5.8"/>
+<circle class="vertex inner" cx="-0.5382" cy="-0.0000" r="5.8"/>
+<g class="inset" aria-label="原点附近放大 50 倍 · Near the origin, 50×">
+<rect x="72" y="-124" width="52" height="43" rx="3" fill="none" stroke="#b9c7c2"/>
+<text x="77" y="-111" font-size="10" fill="#48606b">×50</text>
+<path d="M76 -96H120 M112 -109V-85" stroke="#82958e" fill="none"/>
+<circle cx="85.0906" cy="-96" r="4" fill="var(--rust)"/>
+</g>
 </svg>
-<figcaption><b class="inner">5 内点 · Inner</b>　+　<b class="outer">11 外点 · Outer</b></figcaption></figure>
+<figcaption><b class="inner">1 近心 · Inner</b>　+　<b class="middle">5 中间 · Middle</b>　+　<b class="outer">11 外 · Outer</b></figcaption></figure>
 </section>
 <div class="legend" id="visualizer"><span>
 <b class="inner">● 内 · Inner</b><b class="middle">● 中 · Middle</b><b class="outer">● 外 · Outer</b>
@@ -366,8 +379,8 @@ svg{max-width:160px}
 </article></div>
 </section>
 <section>
-<h2><span>13–15</span>四个内点 <em lang="en">Four inner points</em></h2>
-<div class="grid cols3"><article id="n13">
+<h2><span>13–16</span>四或五个内点 <em lang="en">Four or five inner points</em></h2>
+<div class="grid cols4"><article id="n13">
   <h3><span><i>n</i> = 13</span><small>4 + 9</small></h3>
   <svg viewBox="-126 -126 252 252" role="img" aria-labelledby="title13">
 <title id="title13">13 点 · 七种半径 · 一条镜轴 / 13 points · Seven radii · one axis</title>
@@ -447,16 +460,46 @@ svg{max-width:160px}
   <div class="name">九种半径 · 一条镜轴<span lang="en">Nine radii · one axis</span></div>
   <div class="value"><i>M</i><sub>15</sub> ≈ 4.620677150029 × 10<sup>20</sup></div>
   <a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/fifteen-point-global/README.md">预印本待复核 · Preprint ↗</a>
+</article>
+<article id="n16">
+  <h3><span><i>n</i> = 16</span><small>5 + 11</small></h3>
+  <svg viewBox="-126 -126 252 252" role="img" aria-labelledby="title16">
+<title id="title16">16 点 · 九种半径 · 一条镜轴 / 16 points · Nine radii · one axis</title>
+<circle class="unit" r="92"/>
+<path class="axis" d="M-121 0H121 M0 -121V121"/>
+<polyline class="outer" points="-102.0031,30.6221 -69.4546,79.2952 -14.7795,106.4445 43.1385,95.2397 90.9829,58.2323 104.2284,-0.0000 90.9829,-58.2323 43.1385,-95.2397 -14.7795,-106.4445 -69.4546,-79.2952 -102.0031,-30.6221 -102.0031,30.6221"/>
+<circle class="vertex outer" cx="-102.0031" cy="30.6221" r="5.8"/>
+<circle class="vertex outer" cx="-69.4546" cy="79.2952" r="5.8"/>
+<circle class="vertex outer" cx="-14.7795" cy="106.4445" r="5.8"/>
+<circle class="vertex outer" cx="43.1385" cy="95.2397" r="5.8"/>
+<circle class="vertex outer" cx="90.9829" cy="58.2323" r="5.8"/>
+<circle class="vertex outer" cx="104.2284" cy="-0.0000" r="5.8"/>
+<circle class="vertex outer" cx="90.9829" cy="-58.2323" r="5.8"/>
+<circle class="vertex outer" cx="43.1385" cy="-95.2397" r="5.8"/>
+<circle class="vertex outer" cx="-14.7795" cy="-106.4445" r="5.8"/>
+<circle class="vertex outer" cx="-69.4546" cy="-79.2952" r="5.8"/>
+<circle class="vertex outer" cx="-102.0031" cy="-30.6221" r="5.8"/>
+<polyline class="inner" points="-14.7257,45.3202 38.5525,28.0104 38.5525,-28.0104 -14.7257,-45.3202 -47.6504,-0.0000 -14.7257,45.3202"/>
+<circle class="vertex inner" cx="-14.7257" cy="45.3202" r="5.8"/>
+<circle class="vertex inner" cx="38.5525" cy="28.0104" r="5.8"/>
+<circle class="vertex inner" cx="38.5525" cy="-28.0104" r="5.8"/>
+<circle class="vertex inner" cx="-14.7257" cy="-45.3202" r="5.8"/>
+<circle class="vertex inner" cx="-47.6504" cy="-0.0000" r="5.8"/>
+</svg>
+  <div class="name">九种半径 · 一条镜轴<span lang="en">Nine radii · one axis</span></div>
+  <div class="value"><i>M</i><sub>16</sub> ≈ 9.084490513917 × 10<sup>22</sup></div>
+  <a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/sixteen-point-global/README.md">预印本待复核 · Preprint ↗</a>
 </article></div>
 </section>
 <div class="notes">
 <p>每幅图给出一个代表构型。颜色表示点组，同组点的半径可以不同。连线只用于标示组内顺序。坐标经过舍入，精确值与证明条件见各图下方链接。</p>
 <p lang="en">Each plot shows one representative. Colours group points, which may have different radii. Lines show their order within each group. Coordinates are rounded. The links give the mathematical definitions and proof assumptions.</p>
-<p>六、七点依赖外部分类。八、九点采用 Ji、Xu、Yu 的证书。十一、十三至十六点的证明仍待独立复核。</p>
-<p lang="en">The six- and seven-point arguments use an external classification. The eight- and nine-point certificates are due to Ji, Xu and Yu. The cases n = 11 and 13–16 await independent review.</p>
+<p>六、七点依赖外部分类。八、九点采用 Ji、Xu、Yu 的证书。十一、十三至十七点的证明仍待独立复核。</p>
+<p lang="en">The six- and seven-point arguments use an external classification. The eight- and nine-point certificates are due to Ji, Xu and Yu. The cases n = 11 and 13–17 await independent review.</p>
 </div>
 </main>
 <footer><div class="links"><a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/docs/CONFIGURATIONS.md">构型来源 · Data</a>
+<a href="https://doi.org/10.5281/zenodo.25393491">十六点 · n = 16 DOI ↗</a>
 <a id="papers" href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/papers/README.md">论文 · Papers</a>
 <a id="lean" href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/formalization/README.md">形式化 · Lean</a>
 <a id="explorer" href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/docs/RESEARCH_INDEX.md">研究索引 · Research</a></div>
