@@ -34,6 +34,7 @@ def main():
     parser.add_argument('--global-seventeen', action='store_true', help='replay n17 including the C++20 cover and angular audit')
     parser.add_argument('--global-eighteen', action='store_true', help='replay n18 including the C++20 cover and angular audit')
     parser.add_argument('--global-nineteen', action='store_true', help='replay n19 including the C++20 cover and rational audit')
+    parser.add_argument('--global-twenty', action='store_true', help='replay n20 including the C++20 cover and angular audit')
     parser.add_argument('--global-nine', action='store_true', help='fresh full attributed n9 global proof replay; needs the pinned numerical dependencies')
     parser.add_argument('--jacobian', action='store_true', help='also run native Jacobian checks and regenerate the rational Ward kernel gradient')
     parser.add_argument('--jacobian-python', type=Path, help='optional Jacobian interpreter; implies --jacobian')
@@ -72,6 +73,7 @@ def main():
              *sorted((STUDIES/'seventeen-point-global').glob('*.md')),
              *sorted((STUDIES/'eighteen-point-global').glob('*.md')),
              *sorted((STUDIES/'nineteen-point-global').glob('*.md')),
+             *sorted((STUDIES/'twenty-point-global').glob('*.md')),
              *sorted((STUDIES/'twelve-point-kernel-upper').glob('*.md')),
              *sorted((STUDIES/'twelve-point-kernel-refinement').glob('*.md')),
              *sorted((STUDIES/'jacobian-assist').glob('*.md')),
@@ -116,6 +118,9 @@ def main():
     if args.global_nineteen:
         for entry in ('verify.py', 'audit.py'):
             subprocess.run([sys.executable, '-B', '-S', '-O', str(STUDIES/'nineteen-point-global'/entry)], check=True)
+    if args.global_twenty:
+        for entry in ('verify.py', 'audit.py'):
+            subprocess.run([sys.executable, '-B', '-S', '-O', str(STUDIES/'twenty-point-global'/entry)], check=True)
     if args.global_eleven:
         for entry in ('verify.py', 'audit.py'):
             subprocess.run([sys.executable, '-B', '-S', '-O', str(STUDIES/'eleven-point-global'/entry)], check=True)

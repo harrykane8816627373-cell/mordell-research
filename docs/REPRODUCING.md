@@ -13,6 +13,20 @@ lake env lean AxiomAudit.lean
 
 构建包含已接入 Lean 的证书及解析证明。各案的覆盖范围和仍需证明的前提见 [Lean 进度](../formalization/README.md)。
 
+## 二十点全局锐界与唯一性
+
+在仓库根目录使用 Python 3.11+ 和支持有符号 `__int128` 的 C++20 编译器。默认使用 g++，也可通过 CXX 指定。
+
+```sh
+python -B -S -O studies/twenty-point-global/verify.py
+python -B -S -O studies/twenty-point-global/audit.py
+python -B -S -O scripts/build_gallery.py --check
+```
+
+第一条重新验证三个根盒、十七个点对证书、两条相位曲线和两个 820 阶四次型。附加 --record 可重写[报告](../studies/twenty-point-global/verification_report.json)。第二条以不同公式核对 903,576 组有理网格值与 719,616 组角度网格值。第三条核对[图册和坐标](CONFIGURATIONS.md)，去掉 --check 可重建。仅可选的搜索和初值生成需要 NumPy、SciPy 或 mpmath。
+
+[主证明](../studies/twenty-point-global/README.md) · [证书推导](../studies/twenty-point-global/CERTIFICATES.md)
+
 ## 十九点全局锐界与唯一性
 
 在仓库根目录使用 Python 3.11+ 和支持有符号 `__int128` 的 C++20 编译器。默认使用 g++，也可通过 CXX 变量指定编译器。
@@ -37,7 +51,7 @@ python -B -S -O studies/eighteen-point-global/audit.py
 python -B -S -O scripts/build_gallery.py --check
 ```
 
-第一条重新计算两个驻点根盒、十组点对上界、相位曲线、曲率、666 阶四次型和转矩，附加 `--record` 可重写[报告](../studies/eighteen-point-global/verification_report.json)。第二条另用标量公式复算 310,126 组有理网格值和 210,912 组角度网格值。第三条核对[二至十九点图册和坐标](CONFIGURATIONS.md)，去掉 `--check` 可重新生成。前两项无需运行浮点搜索。
+第一条重新计算两个驻点根盒、十组点对上界、相位曲线、曲率、666 阶四次型和转矩，附加 `--record` 可重写[报告](../studies/eighteen-point-global/verification_report.json)。第二条另用标量公式复算 310,126 组有理网格值和 210,912 组角度网格值。第三条核对[二至二十点图册和坐标](CONFIGURATIONS.md)，去掉 `--check` 可重新生成。前两项无需运行浮点搜索。
 
 [主证明](../studies/eighteen-point-global/README.md) · [复核细节](../studies/eighteen-point-global/CERTIFICATES.md)
 
@@ -51,7 +65,7 @@ python -B -S -O studies/seventeen-point-global/audit.py
 python -B -S -O scripts/build_gallery.py --check
 ```
 
-第一条重新计算两个驻点根盒、八组点对上界、相位曲线、曲率与转矩，附加 `--record` 可重写[报告](../studies/seventeen-point-global/verification_report.json)。第二条另用标量公式复算 144,710 组有理网格值和 62,208 组角度网格值。第三条核对[二至十九点图册和坐标](CONFIGURATIONS.md)，去掉 `--check` 可重新生成。前两项无需运行浮点搜索。
+第一条重新计算两个驻点根盒、八组点对上界、相位曲线、曲率与转矩，附加 `--record` 可重写[报告](../studies/seventeen-point-global/verification_report.json)。第二条另用标量公式复算 144,710 组有理网格值和 62,208 组角度网格值。第三条核对[二至二十点图册和坐标](CONFIGURATIONS.md)，去掉 `--check` 可重新生成。前两项无需运行浮点搜索。
 
 [主证明](../studies/seventeen-point-global/README.md) · [复核细节](../studies/seventeen-point-global/CERTIFICATES.md)
 
@@ -65,7 +79,7 @@ python -B -S -O studies/sixteen-point-global/audit.py
 python -B -S -O scripts/build_gallery.py --check
 ```
 
-第一条检查[十六点证明](../studies/sixteen-point-global/README.md)中的两个根盒、四组点对上界、曲率与转矩。第二条精确复算 27,756 组网格恒等式。第三条在仓库根目录核对[二至十九点静态图册和坐标](CONFIGURATIONS.md)，去掉 `--check` 可重新生成网页与 CSV。
+第一条检查[十六点证明](../studies/sixteen-point-global/README.md)中的两个根盒、四组点对上界、曲率与转矩。第二条精确复算 27,756 组网格恒等式。第三条在仓库根目录核对[二至二十点静态图册和坐标](CONFIGURATIONS.md)，去掉 `--check` 可重新生成网页与 CSV。
 
 [解析证明](../studies/sixteen-point-global/README.md) · [复核细节](../studies/sixteen-point-global/CERTIFICATES.md) · [运行记录](../studies/sixteen-point-global/verification_report.json) · [英文论文与 SHA-256](../studies/sixteen-point-global/manuscript/README.md) · [Zenodo 第 1 版](https://doi.org/10.5281/zenodo.25393491)
 

@@ -16,6 +16,7 @@ The CSV lists one representative for each size under the normalization $\sum_i |
 |17|一近心、五中、十一外 · one near the centre, five middle, eleven outer|[第一行 / First row](../studies/seventeen-point-global/roots.json) · [证明 / Proof](../studies/seventeen-point-global/README.md)|
 |18|一近心、六中、十一外 · one near the centre, six middle, eleven outer|[第一行 / First row](../studies/eighteen-point-global/roots.json) · [证明稿 / Proof draft](../studies/eighteen-point-global/README.md)|
 |19|原点和三个正六边形 · origin and three regular hexagons|[半径 / Radii](../studies/nineteen-point-global/radii.json) · [证明稿 / Proof draft](../studies/nineteen-point-global/README.md)|
+|20|一近心、六中、十三外 · one near the centre, six middle, thirteen outer|[第一行 / First row](../studies/twenty-point-global/roots.json) · [证明稿 / Proof draft](../studies/twenty-point-global/README.md)|
 
 十七点图中，第 16 号点位于实轴负半轴，离原点约 $0.0058498707804$。右上角小图以相同方向把位移放大 50 倍。十六点图的两个轴上点分处原点两侧，十七点图的三个轴上点有两个在原点左侧。
 
@@ -29,9 +30,13 @@ For $n=18$, point 17 is about $0.005376320961$ to the left of the origin. It sha
 
 For $n=19$, point 18 is exactly at the origin. Points 0–5 form the smallest regular hexagon. Points 6–17 are ordered by angle. The even indices form the largest hexagon and the odd indices form the intermediate one. The proof groups both as the twelve outer points. The plot distinguishes them by radius.
 
-对 $10\le n\le18$，取 `strict_local_maximum_mod_rotation` 行的 `center_numerators`，在第一个分量后插入 0，按实、虚交替除以 $2^{256}$。这些数据用于绘图。全局性与唯一性由各篇证明单独论证。十一、十三至十九点待独立复核。
+二十点图采用第一行根盒。编号 0 至 12 为外组，13 至 18 为中间组，19 为近心点。唯一镜轴通过 0 和 19。右上角小图把近心点相对于原点的位移放大 300 倍。第三行根盒中的一近心、七中、十二外构型也是严格局部极大值，其对数乘积约低 $4.19\times10^{-5}$。
 
-For $10\le n\le18$ the generator reads the strict local maximum, inserts zero for the first imaginary coordinate and divides the interleaved integers by $2^{256}$. These centres are for plotting. The arguments for global optimality and uniqueness are separate. The proofs for $n=11$ and $13$ through $19$ await independent review.
+For $n=20$ the gallery uses the first root box. Points 0–12 are the outer group, points 13–18 the middle group and point 19 the near-centre point. The only reflection axis passes through 0 and 19. The inset magnifies the displacement from the origin 300 times. The third box gives a different local maximum with seven middle points and a log product about $4.19\times10^{-5}$ lower.
+
+对 $10\le n\le18$，取 `strict_local_maximum_mod_rotation` 行的 `center_numerators`，在第一个分量后插入 0，按实、虚交替除以 $2^{256}$。这些数据用于绘图。全局性与唯一性由各篇证明单独论证。十一、十三至二十点待独立复核。
+
+For $10\le n\le18$ the generator reads the strict local maximum, inserts zero for the first imaginary coordinate and divides the interleaved integers by $2^{256}$. These centres are for plotting. The arguments for global optimality and uniqueness are separate. The proofs for $n=11$ and $13$ through $20$ await independent review.
 
 ### 十七点的舍入误差 · Rounding at seventeen points
 
@@ -69,6 +74,18 @@ $$
 
 The generator uses the three radii and twelfth roots of unity. After rescaling the rounded CSV to mass 19, the relative loss is below $1.36\times10^{-27}$.
 
+### 二十点的舍入误差 · Rounding at twenty points
+
+将 CSV 的二十个十进坐标当作有理数，按总质量 20 归一化。与[乘积区间](../studies/twenty-point-global/verification_report.json)比较，得
+
+$$
+2680416.78959344<M_{20}-(20/q)^{190}\prod_{i<j}|w_i-w_j|^2<2680416.78959345.
+$$
+
+相对损失小于 $2.26\times10^{-27}$。
+
+The generator computes the product of the rounded CSV coordinates exactly after rescaling to total squared norm 20. The relative loss is below $2.26\times10^{-27}$.
+
 ## 二至四点 · Two to four points
 
 平移到质心再放大至原质量可改进任何质心非零且无碰撞的构型。故在最大点 $\sum z_i=0$，从而 $\sum_{i<j}|z_i-z_j|^2=n^2$。对二、三点用算术几何平均不等式，等号分别对应一对对径点、正三角形，最大值为 4、27。
@@ -97,9 +114,9 @@ If one variable vanishes, say $C=0$, then $|AB|\le4$ and $|A-B|\le4$. Equality r
 
 ## 复现 · Reproduction
 
-从仓库根目录运行。第一条重建 HTML 和 CSV，第二条只检查文件、质心、质量及距离乘积。除上面的十七至十九点舍入检验外，图册检查使用浮点近似，精确证书另见[复现指南](REPRODUCING.md)。
+从仓库根目录运行。第一条重建 HTML 和 CSV，第二条只检查文件、质心、质量及距离乘积。除上面的十七至二十点舍入检验外，图册检查使用浮点近似，精确证书另见[复现指南](REPRODUCING.md)。
 
-From the repository root, the first command rebuilds the static files. The second checks them, the centroid, mass and product without writing. Gallery checks use floating point except for the three rational calculations above. See the [reproduction guide](REPRODUCING.md) for exact certificates.
+From the repository root, the first command rebuilds the static files. The second checks them, the centroid, mass and product without writing. Gallery checks use floating point except for the four rational calculations above. See the [reproduction guide](REPRODUCING.md) for exact certificates.
 
 ```sh
 python -B -S -O scripts/build_gallery.py

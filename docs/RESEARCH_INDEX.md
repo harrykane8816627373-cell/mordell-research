@@ -1,5 +1,9 @@
 # 研究索引
 
+## 二十点全局锐界与唯一性
+
+[二十点证明稿](../studies/twenty-point-global/README.md)从 2,400 组自由初值找到两个主要分组。第八小半径的区间排除、两组排序方差和固定步长零和约束给出两条相位曲线的适用域。消去三次项后，两个 820 阶矩阵控制余项，转矩估计锁定唯一极值轨道。[有限证书](../studies/twenty-point-global/CERTIFICATES.md) · [复核命令](REPRODUCING.md#二十点全局锐界与唯一性) · [坐标](CONFIGURATIONS.md)
+
 ## 十九点全局锐界与唯一性
 
 [十九点证明稿](../studies/nineteen-point-global/README.md)从自由搜索发现三个同心正六边形。六个点对上界、分组转矩和两次三次项消去给出全局唯一性。将相位分成 256 段，用统一误差界从中点推至整段。[有限证书](../studies/nineteen-point-global/CERTIFICATES.md) · [复核命令](REPRODUCING.md#十九点全局锐界与唯一性) · [坐标](CONFIGURATIONS.md)
