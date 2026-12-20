@@ -2,6 +2,10 @@
 
 更新于 **2026-12-20**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [构型图册](index.html)
 
+## 2026-12-20 旋转对称分类与失稳阈值
+
+[三组正多边形与原点](../studies/three-k-plus-one/README.md)给出 $n=3k+1$ 时具有 $k$ 重旋转对称的类内最优解分类。二十五点的八重对称最优解严格局部极大且全局次优，$k\ge9$ 时这一族失稳。[报告](../studies/three-k-plus-one/verification_report.json)另核验二十五点、四十六点两条自由局部极大轨道的精确反射对称性。待独立复核，未纳入 Lean 统计。全局极值图册仍截至二十二点。
+
 ## 2026-12-20 二十二点计算机辅助证明稿
 
 [二十二点研究](../studies/twenty-two-point-global/README.md)给出原点与三个同心正七边形的全局最优性与唯一性论证。[验证报告](../studies/twenty-two-point-global/verification_report.json)记录 161 个根域、1,847,629 个细分节点，未决数为零。256 个相位区间中，215 个由目标差排除，其余 41 个归入唯一性邻域。待独立复核，未计入 Lean 统计。中英文[图册](index.html#n22)与[坐标表](configurations.csv)现覆盖二至二十二点，共 252 个点。

@@ -15,6 +15,10 @@
 
 两案的无自由参数端到端总装定理（`SharpMaster.twelve_sharp_master` 与 `SharpMaster.ten_sharp_master`）及八/九点全局解析桥接（`EightNineGlobal`）已闭合全部 44×44 接触线性系统、38 块 Gram/变分矩阵正定性（双案接触核 26 块 + 十二点 Ward 核 12 块）、**十二点全部两个内层根盒端到端桥接（`0.txt` 全 7,595 个 SWAR 节点 + 接触盒 13 `n` 与 `1.txt` 39 节点，共 7,634 节点）**、**十点无自由参数具体锐核 `TenSharpKernel.sharpKernel`**、**全部 29/29 个局部接触盒（十点 15 个 + 十二点 14 个）**、双案精确内层人口（十点 `= 2`、十二点 `= 3`）、二阶 Schwarz 删点锐必要域、十点八外点径向离散与外层恢复、八/九点必要域（含九点 `‖A‖ ≤ 4`）与唯一正多边形轨道、一般 `n` 严格递减/最优方差折扣/复 Hadamard–库仑桥/双加强薄条带谱容量/锐化微观与边缘覆盖/指数级 Carathéodory 子集矩裕度/径向 CDF 与厚环排除/中心正多边形完整稳定谱与全 `n ≥ 10` 全局次优/共线 Hermite 精确极大值（`GeneralNRecurrence`、`GeneralNBounds`、`GeneralNSpectralStrip`、`GeneralNCovering`、`GeneralNSubsetMargin`、`GeneralNCenteredPolygon`）及一般 `n` 多环刚性与连续相位/层数界，目前仅保留以下显式前提：十二点 728,050 节点完整覆盖树中除已消去的全部 7,634 内层节点（根盒 `0, 1` + 接触盒 13）外的其余 4 个有符号根盒（`2..5`）及接触盒 13 的三条精确接触方程，十点 50,267 节点中除全 15 局部接触盒外的其余非接触数值叶子，大规模径向分带禁区覆盖树，以及八/九点在 `D₈, D₉` 上的连续三变量核覆盖。下方的全局锐界由论文与现有的 Python 标准库精确证书给出。 [Lean 构建与公理审计](../../formalization/README.md) · [在线门户](../../docs/index.html)
 
+## $n=3k+1$ 的旋转对称分类
+
+[证明稿和图示](../three-k-plus-one/README.md)给出所有 $k\ge2$ 的 $k$ 重旋转对称类唯一最大轨道。$k=6,7,8$ 的三个交错正多边形都是完整空间的严格局部极大点，但二十五点有更高的自由构型。$k\ge9$ 时不存在保持 $k$ 重旋转对称的全空间局部极大点。[精确重放](../three-k-plus-one/verification_report.json)还验证了二十五点和四十六点两条自由局部极大轨道的镜轴与半径分组。两点数的全局锐值仍开放。待独立复核，未在 Lean 中形式化。
+
 ## 二十二点全局锐值与等号
 
 [计算机辅助证明稿](../twenty-two-point-global/README.md)给出 M₂₂ ≈ 4.892425249789677481 × 10³⁸。极值轨道由原点和三个同心正七边形组成，在旋转与重排下唯一。内外两圈同向，中圈转过 π/7。十五个点对上界、九条固定步长角偏差恒等式和两个 990 阶矩阵控制全部最大点。[本地重放](../twenty-two-point-global/verification_report.json)覆盖 161 个根域、1,847,629 个节点，零未决。待独立复核，未在 Lean 中形式化。

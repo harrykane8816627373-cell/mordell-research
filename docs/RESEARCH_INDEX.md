@@ -1,5 +1,9 @@
 # 研究索引
 
+## $n=3k+1$ 的旋转对称分类
+
+[构型对照图与结论](../studies/three-k-plus-one/README.md)涵盖所有 $k\ge2$ 的对称类最优解。[证明](../studies/three-k-plus-one/PROOF.md)从三复数的相位约束推出半径唯一性和极限，证明 $k\ge9$ 时完整 Hessian 失稳。25 点、46 点的两个自由局部极大轨道各有一条镜轴，尚未确定这两个点数的全局最大值。[整数与区间核验](../studies/three-k-plus-one/verify.py) · [复核报告](../studies/three-k-plus-one/verification_report.json)
+
 ## 二十二点全局锐界与唯一性
 
 [二十二点证明稿](../studies/twenty-two-point-global/README.md)从 2,400 组初值中找到原点与三个正七边形的候选。十五份点对证书排除其他分组并控制角偏差。外侧十四点的对径步长只用平方项，其余步长给出零和约束。相位转矩与两次四次型估计将所有最大点归入同一轨道。[有限证书](../studies/twenty-two-point-global/CERTIFICATES.md) · [复核命令](REPRODUCING.md#二十二点全局锐界与唯一性) · [坐标](CONFIGURATIONS.md)

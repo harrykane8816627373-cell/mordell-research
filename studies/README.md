@@ -1,6 +1,6 @@
 # 冻结证书与研究专题目录 (`studies/`)
 
-本目录集中存放原有 **96 个研究与精确证书专题** 和新增的十一点、十三至二十二点全局证明稿。为 **100% 保持全部 108 份 SHA-256 清单、硬编码哈希检查与 377 个 Python 精确验收脚本原字节不变**，所有专题目录作为平级子目录统一归档于 `studies/` 下（原扁平根目录快照已永久标记于 Git Tag `archive-flat-layout-2026-12-06`）。
+本目录集中存放原有 **96 个研究与精确证书专题**、十一点和十三至二十二点全局证明稿，以及 $n=3k+1$ 的旋转对称分类。专题平级归档，以保留验收脚本的相对路径。原扁平根目录快照见 Git Tag `archive-flat-layout-2026-12-06`。
 
 > 建议通过 [中英文静态图册](../docs/index.html) 或下方按主题分组的快捷入口查找，新增的十一点、十三至二十二点证明稿见下表。
 
@@ -10,6 +10,7 @@
 
 | 专题 | 目录 | 说明 |
 | --- | --- | --- |
+| **$n=3k+1$ 旋转对称分类** | [three-k-plus-one/](three-k-plus-one/README.md) | 全部 $k\ge2$ 的对称类最优解，$k\ge9$ 完整 Hessian 失稳，25、46 点的单镜轴局部极大轨道 |
 | **十点全局锐界与唯一性** | [`ten-point-sharp-contacts/`](ten-point-sharp-contacts/README.md) | $`M_{10}=C_{10}`$，50,267 节点零未决，含英文论文 PDF/TeX |
 | **十一点全局锐界与唯一性** | [`eleven-point-global/`](eleven-point-global/README.md) · [DOI](https://doi.org/10.5281/zenodo.25128607) | 三内八外，216,889 节点，128 个相位区间，待独立复核 |
 | **十二点全局锐界与唯一性** | [`twelve-point-sharp-global/`](twelve-point-sharp-global/README.md) | $`M_{12}=C_{12}`$，728,050 节点零未决，含英文论文 PDF/TeX |

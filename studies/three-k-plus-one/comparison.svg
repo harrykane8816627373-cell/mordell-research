@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="356" viewBox="0 0 1200 356" font-family="Arial,sans-serif" text-anchor="middle">
+<rect width="1200" height="356" fill="#f8fafc"/>
+<g transform="translate(150 178)">
+<text y="-148" font-size="20" font-weight="bold" fill="#172d44">n = 25   /   8-fold</text>
+<text y="162" font-size="16" fill="#3b526a">1 + 8 + 8 + 8</text>
+<circle r="62.00" stroke="#bdccda" fill="none"/>
+<circle r="114.76" stroke="#bdccda" fill="none"/>
+<circle r="121.92" stroke="#bdccda" fill="none"/>
+<g fill="#172d44" stroke="#ffffff" stroke-width="1.2">
+<circle cx="0.00" cy="0.00" r="6.2"/>
+</g>
+<g fill="#007b77" stroke="#ffffff" stroke-width="1.2">
+<circle cx="62.00" cy="-0.00" r="6.2"/>
+<circle cx="43.84" cy="-43.84" r="6.2"/>
+<circle cx="0.00" cy="-62.00" r="6.2"/>
+<circle cx="-43.84" cy="-43.84" r="6.2"/>
+<circle cx="-62.00" cy="-0.00" r="6.2"/>
+<circle cx="-43.84" cy="43.84" r="6.2"/>
+<circle cx="-0.00" cy="62.00" r="6.2"/>
+<circle cx="43.84" cy="43.84" r="6.2"/>
+</g>
+<g fill="#3967b7" stroke="#ffffff" stroke-width="1.2">
+<circle cx="106.03" cy="-43.92" r="6.2"/>
+<circle cx="43.92" cy="-106.03" r="6.2"/>
+<circle cx="-43.92" cy="-106.03" r="6.2"/>
+<circle cx="-106.03" cy="-43.92" r="6.2"/>
+<circle cx="-106.03" cy="43.92" r="6.2"/>
+<circle cx="-43.92" cy="106.03" r="6.2"/>
+<circle cx="43.92" cy="106.03" r="6.2"/>
+<circle cx="106.03" cy="43.92" r="6.2"/>
+</g>
+<g fill="#ce541d" stroke="#ffffff" stroke-width="1.2">
+<circle cx="121.92" cy="-0.00" r="6.2"/>
+<circle cx="86.21" cy="-86.21" r="6.2"/>
+<circle cx="0.00" cy="-121.92" r="6.2"/>
+<circle cx="-86.21" cy="-86.21" r="6.2"/>
+<circle cx="-121.92" cy="-0.00" r="6.2"/>
+<circle cx="-86.21" cy="86.21" r="6.2"/>
+<circle cx="-0.00" cy="121.92" r="6.2"/>
+<circle cx="86.21" cy="86.21" r="6.2"/>
+</g>
+</g>
+<g transform="translate(450 178)">
+<text y="-148" font-size="20" font-weight="bold" fill="#172d44">n = 25   /   1 mirror</text>
+<text y="162" font-size="16" fill="#3b526a">3 + 8 + 14</text>
+<path d="M-150 -162v324" stroke="#d5dee7"/>
+<path d="M-141.4 0H141.4" stroke="#63788e" stroke-dasharray="5 4"/>
+<g fill="#007b77" stroke="#ffffff" stroke-width="1.2">
+<circle cx="-15.45" cy="-26.00" r="6.2"/>
+<circle cx="-15.45" cy="26.00" r="6.2"/>
+<circle cx="30.10" cy="0.00" r="6.2"/>
+</g>
+<g fill="#3967b7" stroke="#ffffff" stroke-width="1.2">
+<circle cx="26.49" cy="-64.69" r="6.2"/>
+<circle cx="69.05" cy="31.06" r="6.2"/>
+<circle cx="-29.83" cy="72.87" r="6.2"/>
+<circle cx="69.05" cy="-31.06" r="6.2"/>
+<circle cx="-29.83" cy="-72.87" r="6.2"/>
+<circle cx="-67.94" cy="26.70" r="6.2"/>
+<circle cx="26.49" cy="64.69" r="6.2"/>
+<circle cx="-67.94" cy="-26.70" r="6.2"/>
+</g>
+<g fill="#ce541d" stroke="#ffffff" stroke-width="1.2">
+<circle cx="111.93" cy="-54.02" r="6.2"/>
+<circle cx="-110.55" cy="53.15" r="6.2"/>
+<circle cx="28.19" cy="-117.44" r="6.2"/>
+<circle cx="-76.92" cy="-94.19" r="6.2"/>
+<circle cx="-76.92" cy="94.19" r="6.2"/>
+<circle cx="-24.60" cy="121.29" r="6.2"/>
+<circle cx="-24.60" cy="-121.29" r="6.2"/>
+<circle cx="-110.55" cy="-53.15" r="6.2"/>
+<circle cx="111.93" cy="54.02" r="6.2"/>
+<circle cx="28.19" cy="117.44" r="6.2"/>
+<circle cx="119.35" cy="-0.00" r="6.2"/>
+<circle cx="75.15" cy="93.72" r="6.2"/>
+<circle cx="-120.50" cy="-0.00" r="6.2"/>
+<circle cx="75.15" cy="-93.72" r="6.2"/>
+</g>
+</g>
+<g transform="translate(750 178)">
+<text y="-148" font-size="20" font-weight="bold" fill="#172d44">n = 46   /   15-fold</text>
+<text y="162" font-size="16" fill="#3b526a">1 + 15 + 15 + 15</text>
+<path d="M-150 -162v324" stroke="#d5dee7"/>
+<circle r="60.24" stroke="#bdccda" fill="none"/>
+<circle r="103.03" stroke="#bdccda" fill="none"/>
+<circle r="130.53" stroke="#bdccda" fill="none"/>
+<g fill="#172d44" stroke="#ffffff" stroke-width="1.2">
+<circle cx="0.00" cy="0.00" r="6.2"/>
+</g>
+<g fill="#007b77" stroke="#ffffff" stroke-width="1.2">
+<circle cx="60.24" cy="-0.00" r="6.2"/>
+<circle cx="55.03" cy="-24.50" r="6.2"/>
+<circle cx="40.31" cy="-44.77" r="6.2"/>
+<circle cx="18.62" cy="-57.29" r="6.2"/>
+<circle cx="-6.30" cy="-59.91" r="6.2"/>
+<circle cx="-30.12" cy="-52.17" r="6.2"/>
+<circle cx="-48.74" cy="-35.41" r="6.2"/>
+<circle cx="-58.93" cy="-12.53" r="6.2"/>
+<circle cx="-58.93" cy="12.53" r="6.2"/>
+<circle cx="-48.74" cy="35.41" r="6.2"/>
+<circle cx="-30.12" cy="52.17" r="6.2"/>
+<circle cx="-6.30" cy="59.91" r="6.2"/>
+<circle cx="18.62" cy="57.29" r="6.2"/>
+<circle cx="40.31" cy="44.77" r="6.2"/>
+<circle cx="55.03" cy="24.50" r="6.2"/>
+</g>
+<g fill="#3967b7" stroke="#ffffff" stroke-width="1.2">
+<circle cx="100.78" cy="-21.42" r="6.2"/>
+<circle cx="83.36" cy="-60.56" r="6.2"/>
+<circle cx="51.52" cy="-89.23" r="6.2"/>
+<circle cx="10.77" cy="-102.47" r="6.2"/>
+<circle cx="-31.84" cy="-97.99" r="6.2"/>
+<circle cx="-68.94" cy="-76.57" r="6.2"/>
+<circle cx="-94.12" cy="-41.91" r="6.2"/>
+<circle cx="-103.03" cy="-0.00" r="6.2"/>
+<circle cx="-94.12" cy="41.91" r="6.2"/>
+<circle cx="-68.94" cy="76.57" r="6.2"/>
+<circle cx="-31.84" cy="97.99" r="6.2"/>
+<circle cx="10.77" cy="102.47" r="6.2"/>
+<circle cx="51.52" cy="89.23" r="6.2"/>
+<circle cx="83.36" cy="60.56" r="6.2"/>
+<circle cx="100.78" cy="21.42" r="6.2"/>
+</g>
+<g fill="#ce541d" stroke="#ffffff" stroke-width="1.2">
+<circle cx="130.53" cy="-0.00" r="6.2"/>
+<circle cx="119.25" cy="-53.09" r="6.2"/>
+<circle cx="87.34" cy="-97.00" r="6.2"/>
+<circle cx="40.34" cy="-124.14" r="6.2"/>
+<circle cx="-13.64" cy="-129.82" r="6.2"/>
+<circle cx="-65.27" cy="-113.04" r="6.2"/>
+<circle cx="-105.60" cy="-76.72" r="6.2"/>
+<circle cx="-127.68" cy="-27.14" r="6.2"/>
+<circle cx="-127.68" cy="27.14" r="6.2"/>
+<circle cx="-105.60" cy="76.72" r="6.2"/>
+<circle cx="-65.27" cy="113.04" r="6.2"/>
+<circle cx="-13.64" cy="129.82" r="6.2"/>
+<circle cx="40.34" cy="124.14" r="6.2"/>
+<circle cx="87.34" cy="97.00" r="6.2"/>
+<circle cx="119.25" cy="53.09" r="6.2"/>
+</g>
+</g>
+<g transform="translate(1050 178)">
+<text y="-148" font-size="20" font-weight="bold" fill="#172d44">n = 46   /   1 mirror</text>
+<text y="162" font-size="16" fill="#3b526a">3 + 9 + 14 + 20</text>
+<path d="M-150 -162v324" stroke="#d5dee7"/>
+<path d="M-141.4 0H141.4" stroke="#63788e" stroke-dasharray="5 4"/>
+<g fill="#007b77" stroke="#ffffff" stroke-width="1.2">
+<circle cx="-22.31" cy="-0.00" r="6.2"/>
+<circle cx="11.22" cy="-19.27" r="6.2"/>
+<circle cx="11.22" cy="19.27" r="6.2"/>
+</g>
+<g fill="#3967b7" stroke="#ffffff" stroke-width="1.2">
+<circle cx="-24.81" cy="44.47" r="6.2"/>
+<circle cx="11.02" cy="-58.09" r="6.2"/>
+<circle cx="46.09" cy="37.18" r="6.2"/>
+<circle cx="-54.77" cy="-20.97" r="6.2"/>
+<circle cx="46.09" cy="-37.18" r="6.2"/>
+<circle cx="51.39" cy="0.00" r="6.2"/>
+<circle cx="-24.81" cy="-44.47" r="6.2"/>
+<circle cx="11.02" cy="58.09" r="6.2"/>
+<circle cx="-54.77" cy="20.97" r="6.2"/>
+</g>
+<g fill="#ce541d" stroke="#ffffff" stroke-width="1.2">
+<circle cx="-56.53" cy="-68.73" r="6.2"/>
+<circle cx="83.13" cy="38.95" r="6.2"/>
+<circle cx="18.06" cy="-93.31" r="6.2"/>
+<circle cx="54.57" cy="73.47" r="6.2"/>
+<circle cx="-56.53" cy="68.73" r="6.2"/>
+<circle cx="89.34" cy="-0.00" r="6.2"/>
+<circle cx="-84.87" cy="-41.59" r="6.2"/>
+<circle cx="18.06" cy="93.31" r="6.2"/>
+<circle cx="-84.87" cy="41.59" r="6.2"/>
+<circle cx="-22.01" cy="86.44" r="6.2"/>
+<circle cx="-90.20" cy="-0.00" r="6.2"/>
+<circle cx="54.57" cy="-73.47" r="6.2"/>
+<circle cx="-22.01" cy="-86.44" r="6.2"/>
+<circle cx="83.13" cy="-38.95" r="6.2"/>
+</g>
+<g fill="#7c459d" stroke="#ffffff" stroke-width="1.2">
+<circle cx="41.49" cy="-120.86" r="6.2"/>
+<circle cx="-101.62" cy="-76.40" r="6.2"/>
+<circle cx="126.43" cy="0.00" r="6.2"/>
+<circle cx="-0.97" cy="-126.97" r="6.2"/>
+<circle cx="121.04" cy="-38.05" r="6.2"/>
+<circle cx="-126.62" cy="-0.00" r="6.2"/>
+<circle cx="102.10" cy="73.15" r="6.2"/>
+<circle cx="76.53" cy="101.80" r="6.2"/>
+<circle cx="-72.98" cy="-102.90" r="6.2"/>
+<circle cx="-121.42" cy="38.77" r="6.2"/>
+<circle cx="-121.42" cy="-38.77" r="6.2"/>
+<circle cx="121.04" cy="38.05" r="6.2"/>
+<circle cx="-72.98" cy="102.90" r="6.2"/>
+<circle cx="76.53" cy="-101.80" r="6.2"/>
+<circle cx="-39.29" cy="119.99" r="6.2"/>
+<circle cx="-101.62" cy="76.40" r="6.2"/>
+<circle cx="-39.29" cy="-119.99" r="6.2"/>
+<circle cx="-0.97" cy="126.97" r="6.2"/>
+<circle cx="102.10" cy="-73.15" r="6.2"/>
+<circle cx="41.49" cy="120.86" r="6.2"/>
+</g>
+</g>
+</svg>

@@ -1,5 +1,15 @@
 # 复现指南
 
+## $n=3k+1$ 旋转对称分类
+
+在仓库根目录用 Python 3.11+ 标准库执行。
+
+```sh
+python -B -S -O studies/three-k-plus-one/verify.py
+```
+
+[验证器](../studies/three-k-plus-one/verify.py)重做 5 次非共线覆盖、30 次共线覆盖、5 个完整 Hessian 的切片惯性检验和 4 个整数见证比较。它还重放 25、46 点的旧根证书并验证镜轴与半径分组，最后逐项核对[冻结报告](../studies/three-k-plus-one/verification_report.json)。[证明](../studies/three-k-plus-one/PROOF.md)说明覆盖之外的统一估计和引用的已有结论。
+
 ## Lean 形式化
 
 从仓库根目录运行。工具链和 Mathlib 版本由 `formalization/` 中的配置锁定。
