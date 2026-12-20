@@ -1,5 +1,9 @@
 # 研究索引
 
+## 二十一点全局锐界与唯一性
+
+[二十一点证明稿](../studies/twenty-one-point-global/README.md)从 2,400 组初值找到一近心、七中、十三外的候选。两个驻点的对数乘积只差约 $3.6504\times10^{-11}$。逐点排除不合界的半径后，排序方差和九条固定步长恒等式给出相位曲线的适用域。消去三次项后，903 阶矩阵控制余项，相位转矩选出唯一极值轨道。[有限证书](../studies/twenty-one-point-global/CERTIFICATES.md) · [复核命令](REPRODUCING.md#二十一点全局锐界与唯一性) · [坐标](CONFIGURATIONS.md)
+
 ## 二十点全局锐界与唯一性
 
 [二十点证明稿](../studies/twenty-point-global/README.md)从 2,400 组自由初值找到两个主要分组。第八小半径的区间排除、两组排序方差和固定步长零和约束给出两条相位曲线的适用域。消去三次项后，两个 820 阶矩阵控制余项，转矩估计锁定唯一极值轨道。[有限证书](../studies/twenty-point-global/CERTIFICATES.md) · [复核命令](REPRODUCING.md#二十点全局锐界与唯一性) · [坐标](CONFIGURATIONS.md)

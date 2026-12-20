@@ -28,15 +28,16 @@ PROOFS = {
     18: "studies/eighteen-point-global/README.md",
     19: "studies/nineteen-point-global/README.md",
     20: "studies/twenty-point-global/README.md",
+    21: "studies/twenty-one-point-global/README.md",
 }
 VALUES = {10: "5.382302589566", 11: "3.188832084932", 12: "2.599464093232",
           13: "2.457338543554", 14: "3.163671705335", 15: "4.620677150029",
           16: "9.084490513917", 17: "2.065764737911", 18: "6.458758177121",
-          19: "2.607292971257", 20: "1.186728754180"}
+          19: "2.607292971257", 20: "1.186728754180", 21: "7.146962623759"}
 # Each entry is a population, or a radial level for n = 10, 12.
 GROUPS = {10: (2, 4, 4), 11: (3, 8), 12: (3, 3, 6), 13: (4, 9),
           14: (4, 10), 15: (4, 11), 16: (5, 11), 17: (1, 5, 11), 18: (1, 6, 11),
-          19: (1, 6, 6, 6), 20: (1, 6, 13)}
+          19: (1, 6, 6, 6), 20: (1, 6, 13), 21: (1, 7, 13)}
 NAMES = {
     2: ("一对对径点", "Antipodal pair"),
     3: ("正三角形", "Equilateral triangle"),
@@ -57,6 +58,7 @@ NAMES = {
     18: ("十一种半径 · 一条镜轴", "Eleven radii · one axis"),
     19: ("原点与三个正六边形", "Origin and three regular hexagons"),
     20: ("两点在唯一镜轴上", "Two points on the sole reflection axis"),
+    21: ("三点在唯一镜轴上", "Three points on the sole reflection axis"),
 }
 
 
@@ -86,7 +88,8 @@ def config(n):
                 16: "sixteen-point-global/roots.json",
                 17: "seventeen-point-global/roots.json",
                 18: "eighteen-point-global/roots.json",
-                20: "twenty-point-global/roots.json"}.get(n, "validated-maxima/certificates.json")
+                20: "twenty-point-global/roots.json",
+                21: "twenty-one-point-global/roots.json"}.get(n, "validated-maxima/certificates.json")
         data = json.loads((ROOT / "studies" / file).read_bytes())
         rows = [r for r in data["rows"] if r["n"] == n and
                 r["classification"] == "strict_local_maximum_mod_rotation"]
@@ -99,7 +102,16 @@ def config(n):
         xy.insert(1, 0)
         z = [complex(a, b) / 2**data["center_exponent"] for a, b in zip(xy[::2], xy[1::2])]
         groups = GROUPS[n]
-        if n == 20:
+        if n == 21:
+            need(rows[0] == data["rows"][0], "winning phase")
+            need(.000421 < z[20].real < .000422 and z[0].real > 1 and z[16].real < 0,
+                 "axial positions")
+            need([i for i, v in enumerate(z) if not v.imag] == [0, 16, 20], "three axial points")
+            need(all(v.conjugate() in z for v in z), "reflection")
+            need(all(.63 < abs(v) < .64 for v in z[13:20]), "middle group")
+            need(all(1.16 < abs(v) < 1.2 for v in z[:13]), "outer group")
+            need(len(set(map(abs, z))) == 12, "radial levels")
+        elif n == 20:
             need(-.000866 < z[19].real < -.000865 and z[0].real > 1, "axial locations")
             need([i for i, v in enumerate(z) if not v.imag] == [0, 19], "two axial points")
             need(all(v.conjugate() in z for v in z), "reflection")
@@ -127,7 +139,7 @@ def config(n):
         ref = n**a/(n-1)**b
         value = f"= {n}<sup>{a}</sup> / {n-1}<sup>{b}</sup>"
     else:
-        p = {17: 25, 18: 27, 19: 30, 20: 33}.get(n, 2*n - 10)
+        p = {17: 25, 18: 27, 19: 30, 20: 33, 21: 35}.get(n, 2*n - 10)
         ref = float(VALUES[n])*10**p
         value = f"≈ {VALUES[n]} × 10<sup>{p}</sup>"
     need(abs(product/ref-1) < 5e-13, ("distance product", n, product, ref))
@@ -158,15 +170,16 @@ def plot(n, z, tags):
         for k in indices:
             x, y = xy[k]
             svg.append(f'<circle class="vertex {tag}" cx="{x}" cy="{y}" r="5.8"/>')
-    if n in (17, 18, 20):
-        scale = 300 if n == 20 else 50
+    if n in (17, 18, 20, 21):
+        scale = {20: 300, 21: 600}.get(n, 50)
+        origin = 84 if n == 21 else 112
         point = z[tags.index("inner")]
         svg.extend([
             f'<g class="inset" aria-label="原点附近放大 {scale} 倍 · Near the origin, {scale}×">',
             '<rect x="72" y="-124" width="52" height="43" rx="3" fill="none" stroke="#b9c7c2"/>',
             f'<text x="77" y="-111" font-size="10" fill="#48606b">×{scale}</text>',
-            '<path d="M76 -96H120 M112 -109V-85" stroke="#82958e" fill="none"/>',
-            f'<circle cx="{112+92*scale*point.real:.4f}" cy="-96" r="4" fill="var(--rust)"/>',
+            f'<path d="M76 -96H120 M{origin} -109V-85" stroke="#82958e" fill="none"/>',
+            f'<circle cx="{origin+92*scale*point.real:.4f}" cy="-96" r="4" fill="var(--rust)"/>',
             '</g>'])
     return "\n".join([*svg, '</svg>'])
 
@@ -181,7 +194,7 @@ def card(n, data):
         status = "证书重放 · Ji–Xu–Yu"
     elif n in (11, 13, 14, 15, 16):
         status = "预印本待复核 · Preprint"
-    elif n in (17, 18, 19):
+    elif n in (17, 18, 19, 20):
         status = "证明稿待复核 · Draft"
     else:
         status = "证明 · Proof"
@@ -303,18 +316,18 @@ def page(data):
         (2, 5, "单位圆上的点", "Points on the unit circle"),
         (6, 9, "中心点与正多边形", "A central point and a regular polygon"),
         (10, 12, "多重半径", "Multiple radii"),
-        (13, 15, "四个内点", "Four inner points"),
-        (16, 19, "镜轴与近心点", "Reflection axes and points near the centre"),
+        (13, 16, "四至五个内点", "Four or five inner points"),
+        (17, 20, "镜轴与近心点", "Reflection axes and points near the centre"),
     ]
     gallery = "\n".join(section(*g, data) for g in groups)
-    z, tags, value = data[20]
+    z, tags, value = data[21]
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23006f68'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23faf9f5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23bc472c'/%3E%3C/svg%3E">
-<title>Mordell 距离乘积 · Extremal configurations, n = 2–20</title>
+<title>Mordell 距离乘积 · Extremal configurations, n = 2–21</title>
 <style>{STYLE}</style>
 </head>
 <body>
@@ -324,22 +337,22 @@ def page(data):
 <a href="{BLOB}docs/REPRODUCING.md">复核 · Reproduction</a>
 <a href="{BASE}">GitHub ↗</a></nav></header>
 <main id="results">
-<section class="intro" id="n20">
+<section class="intro" id="n21">
 <div class="summary">
-<div class="kicker">极值构型图册　/　<i>n</i> = 2–20</div>
+<div class="kicker">极值构型图册　/　<i>n</i> = 2–21</div>
 <h1>Mordell 距离乘积<em lang="en">Mordell distance product</em></h1>
 <div class="formula"><i>M</i><sub>n</sub> = max ∏<sub>i &lt; j</sub> |z<sub>i</sub> − z<sub>j</sub>|²　 ∑ |z<sub>i</sub>|² = n</div>
-<p><strong>二十点</strong>　六个中间点和十三个外点围绕一个近心点。唯一的镜轴穿过最右侧的外点和近心点。近心点在原点左侧约 0.00086508，右上角将这段距离放大 300 倍。</p>
-<p lang="en"><strong>Twenty points.</strong> Six middle and thirteen outer points surround a point about 0.00086508 to the left of the origin. Only this point and the rightmost outer point lie on the reflection axis. The inset magnifies the offset 300 times.</p>
-<div class="featured"><i>M</i><sub>20</sub> {value}</div>
+<p><strong>二十一点</strong>　七个中间点和十三个外点围绕一个近心点，共有十二种半径。唯一镜轴上，左侧有一个中间点，右侧有近心点和一个外点。近心点离原点约 0.00042167，右上角将这段位移放大 600 倍。</p>
+<p lang="en"><strong>Twenty-one points.</strong> Seven middle and thirteen outer points surround a point just 0.00042167 to the right of the origin. The inset magnifies this offset 600 times. The only reflection axis also passes through a middle point on the left and an outer point on the right. The set has twelve distinct radii.</p>
+<div class="featured"><i>M</i><sub>21</sub> {value}</div>
 <p>计算机辅助证明稿给出旋转和重排下的唯一性，待独立复核。</p>
 <p lang="en">The computer-assisted proof of uniqueness up to rotation and permutation awaits independent review.</p>
-<div class="links"><a href="{BLOB}{PROOFS[20]}">二十点证明稿 · Proof draft</a>
-<a href="{BLOB}studies/twenty-point-global/CERTIFICATES.md">证书 · Certificates</a>
-<a href="{BLOB}studies/twenty-point-global/verification_report.json">验证报告 · Report</a></div>
+<div class="links"><a href="{BLOB}{PROOFS[21]}">二十一点证明稿 · Proof draft</a>
+<a href="{BLOB}studies/twenty-one-point-global/CERTIFICATES.md">证书 · Certificates</a>
+<a href="{BLOB}studies/twenty-one-point-global/verification_report.json">验证报告 · Report</a></div>
 </div>
-<figure>{plot(20,z,tags)}
-<figcaption><b class="inner">1 近心 · Near centre</b><b class="middle">6 中 · Middle</b><b class="outer">13 外 · Outer</b></figcaption></figure>
+<figure>{plot(21,z,tags)}
+<figcaption><b class="inner">1 近心 · Near centre</b><b class="middle">7 中 · Middle</b><b class="outer">13 外 · Outer</b></figcaption></figure>
 </section>
 <div class="legend" id="visualizer"><span>
 <b class="inner">● 内 · Inner</b><b class="middle">● 中 · Middle</b><b class="outer">● 外 · Outer</b>
@@ -349,8 +362,8 @@ def page(data):
 <div class="notes">
 <p>每幅图给出一个代表构型。颜色表示点组，同组点的半径可以不同。连线只用于标示组内顺序。坐标经过舍入，精确值与证明条件见各图下方链接。</p>
 <p lang="en">Each plot shows one representative. Colours group points, which may have different radii. Lines show their order within each group. Coordinates are rounded. The links give the mathematical definitions and proof assumptions.</p>
-<p>六、七点依赖外部分类。八、九点采用 Ji、Xu、Yu 的证书。十一、十三至二十点的证明仍待独立复核。</p>
-<p lang="en">The six- and seven-point arguments use an external classification. The eight- and nine-point certificates are due to Ji, Xu and Yu. The cases n = 11 and 13–20 await independent review.</p>
+<p>六、七点依赖外部分类。八、九点采用 Ji、Xu、Yu 的证书。十一、十三至二十一点的证明仍待独立复核。</p>
+<p lang="en">The six- and seven-point arguments use an external classification. The eight- and nine-point certificates are due to Ji, Xu and Yu. The cases n = 11 and 13–21 await independent review.</p>
 </div>
 </main>
 <footer><div class="links"><a href="{BLOB}docs/CONFIGURATIONS.md">构型来源 · Data</a>
@@ -381,7 +394,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true", help="verify without writing")
     check = ap.parse_args().check
-    data = {n: config(n) for n in range(2, 21)}
+    data = {n: config(n) for n in range(2, 22)}
     for name in PROOFS.values():
         need((ROOT / name).is_file(), name)
     rows = ["n,index,group,x,y"]
@@ -393,6 +406,7 @@ def main():
     check_rounded(rows, 18, "eighteen", "16.45265130", "16.45265131", "2.55e-27")
     check_rounded(rows, 19, "nineteen", "3529.26463874", "3529.26463875", "1.36e-27")
     check_rounded(rows, 20, "twenty", "2680416.78959344", "2680416.78959345", "2.26e-27")
+    check_rounded(rows, 21, "twenty-one", "2285682137.42264332", "2285682137.42264333", "3.20e-27")
     files = {"index.html": page(data), "configurations.csv": "\n".join(rows) + "\n"}
     for name, content in files.items():
         path = ROOT / "docs" / name

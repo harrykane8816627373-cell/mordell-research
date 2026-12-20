@@ -1,6 +1,6 @@
 # 当前证明状态与统一入口
 
-蒋丰灿（Fengcan Jiang）研究项目，推导与代码包含 AI 协作。更新于 **2026-12-19**。
+蒋丰灿（Fengcan Jiang）研究项目，推导与代码包含 AI 协作。更新于 **2026-12-20**。
 
 ## Lean 形式化进度
 
@@ -14,6 +14,10 @@
 |一般 n 与共同|紧性、极大点无碰撞、完整驻点方程、离散 Parseval 严格真子集矩界与 **一般二阶 Schwarz 交互多项式不等式（`SecondOrderSchwarz`）**；**锐化微观与边缘覆盖及圆盘人口界（`GeneralNCovering`：Lagrange–Fekete 高斯插值、新相干采样 `√(n(n-1)/2)·√τ` 与新对径 `cosh` 圆盘均值高斯尾界，单位盘覆盖锐化至 `(17/5)/√(n-1)`（`n ≥ 55`）、全闭背景盘覆盖全参数加强至 `18/5` / `2n` / `n ≥ 14`，微观单位圆盘人口密度下界提升超 3.11 倍）**；**指数级更强 Carathéodory 子集矩裕度与有效径向 CDF / 厚环排除（`GeneralNSubsetMargin`：有限移位单位根 Carathéodory 系数界导出对全部 `2 ≤ m < n` 严格超越原 Parseval 裕度的指数级正裕度 `caratheodorySubsetMargin n m`，并完整形式化立方径向 CDF 能量界、全尺度修正经验平方半径 CDF 界、四次中心空洞 `O(n⁻¹ᐟ⁴)` 界与 `n ≥ 100` 厚环排除）**；**中心正多边形完整二阶稳定谱、全 `n ≥ 10` 全局次优构造与共线 Hermite 精确极大值（`GeneralNCenteredPolygon`：精确 `Cₙ` 与驻定性、全空间正交 Fourier–平方和二阶变分对角化、`n ∈ {5..9}` 模旋转严格负定（含全局次优 `n=5`）、`n=10` 精确零模与 `2+8` 两环反例 `>(113/100)C₁₀`、全 `n ≥ 11` 无搜索显式余项改善及全 `n ≥ 10` 非全局极大，以及全 `n ≥ 2` 共线子类 Hermite 精确最大 `Rₙ` 与 `R₆/C₆ = 2/729`）**；**一般 `n` 递推与新最优方差折扣（`GeneralNRecurrence`：`M₂=4, M₃=27`、平面四次边和恒等式、子集质量均值与通用方差下界、经 4 点平面 Gram 不可等距证得标准化最大值严格递减 `Dₙ < Dₙ₋₁`、新最优二次对数常数 `sharpLogQuadConst R = (R-1-log R)/(R-1)² > 1/(2R)` 与封闭形式方差折扣上界）**；**复 Hadamard、截断指数与精确库仑–Mordell 桥（`GeneralNBounds`：复 Gram Schur 降阶 Hadamard 不等式、截断指数严格对数凹与唯一最优参数 `αₙ*`、`Eₙ = Aₙ - log Mₙ` 精确等价与有限 `n` 桥接常数双边挟逼）**；**复稳定矩阵与双加强薄条带谱容量（`GeneralNSpectralStrip`：平移核 `B·1=0` 与全复算子范数界、局部极大最小平方距 `2n/(n-1)²`、新边界修剪奇跳望远镜界与新 `1^⊥` 投影二部稳定界、双加强薄条带谱容量定理、无 `n` 微观条带界、共线极限 `aₘ/m³ → π²/8` 及 `n=200, m=20, W=1/100` 三条具体排除：原 `L=2.70` 与突破旧上限的新局部 `L=2.80` / 全局 `L=2.85`）**；**多环人口刚性与完整 Hessian 旋转阶界（`RingRigidity`：三环必等人口、四环唯一最大且严格小于其余和、`(a,s,s,2s)` 排除、`(s,s,s,m)` 倍增律、子集和障碍、`⌊m²/4⌋ ≤ 2(n-1+h)` 及 Gueron–Shafrir `m ≥ 10` 不稳定性）**；**连续多环 2-进相位取等完整分类、不相容三角形对数缺额分数打包界、12 点三正方形环精确见证，以及无对称假设的全 `n` 通用层数下界 `K > n/(π√(n-1)) > √n/π` 与 `n ≥ 4096` 相容多环全局最优排除（`ContinuousPhaseCompatibility`）**；Gram 求和、三角合同与 2×2/3×3 精确区间 LDLᵀ 正定性验收；**通用位打包 SWAR 三维张量 Bernstein 高速回放引擎（`PackedSWAR`）** 与五类动作扩展 Bernstein 回放（`ExtendedReplay`）；预条件 ℓ∞ 区间线性系统与 O(m³) 列表快速核内认证（`IntervalLinear`）；双案无参端到端总装（`SharpMaster`）。|
 
 两案的无自由参数端到端总装定理（`SharpMaster.twelve_sharp_master` 与 `SharpMaster.ten_sharp_master`）及八/九点全局解析桥接（`EightNineGlobal`）已闭合全部 44×44 接触线性系统、38 块 Gram/变分矩阵正定性（双案接触核 26 块 + 十二点 Ward 核 12 块）、**十二点全部两个内层根盒端到端桥接（`0.txt` 全 7,595 个 SWAR 节点 + 接触盒 13 `n` 与 `1.txt` 39 节点，共 7,634 节点）**、**十点无自由参数具体锐核 `TenSharpKernel.sharpKernel`**、**全部 29/29 个局部接触盒（十点 15 个 + 十二点 14 个）**、双案精确内层人口（十点 `= 2`、十二点 `= 3`）、二阶 Schwarz 删点锐必要域、十点八外点径向离散与外层恢复、八/九点必要域（含九点 `‖A‖ ≤ 4`）与唯一正多边形轨道、一般 `n` 严格递减/最优方差折扣/复 Hadamard–库仑桥/双加强薄条带谱容量/锐化微观与边缘覆盖/指数级 Carathéodory 子集矩裕度/径向 CDF 与厚环排除/中心正多边形完整稳定谱与全 `n ≥ 10` 全局次优/共线 Hermite 精确极大值（`GeneralNRecurrence`、`GeneralNBounds`、`GeneralNSpectralStrip`、`GeneralNCovering`、`GeneralNSubsetMargin`、`GeneralNCenteredPolygon`）及一般 `n` 多环刚性与连续相位/层数界，目前仅保留以下显式前提：十二点 728,050 节点完整覆盖树中除已消去的全部 7,634 内层节点（根盒 `0, 1` + 接触盒 13）外的其余 4 个有符号根盒（`2..5`）及接触盒 13 的三条精确接触方程，十点 50,267 节点中除全 15 局部接触盒外的其余非接触数值叶子，大规模径向分带禁区覆盖树，以及八/九点在 `D₈, D₉` 上的连续三变量核覆盖。下方的全局锐界由论文与现有的 Python 标准库精确证书给出。 [Lean 构建与公理审计](../../formalization/README.md) · [在线门户](../../docs/index.html)
+
+## 二十一点全局锐值与等号
+
+[计算机辅助证明稿](../twenty-one-point-global/README.md)给出 M₂₁ ≈ 7.146962623758515413 × 10³⁵。唯一极值轨道有一个近心点、七个中间点和十三个外点。十二个点对上界控制分组、半径和角偏差，四次型与相位转矩将全局最大点锁定在同一驻点盒中。[本地重放](../twenty-one-point-global/verification_report.json)覆盖 145 个根域、1,584,509 个节点，零未决。待独立复核，未在 Lean 中形式化。
 
 ## 二十点全局锐值与等号
 
@@ -149,6 +153,7 @@ M_n=\max_{\sum_i|z_i|^2=n}\prod_{i\lt j}|z_i-z_j|^2,\qquad N=\frac{n(n-1)}2.
 |十八点|一近心、六中、十一外，十一种半径，一条镜轴|[证明稿](../eighteen-point-global/README.md) · [复核](../eighteen-point-global/CERTIFICATES.md) · [根盒](../eighteen-point-global/roots.json)|
 |十九点|原点与三个正六边形，六条镜轴|[证明稿](../nineteen-point-global/README.md) · [证书](../nineteen-point-global/CERTIFICATES.md) · [半径](../nineteen-point-global/radii.json)|
 |二十点|一近心、六中、十三外，唯一镜轴上有两点|[证明稿](../twenty-point-global/README.md) · [证书](../twenty-point-global/CERTIFICATES.md) · [根盒](../twenty-point-global/roots.json)|
+|二十一点|一近心、七中、十三外，十二种半径，唯一镜轴上有三点|[证明稿](../twenty-one-point-global/README.md) · [证书](../twenty-one-point-global/CERTIFICATES.md) · [根盒](../twenty-one-point-global/roots.json)|
 |n≥10|中心正 (n−1) 边形严格全局次优|[十点整数比较与转换证明](../../docs/TEN_POINT_TRANSITION.md)、[Ji–Xu–Yu §5](https://arxiv.org/pdf/2611.03088v1)；n≥11 使用 Gueron–Shafrir 不稳定性定理；十点实际最优者见本页全局锐界|
 |中心正多边形类|5≤n≤10模旋转严格局部最大；n=10使用四阶项，n≥11有显式增益扰动|[一般 n 审核第6、7节](../earlier-results/general_n_proof.md)；五点中心正方形、十点中心正九边形仍全局次优|
 |一般 n|已有有限上下界、全局网格包围、结构与渐近定理|没有得到所有有限 n 的简洁锐值公式；有限代数刻画不代表已执行巨大消元或枚举|
