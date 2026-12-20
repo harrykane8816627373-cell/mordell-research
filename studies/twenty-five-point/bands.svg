@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 524" role="img">
+<title>二十五点单镜轴候选与所有最大点必须满足的半径带</title>
+<rect width="1100" height="524" rx="15" fill="#f8fafc"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#182e45">
+<text x="238" y="44" font-size="23" font-weight="600" text-anchor="middle" fill="#182e45">单镜轴候选的 25 个点</text>
+<text x="512" y="44" font-size="23" font-weight="600" text-anchor="start" fill="#182e45">所有全局最大点的半径限制</text>
+<path d="M469.00,30.00 L469.00,494.00" stroke="#cdd8e4" stroke-width="1"/>
+<polygon points="73.22,340.83 126.06,411.32 199.65,440.45 278.29,439.02 353.61,409.47 398.69,341.55 423.81,264.00 400.09,186.64 352.28,124.19 283.69,84.71 195.63,87.20 123.69,120.61 75.75,185.70 54.62,263.72" stroke="#365cb3" fill="#365cb3" fill-opacity=".075" stroke-width="1.6"/>
+<circle cx="73.22" cy="340.83" r="6.5" fill="#365cb3" stroke="white" stroke-width="2"/>
+<circle cx="126.06" cy="411.32" r="6.5" fill="#365cb3" stroke="white" stroke-width="2"/>
+<circle cx="199.65" cy="440.45" r="6.5" fill="#365cb3" stroke="white" stroke-width="2"/>
+<circle cx="278.29" cy="439.02" r="6.5" fill="#365cb3" stroke="white" stroke-width="2"/>
+<circle cx="353.61" cy="409.47" r="6.5" fill="#365cb3" stroke="white" stroke-width="2"/>
+<circle cx="398.69" cy="341.55" r="6.5" fill="#365cb3" stroke="white" stroke-width="2"/>
+<circle cx="423.81" cy="264.00" r="6.5" fill="#365cb3" stroke="white" stroke-width="2"/>
+<circle cx="400.09" cy="186.64" r="6.5" fill="#365cb3" stroke="white" stroke-width="2"/>
+<circle cx="352.28" cy="124.19" r="6.5" fill="#365cb3" stroke="white" stroke-width="2"/>
+<circle cx="283.69" cy="84.71" r="6.5" fill="#365cb3" stroke="white" stroke-width="2"/>
+<circle cx="195.63" cy="87.20" r="6.5" fill="#365cb3" stroke="white" stroke-width="2"/>
+<circle cx="123.69" cy="120.61" r="6.5" fill="#365cb3" stroke="white" stroke-width="2"/>
+<circle cx="75.75" cy="185.70" r="6.5" fill="#365cb3" stroke="white" stroke-width="2"/>
+<circle cx="54.62" cy="263.72" r="6.5" fill="#365cb3" stroke="white" stroke-width="2"/>
+<polygon points="150.49,342.73 231.64,368.32 310.79,350.69 351.15,267.05 315.71,194.11 245.19,146.50 163.87,183.90 129.17,255.80" stroke="#007a6c" fill="#007a6c" fill-opacity=".075" stroke-width="1.6"/>
+<circle cx="150.49" cy="342.73" r="6.5" fill="#007a6c" stroke="white" stroke-width="2"/>
+<circle cx="231.64" cy="368.32" r="6.5" fill="#007a6c" stroke="white" stroke-width="2"/>
+<circle cx="310.79" cy="350.69" r="6.5" fill="#007a6c" stroke="white" stroke-width="2"/>
+<circle cx="351.15" cy="267.05" r="6.5" fill="#007a6c" stroke="white" stroke-width="2"/>
+<circle cx="315.71" cy="194.11" r="6.5" fill="#007a6c" stroke="white" stroke-width="2"/>
+<circle cx="245.19" cy="146.50" r="6.5" fill="#007a6c" stroke="white" stroke-width="2"/>
+<circle cx="163.87" cy="183.90" r="6.5" fill="#007a6c" stroke="white" stroke-width="2"/>
+<circle cx="129.17" cy="255.80" r="6.5" fill="#007a6c" stroke="white" stroke-width="2"/>
+<polygon points="200.30,288.97 278.53,283.56 234.09,218.95" stroke="#c15b26" fill="#c15b26" fill-opacity=".075" stroke-width="1.6"/>
+<circle cx="200.30" cy="288.97" r="6.5" fill="#c15b26" stroke="white" stroke-width="2"/>
+<circle cx="278.53" cy="283.56" r="6.5" fill="#c15b26" stroke="white" stroke-width="2"/>
+<circle cx="234.09" cy="218.95" r="6.5" fill="#c15b26" stroke="white" stroke-width="2"/>
+<path d="M232.00,264.00 L244.00,264.00" stroke="#182e45" stroke-width="1.8"/>
+<path d="M238.00,258.00 L238.00,270.00" stroke="#182e45" stroke-width="1.8"/>
+<text x="238" y="492" font-size="16" font-weight="400" text-anchor="middle" fill="#182e45">十字表示原点，连线按各组辐角排序</text>
+<path d="M560.00,105.00 L560.00,426.00" stroke="#dbe3ec" stroke-width="1"/>
+<text x="560.0" y="92" font-size="15" font-weight="400" text-anchor="middle" fill="#475b6d">0.0</text>
+<path d="M630.00,105.00 L630.00,426.00" stroke="#dbe3ec" stroke-width="1"/>
+<text x="630.0" y="92" font-size="15" font-weight="400" text-anchor="middle" fill="#475b6d">0.2</text>
+<path d="M700.00,105.00 L700.00,426.00" stroke="#dbe3ec" stroke-width="1"/>
+<text x="700.0" y="92" font-size="15" font-weight="400" text-anchor="middle" fill="#475b6d">0.4</text>
+<path d="M770.00,105.00 L770.00,426.00" stroke="#dbe3ec" stroke-width="1"/>
+<text x="770.0" y="92" font-size="15" font-weight="400" text-anchor="middle" fill="#475b6d">0.6</text>
+<path d="M840.00,105.00 L840.00,426.00" stroke="#dbe3ec" stroke-width="1"/>
+<text x="840.0" y="92" font-size="15" font-weight="400" text-anchor="middle" fill="#475b6d">0.8</text>
+<path d="M910.00,105.00 L910.00,426.00" stroke="#dbe3ec" stroke-width="1"/>
+<text x="910.0" y="92" font-size="15" font-weight="400" text-anchor="middle" fill="#475b6d">1.0</text>
+<path d="M980.00,105.00 L980.00,426.00" stroke="#dbe3ec" stroke-width="1"/>
+<text x="980.0" y="92" font-size="15" font-weight="400" text-anchor="middle" fill="#475b6d">1.2</text>
+<path d="M1050.00,105.00 L1050.00,426.00" stroke="#dbe3ec" stroke-width="1"/>
+<text x="1050.0" y="92" font-size="15" font-weight="400" text-anchor="middle" fill="#475b6d">1.4</text>
+<text x="510" y="148" font-size="18" font-weight="600" text-anchor="start" fill="#c15b26">内组   3 点</text>
+<text x="1054" y="148" font-size="18" font-weight="500" text-anchor="end" fill="#182e45">(0.202, 0.435)</text>
+<path d="M560.00,174.00 L1050.00,174.00" stroke="#cdd8e4" stroke-width="2"/>
+<path d="M630.70,174.00 L712.25,174.00" stroke="#c15b26" stroke-width="9"/>
+<circle cx="630.70" cy="174.00" r="5" fill="white" stroke="#c15b26" stroke-width="2"/>
+<circle cx="712.25" cy="174.00" r="5" fill="white" stroke="#c15b26" stroke-width="2"/>
+<path d="M664.32,164.00 L664.32,184.00" stroke="#182e45" stroke-width="1.7"/>
+<path d="M664.81,164.00 L664.81,184.00" stroke="#182e45" stroke-width="1.7"/>
+<path d="M664.81,164.00 L664.81,184.00" stroke="#182e45" stroke-width="1.7"/>
+<text x="510" y="256" font-size="18" font-weight="600" text-anchor="start" fill="#007a6c">中组   8 点</text>
+<text x="1054" y="256" font-size="18" font-weight="500" text-anchor="end" fill="#182e45">(0.565, 0.880)</text>
+<path d="M560.00,282.00 L1050.00,282.00" stroke="#cdd8e4" stroke-width="2"/>
+<path d="M757.75,282.00 L868.00,282.00" stroke="#007a6c" stroke-width="9"/>
+<circle cx="757.75" cy="282.00" r="5" fill="white" stroke="#007a6c" stroke-width="2"/>
+<circle cx="868.00" cy="282.00" r="5" fill="white" stroke="#007a6c" stroke-width="2"/>
+<path d="M802.24,272.00 L802.24,292.00" stroke="#182e45" stroke-width="1.7"/>
+<path d="M802.24,272.00 L802.24,292.00" stroke="#182e45" stroke-width="1.7"/>
+<path d="M812.96,272.00 L812.96,292.00" stroke="#182e45" stroke-width="1.7"/>
+<path d="M812.96,272.00 L812.96,292.00" stroke="#182e45" stroke-width="1.7"/>
+<path d="M822.37,272.00 L822.37,292.00" stroke="#182e45" stroke-width="1.7"/>
+<path d="M822.37,272.00 L822.37,292.00" stroke="#182e45" stroke-width="1.7"/>
+<path d="M832.86,272.00 L832.86,292.00" stroke="#182e45" stroke-width="1.7"/>
+<path d="M832.86,272.00 L832.86,292.00" stroke="#182e45" stroke-width="1.7"/>
+<text x="510" y="364" font-size="18" font-weight="600" text-anchor="start" fill="#365cb3">外组   14 点</text>
+<text x="1054" y="364" font-size="18" font-weight="500" text-anchor="end" fill="#182e45">(1.032, 1.335)</text>
+<path d="M560.00,390.00 L1050.00,390.00" stroke="#cdd8e4" stroke-width="2"/>
+<path d="M921.20,390.00 L1027.25,390.00" stroke="#365cb3" stroke-width="9"/>
+<circle cx="921.20" cy="390.00" r="5" fill="white" stroke="#365cb3" stroke-width="2"/>
+<circle cx="1027.25" cy="390.00" r="5" fill="white" stroke="#365cb3" stroke-width="2"/>
+<path d="M973.58,380.00 L973.58,400.00" stroke="#182e45" stroke-width="1.7"/>
+<path d="M976.29,380.00 L976.29,400.00" stroke="#182e45" stroke-width="1.7"/>
+<path d="M976.29,380.00 L976.29,400.00" stroke="#182e45" stroke-width="1.7"/>
+<path d="M977.59,380.00 L977.59,400.00" stroke="#182e45" stroke-width="1.7"/>
+<path d="M978.54,380.00 L978.54,400.00" stroke="#182e45" stroke-width="1.7"/>
+<path d="M978.54,380.00 L978.54,400.00" stroke="#182e45" stroke-width="1.7"/>
+<path d="M981.41,380.00 L981.41,400.00" stroke="#182e45" stroke-width="1.7"/>
+<path d="M981.41,380.00 L981.41,400.00" stroke="#182e45" stroke-width="1.7"/>
+<path d="M985.06,380.00 L985.06,400.00" stroke="#182e45" stroke-width="1.7"/>
+<path d="M985.06,380.00 L985.06,400.00" stroke="#182e45" stroke-width="1.7"/>
+<path d="M988.86,380.00 L988.86,400.00" stroke="#182e45" stroke-width="1.7"/>
+<path d="M988.86,380.00 L988.86,400.00" stroke="#182e45" stroke-width="1.7"/>
+<path d="M990.69,380.00 L990.69,400.00" stroke="#182e45" stroke-width="1.7"/>
+<path d="M990.69,380.00 L990.69,400.00" stroke="#182e45" stroke-width="1.7"/>
+<text x="510" y="464" font-size="16" font-weight="400" text-anchor="start" fill="#182e45">色带表示已证明的开区间，黑色短线表示候选半径。</text>
+<text x="510" y="492" font-size="16" font-weight="500" text-anchor="start" fill="#182e45">候选能否达到全局最大值仍待证明。</text>
+</g></svg>

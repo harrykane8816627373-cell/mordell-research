@@ -1,5 +1,15 @@
 # 复现指南
 
+## 二十五点的全局点数分布
+
+使用 Python 3.11+ 标准库及支持 `__int128` 的 C++20 编译器。默认调用 `g++`，从仓库根目录运行以下命令。
+
+```sh
+python -B -S -O studies/twenty-five-point/verify.py --jobs 4
+```
+
+[程序](../studies/twenty-five-point/verify.py)在临时目录编译两项整数检查，重建候选区间、点对覆盖和五个四次型，与[报告](../studies/twenty-five-point/verification_report.json)逐项核对。[证明稿](../studies/twenty-five-point/README.md)区分全局点数分布与仍待证明的全局轨道唯一性。
+
 ## $n=3k+1$ 旋转对称分类
 
 在仓库根目录用 Python 3.11+ 标准库执行。

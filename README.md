@@ -18,6 +18,12 @@
 
 ---
 
+## 二十五点的全局点数分布
+
+[证明稿](studies/twenty-five-point/README.md) · [有限证书与误差界](studies/twenty-five-point/CERTIFICATES.md) · [重放报告](studies/twenty-five-point/verification_report.json)
+
+**每个全局最大点都必须按 $3+8+14$ 分布。** 三组半径分别落在 $(.202,.435)$、$(.565,.880)$ 和 $(1.032,1.335)$。三组凸包严格嵌套，内三角形严格包含原点。设 $Z_*$ 为此前找到的单镜轴候选，现已证明 $1\le M_{25}/\Delta(Z_*)<1.016129$，并在两个显式邻域中排除了其他全局最大点。候选是否取到全局最大值以及取等轨道是否唯一仍待证明。
+
 ## $n=3k+1$ 的构型规律
 
 [旋转对称分类与构型对照图](studies/three-k-plus-one/README.md) · [完整证明](studies/three-k-plus-one/PROOF.md) · [精确重放](studies/three-k-plus-one/verification_report.json)

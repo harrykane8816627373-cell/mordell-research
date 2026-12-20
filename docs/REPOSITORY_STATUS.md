@@ -2,6 +2,10 @@
 
 更新于 **2026-12-20**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [构型图册](index.html)
 
+## 2026-12-20 二十五点的全局必要条件
+
+[二十五点专题](../studies/twenty-five-point/README.md)证明任一全局最大点必须按 $3+8+14$ 分布，并给出候选的乘积比界及邻域排除。[证书重放](../studies/twenty-five-point/verification_report.json)未覆盖同分组下所有可能的相对角度。尚未得到全局锐值与唯一取等轨道，图册和 Lean 统计保持原范围。
+
 ## 2026-12-20 旋转对称分类与失稳阈值
 
 [三组正多边形与原点](../studies/three-k-plus-one/README.md)给出 $n=3k+1$ 时具有 $k$ 重旋转对称的类内最优解分类。二十五点的八重对称最优解严格局部极大且全局次优，$k\ge9$ 时这一族失稳。[报告](../studies/three-k-plus-one/verification_report.json)另核验二十五点、四十六点两条自由局部极大轨道的精确反射对称性。待独立复核，未纳入 Lean 统计。全局极值图册仍截至二十二点。

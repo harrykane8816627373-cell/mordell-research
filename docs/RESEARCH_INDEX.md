@@ -1,5 +1,9 @@
 # 研究索引
 
+## 二十五点的全局点数分布与邻域排除
+
+[全局必要条件](../studies/twenty-five-point/README.md)锁定 $3+8+14$ 分组、三段半径及内三角形的位置。[点对与四次型证书](../studies/twenty-five-point/CERTIFICATES.md)给出候选的全局相对误差上界与两个排除邻域。[重放报告](../studies/twenty-five-point/verification_report.json)保留了完整覆盖统计。具体轨道的全局最优性与唯一性仍开放。
+
 ## $n=3k+1$ 的旋转对称分类
 
 [构型对照图与结论](../studies/three-k-plus-one/README.md)涵盖所有 $k\ge2$ 的对称类最优解。[证明](../studies/three-k-plus-one/PROOF.md)从三复数的相位约束推出半径唯一性和极限，证明 $k\ge9$ 时完整 Hessian 失稳。25 点、46 点的两个自由局部极大轨道各有一条镜轴，尚未确定这两个点数的全局最大值。[整数与区间核验](../studies/three-k-plus-one/verify.py) · [复核报告](../studies/three-k-plus-one/verification_report.json)
