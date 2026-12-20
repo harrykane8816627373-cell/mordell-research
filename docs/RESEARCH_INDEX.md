@@ -1,5 +1,9 @@
 # 研究索引
 
+## 二十二点全局锐界与唯一性
+
+[二十二点证明稿](../studies/twenty-two-point-global/README.md)从 2,400 组初值中找到原点与三个正七边形的候选。十五份点对证书排除其他分组并控制角偏差。外侧十四点的对径步长只用平方项，其余步长给出零和约束。相位转矩与两次四次型估计将所有最大点归入同一轨道。[有限证书](../studies/twenty-two-point-global/CERTIFICATES.md) · [复核命令](REPRODUCING.md#二十二点全局锐界与唯一性) · [坐标](CONFIGURATIONS.md)
+
 ## 二十一点全局锐界与唯一性
 
 [二十一点证明稿](../studies/twenty-one-point-global/README.md)从 2,400 组初值找到一近心、七中、十三外的候选。两个驻点的对数乘积只差约 $3.6504\times10^{-11}$。逐点排除不合界的半径后，排序方差和九条固定步长恒等式给出相位曲线的适用域。消去三次项后，903 阶矩阵控制余项，相位转矩选出唯一极值轨道。[有限证书](../studies/twenty-one-point-global/CERTIFICATES.md) · [复核命令](REPRODUCING.md#二十一点全局锐界与唯一性) · [坐标](CONFIGURATIONS.md)

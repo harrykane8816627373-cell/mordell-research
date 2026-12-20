@@ -2,9 +2,13 @@
 
 更新于 **2026-12-20**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [构型图册](index.html)
 
+## 2026-12-20 二十二点计算机辅助证明稿
+
+[二十二点研究](../studies/twenty-two-point-global/README.md)给出原点与三个同心正七边形的全局最优性与唯一性论证。[验证报告](../studies/twenty-two-point-global/verification_report.json)记录 161 个根域、1,847,629 个细分节点，未决数为零。256 个相位区间中，215 个由目标差排除，其余 41 个归入唯一性邻域。待独立复核，未计入 Lean 统计。中英文[图册](index.html#n22)与[坐标表](configurations.csv)现覆盖二至二十二点，共 252 个点。
+
 ## 2026-12-20 二十一点计算机辅助证明稿
 
-[二十一点研究](../studies/twenty-one-point-global/README.md)给出一近心、七中、十三外构型的全局最优性与唯一性论证。[验证报告](../studies/twenty-one-point-global/verification_report.json)记录 145 个根域、1,584,509 个细分节点，未决数为零。曲率和相位转矩分别在 192 和 1,000 个区间上验证。待独立复核，未计入 Lean 统计。中英文[图册](index.html#n21)与[坐标表](configurations.csv)现覆盖二至二十一点，共 230 个点。
+[二十一点研究](../studies/twenty-one-point-global/README.md)给出一近心、七中、十三外构型的全局最优性与唯一性论证。[验证报告](../studies/twenty-one-point-global/verification_report.json)记录 145 个根域、1,584,509 个细分节点，未决数为零。曲率和相位转矩分别在 192 和 1,000 个区间上验证。待独立复核，未计入 Lean 统计。中英文[图册](index.html#n21)与[坐标表](configurations.csv)当时覆盖二至二十一点，共 230 个点。
 
 ## 2026-12-19 二十点计算机辅助证明稿
 
