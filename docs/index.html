@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23006f68'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23faf9f5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23bc472c'/%3E%3C/svg%3E">
-<title>Mordell 距离乘积 · Extremal configurations, n = 2–22</title>
+<title>Mordell 距离乘积 · Extremal configurations, n = 2–23</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#192f3a;--sea:#006f68;--rust:#bc472c;--ochre:#936211;--line:#d3dcd6;--muted:#48606b;--paper:#faf9f5}
@@ -108,11 +108,55 @@ svg{max-width:160px}
 <a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/docs/REPRODUCING.md">复核 · Reproduction</a>
 <a href="https://github.com/harrykane8816627373-cell/mordell-research">GitHub ↗</a></nav></header>
 <main id="results">
-<section class="intro" id="n22">
+<section class="intro" id="n23">
 <div class="summary">
-<div class="kicker">极值构型图册　/　<i>n</i> = 2–22</div>
+<div class="kicker">极值构型图册　/　<i>n</i> = 2–23</div>
 <h1>Mordell 距离乘积<em lang="en">Mordell distance product</em></h1>
 <div class="formula"><i>M</i><sub>n</sub> = max ∏<sub>i &lt; j</sub> |z<sub>i</sub> − z<sub>j</sub>|²　 ∑ |z<sub>i</sub>|² = n</div>
+<p><strong>二十三点</strong>　原点之外有十一对对径点，恰有两条互相垂直的镜轴。内侧八点分布在三个半径上，外侧十四点分布在四个半径上。两组都略微偏离正多边形。</p>
+<p lang="en"><strong>Twenty-three points.</strong> Eleven antipodal pairs surround the origin. There are exactly two perpendicular reflection axes. The inner eight points occupy three radii and the outer fourteen occupy four. Both groups deviate slightly from regular polygons.</p>
+<div class="featured"><i>M</i><sub>23</sub> ≈ 4.145946837805 × 10<sup>41</sup></div>
+<p>计算机辅助证明稿给出旋转和重排下的唯一性，待独立复核。</p>
+<p lang="en">The computer-assisted proof of uniqueness up to rotation and permutation awaits independent review.</p>
+<div class="links"><a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/twenty-three-point/README.md">二十三点证明稿 · Proof draft</a>
+<a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/twenty-three-point/CERTIFICATES.md">证书 · Certificates</a>
+<a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/twenty-three-point/verification_report.json">验证报告 · Report</a></div>
+</div>
+<figure><svg viewBox="-126 -126 252 252" role="img" aria-labelledby="title23">
+<title id="title23">23 点 · 原点与十一对对径点 / 23 points · Origin and eleven antipodal pairs</title>
+<circle class="unit" r="92"/>
+<path class="axis" d="M-121 0H121 M0 -121V121"/>
+<polyline class="outer" points="-110.0982,0.0000 -97.6992,46.9086 -68.2977,85.9309 -24.5059,106.2110 24.5059,106.2110 68.2977,85.9309 97.6992,46.9086 110.0982,-0.0000 97.6992,-46.9086 68.2977,-85.9309 24.5059,-106.2110 -24.5059,-106.2110 -68.2977,-85.9309 -97.6992,-46.9086 -110.0982,0.0000"/>
+<circle class="vertex outer" cx="-110.0982" cy="0.0000" r="5.8"/>
+<circle class="vertex outer" cx="-97.6992" cy="46.9086" r="5.8"/>
+<circle class="vertex outer" cx="-68.2977" cy="85.9309" r="5.8"/>
+<circle class="vertex outer" cx="-24.5059" cy="106.2110" r="5.8"/>
+<circle class="vertex outer" cx="24.5059" cy="106.2110" r="5.8"/>
+<circle class="vertex outer" cx="68.2977" cy="85.9309" r="5.8"/>
+<circle class="vertex outer" cx="97.6992" cy="46.9086" r="5.8"/>
+<circle class="vertex outer" cx="110.0982" cy="-0.0000" r="5.8"/>
+<circle class="vertex outer" cx="97.6992" cy="-46.9086" r="5.8"/>
+<circle class="vertex outer" cx="68.2977" cy="-85.9309" r="5.8"/>
+<circle class="vertex outer" cx="24.5059" cy="-106.2110" r="5.8"/>
+<circle class="vertex outer" cx="-24.5059" cy="-106.2110" r="5.8"/>
+<circle class="vertex outer" cx="-68.2977" cy="-85.9309" r="5.8"/>
+<circle class="vertex outer" cx="-97.6992" cy="-46.9086" r="5.8"/>
+<polyline class="inner" points="-41.5952,41.6647 0.0000,58.8220 41.5952,41.6647 58.9155,-0.0000 41.5952,-41.6647 0.0000,-58.8220 -41.5952,-41.6647 -58.9155,-0.0000 -41.5952,41.6647"/>
+<circle class="vertex inner" cx="-41.5952" cy="41.6647" r="5.8"/>
+<circle class="vertex inner" cx="0.0000" cy="58.8220" r="5.8"/>
+<circle class="vertex inner" cx="41.5952" cy="41.6647" r="5.8"/>
+<circle class="vertex inner" cx="58.9155" cy="-0.0000" r="5.8"/>
+<circle class="vertex inner" cx="41.5952" cy="-41.6647" r="5.8"/>
+<circle class="vertex inner" cx="0.0000" cy="-58.8220" r="5.8"/>
+<circle class="vertex inner" cx="-41.5952" cy="-41.6647" r="5.8"/>
+<circle class="vertex inner" cx="-58.9155" cy="-0.0000" r="5.8"/>
+<circle class="vertex centre" cx="0.0000" cy="-0.0000" r="5.8"/>
+</svg>
+<figcaption><b class="centre">1 原点 · Origin</b><b class="inner">8 内 · Inner</b><b class="outer">14 外 · Outer</b></figcaption></figure>
+</section>
+<section class="intro" id="n22">
+<div class="summary">
+<div class="kicker"><i>n</i> = 22　/　七重旋转对称 · Sevenfold symmetry</div>
 <p><strong>二十二点</strong>　原点周围有三个同心正七边形，恰有七条镜轴。内圈和外圈的顶点沿同一组射线排列，中圈转过 π/7。外侧十四个点等角排列，半径在 1.19485 与 1.15439 之间交替。</p>
 <p lang="en"><strong>Twenty-two points.</strong> Three concentric regular heptagons surround the origin. The inner and outer heptagons align along seven reflection axes. The middle one is rotated by π/7. The outer fourteen points are equally spaced in angle and alternate between radii of about 1.19485 and 1.15439.</p>
 <div class="featured"><i>M</i><sub>22</sub> ≈ 4.892425249790 × 10<sup>38</sup></div>
@@ -582,9 +626,9 @@ svg{max-width:160px}
 <circle class="vertex outer" cx="55.2168" cy="-95.6383" r="5.8"/>
 <circle class="vertex outer" cx="-55.2168" cy="-95.6383" r="5.8"/>
 <circle class="vertex outer" cx="-110.4336" cy="-0.0000" r="5.8"/>
-<polyline class="middle" points="-92.0269,53.1317 0.0000,106.2635 92.0269,53.1317 92.0269,-53.1317 0.0000,-106.2635 -92.0269,-53.1317 -92.0269,53.1317"/>
+<polyline class="middle" points="-92.0269,53.1317 -0.0000,106.2635 92.0269,53.1317 92.0269,-53.1317 0.0000,-106.2635 -92.0269,-53.1317 -92.0269,53.1317"/>
 <circle class="vertex middle" cx="-92.0269" cy="53.1317" r="5.8"/>
-<circle class="vertex middle" cx="0.0000" cy="106.2635" r="5.8"/>
+<circle class="vertex middle" cx="-0.0000" cy="106.2635" r="5.8"/>
 <circle class="vertex middle" cx="92.0269" cy="53.1317" r="5.8"/>
 <circle class="vertex middle" cx="92.0269" cy="-53.1317" r="5.8"/>
 <circle class="vertex middle" cx="0.0000" cy="-106.2635" r="5.8"/>
@@ -685,8 +729,8 @@ svg{max-width:160px}
 <div class="notes">
 <p>每幅图给出一个代表构型。颜色表示点组，同组点的半径可以不同。连线只用于标示组内顺序。坐标经过舍入，精确值与证明条件见各图下方链接。</p>
 <p lang="en">Each plot shows one representative. Colours group points, which may have different radii. Lines show their order within each group. Coordinates are rounded. The links give the mathematical definitions and proof assumptions.</p>
-<p>六、七点依赖外部分类。八、九点采用 Ji、Xu、Yu 的证书。十一、十三至二十二点的证明仍待独立复核。</p>
-<p lang="en">The six- and seven-point arguments use an external classification. The eight- and nine-point certificates are due to Ji, Xu and Yu. The cases n = 11 and 13–22 await independent review.</p>
+<p>六、七点依赖外部分类。八、九点采用 Ji、Xu、Yu 的证书。十一、十三至二十三点的证明仍待独立复核。</p>
+<p lang="en">The six- and seven-point arguments use an external classification. The eight- and nine-point certificates are due to Ji, Xu and Yu. The cases n = 11 and 13–23 await independent review.</p>
 </div>
 </main>
 <footer><div class="links"><a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/docs/CONFIGURATIONS.md">构型来源 · Data</a>

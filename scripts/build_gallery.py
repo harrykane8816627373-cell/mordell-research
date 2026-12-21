@@ -6,6 +6,7 @@ import argparse
 import cmath
 import json
 import math
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://github.com/harrykane8816627373-cell/mordell-research"
@@ -30,15 +31,17 @@ PROOFS = {
     20: "studies/twenty-point-global/README.md",
     21: "studies/twenty-one-point-global/README.md",
     22: "studies/twenty-two-point-global/README.md",
+    23: "studies/twenty-three-point/README.md",
 }
 VALUES = {10: "5.382302589566", 11: "3.188832084932", 12: "2.599464093232",
           13: "2.457338543554", 14: "3.163671705335", 15: "4.620677150029",
           16: "9.084490513917", 17: "2.065764737911", 18: "6.458758177121",
-          19: "2.607292971257", 20: "1.186728754180", 21: "7.146962623759", 22: "4.892425249790"}
+          19: "2.607292971257", 20: "1.186728754180", 21: "7.146962623759", 22: "4.892425249790",
+          23: "4.145946837805"}
 # Each entry is a population, or a radial level for n = 10, 12.
 GROUPS = {10: (2, 4, 4), 11: (3, 8), 12: (3, 3, 6), 13: (4, 9),
           14: (4, 10), 15: (4, 11), 16: (5, 11), 17: (1, 5, 11), 18: (1, 6, 11),
-          19: (1, 6, 6, 6), 20: (1, 6, 13), 21: (1, 7, 13), 22: (1, 7, 7, 7)}
+          19: (1, 6, 6, 6), 20: (1, 6, 13), 21: (1, 7, 13), 22: (1, 7, 7, 7), 23: (1, 8, 14)}
 NAMES = {
     2: ("一对对径点", "Antipodal pair"),
     3: ("正三角形", "Equilateral triangle"),
@@ -61,6 +64,7 @@ NAMES = {
     20: ("两点在唯一镜轴上", "Two points on the sole reflection axis"),
     21: ("三点在唯一镜轴上", "Three points on the sole reflection axis"),
     22: ("原点与三个正七边形", "Origin and three regular heptagons"),
+    23: ("原点与十一对对径点", "Origin and eleven antipodal pairs"),
 }
 
 
@@ -74,6 +78,18 @@ def config(n):
         m = n if n <= 5 else n - 1
         z = [0j] * (n - m) + [math.sqrt(n/m)*cmath.exp(2j*math.pi*k/m) for k in range(m)]
         groups = (n,) if n <= 5 else (1, n - 1)
+    elif n == 23:
+        # Evaluate the same dyadic reference used by the proof at phase zero.
+        sys.path.insert(0, str(ROOT/"studies"/"twenty-three-point"))
+        import phase
+        q, _ = phase.read_curve(8)
+        _, _, points, _ = phase.world(q, phase.zero, 8)
+        z = [complex((v.a.lo+v.a.hi)/(2*phase.S), (v.b.lo+v.b.hi)/(2*phase.S))
+             for v in points]
+        need(abs(z[22]) < 1e-80 and all(min(abs(v+w) for w in z) < 1e-14 and
+             min(abs(v.conjugate()-w) for w in z) < 1e-14 for v in z), "two axes")
+        need(len({round(abs(v),10) for v in z}) == 8, "eight radial levels")
+        groups = GROUPS[n]
     elif n == 22:
         file = ROOT / "studies/twenty-two-point-global/radii.json"
         a, b, c = [float(t) for t in json.loads(file.read_bytes())]
@@ -157,7 +173,7 @@ def config(n):
         ref = n**a/(n-1)**b
         value = f"= {n}<sup>{a}</sup> / {n-1}<sup>{b}</sup>"
     else:
-        p = {17: 25, 18: 27, 19: 30, 20: 33, 21: 35, 22: 38}.get(n, 2*n - 10)
+        p = {17: 25, 18: 27, 19: 30, 20: 33, 21: 35, 22: 38, 23: 41}.get(n, 2*n - 10)
         ref = float(VALUES[n])*10**p
         value = f"≈ {VALUES[n]} × 10<sup>{p}</sup>"
     need(abs(product/ref-1) < 5e-13, ("distance product", n, product, ref))
@@ -166,6 +182,8 @@ def config(n):
     tags = [None]*n
     palette = {1: ("outer",), 2: ("inner", "outer"), 3: ("inner", "middle", "outer"),
                4: ("centre", "inner", "middle", "outer")}
+    if n == 23:
+        palette[3] = ("centre", "inner", "outer")
     for size, tag in zip(groups, palette[len(groups)]):
         for i in order[:size]:
             tags[i] = tag
@@ -338,6 +356,7 @@ def page(data):
         (18, 21, "中心与近心点", "Points at or near the centre"),
     ]
     gallery = "\n".join(section(*g, data) for g in groups)
+    points23, tags23, value23 = data[23]
     z, tags, value = data[22]
     return f"""<!doctype html>
 <html lang="zh-CN">
@@ -345,7 +364,7 @@ def page(data):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23006f68'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23faf9f5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23bc472c'/%3E%3C/svg%3E">
-<title>Mordell 距离乘积 · Extremal configurations, n = 2–22</title>
+<title>Mordell 距离乘积 · Extremal configurations, n = 2–23</title>
 <style>{STYLE}</style>
 </head>
 <body>
@@ -355,11 +374,26 @@ def page(data):
 <a href="{BLOB}docs/REPRODUCING.md">复核 · Reproduction</a>
 <a href="{BASE}">GitHub ↗</a></nav></header>
 <main id="results">
-<section class="intro" id="n22">
+<section class="intro" id="n23">
 <div class="summary">
-<div class="kicker">极值构型图册　/　<i>n</i> = 2–22</div>
+<div class="kicker">极值构型图册　/　<i>n</i> = 2–23</div>
 <h1>Mordell 距离乘积<em lang="en">Mordell distance product</em></h1>
 <div class="formula"><i>M</i><sub>n</sub> = max ∏<sub>i &lt; j</sub> |z<sub>i</sub> − z<sub>j</sub>|²　 ∑ |z<sub>i</sub>|² = n</div>
+<p><strong>二十三点</strong>　原点之外有十一对对径点，恰有两条互相垂直的镜轴。内侧八点分布在三个半径上，外侧十四点分布在四个半径上。两组都略微偏离正多边形。</p>
+<p lang="en"><strong>Twenty-three points.</strong> Eleven antipodal pairs surround the origin. There are exactly two perpendicular reflection axes. The inner eight points occupy three radii and the outer fourteen occupy four. Both groups deviate slightly from regular polygons.</p>
+<div class="featured"><i>M</i><sub>23</sub> {value23}</div>
+<p>计算机辅助证明稿给出旋转和重排下的唯一性，待独立复核。</p>
+<p lang="en">The computer-assisted proof of uniqueness up to rotation and permutation awaits independent review.</p>
+<div class="links"><a href="{BLOB}{PROOFS[23]}">二十三点证明稿 · Proof draft</a>
+<a href="{BLOB}studies/twenty-three-point/CERTIFICATES.md">证书 · Certificates</a>
+<a href="{BLOB}studies/twenty-three-point/verification_report.json">验证报告 · Report</a></div>
+</div>
+<figure>{plot(23,points23,tags23)}
+<figcaption><b class="centre">1 原点 · Origin</b><b class="inner">8 内 · Inner</b><b class="outer">14 外 · Outer</b></figcaption></figure>
+</section>
+<section class="intro" id="n22">
+<div class="summary">
+<div class="kicker"><i>n</i> = 22　/　七重旋转对称 · Sevenfold symmetry</div>
 <p><strong>二十二点</strong>　原点周围有三个同心正七边形，恰有七条镜轴。内圈和外圈的顶点沿同一组射线排列，中圈转过 π/7。外侧十四个点等角排列，半径在 1.19485 与 1.15439 之间交替。</p>
 <p lang="en"><strong>Twenty-two points.</strong> Three concentric regular heptagons surround the origin. The inner and outer heptagons align along seven reflection axes. The middle one is rotated by π/7. The outer fourteen points are equally spaced in angle and alternate between radii of about 1.19485 and 1.15439.</p>
 <div class="featured"><i>M</i><sub>22</sub> {value}</div>
@@ -380,8 +414,8 @@ def page(data):
 <div class="notes">
 <p>每幅图给出一个代表构型。颜色表示点组，同组点的半径可以不同。连线只用于标示组内顺序。坐标经过舍入，精确值与证明条件见各图下方链接。</p>
 <p lang="en">Each plot shows one representative. Colours group points, which may have different radii. Lines show their order within each group. Coordinates are rounded. The links give the mathematical definitions and proof assumptions.</p>
-<p>六、七点依赖外部分类。八、九点采用 Ji、Xu、Yu 的证书。十一、十三至二十二点的证明仍待独立复核。</p>
-<p lang="en">The six- and seven-point arguments use an external classification. The eight- and nine-point certificates are due to Ji, Xu and Yu. The cases n = 11 and 13–22 await independent review.</p>
+<p>六、七点依赖外部分类。八、九点采用 Ji、Xu、Yu 的证书。十一、十三至二十三点的证明仍待独立复核。</p>
+<p lang="en">The six- and seven-point arguments use an external classification. The eight- and nine-point certificates are due to Ji, Xu and Yu. The cases n = 11 and 13–23 await independent review.</p>
 </div>
 </main>
 <footer><div class="links"><a href="{BLOB}docs/CONFIGURATIONS.md">构型来源 · Data</a>
@@ -401,8 +435,13 @@ def check_rounded(rows, n, source, gap_lo, gap_hi, relative):
     product = math.prod((x-a)**2 + (y-b)**2
                         for j, (x, y) in enumerate(coords) for a, b in coords[:j])
     normalized = product * (n/mass)**(n*(n-1)//2)
-    report = ROOT / f"studies/{source}-point-global/verification_report.json"
-    lo, hi = map(Fraction, json.loads(report.read_bytes())["product_interval"])
+    if n == 23:
+        report = ROOT / "studies/twenty-three-point/verification_report.json"
+        h = int(json.loads(report.read_bytes())["peak"]["floor_delta_times_10^24"])
+        lo, hi = Fraction(h,10**24), Fraction(h+1,10**24)
+    else:
+        report = ROOT / f"studies/{source}-point-global/verification_report.json"
+        lo, hi = map(Fraction, json.loads(report.read_bytes())["product_interval"])
     need(Fraction(gap_lo) < lo-normalized <= hi-normalized < Fraction(gap_hi),
          ("normalized CSV product", n))
     need(1-normalized/hi < Fraction(relative), ("relative rounding loss", n))
@@ -412,7 +451,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true", help="verify without writing")
     check = ap.parse_args().check
-    data = {n: config(n) for n in range(2, 23)}
+    data = {n: config(n) for n in range(2, 24)}
     for name in PROOFS.values():
         need((ROOT / name).is_file(), name)
     rows = ["n,index,group,x,y"]
@@ -426,6 +465,7 @@ def main():
     check_rounded(rows, 20, "twenty", "2680416.78959344", "2680416.78959345", "2.26e-27")
     check_rounded(rows, 21, "twenty-one", "2285682137.42264332", "2285682137.42264333", "3.20e-27")
     check_rounded(rows, 22, "twenty-two", "846595897110.53964401", "846595897110.53964402", "1.74E-27")
+    check_rounded(rows, 23, "twenty-three", "1067634188186018.46210600", "1067634188186018.46210601", "2.58E-27")
     files = {"index.html": page(data), "configurations.csv": "\n".join(rows) + "\n"}
     for name, content in files.items():
         path = ROOT / "docs" / name

@@ -1,5 +1,11 @@
 # 研究索引
 
+## 二十三点全局锐界与唯一性
+
+[二十三点证明稿](../studies/twenty-three-point/README.md)给出 $1+8+14$ 分布、原点、半周旋转和两条镜轴。两轮循环步长约束缩小了径向与角度误差，四个 1081 阶矩阵控制相位曲线附近的四次余项，转矩界确定唯一相位。待独立复核。
+
+[证书与误差界](../studies/twenty-three-point/CERTIFICATES.md) · [重放报告](../studies/twenty-three-point/verification_report.json) · [复核命令](REPRODUCING.md#二十三点全局锐界与唯一性) · [图册](index.html#n23)
+
 ## 二十五点的全局点数分布与邻域排除
 
 [全局必要条件](../studies/twenty-five-point/README.md)锁定 $3+8+14$ 分组、三段半径及内三角形的位置。[点对与四次型证书](../studies/twenty-five-point/CERTIFICATES.md)给出候选的全局相对误差上界与两个排除邻域。[重放报告](../studies/twenty-five-point/verification_report.json)保留了完整覆盖统计。具体轨道的全局最优性与唯一性仍开放。

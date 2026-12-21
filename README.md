@@ -10,13 +10,19 @@
 [![Bilingual Gallery](https://img.shields.io/badge/Configurations-GitHub_Pages-6d28d9?style=flat-square)](https://harrykane8816627373-cell.github.io/mordell-research/)
 [![Python and C++20](https://img.shields.io/badge/Certificates-Python_%2B_C%2B%2B20-334155?style=flat-square)](docs/REPRODUCING.md)
 
-蒋丰灿（Fengcan Jiang，西安交通大学 / Xi'an Jiaotong University）研究项目，推导、精确证书与代码包含 AI 协作。更新于 **2026-12-20**。
+蒋丰灿（Fengcan Jiang，西安交通大学 / Xi'an Jiaotong University）研究项目，推导、精确证书与代码包含 AI 协作。更新于 **2026-12-21**。
 
-> **二至二十二点极值构型 · Extremal configurations**：[中英文图册（GitHub Pages）](https://harrykane8816627373-cell.github.io/mordell-research/) · [252 个点的坐标](docs/configurations.csv) · [构型说明](docs/CONFIGURATIONS.md) · [二十二点证明稿](studies/twenty-two-point-global/README.md)
+> **二至二十三点极值构型 · Extremal configurations**：[中英文图册（GitHub Pages）](https://harrykane8816627373-cell.github.io/mordell-research/) · [275 个点的坐标](docs/configurations.csv) · [构型说明](docs/CONFIGURATIONS.md) · [二十三点证明稿](studies/twenty-three-point/README.md)
 >
 > **快速导航**：[当前证明状态](studies/configuration-bounds/PROOF_STATUS.md) · [Lean 4 形式化（91 模块）](formalization/README.md) · [复现指南](docs/REPRODUCING.md) · [研究索引](docs/RESEARCH_INDEX.md) · [仓库状态约定](docs/REPOSITORY_STATUS.md)
 
 ---
+
+## 二十三点的全局锐值与唯一性
+
+[计算机辅助证明稿](studies/twenty-three-point/README.md)给出 $M_{23}\approx4.145946837804975\times10^{41}$。在整体旋转和重排下，等号构型唯一。原点之外的十一对对径点按八内、十四外分布，两组分别占据三个和四个半径，恰有两条互相垂直的镜轴。
+
+[点对证书和误差界](studies/twenty-three-point/CERTIFICATES.md)将任意全局最大点到相位曲线的距离压至 $.104662$ 以下，进入半径 $.105$ 的唯一性论证。[重放报告](studies/twenty-three-point/verification_report.json)记录 4,811,532 个细分节点，零未决。待独立复核，尚未在 Lean 中形式化。
 
 ## 二十五点的全局点数分布
 
@@ -30,7 +36,7 @@
 
 在具有 $k$ 重旋转对称的构型中，$k\ge6$ 时唯一最优解为原点加三个正 $k$ 边形，内外同向、中圈转过 $\pi/k$。**十九、二十二点的全局规律在二十五点中断**。三个正八边形仍是严格局部极大，但一个仅有一条镜轴的 $3+8+14$ 构型将乘积提高约 32.60%。从 $k=9$ 起，没有保留 $k$ 重旋转对称的全空间局部极大点。计算机辅助证明稿待独立复核，未确定 $M_{25}$。
 
-## 核心问题与十至二十二点的全局锐界
+## 核心问题与十至二十三点的全局锐界
 
 在质量归一化下，研究复平面上 $`n`$ 点平方距离乘积的最大值与唯一极值构型：
 
@@ -53,6 +59,7 @@ $$
 | **二十点（n = 20）** | $M_{20}\approx 1.186728754179649719\times10^{33}$，一近心、六中、十三外，旋转与重排下唯一 | 2,551,058 节点，两条相位曲线，零未决 | [计算机辅助证明稿，待独立复核](studies/twenty-point-global/README.md) · [有限证书](studies/twenty-point-global/CERTIFICATES.md) · [报告](studies/twenty-point-global/verification_report.json) |
 | **二十一点（n = 21）** | $M_{21}\approx 7.146962623758515413\times10^{35}$，一近心、七中、十三外，旋转与重排下唯一 | 1,584,509 节点，九条固定步长恒等式，零未决 | [计算机辅助证明稿，待独立复核](studies/twenty-one-point-global/README.md) · [有限证书](studies/twenty-one-point-global/CERTIFICATES.md) · [报告](studies/twenty-one-point-global/verification_report.json) |
 | **二十二点（n = 22）** | $M_{22}\approx4.892425249789677481\times10^{38}$，原点与三个正七边形，旋转与重排下唯一 | 1,847,629 节点，256 个相位区间，零未决 | [计算机辅助证明稿，待独立复核](studies/twenty-two-point-global/README.md) · [有限证书](studies/twenty-two-point-global/CERTIFICATES.md) · [报告](studies/twenty-two-point-global/verification_report.json) |
+| **二十三点（n = 23）** | $M_{23}\approx4.145946837804975\times10^{41}$，原点与十一对对径点，旋转和重排下唯一 | 310 个根域、4,811,532 个节点，零未决 | [计算机辅助证明稿，待独立复核](studies/twenty-three-point/README.md) · [有限证书](studies/twenty-three-point/CERTIFICATES.md) · [报告](studies/twenty-three-point/verification_report.json) |
 
 ---
 
@@ -95,6 +102,7 @@ $$
 | **20 点** | 第八小半径区分两种分组，固定步长和相位转矩排除竞争分支。唯一镜轴通过两点。[唯一性证明](studies/twenty-point-global/README.md) · [三个驻点](studies/twenty-point-global/roots.json) · [误差界](studies/twenty-point-global/CERTIFICATES.md) |
 | **21 点** | 单独标记一个点以排除不合界的半径。消去三次项后，903 阶矩阵控制余项，转矩确定相位。唯一镜轴通过三点。[唯一性证明](studies/twenty-one-point-global/README.md) · [两个驻点](studies/twenty-one-point-global/roots.json) · [误差界](studies/twenty-one-point-global/CERTIFICATES.md) |
 | **22 点** | 十五个点对上界确定分组和角域。相位转矩与两个 990 阶矩阵给出等号刚性，极值构型有七条镜轴。[唯一性证明](studies/twenty-two-point-global/README.md) · [三个半径](studies/twenty-two-point-global/radii.json) · [误差界](studies/twenty-two-point-global/CERTIFICATES.md) |
+| **23 点** | 两次利用循环步长约束，把任意最大点带入相位曲线的邻域。四次型与转矩确定唯一相位。[证明稿](studies/twenty-three-point/README.md) · [证书](studies/twenty-three-point/CERTIFICATES.md) · [图册](docs/index.html#n23) |
 | **一般 n 与结构** | 一般锐值仍开放；已有严格可达下界、真子集必要域、环人口刚性、连续相位相容性、层数界与局部稳定性证书。[证明状态总表](studies/configuration-bounds/PROOF_STATUS.md) · [一般结构](studies/general-structure/README.md) |
 
 八、九点的全局核与计算机辅助证明归于 **Xiang Ji、Tiancheng Xu、Wensheng Yu**。本仓库保留固定来源、许可与署名，并独立重放其证书。[原预印本](https://arxiv.org/abs/2611.03088v1)
@@ -103,7 +111,7 @@ $$
 
 ## 快速复现
 
-十一点、十三至二十二点复核使用 Python 标准库与支持 `__int128` 的 C++20 编译器（默认 g++）。Windows 上建议使用 `-c core.autocrlf=false` 检出以保护冻结证书的 SHA-256 字节：
+十一点、十三至二十三点复核使用 Python 标准库与支持 `__int128` 的 C++20 编译器（默认 g++）。Windows 上建议使用 `-c core.autocrlf=false` 检出以保护冻结证书的 SHA-256 字节：
 
 ```bash
 # 1. 构建并审计 Lean 4 形式化（91 模块，364 条公理检查）
@@ -126,7 +134,7 @@ python -B -S -O studies/twelve-point-sharp-global/verify_all.py
 python -B -S -O studies/thirteen-point-global/verify.py
 python -B -S -O studies/thirteen-point-global/audit.py
 
-# 6. 复核十四至二十二点证明与多项式恒等式
+# 6. 复核十四至二十三点证明与多项式恒等式
 python -B -S -O studies/fourteen-point-global/verify.py
 python -B -S -O studies/fourteen-point-global/audit.py
 python -B -S -O studies/fifteen-point-global/verify.py
@@ -145,6 +153,7 @@ python -B -S -O studies/twenty-one-point-global/verify.py
 python -B -S -O studies/twenty-one-point-global/audit.py
 python -B -S -O studies/twenty-two-point-global/verify.py
 python -B -S -O studies/twenty-two-point-global/audit.py
+python -B -S -O studies/twenty-three-point/verify.py --jobs 4
 
 # 7. 核对静态构型图册、导航与标准库核心套件
 python -B -S -O scripts/verify_current.py
@@ -163,12 +172,12 @@ mordell-research/
 ├── formalization/     # Lean 4.28.0 形式化库（91 模块，364 条公理审计定理，零 sorry）
 ├── papers/            # 论文与预印本汇总入口（十至十六点及小点数 PDF/LaTeX）
 ├── scripts/           # 统一验证与依赖链重放脚本
-└── studies/           # 原 96 个专题、十一点及十三至二十二点全局证明稿、3k+1 旋转对称分类
+└── studies/           # 原 96 个专题、十一点及十三至二十三点全局证明稿、3k+1 旋转对称分类
 ```
 
 | 我想找 | 入口 |
 | --- | --- |
-| 查看二至二十二点的中英文极值构型与坐标 | [静态图册](https://harrykane8816627373-cell.github.io/mordell-research/) · [docs/index.html](docs/index.html) |
+| 查看二至二十三点的中英文极值构型与坐标 | [静态图册](https://harrykane8816627373-cell.github.io/mordell-research/) · [docs/index.html](docs/index.html) |
 | 读论文、下载 PDF 或编译 LaTeX | [论文总目录](papers/README.md) · [十点论文](studies/ten-point-sharp-contacts/manuscript/README.md) · [十二点论文](studies/twelve-point-sharp-global/manuscript/README.md) |
 | 构建 Lean 4 形式化、查看全部 91 个模块 | [Lean 形式化说明](formalization/README.md) · [AxiomAudit.lean](formalization/AxiomAudit.lean) |
 | 核对定理、适用范围与外部依赖 | [证明状态总表](studies/configuration-bounds/PROOF_STATUS.md) |
@@ -179,7 +188,9 @@ mordell-research/
 
 ---
 
-**English Summary.** This repository studies the planar Mordell distance product problem $`M_n = \max_{\sum |z_i|^2 = n} \prod_{1 \le i \lt j \le n} |z_i - z_j|^2`$. The [twenty-two-point proof draft](studies/twenty-two-point-global/README.md) identifies a unique maximizing orbit up to rotation and permutation. Three concentric regular heptagons surround the origin. The middle one is rotated by $\pi/7$ relative to the other two. All 1,847,629 subdivision nodes passed locally. The computer-assisted proof awaits independent review.
+**English Summary.** This repository studies the planar Mordell distance product problem $`M_n = \max_{\sum |z_i|^2 = n} \prod_{1 \le i \lt j \le n} |z_i - z_j|^2`$. The [twenty-three-point proof draft](studies/twenty-three-point/README.md) gives a unique maximizer up to rotation and permutation. The origin and eleven antipodal pairs form a configuration with exactly two reflection axes. The inner eight points occupy three radii and the outer fourteen occupy four. The proof awaits independent review.
+
+The [twenty-two-point proof draft](studies/twenty-two-point-global/README.md) identifies a unique maximizing orbit up to rotation and permutation. Three concentric regular heptagons surround the origin. The middle one is rotated by $\pi/7$ relative to the other two. All 1,847,629 subdivision nodes passed locally. The computer-assisted proof awaits independent review.
 
 The [twenty-one-point proof draft](studies/twenty-one-point-global/README.md) identifies a unique maximizing orbit up to rotation and permutation. One near-centre point, seven middle points and thirteen outer points occupy twelve distinct radii. The log product exceeds that of a nearby saddle by about $3.6504\times10^{-11}$. All 1,584,509 subdivision nodes passed locally. Independent review is pending.
 

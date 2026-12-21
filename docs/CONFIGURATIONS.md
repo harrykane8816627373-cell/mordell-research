@@ -19,6 +19,7 @@ The CSV lists one representative for each size under the normalization $\sum_i |
 |20|一近心、六中、十三外 · one near the centre, six middle, thirteen outer|[第一行 / First row](../studies/twenty-point-global/roots.json) · [证明稿 / Proof draft](../studies/twenty-point-global/README.md)|
 |21|一近心、七中、十三外 · one near the centre, seven middle, thirteen outer|[第一行 / First row](../studies/twenty-one-point-global/roots.json) · [证明稿 / Proof draft](../studies/twenty-one-point-global/README.md)|
 |22|原点和三个正七边形 · origin and three regular heptagons|[半径 / Radii](../studies/twenty-two-point-global/radii.json) · [证明稿 / Proof draft](../studies/twenty-two-point-global/README.md)|
+|23|原点与十一对对径点 · origin and eleven antipodal pairs|[相位曲线 / Phase curve](../studies/twenty-three-point/path.json) · [证明稿 / Proof draft](../studies/twenty-three-point/README.md)|
 
 十七点图中，第 16 号点位于实轴负半轴，离原点约 $0.0058498707804$。右上角小图以相同方向把位移放大 50 倍。十六点图的两个轴上点分处原点两侧，十七点图的三个轴上点有两个在原点左侧。
 
@@ -40,13 +41,17 @@ For $n=20$ the gallery uses the first root box. Points 0–12 are the outer grou
 
 For $n=21$ the gallery uses the first root box. Points 0–12 are the outer group, points 13–19 the middle group and point 20 the near-centre point. The only reflection axis contains point 16 to the left of the origin and points 0 and 20 to the right. The inset magnifies the displacement of point 20 by a factor of 600. There are twelve distinct radii. The second box describes a saddle with the same group sizes and a log product about $3.6504\times10^{-11}$ lower.
 
+二十三点图中，0 至 7 号为内组，8 至 21 号为外组，22 号在原点。内组有三个半径，外组有四个半径。两条镜轴取为实轴与虚轴。坐标由相位曲线的常数行乘对应单位根得到，距精确代表小于 $10^{-73}$，随后再舍入为 CSV。
+
+For $n=23$, indices 0–7 form the inner group and 8–21 the outer group. Point 22 is the origin. The two axes of reflection are the coordinate axes. The constant term of the phase curve, in world coordinates, lies within $10^{-73}$ of the exact representative before CSV rounding.
+
 二十二点图中，21 号点精确位于原点。0 至 6 号点为内圈，7 至 20 号点按辐角排列，奇数号为外圈，偶数号为中圈。内圈与外圈的正七边形同向，中圈转过 $\pi/7$。三个半径依次约为 $0.61853930,1.15438754,1.19484546$。证明中的外组包含中圈与外圈。
 
 For $n=22$, point 21 is exactly at the origin. Points 0–6 form the inner heptagon. Points 7–20 are ordered by angle, with odd indices on the outer heptagon and even indices on the middle one. The inner and outer heptagons are aligned. The middle one is rotated by $\pi/7$. The three radii are approximately $0.61853930,1.15438754,1.19484546$. The outer group in the proof includes both larger heptagons.
 
-对 $10\le n\le18$，取 `strict_local_maximum_mod_rotation` 行的 `center_numerators`，在第一个分量后插入 0，按实、虚交替除以 $2^{256}$。这些数据用于绘图。全局性与唯一性由各篇证明单独论证。十一、十三至二十二点待独立复核。
+对 $10\le n\le18$，取 `strict_local_maximum_mod_rotation` 行的 `center_numerators`，在第一个分量后插入 0，按实、虚交替除以 $2^{256}$。这些数据用于绘图。全局性与唯一性由各篇证明单独论证。十一、十三至二十三点待独立复核。
 
-For $10\le n\le18$ the generator reads the strict local maximum, inserts zero for the first imaginary coordinate and divides the interleaved integers by $2^{256}$. These centres are for plotting. The arguments for global optimality and uniqueness are separate. The proofs for $n=11$ and $13$ through $22$ await independent review.
+For $10\le n\le18$ the generator reads the strict local maximum, inserts zero for the first imaginary coordinate and divides the interleaved integers by $2^{256}$. These centres are for plotting. The arguments for global optimality and uniqueness are separate. The proofs for $n=11$ and $13$ through $23$ await independent review.
 
 ### 十七点的舍入误差 · Rounding at seventeen points
 
@@ -120,6 +125,16 @@ $$
 
 The generator uses the three radii and the fourteenth roots of unity. It computes the product of the rounded CSV coordinates exactly after rescaling to total squared norm 22. The relative loss is below $1.74\times10^{-27}$.
 
+### 二十三点的舍入误差 · Rounding at twenty-three points
+
+设 $w_i$ 是 CSV 的有理坐标，$q=\sum|w_i|^2$。与[证明给出的乘积区间](../studies/twenty-three-point/verification_report.json)比较，归一化后有
+
+$$
+1067634188186018.46210600<M_{23}-(23/q)^{253}\prod_{i<j}|w_i-w_j|^2<1067634188186018.46210601.
+$$
+
+相对损失小于 $2.58\cdot10^{-27}$。The relative loss after rescaling the rounded coordinates to mass 23 is below $2.58\cdot10^{-27}$.
+
 ## 二至四点 · Two to four points
 
 平移到质心再放大至原质量可改进任何质心非零且无碰撞的构型。故在最大点 $\sum z_i=0$，从而 $\sum_{i<j}|z_i-z_j|^2=n^2$。对二、三点用算术几何平均不等式，等号分别对应一对对径点、正三角形，最大值为 4、27。
@@ -148,7 +163,7 @@ If one variable vanishes, say $C=0$, then $|AB|\le4$ and $|A-B|\le4$. Equality r
 
 ## 复现 · Reproduction
 
-从仓库根目录运行。第一条重建 HTML 和 CSV，第二条只检查文件、质心、质量及距离乘积。除上面的十七至二十二点舍入检验外，图册检查使用浮点近似，精确证书另见[复现指南](REPRODUCING.md)。
+从仓库根目录运行。第一条重建 HTML 和 CSV，第二条只检查文件、质心、质量及距离乘积。除上面的十七至二十三点舍入检验外，图册检查使用浮点近似，精确证书另见[复现指南](REPRODUCING.md)。
 
 From the repository root, the first command rebuilds the static files. The second checks them, the centroid, mass and product without writing. Gallery checks use floating point except for the six rational calculations above. See the [reproduction guide](REPRODUCING.md) for exact certificates.
 

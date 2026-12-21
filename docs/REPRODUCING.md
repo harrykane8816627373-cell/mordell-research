@@ -1,5 +1,16 @@
 # 复现指南
 
+## 二十三点全局锐界与唯一性
+
+从根目录运行，使用 Python 3.10+ 标准库和支持 `__int128` 的 C++20 编译器，默认 `g++`。
+
+```sh
+python -B -S -O studies/twenty-three-point/verify.py --jobs 4
+python -B -S -O scripts/build_gallery.py --check
+```
+
+[验证程序](../studies/twenty-three-point/verify.py)重建候选区间，核对旧整数见证、20 张点对证书、相位转矩与四个四次型，并与[报告](../studies/twenty-three-point/verification_report.json)核对。第二条验证[图册和坐标](CONFIGURATIONS.md)。证明使用的整数数据已随仓库提供，无需执行浮点搜索。[证明稿](../studies/twenty-three-point/README.md) · [误差分析](../studies/twenty-three-point/CERTIFICATES.md)
+
 ## 二十五点的全局点数分布
 
 使用 Python 3.11+ 标准库及支持 `__int128` 的 C++20 编译器。默认调用 `g++`，从仓库根目录运行以下命令。
@@ -99,7 +110,7 @@ python -B -S -O studies/eighteen-point-global/audit.py
 python -B -S -O scripts/build_gallery.py --check
 ```
 
-第一条重新计算两个驻点根盒、十组点对上界、相位曲线、曲率、666 阶四次型和转矩，附加 `--record` 可重写[报告](../studies/eighteen-point-global/verification_report.json)。第二条另用标量公式复算 310,126 组有理网格值和 210,912 组角度网格值。第三条核对[二至二十二点图册和坐标](CONFIGURATIONS.md)，去掉 `--check` 可重新生成。前两项无需运行浮点搜索。
+第一条重新计算两个驻点根盒、十组点对上界、相位曲线、曲率、666 阶四次型和转矩，附加 `--record` 可重写[报告](../studies/eighteen-point-global/verification_report.json)。第二条另用标量公式复算 310,126 组有理网格值和 210,912 组角度网格值。第三条核对[二至二十三点图册和坐标](CONFIGURATIONS.md)，去掉 `--check` 可重新生成。前两项无需运行浮点搜索。
 
 [主证明](../studies/eighteen-point-global/README.md) · [复核细节](../studies/eighteen-point-global/CERTIFICATES.md)
 
@@ -113,7 +124,7 @@ python -B -S -O studies/seventeen-point-global/audit.py
 python -B -S -O scripts/build_gallery.py --check
 ```
 
-第一条重新计算两个驻点根盒、八组点对上界、相位曲线、曲率与转矩，附加 `--record` 可重写[报告](../studies/seventeen-point-global/verification_report.json)。第二条另用标量公式复算 144,710 组有理网格值和 62,208 组角度网格值。第三条核对[二至二十二点图册和坐标](CONFIGURATIONS.md)，去掉 `--check` 可重新生成。前两项无需运行浮点搜索。
+第一条重新计算两个驻点根盒、八组点对上界、相位曲线、曲率与转矩，附加 `--record` 可重写[报告](../studies/seventeen-point-global/verification_report.json)。第二条另用标量公式复算 144,710 组有理网格值和 62,208 组角度网格值。第三条核对[二至二十三点图册和坐标](CONFIGURATIONS.md)，去掉 `--check` 可重新生成。前两项无需运行浮点搜索。
 
 [主证明](../studies/seventeen-point-global/README.md) · [复核细节](../studies/seventeen-point-global/CERTIFICATES.md)
 

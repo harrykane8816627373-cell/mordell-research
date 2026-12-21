@@ -1,6 +1,10 @@
 # 仓库整理与状态约定
 
-更新于 **2026-12-20**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [构型图册](index.html)
+更新于 **2026-12-21**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [构型图册](index.html)
+
+## 2026-12-21 二十三点计算机辅助证明稿
+
+[二十三点专题](../studies/twenty-three-point/README.md)给出原点加八内十四外构型的全局锐界和唯一性。内外两组都不是正多边形，共有十一对对径点和两条镜轴。[重放报告](../studies/twenty-three-point/verification_report.json)覆盖 310 个初始区域、4,811,532 个节点，零未决。待独立复核，Lean 统计未变。[图册](index.html#n23)与[坐标表](configurations.csv)现覆盖二至二十三点，共 275 个点。
 
 ## 2026-12-20 二十五点的全局必要条件
 
