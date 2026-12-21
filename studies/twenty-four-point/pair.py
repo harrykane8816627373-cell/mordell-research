@@ -285,8 +285,10 @@ def domains(spec):
 
 CYCLES = {
     "upper": (".39",".224",".85",0,".004985"),
-    "shape": (".39",".224",".85",".137",".0091"),
+    "shape": (".39",".224",".85",".18",".00884"),
 }
+SECOND_STEP = F(".0097")
+SHAPE_GAP = (268*F(CYCLES["shape"][4])+8*SECOND_STEP)/276
 
 
 def read_cycle(name):
@@ -312,6 +314,8 @@ def boxes(name):
 @lru_cache(None)
 def cycle_polynomial(name, a, b, step):
     spec, gap = read_cycle(name)
+    if name == "shape" and (a,b,step) == (0,0,2):
+        gap = SECOND_STEP
     return polynomial(spec, a, b, F(0) if step else F(-1), F(1), gap, step)
 
 

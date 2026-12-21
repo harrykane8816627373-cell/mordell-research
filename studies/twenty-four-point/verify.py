@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 import phase
 from distance import converted
 from pair import (B, CARDS, CYCLES, EXTRA, F, HERE, PI_LO, TAGS, boxes, encode,
-                  need, surviving)
+                  SHAPE_GAP, need, surviving)
 
 
 def compare(floor):
@@ -43,10 +43,11 @@ def geometry():
         need(list(map(F,values[:3])) == widths, "arc hypotheses")
     for x,n in [(F(204,1024),8),(F(58,512),14)]:
         need(2*(x-x**3/3+x**5/5-x**7/7)>pi_hi/n, "angle coverage")
-    need(42*F(".149")**2 < 1 and 700*F(".003")**2 < F(".03"), "absorption")
+    need(22*F(".21")**2 < 1 and 700*F(".003")**2 < F(".03"), "absorption")
     need(F(CYCLES["upper"][3]) == 0 and F(CYCLES["upper"][4]) < F(".005")-F(".005")**2/2,
          "relative global gap")
-    need(F(CYCLES["shape"][4]) < F(".06643")*F(CYCLES["shape"][3]), "shape cost")
+    need(SHAPE_GAP < F(".008865") == F(".04925")*F(CYCLES["shape"][3]),
+         "shape cost")
     return dict(step_widths=list(map(str,widths)))
 
 
@@ -77,11 +78,11 @@ def run(work,jobs):
         results = pool.map(verify_box,tasks,chunksize=3)
         r = subprocess.run([exe["mesh"]],input=phase.mesh_input(),capture_output=True,text=True)
         fields = r.stdout.split()
-        need(r.returncode == 0 and len(fields)==6 and fields[0]=="PASS", f"mesh {r.stderr}")
-        cells, excluded, local, depth, dist = map(int,fields[1:])
+        need(r.returncode == 0 and len(fields)==7 and fields[0]=="PASS", f"mesh {r.stderr}")
+        cells, excluded, local, depth, dist, scalar = map(int,fields[1:])
         need(3*cells+4096 == 4*(excluded+local) and local>0, "phase cover")
         print("PASS phase mesh",cells,excluded,local,depth,dist,flush=True)
-        data["mesh"] = dict(cells=cells, excluded=excluded, local=local, depth=depth)
+        data["mesh"] = dict(cells=cells, excluded=excluded, local=local, depth=depth, scalar_nodes=scalar)
         for name,row in results:
             cards[name].append(row)
             if len(cards[name]) == len(boxes(name)):
@@ -91,7 +92,7 @@ def run(work,jobs):
     data["cards"] = cards
     data["nodes"] = sum(row[-4] for rows in cards.values() for row in rows)
     data["sha256"] = {name:sha256((HERE/name).read_bytes()).hexdigest() for name in
-                      ["pair.py","arcs.py","phase.py","distance.py","verify.py","cover.cpp","mesh.cpp",
+                      ["pair.py","arcs.py","phase.py","distance.py","verify.py","cover.cpp","mesh.cpp","anglebound.hpp",
                        "peak.json"]+[name+".json" for name in cards]}
     return data
 

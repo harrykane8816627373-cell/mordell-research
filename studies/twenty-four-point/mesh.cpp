@@ -119,39 +119,68 @@ void propose(V w[],V z[]){
     for(int i=0;i<n;i++)z[i]={encode(a[i].real(),S),encode(a[i].imag(),S)};
 }
 
-// Symmetric approximate inverse, followed by a certified residual test.
-Mat inverse(const Mat& A){
-    DMat b{},d{};
-    for(int i=0;i<N;i++){
-        d[i][i]=1;
-        for(int j=0;j<N;j++)b[i][j]=double(A[i][j])/T;
+// The floating CG iteration only proposes a positive Lyapunov witness.
+#include "anglebound.hpp"
+using Weights=array<array<array<I,5>,n>,n>;
+DMat action(const DMat& A,const Weights& w,I c,const DMat& X){
+    DMat Y{};
+    for(int i=0;i<N;i++)for(int h=0;h<N;h++){
+        double k=A[i][h];
+        for(int j=0;j<N;j++)Y[i][j]+=k*X[h][j];
     }
-    for(int k=0;k<N;k++){
-        double a=1/b[k][k];
-        for(int j=0;j<N;j++){d[k][j]*=a;b[k][j]*=a;}
-        for(int i=0;i<N;i++)if(i!=k){
-            double h=b[i][k];
-            for(int j=0;j<N;j++){d[i][j]-=h*d[k][j];b[i][j]-=h*b[k][j];}
+    for(int i=0;i<N;i++)for(int j=0;j<=i;j++)
+        Y[i][j]=Y[j][i]=c*.5*(Y[i][j]+Y[j][i]);
+    for(int i=0;i<n;i++)for(int j=0;j<i;j++){
+        auto &u=w[i][j];
+        double t[3]{};
+        for(int p:{0,n})for(int q:{0,n}){
+            double x=(X[i+p][i+q]+X[j+p][j+q]-X[i+p][j+q]-X[j+p][i+q])/T;
+            for(int h=0;h<3;h++)t[h]+=u[h+(p+q)/n]*x;
+        }
+        for(int p:{0,n})for(int q:{0,n}){
+            double h=t[(p+q)/n];
+            Y[i+p][i+q]-=h;Y[j+p][j+q]-=h;
+            Y[i+p][j+q]+=h;Y[j+p][i+q]+=h;
         }
     }
-    Mat q{};
-    for(int i=0;i<N;i++)for(int j=0;j<N;j++)q[i][j]=encode((d[i][j]+d[j][i])*.5,T);
-    for(int i=0;i<N;i++)for(int j=0;j<N;j++){
-        W h=i==j?-W(T)*T:0;
-        for(int k=0;k<N;k++)h+=W(A[i][k])*q[k][j];
-        need(h<W(T)*200&&h>-W(T)*200,"inverse residual");
-    }
-    for(int i=0;i<N;i++)q[i][i]+=25000;
-    return q;
+    return Y;
 }
-
+double dot(const DMat& A,const DMat& B){
+    double d=0;
+    for(int i=0;i<N;i++)for(int j=0;j<N;j++)d+=A[i][j]*B[i][j];
+    return d;
+}
+Mat witness(const Mat& A,const Weights& w,I c){
+    DMat a{},R{},X{};
+    for(int i=0;i<N;i++){
+        R[i][i]=1;
+        for(int j=0;j<N;j++)a[i][j]=double(A[i][j])/T;
+    }
+    DMat D=R;
+    double r=dot(R,R);
+    for(int k=0;k<160;k++){
+        DMat Y=action(a,w,c,D);
+        double alpha=r/dot(D,Y);
+        for(int i=0;i<N;i++)for(int j=0;j<N;j++){
+            X[i][j]+=alpha*D[i][j];
+            R[i][j]-=alpha*Y[i][j];
+        }
+        double next=dot(R,R);
+        if(next<.2)break;
+        for(int i=0;i<N;i++)for(int j=0;j<N;j++)D[i][j]=R[i][j]+next/r*D[i][j];
+        r=next;
+    }
+    Mat Q{};
+    for(int i=0;i<N;i++)for(int j=0;j<N;j++)
+        Q[i][j]=encode((X[i][j]+X[j][i])*.5,T);
+    return Q;
+}
 
 // Bounds on one reference, with coordinates on the S lattice.
 struct Chart {
     V w[n],z[n],f[n];
     I d[n][n]{},tau[3]{},gap=0;
     Mat H{},P{};
-    I wmass[3]{};
     Chart(I a,I b){
         V B=rot(b),C0=rot(a)*B;
         for(int i=0;i<n;i++)w[i]=unit[i]*(i<8?B:i<22?V{S,0}:C0);
@@ -210,37 +239,49 @@ struct Chart {
         return A;
     }
 
-    // For Q >= (H+16P)^(-1), Cauchy-Schwarz gives
-    // |L v|^4 <= (v' (H+16P) v) (v' L' L Q L' L v).
-    I weight(I m,I R){
-        static I table[7169]{};
-        int key=m/(S/1024);
-        if(table[key])return table[key];
-        m=key*(S/1024);
-        I length=root(m)-1, r=root(2*up(R,R)),total=0;
-        constexpr int steps=64;
-        for(int i=0;i<steps;i++){
-            I t=i*S/steps,u=t+S/steps;
-            I l=length-up(r,u);
-            need(l>0,"reverse triangle");
-            I b=product(S-u,m)+product(t,4*S/23)-up(2*up(R,R),up(u,S-t));
-            b=max(b,product(l,l));
-            I t2=product(t,t),u2=product(u,u);
-            I diff=product(u2,u2)-product(t2,t2);
-            total+=ratio(diff,2*product(m,b))+1;
+    array<I,5> coefficients(int i,int j){
+        V e=z[i]-z[j];
+        W m=W(e.x)*e.x+W(e.y)*e.y;
+        I k=I(sqrt(double(m))*100/S);
+        need(k>=44 && k<=265 && W(k)*k*S*S<=10000*m &&
+             W(k+1)*(k+1)*S*S>10000*m, "length bin");
+        auto cap=caps[k];
+        V r{ratio(e.x,d[i][j]),ratio(e.y,d[i][j])};
+        array<I,5> w{};
+        for(int h=0;h<=4;h++){
+            I a=cap.radial,b=cap.transverse;
+            for(int p=0;p<4;p++){
+                a=product(a,p<h?r.y:r.x);
+                b=product(b,p<h?r.x:-r.y);
+            }
+            w[h]=(a+b)/(2*(S/T));
+            need(abs(w[h])<100*T,"coefficient");
         }
-        return table[key]=total/(S/T)+1;
+        return w;
     }
-    void quartic(I R,I coeff){
-        Mat A=lower(16*S,0);
-        positive(lower(16*S,2*T/5+1));
-        Mat Q=inverse(A),M{};
-        for(int i=0;i<N;i++)M[i][i]=coeff*T-3000;
+    void quartic(I coeff){
+        Mat A=lower(32*S,0),M{};
+        positive(A);
+        Weights w{};
         for(int i=0;i<n;i++)for(int j=0;j<i;j++){
-            I w0=weight(d[i][j],R);
+            w[i][j]=coefficients(i,j);
+        }
+        Mat Q=witness(A,w,coeff);
+        positive(Q);
+        // Check c(AQ+QA)/2 - sum_e w_e B_e Q B_e > 0 exactly.
+        for(int i=0;i<N;i++)for(int j=0;j<=i;j++){
+            W h=0;
+            for(int k=0;k<N;k++)h+=W(A[i][k])*Q[k][j]+W(Q[i][k])*A[k][j];
+            M[i][j]=M[j][i]=checked(h*coeff/(2*T))-(i==j?100000:0);
+        }
+        for(int i=0;i<n;i++)for(int j=0;j<i;j++){
+            W t[3]{};
             for(int p:{0,n})for(int q:{0,n}){
                 I x=Q[i+p][i+q]+Q[j+p][j+q]-Q[i+p][j+q]-Q[j+p][i+q];
-                I h=checked(W(w0)*x/T);
+                for(int h=0;h<3;h++)t[h]+=W(w[i][j][h+(p+q)/n])*x;
+            }
+            for(int p:{0,n})for(int q:{0,n}){
+                I h=checked(t[(p+q)/n]/T);
                 M[i+p][i+q]-=h;M[j+p][j+q]-=h;
                 M[i+p][j+q]+=h;M[j+p][i+q]+=h;
             }
@@ -255,7 +296,7 @@ struct Chart {
 };
 
 
-constexpr I R0=149*S/1000, coeff=42;
+constexpr I R0=210*S/1000, coeff=22;
 constexpr I err=S/1000000000+1;
 I cases=0, skipped=0, closePeak=0, maxDepth=0, worst=0;
 struct Mode { int group, a, b, amplitude; };
@@ -337,10 +378,10 @@ void visit(I a,I b,I dx,I dy,int level){
     maxDepth=max(maxDepth,I(level));
     Chart Z(a,b);
     positive(Z.lower(2*S,2*T/5+1));
-    Z.quartic(R0,coeff);
+    Z.quartic(coeff);
     I dist=templateError(Z);
     worst=max(worst,dist);
-    I R=139*S/1000+1+dist+6*dx/5+1+5*dy;
+    I R=200*S/1000+1+dist+6*dx/5+1+5*dy;
     need(R<=R0,"entry radius");
     I p[3]={5*dy+err,err,dx+dy+err};
     I M=4*err,p2=0;
@@ -351,7 +392,7 @@ void visit(I a,I b,I dx,I dy,int level){
     for(int it=0;it<10;it++){
         I u=coeff*up(R,R);
         need(u<S,"absorption");
-        I num=M+up(2*S+14*u,p2);
+        I num=M+up(2*S+30*u,p2);
         if(3*Z.gap>num){++skipped;return;}
         R=min(R,root(ratio(num,2*(S-u)/5)+1));
     }
@@ -361,6 +402,7 @@ void visit(I a,I b,I dx,I dy,int level){
 }
 int main(){
     derivatives();
+    fillCaps(R0);
     for(V *u:{unit,peak})for(int i=0;i<n;i++){
         need(bool(cin>>u[i].x>>u[i].y),"input");
         need(abs(u[i].x)<2*S&&abs(u[i].y)<2*S,"input size");
@@ -370,5 +412,5 @@ int main(){
         try{visit((2*i+1)*dx,(2*j+1)*dy,dx,dy,0);}
         catch(exception &e){cerr<<i<<" "<<j<<" "<<cases<<" "<<worst/double(S)<<" "<<e.what()<<"\n";return 1;}
     }
-    cout<<"PASS "<<cases<<" "<<skipped<<" "<<closePeak<<" "<<maxDepth<<" "<<worst<<"\n";
+    cout<<"PASS "<<cases<<" "<<skipped<<" "<<closePeak<<" "<<maxDepth<<" "<<worst<<" "<<scalarNodes<<"\n";
 }

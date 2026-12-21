@@ -20,7 +20,7 @@
 
 ## 二十四点的全局分组与条件唯一性
 
-[二十四点专题](studies/twenty-four-point/README.md)证明任一全局最大点都按半径分成 $2+8+14$。候选有十二对对径点、八个不同半径和两条镜轴，乘积为 $\Delta_*\approx4.700526336238726\cdot10^{44}$，已证 $1\le M_{24}/\Delta_*<1.005$。若存在另一条全局最大轨道，其[两相位模板距离](studies/twenty-four-point/DISTANCE.md)必须满足 $.139<D<.40372$。全局最优性与无条件唯一性仍待证明。
+[二十四点专题](studies/twenty-four-point/README.md)证明任一全局最大点都按半径分成 $2+8+14$。候选有十二对对径点、八个不同半径和两条镜轴，乘积为 $\Delta_*\approx4.700526336238726\cdot10^{44}$，已证 $1\le M_{24}/\Delta_*<1.005$。与候选不等价的全局最大点若存在，其[两相位模板距离](studies/twenty-four-point/DISTANCE.md)必须满足 $0.2<D<0.3261$，形变代价必须满足 $0.011<E<0.04925$。全局最优性与无条件唯一性仍待证明。
 
 [证书与误差控制](studies/twenty-four-point/CERTIFICATES.md) · [重放报告](studies/twenty-four-point/verification_report.json) · [复核命令](docs/REPRODUCING.md#二十四点的全局分组与条件唯一性)
 
