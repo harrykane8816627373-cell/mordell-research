@@ -2,6 +2,10 @@
 
 更新于 **2026-12-21**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [构型图册](index.html)
 
+## 2026-12-21 二十四点的全局分组与条件唯一性
+
+[二十四点专题](../studies/twenty-four-point/README.md)证明 $2+8+14$ 的点数分组，给出相对差距小于 0.5% 的全局上下界。19 张证书覆盖 369 个初始区域，共 5,387,875 个细分节点。两相位论证给出条件唯一性，尚缺对 $.139<D<.40372$ 的排除。图册仍收录至二十三点。
+
 ## 2026-12-21 二十三点计算机辅助证明稿
 
 [二十三点专题](../studies/twenty-three-point/README.md)给出原点加八内十四外构型的全局锐界和唯一性。内外两组都不是正多边形，共有十一对对径点和两条镜轴。[重放报告](../studies/twenty-three-point/verification_report.json)覆盖 310 个初始区域、4,811,532 个节点，零未决。待独立复核，Lean 统计未变。[图册](index.html#n23)与[坐标表](configurations.csv)现覆盖二至二十三点，共 275 个点。

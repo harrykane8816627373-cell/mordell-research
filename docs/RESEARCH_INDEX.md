@@ -1,5 +1,11 @@
 # 研究索引
 
+## 二十四点的全局分组与条件唯一性
+
+[二十四点专题](../studies/twenty-four-point/README.md)证明任一全局最大点都按半径分成 $2+8+14$。候选有十二对对径点、八个不同半径和两条镜轴，乘积为 $\Delta_*\approx4.700526336238726\cdot10^{44}$，已证 $1\le M_{24}/\Delta_*<1.005$。若存在另一条全局最大轨道，其[两相位模板距离](../studies/twenty-four-point/DISTANCE.md)必须满足 $.139<D<.40372$。全局最优性与无条件唯一性仍待证明。
+
+[证书与误差控制](../studies/twenty-four-point/CERTIFICATES.md) · [重放报告](../studies/twenty-four-point/verification_report.json) · [复核命令](REPRODUCING.md#二十四点的全局分组与条件唯一性)
+
 ## 二十三点全局锐界与唯一性
 
 [二十三点证明稿](../studies/twenty-three-point/README.md)给出 $1+8+14$ 分布、原点、半周旋转和两条镜轴。两轮循环步长约束缩小了径向与角度误差，四个 1081 阶矩阵控制相位曲线附近的四次余项，转矩界确定唯一相位。待独立复核。

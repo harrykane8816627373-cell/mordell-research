@@ -1,0 +1,111 @@
+"""Reconstruct the pointwise inequalities, the Taylor bounds and the exact comparison."""
+from argparse import ArgumentParser
+from concurrent.futures import ProcessPoolExecutor
+from hashlib import sha256
+import json
+from math import prod
+import os
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+
+import phase
+from distance import converted
+from pair import (B, CARDS, CYCLES, EXTRA, F, HERE, PI_LO, TAGS, boxes, encode,
+                  need, surviving)
+
+
+def compare(floor):
+    rows = json.loads((HERE.parent/"symmetry-breaking"/"integer_witnesses.json").read_bytes())["rows"]
+    (points,) = [r["integer_points"] for r in rows if r["n"] == 24]
+    need(len(points) == 24 and all(len(p) == 2 and all(type(x) == int for x in p)
+                                   for p in points), "old witness")
+    mass = sum(x*x+y*y for x,y in points)-F(sum(sum(c)**2 for c in zip(*points)),24)
+    old = (24/mass)**276 * prod((points[i][0]-points[j][0])**2+
+                                (points[i][1]-points[j][1])**2 for i,j in phase.edge)
+    lower = F(int(floor),10**30)
+    need(F(6133653,10**21) < lower/old-1 < (lower+F(1,10**30))/old-1
+         < F(6133654,10**21), "relative improvement")
+    return [6133653,6133654]
+
+
+def geometry():
+    def atan(q,n):
+        return sum(F((-1)**j,(2*j+1)*q**(2*j+1)) for j in range(n))
+    need(16*atan(5,14)-4*atan(239,5) > PI_LO, "Machin")
+    pi_hi = 16*atan(5,15)-4*atan(239,4)
+    widths = list(map(F,(".39",".224",".85")))
+    for k,name in enumerate(("inner-angle","outer-angle","center-angle")):
+        t = EXTRA[name]
+        n = [8,14,2][k]
+        need(2*F(t[0])/F(t[k+1]) < widths[k]**2 and widths[k]*n < PI_LO, "steps")
+    for name,values in CYCLES.items():
+        need(list(map(F,values[:3])) == widths, "arc hypotheses")
+    for x,n in [(F(204,1024),8),(F(58,512),14)]:
+        need(2*(x-x**3/3+x**5/5-x**7/7)>pi_hi/n, "angle coverage")
+    need(42*F(".149")**2 < 1 and 700*F(".003")**2 < F(".03"), "absorption")
+    need(F(CYCLES["upper"][3]) == 0 and F(CYCLES["upper"][4]) < F(".005")-F(".005")**2/2,
+         "relative global gap")
+    need(F(CYCLES["shape"][4]) < F(".06643")*F(CYCLES["shape"][3]), "shape cost")
+    return dict(step_widths=list(map(str,widths)))
+
+
+def verify_box(arg):
+    exe,name,item = arg
+    p = subprocess.run([exe],input=encode(name,item),capture_output=True,text=True)
+    fields = p.stdout.split()
+    need(p.returncode == 0 and len(fields) == 5 and fields[0] == "PASS",
+         f"{name} {item} {p.stdout} {p.stderr}")
+    nodes,cut,good,depth = map(int,fields[1:])
+    need(nodes == 2*(cut+good)-1 and depth <= 85, "subdivision tree")
+    return name,[*map(str,item),nodes,cut,good,depth]
+
+
+def run(work,jobs):
+    exe = {}
+    for label in ("cover","mesh"):
+        exe[label] = work/(label + (".exe" if os.name == "nt" else ""))
+        subprocess.run([os.environ.get("CXX","g++"), "-O3", "-std=c++20",
+                        HERE/(label+".cpp"),"-o",exe[label]],check=True)
+    data = dict(B=str(B), surviving=surviving(), geometry=geometry(), peak=phase.peak(),
+                template=converted())
+    data["relative_gain_times_10^21"] = compare(data["peak"]["floor_product_times_10^30"])
+    print("PASS reference and geometric inequalities",flush=True)
+    cards = {name:[] for name in [*CYCLES,*CARDS,*TAGS,*EXTRA]}
+    tasks = [(exe["cover"],name,item) for name in cards for item in boxes(name)]
+    with ProcessPoolExecutor(jobs) as pool:
+        results = pool.map(verify_box,tasks,chunksize=3)
+        r = subprocess.run([exe["mesh"]],input=phase.mesh_input(),capture_output=True,text=True)
+        fields = r.stdout.split()
+        need(r.returncode == 0 and len(fields)==6 and fields[0]=="PASS", f"mesh {r.stderr}")
+        cells, excluded, local, depth, dist = map(int,fields[1:])
+        need(3*cells+4096 == 4*(excluded+local) and local>0, "phase cover")
+        print("PASS phase mesh",cells,excluded,local,depth,dist,flush=True)
+        data["mesh"] = dict(cells=cells, excluded=excluded, local=local, depth=depth)
+        for name,row in results:
+            cards[name].append(row)
+            if len(cards[name]) == len(boxes(name)):
+                print("PASS",name,flush=True)
+    need(all(len(rows) == len(boxes(name)) for name,rows in cards.items()), "missing box")
+    data["columns"] = "a b [step for cycles] segment_lo_or_index segment_hi_or_zero nodes exclusions positive_leaves depth"
+    data["cards"] = cards
+    data["nodes"] = sum(row[-4] for rows in cards.values() for row in rows)
+    data["sha256"] = {name:sha256((HERE/name).read_bytes()).hexdigest() for name in
+                      ["pair.py","arcs.py","phase.py","distance.py","verify.py","cover.cpp","mesh.cpp",
+                       "peak.json"]+[name+".json" for name in cards]}
+    return data
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--jobs",type=int,default=4)
+    parser.add_argument("--record",action="store_true")
+    args = parser.parse_args()
+    with TemporaryDirectory() as tmp:
+        result = run(Path(tmp),args.jobs)
+    report = HERE/"verification_report.json"
+    if args.record:
+        report.write_bytes((json.dumps(result,indent=2)+"\n").encode())
+    else:
+        need(result == json.loads(report.read_bytes()), "report mismatch")
+    print("PASS",result["nodes"],"nodes and phase cover.")

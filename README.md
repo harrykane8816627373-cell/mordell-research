@@ -18,6 +18,12 @@
 
 ---
 
+## 二十四点的全局分组与条件唯一性
+
+[二十四点专题](studies/twenty-four-point/README.md)证明任一全局最大点都按半径分成 $2+8+14$。候选有十二对对径点、八个不同半径和两条镜轴，乘积为 $\Delta_*\approx4.700526336238726\cdot10^{44}$，已证 $1\le M_{24}/\Delta_*<1.005$。若存在另一条全局最大轨道，其[两相位模板距离](studies/twenty-four-point/DISTANCE.md)必须满足 $.139<D<.40372$。全局最优性与无条件唯一性仍待证明。
+
+[证书与误差控制](studies/twenty-four-point/CERTIFICATES.md) · [重放报告](studies/twenty-four-point/verification_report.json) · [复核命令](docs/REPRODUCING.md#二十四点的全局分组与条件唯一性)
+
 ## 二十三点的全局锐值与唯一性
 
 [计算机辅助证明稿](studies/twenty-three-point/README.md)给出 $M_{23}\approx4.145946837804975\times10^{41}$。在整体旋转和重排下，等号构型唯一。原点之外的十一对对径点按八内、十四外分布，两组分别占据三个和四个半径，恰有两条互相垂直的镜轴。
@@ -154,6 +160,7 @@ python -B -S -O studies/twenty-one-point-global/audit.py
 python -B -S -O studies/twenty-two-point-global/verify.py
 python -B -S -O studies/twenty-two-point-global/audit.py
 python -B -S -O studies/twenty-three-point/verify.py --jobs 4
+python -B -S -O studies/twenty-four-point/verify.py --jobs 4
 
 # 7. 核对静态构型图册、导航与标准库核心套件
 python -B -S -O scripts/verify_current.py

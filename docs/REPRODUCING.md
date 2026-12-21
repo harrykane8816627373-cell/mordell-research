@@ -1,5 +1,15 @@
 # 复现指南
 
+## 二十四点的全局分组与条件唯一性
+
+从根目录用 Python 3.10+ 标准库与支持 `__int128` 的 C++20 编译器运行，默认 `g++`。
+
+```sh
+python -B -S -O studies/twenty-four-point/verify.py --jobs 4
+```
+
+[验证程序](../studies/twenty-four-point/verify.py)重建候选区间、19 张点对证书、两相位距离界和 4,696 个相位矩形的判据，核对[重放报告](../studies/twenty-four-point/verification_report.json)。运行通过只支持[主文](../studies/twenty-four-point/README.md)列明的分组、全局上下界和条件唯一性。两端之间的距离范围仍未排除。
+
 ## 二十三点全局锐界与唯一性
 
 从根目录运行，使用 Python 3.10+ 标准库和支持 `__int128` 的 C++20 编译器，默认 `g++`。
