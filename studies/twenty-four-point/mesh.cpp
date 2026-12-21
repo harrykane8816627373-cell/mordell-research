@@ -117,6 +117,8 @@ void propose(V w[],V z[]){
         if(err<1e-28)break;
     }
     for(int i=0;i<n;i++)z[i]={encode(a[i].real(),S),encode(a[i].imag(),S)};
+    for(int k=0;k<3;k++)for(int i=first[k];i<first[k]+sizes[k]/2;i++)
+        z[i+sizes[k]/2]={-z[i].x,-z[i].y};
 }
 
 // The floating CG iteration only proposes a positive Lyapunov witness.
@@ -400,6 +402,7 @@ void visit(I a,I b,I dx,I dy,int level){
     need(level<16 && dx%2==0 && dy%2==0,"depth");
     for(int i:{-1,1})for(int j:{-1,1})visit(a+i*dx/2,b+j*dy/2,dx/2,dy/2,level+1);
 }
+#include "parity.hpp"
 int main(){
     derivatives();
     fillCaps(R0);
@@ -412,5 +415,8 @@ int main(){
         try{visit((2*i+1)*dx,(2*j+1)*dy,dx,dy,0);}
         catch(exception &e){cerr<<i<<" "<<j<<" "<<cases<<" "<<worst/double(S)<<" "<<e.what()<<"\n";return 1;}
     }
-    cout<<"PASS "<<cases<<" "<<skipped<<" "<<closePeak<<" "<<maxDepth<<" "<<worst<<" "<<scalarNodes<<"\n";
+    I oldNodes=scalarNodes;
+    parity::run();
+    cout<<"PASS "<<cases<<" "<<skipped<<" "<<closePeak<<" "<<maxDepth<<" "<<worst<<" "<<oldNodes
+        <<" "<<parity::covered<<" "<<parity::maxTransfer<<" "<<scalarNodes-oldNodes<<"\n";
 }

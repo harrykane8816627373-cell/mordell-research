@@ -15,11 +15,11 @@
 
 两案的无自由参数端到端总装定理（`SharpMaster.twelve_sharp_master` 与 `SharpMaster.ten_sharp_master`）及八/九点全局解析桥接（`EightNineGlobal`）已闭合全部 44×44 接触线性系统、38 块 Gram/变分矩阵正定性（双案接触核 26 块 + 十二点 Ward 核 12 块）、**十二点全部两个内层根盒端到端桥接（`0.txt` 全 7,595 个 SWAR 节点 + 接触盒 13 `n` 与 `1.txt` 39 节点，共 7,634 节点）**、**十点无自由参数具体锐核 `TenSharpKernel.sharpKernel`**、**全部 29/29 个局部接触盒（十点 15 个 + 十二点 14 个）**、双案精确内层人口（十点 `= 2`、十二点 `= 3`）、二阶 Schwarz 删点锐必要域、十点八外点径向离散与外层恢复、八/九点必要域（含九点 `‖A‖ ≤ 4`）与唯一正多边形轨道、一般 `n` 严格递减/最优方差折扣/复 Hadamard–库仑桥/双加强薄条带谱容量/锐化微观与边缘覆盖/指数级 Carathéodory 子集矩裕度/径向 CDF 与厚环排除/中心正多边形完整稳定谱与全 `n ≥ 10` 全局次优/共线 Hermite 精确极大值（`GeneralNRecurrence`、`GeneralNBounds`、`GeneralNSpectralStrip`、`GeneralNCovering`、`GeneralNSubsetMargin`、`GeneralNCenteredPolygon`）及一般 `n` 多环刚性与连续相位/层数界，目前仅保留以下显式前提：十二点 728,050 节点完整覆盖树中除已消去的全部 7,634 内层节点（根盒 `0, 1` + 接触盒 13）外的其余 4 个有符号根盒（`2..5`）及接触盒 13 的三条精确接触方程，十点 50,267 节点中除全 15 局部接触盒外的其余非接触数值叶子，大规模径向分带禁区覆盖树，以及八/九点在 `D₈, D₉` 上的连续三变量核覆盖。下方的全局锐界由论文与现有的 Python 标准库精确证书给出。 [Lean 构建与公理审计](../../formalization/README.md) · [在线门户](../../docs/index.html)
 
-## 二十四点的全局分组与条件唯一性
+## 二十四点的旋转对称类最优性与全局分组
 
-[二十四点专题](../twenty-four-point/README.md)证明任一全局最大点都按半径分成 $2+8+14$。候选有十二对对径点、八个不同半径和两条镜轴，乘积为 $\Delta_*\approx4.700526336238726\cdot10^{44}$，已证 $1\le M_{24}/\Delta_*<1.005$。与候选不等价的全局最大点若存在，其[两相位模板距离](../twenty-four-point/DISTANCE.md)必须满足 $0.2<D<0.3261$，形变代价必须满足 $0.011<E<0.04925$。全局最优性与无条件唯一性仍待证明。
+[二十四点专题](../twenty-four-point/README.md)证明任一全局最大点都按半径分成 $2+8+14$。在[具有非平凡旋转对称的构型中](../twenty-four-point/ROTATION.md)，候选是唯一的最大轨道。它有十二对对径点、八个不同半径和两条镜轴，乘积为 $\Delta_*\approx4.700526336238726\cdot10^{44}$。无对称假设时已证 $1\le M_{24}/\Delta_*<1.005$。若存在与候选不等价的全局最大点，其[模板距离与形变代价](../twenty-four-point/DISTANCE.md)必须满足 $0.2<D<0.313$ 和 $0.013<E<0.04925$，到任意旋转对称构型的距离必须大于 $0.017$。仍需排除这些情形。
 
-[证书与误差控制](../twenty-four-point/CERTIFICATES.md) · [重放报告](../twenty-four-point/verification_report.json) · [复核命令](../../docs/REPRODUCING.md#二十四点的全局分组与条件唯一性)
+[证书与误差控制](../twenty-four-point/CERTIFICATES.md) · [重放报告](../twenty-four-point/verification_report.json) · [复核命令](../../docs/REPRODUCING.md#二十四点的旋转对称类最优性与全局分组)
 
 ## 二十三点全局锐值与等号
 

@@ -1,10 +1,10 @@
 # 研究索引
 
-## 二十四点的全局分组与条件唯一性
+## 二十四点的旋转对称类最优性与全局分组
 
-[二十四点专题](../studies/twenty-four-point/README.md)证明任一全局最大点都按半径分成 $2+8+14$。候选有十二对对径点、八个不同半径和两条镜轴，乘积为 $\Delta_*\approx4.700526336238726\cdot10^{44}$，已证 $1\le M_{24}/\Delta_*<1.005$。与候选不等价的全局最大点若存在，其[两相位模板距离](../studies/twenty-four-point/DISTANCE.md)必须满足 $0.2<D<0.3261$，形变代价必须满足 $0.011<E<0.04925$。全局最优性与无条件唯一性仍待证明。
+[二十四点专题](../studies/twenty-four-point/README.md)证明任一全局最大点都按半径分成 $2+8+14$。在[具有非平凡旋转对称的构型中](../studies/twenty-four-point/ROTATION.md)，候选是唯一的最大轨道。它有十二对对径点、八个不同半径和两条镜轴，乘积为 $\Delta_*\approx4.700526336238726\cdot10^{44}$。无对称假设时已证 $1\le M_{24}/\Delta_*<1.005$。若存在与候选不等价的全局最大点，其[模板距离与形变代价](../studies/twenty-four-point/DISTANCE.md)必须满足 $0.2<D<0.313$ 和 $0.013<E<0.04925$，到任意旋转对称构型的距离必须大于 $0.017$。仍需排除这些情形。
 
-[证书与误差控制](../studies/twenty-four-point/CERTIFICATES.md) · [重放报告](../studies/twenty-four-point/verification_report.json) · [复核命令](REPRODUCING.md#二十四点的全局分组与条件唯一性)
+[证书与误差控制](../studies/twenty-four-point/CERTIFICATES.md) · [重放报告](../studies/twenty-four-point/verification_report.json) · [复核命令](REPRODUCING.md#二十四点的旋转对称类最优性与全局分组)
 
 ## 二十三点全局锐界与唯一性
 

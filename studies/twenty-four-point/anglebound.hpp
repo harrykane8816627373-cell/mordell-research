@@ -41,8 +41,8 @@ bool certify(I x,I y,I l,I r,I amin,Caps cap,int depth){
     I z=(l+r)/2;
     return certify(x,y,l,z,amin,cap,depth-1)&&certify(x,y,z,r,amin,cap,depth-1);
 }
-void fillCaps(I R){
-    for(I k=44;k<=265;k++){
+void fillCaps(I R,I start=44){
+    for(I k=start;k<=265;k++){
         I l=k*S/100,h=(k+1)*S/100+1;
         I amin=ratio(4*S/23,up(h,h));
         I U=ratio(root(2*up(R,R)),l)+1;

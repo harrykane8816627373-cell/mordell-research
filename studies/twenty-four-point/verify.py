@@ -53,13 +53,24 @@ def geometry():
 
 def verify_box(arg):
     exe,name,item = arg
-    p = subprocess.run([exe],input=encode(name,item),capture_output=True,text=True)
+    scale = ["1",".04","2"] if name=="diameter" and item[1]==3 else []
+    p = subprocess.run([exe,*scale],input=encode(name,item),capture_output=True,text=True)
     fields = p.stdout.split()
     need(p.returncode == 0 and len(fields) == 5 and fields[0] == "PASS",
          f"{name} {item} {p.stdout} {p.stderr}")
     nodes,cut,good,depth = map(int,fields[1:])
     need(nodes == 2*(cut+good)-1 and depth <= 85, "subdivision tree")
     return name,[*map(str,item),nodes,cut,good,depth]
+
+
+def defect_bounds():
+    # In each row D <= d forces either the peak or a defect strictly above b.
+    rows = []
+    for d,b in [(220,77),(240,66),(260,54),(280,42),(300,29),(310,20),(313,17)]:
+        x,y,s = F("9.4")*F(d+3,1000)**2,18*F(b,1000)**2,F(".987")
+        need(d+b<=330 and x<s and (s-x)*(s-y)>=9*x*y, "defect threshold")
+        rows.append([d,b])
+    return rows
 
 
 def run(work,jobs):
@@ -72,17 +83,21 @@ def run(work,jobs):
                 template=converted())
     data["relative_gain_times_10^21"] = compare(data["peak"]["floor_product_times_10^30"])
     print("PASS reference and geometric inequalities",flush=True)
-    cards = {name:[] for name in [*CYCLES,*CARDS,*TAGS,*EXTRA]}
+    cards = {name:[] for name in [*CYCLES,*CARDS,*TAGS,*EXTRA,"diameter"]}
     tasks = [(exe["cover"],name,item) for name in cards for item in boxes(name)]
     with ProcessPoolExecutor(jobs) as pool:
         results = pool.map(verify_box,tasks,chunksize=3)
         r = subprocess.run([exe["mesh"]],input=phase.mesh_input(),capture_output=True,text=True)
         fields = r.stdout.split()
-        need(r.returncode == 0 and len(fields)==7 and fields[0]=="PASS", f"mesh {r.stderr}")
-        cells, excluded, local, depth, dist, scalar = map(int,fields[1:])
+        need(r.returncode == 0 and len(fields)==10 and fields[0]=="PASS", f"mesh {r.stderr}")
+        cells, excluded, local, depth, dist, scalar, count, shift, extra = map(int,fields[1:])
         need(3*cells+4096 == 4*(excluded+local) and local>0, "phase cover")
         print("PASS phase mesh",cells,excluded,local,depth,dist,flush=True)
         data["mesh"] = dict(cells=cells, excluded=excluded, local=local, depth=depth, scalar_nodes=scalar)
+        need(count>=16384 and (count-16384)%4==0 and 0<shift*1000<=3*(1<<49), "parity cover")
+        data["parity"] = dict(cells=count, leaves=(3*count+16384)//4, scalar_nodes=extra,
+                              defect_table_times_1000=defect_bounds())
+        print("PASS opposite pairs",count,shift,flush=True)
         for name,row in results:
             cards[name].append(row)
             if len(cards[name]) == len(boxes(name)):
@@ -93,7 +108,7 @@ def run(work,jobs):
     data["nodes"] = sum(row[-4] for rows in cards.values() for row in rows)
     data["sha256"] = {name:sha256((HERE/name).read_bytes()).hexdigest() for name in
                       ["pair.py","arcs.py","phase.py","distance.py","verify.py","cover.cpp","mesh.cpp","anglebound.hpp",
-                       "peak.json"]+[name+".json" for name in cards]}
+                       "parity.hpp","peak.json"]+[name+".json" for name in cards]}
     return data
 
 

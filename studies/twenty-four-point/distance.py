@@ -56,10 +56,9 @@ def distance_bound(limit):
         need((kappa**2-1)*(kappa**2*w-c-k*k)>k*k, "angular shear")
     need(F(".227")*F(".314")<F(".095"), "central angular weight")
     need(7*(F(".018")**2+F(".002")**2)<F(".048")**2, "outer shift")
-    drift = root((F(".132")*F(".034"))**2+(F(".194")*F(".048"))**2)
-    remainder = root(8*(F(".06")*F(".017")+F(".751")*F(".017")**2/2)**2
-                     +14*(F(".034")*F(".02")+F("1.231")*F(".02")**2/2)**2)
-    need(drift<F(".0104") and remainder<F(".0048"), "linearization errors")
+    # Linearize R(t) exp(i t) at 0, then evaluate the affine function at xi.
+    remainder = root(((F(".312")/2+F(".132")+F(".751")/2)*F(".017")*F(".034"))**2
+                     +((F("1.396")/2+F(".194")+F("1.231")/2)*F(".02")*F(".048"))**2)
     # Use the total radial errors when bounding the two mean directions.
     tilt=[]
     for n,dev,x,r,h,cap in [
@@ -67,14 +66,20 @@ def distance_bound(limit):
             (14,root(7*(F(".013")**2+F(".021")**2))+F(".194")*b,b,"1.197","1.33",".004")]:
         r,h,cap = map(F,(r,h,cap))
         d = root(energy)+dev
-        tilt.append((d*x+r*x**3/6)/(n*r-root(n)*d-h*x*x/2))
-        need(d*x+r*x**3/6 < cap*(n*r-root(n)*d-h*x*x/2),"group orientation")
+        weight,shift = (F(".65"),F(".034")) if n==8 else (F("1.75"),F(".048"))
+        mixed = min(x*root(energy), shift*root(energy)+energy*root(1/weight)/2)
+        tilt.append((mixed+dev*x+r*x**3/6)/(n*r-root(n)*d-h*x*x/2))
+        need(tilt[-1]<cap,"group orientation")
     need((8*a)**3/48<F(".225"), "eighth harmonic imaginary part")
     need(F(".417")**2<F(4,23), "sum of central radii")
+    # 1 - cos t + sin t - t first increases, then decreases.
+    end = F("2.208")
+    need(8*a <= end and end**2/2-end**4/24+end**6/720-end**8/40320
+         - end**3/6+end**5/120-end**7/5040 > 0, "eighth harmonic sector")
     inner = EXTRA["inner-angle"]
     need(4*F(inner[0])/F(inner[1]) < F(".304"), "eighth harmonic average")
 
-    # The only template coefficients used in both estimates are in mesh.cpp.
+    # Keep both signs of every Fourier mode.
     src = (HERE/"mesh.cpp").read_text(encoding="utf8")
     table = src.split("constexpr Mode modes[]={")[1].split("};")[0].strip().splitlines()
     modes = {}
@@ -88,14 +93,22 @@ def distance_bound(limit):
         modes[g,p,q] = F(v,10**6)
     aligned(modes)
     U = {(0,0,0):F(".6906"),(1,0,0):F("1.197"),(2,0,0):F(".227")}
-    for e in [-1,1]:
-        U[0,e*2,0] = (F(".054")-e*F(".6906")*F(".017"))/2
-        U[0,e*4,0] = -F(".003")
-        U[1,e*2,e*2] = (F(".013")-e*F("1.197")*F(".018"))/2
-        U[1,0,e*8] = (F(".021")-e*F("1.197")*F(".002"))/2
-    # For the C group keep radial and angular errors separate. The I,O
-    # reference columns have nonzero variance over the two C choices.
-    variance = 8*sum(U[0,e*2,0]**2 for e in [-1,1])+14*sum(U[1,e*2,e*2]**2 for e in [-1,1])
+    for g in (0,1):
+        radial,angle = {},{}
+        for e in [-1,1]:
+            if g==0:
+                radial[e*2,0],radial[e*4,0] = F(".027"),F("-.003")
+                angle[e*2,0] = -e*F(".017")/2
+            else:
+                radial[e*2,e*2],radial[0,e*8] = F(".013")/2,F(".021")/2
+                angle[e*2,e*2],angle[0,e*8] = -e*F(".009"),-e*F(".001")
+        for (p,q),v in radial.items():
+            U[g,p,q] = U.get((g,p,q),0)+v
+        for (l,m),t in angle.items():
+            U[g,l,m] += U[g,0,0]*t
+            for (p,q),v in radial.items():
+                key = (g,p+l,q+m)
+                U[key] = U.get(key,0)+t*v*(1-(p-q if g==0 else q))
     terms = [[F(0)]*8,[F(0)]*14]
     changing = []
     for key in modes.keys() | U.keys():
@@ -107,16 +120,15 @@ def distance_bound(limit):
         angle = abs(int(g==0)-p+q)*tilt[0]+abs(int(g==1)-q)*tilt[1]
         if not p and not q:
             error = abs(u-t)
-        elif abs(p) in (2,4) and u:
-            changing.append((g,j,abs(p),u,t,angle))
+        elif not u or not t or u*t<0 or g==1 and abs(q-p)>8:
+            error = abs(u)+abs(t)
+        elif g==1 and abs(q-p)==8:
+            changing.append((g,j,abs(p),u,t,angle,True))
             continue
-        elif g==1 and abs(q)==8:
-            need(u>0 and t>0, "eighth harmonic signs")
-            real = max(abs(u-t*(1-angle**2/2)),abs(u*max(F(".696"),1-4*a*a)-t))
-            error = root(real**2+(u*(8*a)**3/48+t*angle)**2)
         else:
-            need(not u, "missing comparison")
-            error = abs(t)
+            need((g==0 or q==p) and abs(p) in (2,4,6), "mean factor")
+            changing.append((g,j,abs(p),u,t,angle,False))
+            continue
         terms[g][j]+=error
     need(modes[2,0,0]==F(".226913"), "C coefficient")
     need(2*max(F(".314")-F(".227"),F(".227")-F(".145"))**2<F(".13")**2,"C radii")
@@ -126,8 +138,7 @@ def distance_bound(limit):
         l,h=F(i,100),F(i+1,100)
         tan_upper=(h-h**3/6+h**5/120)/(1-h*h/2)
         attenuation = {k:(1-(k*h)**2/2+(k*h)**4/24-(k*h)**6/720,
-                          1-(k*l)**2/2+(k*l)**4/24) for k in (2,4)}
-        V = variance*(1-attenuation[2][1]**2)
+                          min(F(1),1-(k*l)**2/2+(k*l)**4/24)) for k in (0,2,4,6)}
         for j in range(13):
             r,s = F(j,100),F(j+1,100)
             pair = r*r+F(".19")*l*l
@@ -136,23 +147,32 @@ def distance_bound(limit):
             count += 1
             shift = min(F(169,459),root(2)*s/F(".417"))*tan_upper
             budget = [row[:] for row in terms]
-            for group,col,k,u,t,v in changing:
+            for group,col,k,u,t,v,eighth in changing:
                 angle = v+k*shift
-                budget[group][col]+=max(root((u*f-t)**2+max(0,u*t*f)*angle**2)
-                                         for f in attenuation[k])
+                if eighth:
+                    need(k in (0,2) and u*t>0 and attenuation[k][0]>0, "eighth term")
+                    # |Im B8| <= 1 - Re B8.
+                    cap = min(F(".304"),4*a*a)
+                    imag = min(cap,(8*a)**3/48)
+                    error = max(root((u*f*(1-c)-t)**2+(u*f*d)**2+
+                                     u*f*t*((1-c)*angle**2+2*d*angle))
+                                for f in attenuation[k]
+                                for c,d in [(0,0),(imag,imag),(cap,imag)])
+                else:
+                    error = max(root((u*f-t)**2+max(0,u*t*f)*angle**2)
+                                for f in attenuation[k])
+                budget[group][col]+=error
             transfer = root(sum(len(row)*sum(t*t for t in row) for row in budget))
-            active = (kappa*root(energy-pair)+drift+remainder)**2 - V
-            if active<0:
-                continue
+            active = kappa*root(energy-pair)+remainder
             central = (s+root(2)*F(".000087"))**2 + 2*F(".314")*F(".227")*h*h
-            result = root((root(active)+transfer)**2+central)
+            result = root((active+transfer)**2+central)
             worst = max(worst,result)
     return energy,worst,count
 
 
 def converted():
     energy,worst,count = distance_bound(SHAPE_GAP/F(CYCLES["shape"][3]))
-    _,small,_ = distance_bound(F(".011"))
-    need(0<worst<F(".3261") and 0<small<F(".199"), "distance bounds")
+    _,small,_ = distance_bound(F(".013"))
+    need(0<worst<F(".313") and 0<small<F(".2"), "distance bounds")
     return dict(polar_squared=str(energy), distance_upper=str(worst),
-                unique_within="1/5", central_boxes=count, at_cost_011=str(small))
+                unique_within="1/5", central_boxes=count, at_cost_013=str(small))

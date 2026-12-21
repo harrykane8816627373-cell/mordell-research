@@ -27,6 +27,8 @@ CARDS = {
     "c2913": (9,2,0,0,0,"-.001"),
 }
 CENTRAL_GAP = F(".15")
+DIAMETER_GAP = F(".22")
+DIAMETER_BASE = F("-.021")
 FIRST = [[F(".5"),F(".87")],[F("1.02"),F("1.39")],[F(".12"),F(".4")]]
 MID = FIRST[:2]+[[F(".12"),F(".335")]]
 SECOND = [[F(".5"),F(".84")],[F("1.066"),F("1.39")],MID[2]]
@@ -89,7 +91,15 @@ def read(name):
     pop, core, index, center, width = 8,2,0,0,0
     dom = box = RADII
     parent = None
-    if name in CARDS:
+    if name == "diameter":
+        # The half-turn constrained maximum initially gives a wider outer band.
+        pop,core,parent = 0,0,1
+        dom = RADII+[[F("1.39"),F("1.4")]]
+        box = [RADII[0],[F(".87"),F("1.4")],[F(".208"),F(".4")],dom[3]]
+        gap = DIAMETER_BASE
+        need(23*DIAMETER_GAP+253*gap < 0 and gap < DIAMETER_GAP and
+             F(".208")**2 < F(1,23) and F(45,23) < F("1.4")**2, "diameter bounds")
+    elif name in CARDS:
         pop, core, index, center, width, gap = map(F, CARDS[name])
     elif name in TAGS:
         parent, lo, hi, gap, initial = TAGS[name]
@@ -324,6 +334,8 @@ def encode(name, item):
         spec, gap = read(name)
         if name in ("c2715","c2913") and item[:2] == (2,2):
             gap = CENTRAL_GAP
+        if name == "diameter" and item[:2] == (1,3):
+            gap = DIAMETER_GAP
         return task(spec,gap,item)
     import arcs
     a,b,step,j,_ = item
