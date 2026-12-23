@@ -21,3 +21,9 @@ jobs:
           python-version: "3.12"
       - name: Check navigation and small suites
         run: python -B -S -O scripts/verify_current.py
+      - name: Show changes needed to reproduce the gallery
+        if: failure()
+        run: |
+          python -B -S -O scripts/build_gallery.py
+          git diff --stat -- docs
+          git diff -U0 -- docs/index.html docs/configurations.csv | cut -c1-260 | sed -n '1,50p'
