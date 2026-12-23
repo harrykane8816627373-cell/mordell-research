@@ -10,6 +10,24 @@
 [![Bilingual Gallery](https://img.shields.io/badge/Configurations-GitHub_Pages-6d28d9?style=flat-square)](https://harrykane8816627373-cell.github.io/mordell-research/)
 [![Python and C++20](https://img.shields.io/badge/Certificates-Python_%2B_C%2B%2B20-334155?style=flat-square)](docs/REPRODUCING.md)
 
+## Reproduce a calculation
+
+How large can the product of pairwise squared distances be for points in the plane with fixed total squared radius? Explore the [bilingual gallery](https://harrykane8816627373-cell.github.io/mordell-research/) or replay a certificate locally.
+
+From the repository root, run the ten-point verifier with Python 3.12 (standard library only).
+
+```sh
+python -B -S -O studies/ten-point-sharp-contacts/verify_sharp.py
+```
+
+Compare the output with the [recorded report](studies/ten-point-sharp-contacts/global_verification_report.json). The [reproduction guide](docs/REPRODUCING.md) covers the Python and C++20 tools. The [Lean 4 library](formalization/README.md) checks selected parts of the arguments. See the [proof status](studies/configuration-bounds/PROOF_STATUS.md) for outstanding assumptions and remaining work.
+
+[Contribute a reproduction](CONTRIBUTING.md) · [Cite the software](CITATION.cff) · [MIT license for original code](LICENSE)
+
+MIT applies only to original software that Fengcan Jiang has the right to license. Papers, research data, certificates and third-party materials retain their existing terms, including the attributed eight- and nine-point material.
+
+MIT 许可仅适用于蒋丰灿有权授权的原创代码。论文、研究数据、证书及第三方材料沿用原有权利与许可安排。
+
 蒋丰灿（Fengcan Jiang，西安交通大学 / Xi'an Jiaotong University）研究项目，推导、精确证书与代码包含 AI 协作。更新于 **2026-12-21**。
 
 > **二至二十三点极值构型 · Extremal configurations**：[中英文图册（GitHub Pages）](https://harrykane8816627373-cell.github.io/mordell-research/) · [275 个点的坐标](docs/configurations.csv) · [构型说明](docs/CONFIGURATIONS.md) · [二十三点证明稿](studies/twenty-three-point/README.md)

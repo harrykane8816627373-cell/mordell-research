@@ -1,0 +1,29 @@
+name: Reproduce core checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check navigation and small suites
+        run: python -B -S -O scripts/verify_current.py
+      - name: Show changes needed to reproduce the gallery
+        if: failure()
+        run: |
+          python -B -S -O scripts/build_gallery.py
+          git diff --stat -- docs
+          git diff -U0 -- docs/index.html docs/configurations.csv | cut -c1-260 | sed -n '1,50p'
