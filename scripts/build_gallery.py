@@ -197,7 +197,12 @@ def plot(n, z, tags):
            f'<title id="title{n}">{title}</title>',
            '<circle class="unit" r="92"/>',
            '<path class="axis" d="M-121 0H121 M0 -121V121"/>']
-    xy = [(f"{v.real*92:.4f}", f"{-v.imag*92:.4f}") for v in z]
+    def coordinate(value):
+        # Different math libraries may round a near-zero SVG coordinate to either sign.
+        label = f"{value:.4f}"
+        return "0.0000" if label == "-0.0000" else label
+
+    xy = [(coordinate(v.real * 92), coordinate(-v.imag * 92)) for v in z]
     for tag in ("outer", "middle", "inner", "centre"):
         indices = sorted([k for k, t in enumerate(tags) if t == tag], key=lambda k: cmath.phase(z[k]))
         if len(indices) > 1:
