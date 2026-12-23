@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Cite this software with the commit you used. Cite individual papers separately."
+type: software
+title: "Mordell Distance Product Research"
+authors:
+  - family-names: Jiang
+    given-names: Fengcan
+repository-code: "https://github.com/harrykane8816627373-cell/mordell-research"
