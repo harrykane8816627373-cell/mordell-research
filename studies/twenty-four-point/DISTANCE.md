@@ -53,7 +53,7 @@ S_j(t)=B_o+.013\cos(2v_j+2t)+.021\cos(8w'_j+8t),\quad
 \zeta_j=.018\sin 2v_j+.002\sin 8w'_j .
 ```
 
-写 $`U_i=\cos(2u_i+2x_i), V_j=\cos(2v_j+2y_j), W_j=\cos(8w'_j+8y_j)`$。按[点对构造](CERTIFICATES.md)求和，`shape` 证明 $`\log\Delta(X)+.18 E<B+\eta_{\rm shape}`$，其中 $`\eta_{\rm shape}=(268\cdot.00884+8\cdot.0097)/276<.008865`$，因此 $`E<.04925`$。这里
+写 $`U_i=\cos(2u_i+2x_i), V_j=\cos(2v_j+2y_j), W_j=\cos(8w'_j+8y_j)`$。按[点对构造](CERTIFICATES.md)求和，`shape` 证明 $`\log\Delta(X)+.18 E\lt B+\eta_{\rm shape}`$，其中 $`\eta_{\rm shape}=(268\cdot.00884+8\cdot.0097)/276<.008865`$，因此 $`E<.04925`$。这里
 
 ```math
 \begin{aligned}
@@ -226,14 +226,14 @@ p_I=5h_v+\epsilon,\quad p_O=\epsilon,\quad p_C=h_u+h_v+\epsilon .
 
 ```math
 3(G(1)-G(0))-G'(1)=4\langle F(Z),d\rangle-D_2+
-2\Re\sum_{i<j}\zeta_{ij}^4\int_0^1\frac{t^3\,dt}{(1+t\zeta_{ij})^2}.
+2\Re\sum_{i\lt j}\zeta_{ij}^4\int_0^1\frac{t^3\,dt}{(1+t\zeta_{ij})^2}.
 ```
 
 [四次项验证](CERTIFICATES.md)给出末项至多 $`22R^2(D_2+32P_2)`$。由全局最大性 $`G(1)\ge G(0)`$，且 $`G(1)>B-276,\ G'(1)=0`$。若当前半径上界为 $`r`$，置 $`s=22r^2<1`$。因 $`D_2+32P_2\ge0`$，有
 
 ```math
 .4(1-s)R^2\le M+(2+30s)P_2,\quad
-3(B-276-f(Z))<M+(2+30s)P_2 .
+3(B-276-f(Z))\lt M+(2+30s)P_2 .
 ```
 
 第二式失败则整个矩形排除。否则第一式给出新半径上界，最多迭代十轮。若 $`\|Z-Y\|+r<.003`$ 则进入下一段的局部检验，其余矩形继续四分。共验证 86,308 个矩形，65,730 个排除，25 个进入局部检验，20,553 个四分。最大深度为 5。

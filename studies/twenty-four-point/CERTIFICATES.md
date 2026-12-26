@@ -107,7 +107,7 @@ a_j=\frac{2\cdot4^j}{j^2\binom{2j}{j}} .
 |外、近心|$`\big((r-B_o-.013T_2)^2+1.75(.018T_2+.018^2/2)\big)/2`$|
 |内、外|$`\big(q^2-2q(s-B_o)+1.75(.002T_8/4+.002^2/2)\big)/8`$|
 
-全边求和恰为[距离推导](DISTANCE.md)第 2 节的 $`E`$。综上，每张表只需逐边证明 $`\log d<W`$。普通证书的 $`\eta`$ 见主文，`c2715`、`c2913` 对近心边使用不同的 $`\eta`$。`upper` 统一取 $`\eta=.004985`$。`shape` 对内组第二步长的八条边取 $`.0097`$，其余 268 条边取 $`.00884`$，所以
+全边求和恰为[距离推导](DISTANCE.md)第 2 节的 $`E`$。综上，每张表只需逐边证明 $`\log d\lt W`$。普通证书的 $`\eta`$ 见主文，`c2715`、`c2913` 对近心边使用不同的 $`\eta`$。`upper` 统一取 $`\eta=.004985`$。`shape` 对内组第二步长的八条边取 $`.0097`$，其余 268 条边取 $`.00884`$，所以
 
 ```math
 \eta_{\rm shape}=\frac{8\cdot.0097+268\cdot.00884}{276}<.008865.
@@ -222,10 +222,10 @@ J(a)=\int_0^1\frac{s^3}{(1-s+sa)^2}\,ds.
 Q\succ0,\qquad 22\mathcal L(Q)-\mathcal K(Q)\succ0 .
 ```
 
-**为何足够。** 两个算子在迹内积下自伴，$`\mathcal L`$ 正定。逆算子 $`\mathcal L^{-1}(V)=2\int_0^\infty e^{-tA}V e^{-tA}\,dt`$ 保持半正定序，也把严格正定矩阵映成严格正定矩阵。$`\mathcal K`$ 保持半正定序。因此 $`\mathcal T=\mathcal L^{-1}\mathcal K`$ 保序，且有某个 $`\rho<22`$ 使 $`0\preceq\mathcal T(Q)\preceq\rho Q`$。任意对称 $`U`$ 均可夹在 $`\pm tQ`$ 之间。取这样的最小 $`t`$，则 $`\mathcal T(U)`$ 夹在 $`\pm\rho tQ`$ 之间。故所有实特征值的绝对值至多 $`\rho`$。另一方面 $`\mathcal T`$ 在 $`\langle U,V\rangle_{\mathcal L}=\operatorname{tr}(U\mathcal L(V))`$ 内积下自伴。谱定理给出
+**为何足够。** 两个算子在迹内积下自伴，$`\mathcal L`$ 正定。逆算子 $`\mathcal L^{-1}(V)=2\int_0^\infty e^{-tA}V e^{-tA}\,dt`$ 保持半正定序，也把严格正定矩阵映成严格正定矩阵。$`\mathcal K`$ 保持半正定序。因此 $`\mathcal T=\mathcal L^{-1}\mathcal K`$ 保序，且有某个 $`\rho<22`$ 使 $`0\preceq\mathcal T(Q)\preceq\rho Q`$。任意对称 $`U`$ 均可夹在 $`\pm tQ`$ 之间。取这样的最小 $`t`$，则 $`\mathcal T(U)`$ 夹在 $`\pm\rho tQ`$ 之间。故所有实特征值的绝对值至多 $`\rho`$。另一方面 $`\mathcal T`$ 在 $`\langle U,V\rangle_{\mathcal L}=\mathrm{tr}(U\mathcal L(V))`$ 内积下自伴。谱定理给出
 
 ```math
-\operatorname{tr}(U\mathcal K(U))\le22\operatorname{tr}(U\mathcal L(U)).
+\mathrm{tr}(U\mathcal K(U))\le22\mathrm{tr}(U\mathcal L(U)).
 ```
 
 代入 $`U=dd^\mathsf T`$，左端为上述各边的四次上界之和，右端为 $`22\|d\|^2 d^\mathsf T A d`$。这就得到[排除判据](DISTANCE.md)需要的形式。每个相位矩形都重新验证一次。
