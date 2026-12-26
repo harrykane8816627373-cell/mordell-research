@@ -48,6 +48,10 @@ polyline{fill:none;stroke:currentColor;stroke-width:1.4;opacity:.68}
 #show24:checked~#compare24:checked~svg .removed-edges{display:block}
 #show24:checked~svg polyline{display:none}
 #show24:checked~svg .short-edges,#show24:checked~.edge-note{display:block}
+.proof24{margin-top:12px;border-block:1px solid var(--line);padding:10px 0;font-size:15px}
+.proof24 summary{cursor:pointer;color:var(--sea);font-weight:600}
+.proof24[open] p{margin:10px 0 4px}
+.proof24 .formula{color:var(--rust);font-variant-numeric:tabular-nums}
 .edge-note{font-size:13px;color:var(--muted);margin-top:10px}
 .legend{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;font-size:14px;padding:18px 0}
 .legend b,figcaption b{font-weight:600}
@@ -123,21 +127,25 @@ svg{max-width:160px}
 <div class="kicker">极值构型图册　/　<i>n</i> = 2–24</div>
 <h1>Mordell 距离乘积<em lang="en">Mordell distance product</em></h1>
 <div class="formula"><i>M</i><sub>n</sub> = max ∏<sub>i &lt; j</sub> |z<sub>i</sub> − z<sub>j</sub>|²　 ∑ |z<sub>i</sub>|² = n</div>
-<p><strong>二十四点候选</strong>　十二对对径点分布在八个半径上，实轴与虚轴都是镜轴。任意全局最大点都分为 2、8、14 三组。</p>
-<p lang="en"><strong>24-point candidate.</strong> Twelve antipodal pairs occupy eight radii. Both coordinate axes are mirror lines. Every global maximizer has groups of 2, 8 and 14 points.</p>
-<div class="featured">Δ<sub>∗</sub> ≈ 4.700526336239 × 10<sup>44</sup></div>
-<div class="formula">1 ≤ <i>M</i><sub>24</sub> / Δ<sub>∗</sub> &lt; 1.002927</div>
-<p>有非平凡旋转对称时，候选唯一最优。若另有全局最大轨道，至多 50 条模板短边中至少一条须转向超过 0.264 弧度。无对称限制时，最优性与唯一性仍待证明。</p>
-<p lang="en">The candidate is uniquely optimal up to rotation and relabeling among configurations with nontrivial rotational symmetry. For any other global maximizer, a short edge must turn by more than 0.264 radians from its template direction. At most 50 edges qualify. Unrestricted optimality and uniqueness remain open.</p>
-<div class="links"><a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/twenty-four-point/README.md">研究进展 · Results</a>
-<a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/twenty-four-point/REFINEMENT.md">新上界 · Bound</a>
-<a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/twenty-four-point/verification_report.json">验证报告 · Report</a></div>
+<p><strong>二十四点</strong>　2 个近心点、8 个内点和 14 个外点组成十二对对径点。它们分布在八个半径上，两条镜轴互相垂直。</p>
+<p lang="en"><strong>Twenty-four points.</strong> The 2 central, 8 inner and 14 outer points form twelve antipodal pairs on eight radii. The two mirror axes are perpendicular.</p>
+<div class="featured"><i>M</i><sub>24</sub> ≈ 4.700526336239 × 10<sup>44</sup></div>
+<p>不预设对称性。全局最大构型在整体旋转和重排下唯一。计算机辅助证明稿待独立复核。</p>
+<p lang="en">The global maximizer is unique up to rotation and relabeling, with no symmetry assumption. The computer-assisted proof awaits independent review.</p>
+<details class="proof24"><summary>短边怎样排除另一构型？ · Why short edges matter</summary>
+<p>若有另一条最优轨道，至少一条模板短边须转向超过 0.264 弧度。结合这条边的伸缩限制，傅里叶平方和与位移的加权和 <i>J</i> 会同时满足两个互相矛盾的界。</p>
+<div class="formula"><i>J</i> &lt; 0.00703　 <i>J</i> &gt; 0.00710</div>
+<p lang="en">A second maximizing orbit would have to turn a short template edge by more than 0.264 radians. The turn and the limit on stretching force the lower bound above. The Fourier estimate gives the incompatible upper bound for the same weighted sum of Fourier squares and squared displacement.</p>
+</details>
+<div class="links"><a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/twenty-four-point/README.md">主文 · Main text</a>
+<a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/twenty-four-point/SEPARATION.md">唯一性证明 · Proof</a>
+<a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/twenty-four-point/separation_report.json">验证报告 · Report</a></div>
 </div>
 <figure>
 <input id="show24" type="checkbox"><label for="show24">46 条短边 · 46 short edges</label>
 <input id="compare24" type="checkbox"><label for="compare24">原范围 +12 · Previous +12</label>
 <svg viewBox="-126 -126 252 252" role="img" aria-labelledby="title24">
-<title id="title24">24 点 · 候选构型与十二对对径点 / 24 points · Candidate with twelve antipodal pairs</title>
+<title id="title24">24 点 · 极值构型的十二对对径点 / 24 points · Twelve antipodal pairs in the maximizer</title>
 <circle class="unit" r="92"/>
 <path class="axis" d="M-121 0H121 M0 -121V121"/>
 <path class="short-edges" d="M44.5495 -46.1269L67.8791 0.0000 M0.0000 -58.0745L44.5495 -46.1269 M-44.5495 -46.1269L0.0000 -58.0745 M-67.8791 0.0000L-44.5495 -46.1269 M-44.5495 46.1269L-67.8791 0.0000 M0.0000 58.0745L-44.5495 46.1269 M44.5495 46.1269L67.8791 0.0000 M44.5495 46.1269L0.0000 58.0745 M113.0266 0.0000L67.8791 0.0000 M97.7574 -48.5821L67.8791 0.0000 M97.7574 -48.5821L44.5495 -46.1269 M97.7574 -48.5821L113.0266 0.0000 M67.6501 -88.3688L44.5495 -46.1269 M67.6501 -88.3688L97.7574 -48.5821 M23.3533 -105.9628L0.0000 -58.0745 M23.3533 -105.9628L67.6501 -88.3688 M-23.3533 -105.9628L0.0000 -58.0745 M-23.3533 -105.9628L23.3533 -105.9628 M-67.6501 -88.3688L-44.5495 -46.1269 M-67.6501 -88.3688L-23.3533 -105.9628 M-97.7574 -48.5821L-44.5495 -46.1269 M-97.7574 -48.5821L-67.8791 0.0000 M-97.7574 -48.5821L-67.6501 -88.3688 M-113.0266 0.0000L-67.8791 0.0000 M-113.0266 0.0000L-97.7574 -48.5821 M-97.7574 48.5821L-67.8791 0.0000 M-97.7574 48.5821L-44.5495 46.1269 M-97.7574 48.5821L-113.0266 0.0000 M-67.6501 88.3688L-44.5495 46.1269 M-67.6501 88.3688L-97.7574 48.5821 M-23.3533 105.9628L0.0000 58.0745 M-23.3533 105.9628L-67.6501 88.3688 M23.3533 105.9628L0.0000 58.0745 M23.3533 105.9628L-23.3533 105.9628 M67.6501 88.3688L44.5495 46.1269 M67.6501 88.3688L23.3533 105.9628 M97.7574 48.5821L67.8791 0.0000 M97.7574 48.5821L44.5495 46.1269 M97.7574 48.5821L113.0266 0.0000 M97.7574 48.5821L67.6501 88.3688 M20.8921 0.0000L67.8791 0.0000 M20.8921 0.0000L44.5495 -46.1269 M20.8921 0.0000L44.5495 46.1269 M-20.8921 0.0000L-44.5495 -46.1269 M-20.8921 0.0000L-67.8791 0.0000 M-20.8921 0.0000L-44.5495 46.1269"/>
@@ -169,8 +177,8 @@ svg{max-width:160px}
 <circle class="vertex centre" cx="20.8921" cy="0.0000" r="5.8"/>
 <circle class="vertex centre" cx="-20.8921" cy="0.0000" r="5.8"/>
 </svg>
-<div class="edge-note">实线标出候选中短于 0.668 的边，略去近心点之间的连线。打开对比可见原门槛 0.85 多出的 12 条虚线。<br>
-<span lang="en">Solid lines mark candidate edges shorter than 0.668, excluding the central pair. Compare with the earlier 0.85 cutoff to see 12 more edges as dashed lines.</span></div>
+<div class="edge-note">实线标出极值构型中短于 0.668 的边，略去近心点之间的连线。打开对比可见原门槛 0.85 多出的 12 条虚线。<br>
+<span lang="en">Solid lines mark edges shorter than 0.668, excluding the central pair. Compare with the earlier 0.85 cutoff to see 12 more edges as dashed lines.</span></div>
 <figcaption><b class="centre">2 近心 · Central</b><b class="inner">8 内 · Inner</b><b class="outer">14 外 · Outer</b></figcaption></figure>
 </section>
 <section class="intro" id="n23">
@@ -792,8 +800,8 @@ svg{max-width:160px}
 <div class="notes">
 <p>每幅图给出一个代表构型。颜色表示点组，同组点的半径可以不同。默认连线标示组内顺序。坐标经过舍入，精确值与证明条件见各图下方链接。</p>
 <p lang="en">Each plot shows one representative. Colours group points, which may have different radii. The default lines show their order within each group. Coordinates are rounded. The links give the mathematical definitions and proof assumptions.</p>
-<p>六、七点依赖外部分类。八、九点采用 Ji、Xu、Yu 的证书。十一、十三至二十三点的证明仍待独立复核。</p>
-<p lang="en">The six- and seven-point arguments use an external classification. The eight- and nine-point certificates are due to Ji, Xu and Yu. The cases n = 11 and 13–23 await independent review.</p>
+<p>六、七点依赖外部分类。八、九点采用 Ji、Xu、Yu 的证书。十一、十三至二十四点的证明仍待独立复核。</p>
+<p lang="en">The six- and seven-point arguments use an external classification. The eight- and nine-point certificates are due to Ji, Xu and Yu. The cases n = 11 and 13–24 await independent review.</p>
 </div>
 </main>
 <footer><div class="links"><a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/docs/CONFIGURATIONS.md">构型来源 · Data</a>

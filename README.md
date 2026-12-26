@@ -30,17 +30,19 @@ MIT 许可仅适用于蒋丰灿有权授权的原创代码。论文、研究数�
 
 蒋丰灿（Fengcan Jiang，西安交通大学 / Xi'an Jiaotong University）研究项目，推导、精确证书与代码包含 AI 协作。更新于 **2026-12-26**。
 
-> **二至二十四点极值构型（含候选） · Extremal configurations**：[中英文图册（GitHub Pages）](https://harrykane8816627373-cell.github.io/mordell-research/) · [299 个点的坐标](docs/configurations.csv) · [构型说明](docs/CONFIGURATIONS.md) · [二十三点证明稿](studies/twenty-three-point/README.md) · [二十四点候选与上界](studies/twenty-four-point/REFINEMENT.md)
+> **二至二十四点极值构型 · Extremal configurations**：[中英文图册（GitHub Pages）](https://harrykane8816627373-cell.github.io/mordell-research/) · [299 个点的坐标](docs/configurations.csv) · [构型说明](docs/CONFIGURATIONS.md) · [二十三点证明稿](studies/twenty-three-point/README.md) · [二十四点证明稿](studies/twenty-four-point/SEPARATION.md)
 >
 > **快速导航**：[当前证明状态](studies/configuration-bounds/PROOF_STATUS.md) · [Lean 4 形式化（91 模块）](formalization/README.md) · [复现指南](docs/REPRODUCING.md) · [研究索引](docs/RESEARCH_INDEX.md) · [仓库状态约定](docs/REPOSITORY_STATUS.md)
 
 ---
 
-## 二十四点的旋转对称类最优性与全局分组
+## 二十四点的全局最优性与唯一性
 
-[二十四点专题](studies/twenty-four-point/README.md)证明任一全局最大点的分组为 $2+8+14$。候选有十二对对径点、八个不同半径和两条镜轴，乘积 $\Delta_*\approx4.700526336238726\cdot10^{44}$，在[具有非平凡旋转对称的构型中](studies/twenty-four-point/ROTATION.md)唯一最优。[分组误差与短边转向](studies/twenty-four-point/REFINEMENT.md)给出 $1\le M_{24}/\Delta_*<1.002927$。若存在不同轨道的全局最大点，它必须同时满足 $.209<D<.273$、$\delta>.047$，并使至少一条长度小于 $.668$ 的模板边转向超过 $.264$ 弧度。无对称限制的全局最优性与唯一性仍待证明。
+[二十四点专题](studies/twenty-four-point/README.md)给出 $M_{24}\approx4.700526336238726\cdot10^{44}$。极值构型分为 $2+8+14$ 三组，有十二对对径点、八个半径和两条镜轴。在整体旋转和重排下唯一。
 
-[证书与误差控制](studies/twenty-four-point/CERTIFICATES.md) · [重放报告](studies/twenty-four-point/verification_report.json) · [复核命令](docs/REPRODUCING.md#二十四点的旋转对称类最优性与全局分组)
+[计算机辅助证明稿](studies/twenty-four-point/SEPARATION.md)不预设对称性。若存在另一条最大轨道，傅里叶平方和与位移平方的加权和 $J$ 必须小于 $.00703$。同一条短边的转向与伸缩限制结合 Ward 恒等式却给出 $J>.00710$。[整数重放](studies/twenty-four-point/separation_report.json)覆盖 57,304 个情形，零未决。待独立复核，尚未在 Lean 中形式化。
+
+[证书与误差控制](studies/twenty-four-point/CERTIFICATES.md) · [重放报告](studies/twenty-four-point/verification_report.json) · [复核命令](docs/REPRODUCING.md#二十四点的全局最优性与唯一性)
 
 ## 二十三点的全局锐值与唯一性
 
@@ -60,7 +62,7 @@ MIT 许可仅适用于蒋丰灿有权授权的原创代码。论文、研究数�
 
 在具有 $k$ 重旋转对称的构型中，$k\ge6$ 时唯一最优解为原点加三个正 $k$ 边形，内外同向、中圈转过 $\pi/k$。**十九、二十二点的全局规律在二十五点中断**。三个正八边形仍是严格局部极大，但一个仅有一条镜轴的 $3+8+14$ 构型将乘积提高约 32.60%。从 $k=9$ 起，没有保留 $k$ 重旋转对称的全空间局部极大点。计算机辅助证明稿待独立复核，未确定 $M_{25}$。
 
-## 核心问题与十至二十三点的全局锐界
+## 核心问题与十至二十四点的全局锐界
 
 在质量归一化下，研究复平面上 $`n`$ 点平方距离乘积的最大值与唯一极值构型：
 
@@ -84,6 +86,7 @@ $$
 | **二十一点（n = 21）** | $M_{21}\approx 7.146962623758515413\times10^{35}$，一近心、七中、十三外，旋转与重排下唯一 | 1,584,509 节点，九条固定步长恒等式，零未决 | [计算机辅助证明稿，待独立复核](studies/twenty-one-point-global/README.md) · [有限证书](studies/twenty-one-point-global/CERTIFICATES.md) · [报告](studies/twenty-one-point-global/verification_report.json) |
 | **二十二点（n = 22）** | $M_{22}\approx4.892425249789677481\times10^{38}$，原点与三个正七边形，旋转与重排下唯一 | 1,847,629 节点，256 个相位区间，零未决 | [计算机辅助证明稿，待独立复核](studies/twenty-two-point-global/README.md) · [有限证书](studies/twenty-two-point-global/CERTIFICATES.md) · [报告](studies/twenty-two-point-global/verification_report.json) |
 | **二十三点（n = 23）** | $M_{23}\approx4.145946837804975\times10^{41}$，原点与十一对对径点，旋转和重排下唯一 | 310 个根域、4,811,532 个节点，零未决 | [计算机辅助证明稿，待独立复核](studies/twenty-three-point/README.md) · [有限证书](studies/twenty-three-point/CERTIFICATES.md) · [报告](studies/twenty-three-point/verification_report.json) |
+| **二十四点（n = 24）** | $M_{24}\approx4.700526336238726\times10^{44}$，十二对对径点，旋转和重排下唯一 | 9,093,411 个点对节点，57,304 个相位与边的情形，零未决 | [计算机辅助证明稿，待独立复核](studies/twenty-four-point/README.md) · [全局证明](studies/twenty-four-point/SEPARATION.md) · [报告](studies/twenty-four-point/separation_report.json) |
 
 ---
 
@@ -127,6 +130,7 @@ $$
 | **21 点** | 单独标记一个点以排除不合界的半径。消去三次项后，903 阶矩阵控制余项，转矩确定相位。唯一镜轴通过三点。[唯一性证明](studies/twenty-one-point-global/README.md) · [两个驻点](studies/twenty-one-point-global/roots.json) · [误差界](studies/twenty-one-point-global/CERTIFICATES.md) |
 | **22 点** | 十五个点对上界确定分组和角域。相位转矩与两个 990 阶矩阵给出等号刚性，极值构型有七条镜轴。[唯一性证明](studies/twenty-two-point-global/README.md) · [三个半径](studies/twenty-two-point-global/radii.json) · [误差界](studies/twenty-two-point-global/CERTIFICATES.md) |
 | **23 点** | 两次利用循环步长约束，把任意最大点带入相位曲线的邻域。四次型与转矩确定唯一相位。[证明稿](studies/twenty-three-point/README.md) · [证书](studies/twenty-three-point/CERTIFICATES.md) · [图册](docs/index.html#n23) |
+| **24 点** | 结合短边转向、伸缩与傅里叶平方和，用两个不相容的界排除其他极值轨道。[证明稿](studies/twenty-four-point/SEPARATION.md) · [整数核验](studies/twenty-four-point/separate.py) · [图册](docs/index.html#n24) |
 | **一般 n 与结构** | 一般锐值仍开放；已有严格可达下界、真子集必要域、环人口刚性、连续相位相容性、层数界与局部稳定性证书。[证明状态总表](studies/configuration-bounds/PROOF_STATUS.md) · [一般结构](studies/general-structure/README.md) |
 
 八、九点的全局核与计算机辅助证明归于 **Xiang Ji、Tiancheng Xu、Wensheng Yu**。本仓库保留固定来源、许可与署名，并独立重放其证书。[原预印本](https://arxiv.org/abs/2611.03088v1)
@@ -135,7 +139,7 @@ $$
 
 ## 快速复现
 
-十一点、十三至二十三点复核使用 Python 标准库与支持 `__int128` 的 C++20 编译器（默认 g++）。Windows 上建议使用 `-c core.autocrlf=false` 检出以保护冻结证书的 SHA-256 字节：
+十一点、十三至二十四点复核使用 Python 标准库与支持 `__int128` 的 C++20 编译器（默认 g++）。Windows 上建议使用 `-c core.autocrlf=false` 检出以保护冻结证书的 SHA-256 字节：
 
 ```bash
 # 1. 构建并审计 Lean 4 形式化（91 模块，364 条公理检查）
@@ -158,7 +162,7 @@ python -B -S -O studies/twelve-point-sharp-global/verify_all.py
 python -B -S -O studies/thirteen-point-global/verify.py
 python -B -S -O studies/thirteen-point-global/audit.py
 
-# 6. 复核十四至二十三点证明与多项式恒等式
+# 6. 复核十四至二十四点证明与多项式恒等式
 python -B -S -O studies/fourteen-point-global/verify.py
 python -B -S -O studies/fourteen-point-global/audit.py
 python -B -S -O studies/fifteen-point-global/verify.py
@@ -179,6 +183,7 @@ python -B -S -O studies/twenty-two-point-global/verify.py
 python -B -S -O studies/twenty-two-point-global/audit.py
 python -B -S -O studies/twenty-three-point/verify.py --jobs 4
 python -B -S -O studies/twenty-four-point/verify.py --jobs 4
+python -B -S -O studies/twenty-four-point/separate.py --jobs 4
 
 # 7. 核对静态构型图册、导航与标准库核心套件
 python -B -S -O scripts/verify_current.py
@@ -197,7 +202,7 @@ mordell-research/
 ├── formalization/     # Lean 4.28.0 形式化库（91 模块，364 条公理审计定理，零 sorry）
 ├── papers/            # 论文与预印本汇总入口（十至十六点及小点数 PDF/LaTeX）
 ├── scripts/           # 统一验证与依赖链重放脚本
-└── studies/           # 原 96 个专题、十一点及十三至二十三点全局证明稿、3k+1 旋转对称分类
+└── studies/           # 原 96 个专题、十一点及十三至二十四点全局证明稿、3k+1 旋转对称分类
 ```
 
 | 我想找 | 入口 |
@@ -213,7 +218,9 @@ mordell-research/
 
 ---
 
-**English Summary.** This repository studies the planar Mordell distance product problem $`M_n = \max_{\sum |z_i|^2 = n} \prod_{1 \le i \lt j \le n} |z_i - z_j|^2`$. The [twenty-three-point proof draft](studies/twenty-three-point/README.md) gives a unique maximizer up to rotation and permutation. The origin and eleven antipodal pairs form a configuration with exactly two reflection axes. The inner eight points occupy three radii and the outer fourteen occupy four. The proof awaits independent review.
+**English Summary.** This repository studies the planar Mordell distance product problem $`M_n = \max_{\sum |z_i|^2 = n} \prod_{1 \le i \lt j \le n} |z_i - z_j|^2`$. The [twenty-four-point proof draft](studies/twenty-four-point/SEPARATION.md) gives a unique global maximizer up to rotation and relabeling, with twelve antipodal pairs on eight radii. It combines the turn and stretch of a short edge with Fourier squares and Ward identities, without imposing symmetry. The computer-assisted proof awaits independent review.
+
+The [twenty-three-point proof draft](studies/twenty-three-point/README.md) gives a unique maximizer up to rotation and permutation. The origin and eleven antipodal pairs form a configuration with exactly two reflection axes. The inner eight points occupy three radii and the outer fourteen occupy four. The proof awaits independent review.
 
 The [twenty-two-point proof draft](studies/twenty-two-point-global/README.md) identifies a unique maximizing orbit up to rotation and permutation. Three concentric regular heptagons surround the origin. The middle one is rotated by $\pi/7$ relative to the other two. All 1,847,629 subdivision nodes passed locally. The computer-assisted proof awaits independent review.
 

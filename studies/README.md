@@ -10,7 +10,7 @@
 
 | 专题 | 目录 | 说明 |
 | --- | --- | --- |
-| **二十四点全局分组与条件唯一性** | [twenty-four-point/](twenty-four-point/README.md) | 已证 $2+8+14$ 和候选的严格局部最优性，最大值与候选值的相对差距小于 0.5%，全局等号待证 |
+| **二十四点全局最优性与唯一性** | [twenty-four-point/](twenty-four-point/README.md) | $2+8+14$，十二对对径点。用[短边与傅里叶平方和](twenty-four-point/SEPARATION.md)排除其他最大轨道，待独立复核 |
 | **二十三点全局锐界与唯一性** | [twenty-three-point/](twenty-three-point/README.md) | 原点与十一对对径点，八个半径，两条镜轴，4,811,532 个节点，待独立复核 |
 | **二十五点全局必要条件** | [twenty-five-point/](twenty-five-point/README.md) | 所有最大点均为 $3+8+14$ 分布，半径分带、乘积比界及邻域排除，取等轨道待证 |
 | **$n=3k+1$ 旋转对称分类** | [three-k-plus-one/](three-k-plus-one/README.md) | 全部 $k\ge2$ 的对称类最优解，$k\ge9$ 完整 Hessian 失稳，25、46 点的单镜轴局部极大轨道 |

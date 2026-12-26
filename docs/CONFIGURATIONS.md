@@ -20,7 +20,7 @@ The CSV lists one representative for each size under the normalization $\sum_i |
 |21|一近心、七中、十三外 · one near the centre, seven middle, thirteen outer|[第一行 / First row](../studies/twenty-one-point-global/roots.json) · [证明稿 / Proof draft](../studies/twenty-one-point-global/README.md)|
 |22|原点和三个正七边形 · origin and three regular heptagons|[半径 / Radii](../studies/twenty-two-point-global/radii.json) · [证明稿 / Proof draft](../studies/twenty-two-point-global/README.md)|
 |23|原点与十一对对径点 · origin and eleven antipodal pairs|[相位曲线 / Phase curve](../studies/twenty-three-point/path.json) · [证明稿 / Proof draft](../studies/twenty-three-point/README.md)|
-|24|十二对对径点，旋转对称类唯一最优，原问题待证 · twelve antipodal pairs, unique optimum under rotational symmetry, unrestricted case open|[候选坐标 / Candidate](../studies/twenty-four-point/peak.json) · [新界 / Bounds](../studies/twenty-four-point/REFINEMENT.md)|
+|24|十二对对径点，八个半径，两条镜轴 · twelve antipodal pairs, eight radii and two mirror axes|[坐标 / Coordinates](../studies/twenty-four-point/peak.json) · [主文 / Main text](../studies/twenty-four-point/README.md) · [证明稿 / Proof draft](../studies/twenty-four-point/SEPARATION.md)|
 
 十七点图中，第 16 号点位于实轴负半轴，离原点约 $0.0058498707804$。右上角小图以相同方向把位移放大 50 倍。十六点图的两个轴上点分处原点两侧，十七点图的三个轴上点有两个在原点左侧。
 
@@ -50,9 +50,9 @@ For $n=23$, indices 0–7 form the inner group and 8–21 the outer group. Point
 
 For $n=22$, point 21 is exactly at the origin. Points 0–6 form the inner heptagon. Points 7–20 are ordered by angle, with odd indices on the outer heptagon and even indices on the middle one. The inner and outer heptagons are aligned. The middle one is rotated by $\pi/7$. The three radii are approximately $0.61853930,1.15438754,1.19484546$. The outer group in the proof includes both larger heptagons.
 
-对 $10\le n\le18$，取 `strict_local_maximum_mod_rotation` 行的 `center_numerators`，在第一个分量后插入 0，按实、虚交替除以 $2^{256}$。这些数据用于绘图。全局性与唯一性由各篇证明单独论证。十一、十三至二十三点待独立复核。
+对 $10\le n\le18$，取 `strict_local_maximum_mod_rotation` 行的 `center_numerators`，在第一个分量后插入 0，按实、虚交替除以 $2^{256}$。这些数据用于绘图。全局性与唯一性由各篇证明单独论证。十一、十三至二十四点待独立复核。
 
-For $10\le n\le18$ the generator reads the strict local maximum, inserts zero for the first imaginary coordinate and divides the interleaved integers by $2^{256}$. These centres are for plotting. The arguments for global optimality and uniqueness are separate. The proofs for $n=11$ and $13$ through $23$ await independent review.
+For $10\le n\le18$ the generator reads the strict local maximum, inserts zero for the first imaginary coordinate and divides the interleaved integers by $2^{256}$. These centres are for plotting. The arguments for global optimality and uniqueness are separate. The proofs for $n=11$ and $13$ through $24$ await independent review.
 
 ### 十七点的舍入误差 · Rounding at seventeen points
 
@@ -136,15 +136,23 @@ $$
 
 相对损失小于 $2.58\cdot10^{-27}$。The relative loss after rescaling the rounded coordinates to mass 23 is below $2.58\cdot10^{-27}$.
 
-### 二十四点的候选与舍入误差 · Candidate and rounding at 24 points
+### 二十四点的唯一性与舍入误差 · Uniqueness and rounding at 24 points
 
-[图中](index.html#n24)可切换到短边视图。当前候选中，排除近心点之间的连线后，共有 46 条边长小于 $0.668$。对照开关用虚线补出原门槛 $0.85$ 多出的 12 条边。对任意相位的模板，可能见证转向的边至多 50 条，见[证明](../studies/twenty-four-point/REFINEMENT.md)。
+不预设任何对称性，最大构型在旋转和重排下唯一。[计算机辅助证明稿](../studies/twenty-four-point/SEPARATION.md)待独立复核。若存在另一条最大轨道，傅里叶平方和与位移平方的加权和 $J$ 必须小于 $0.00703$。同一条短边的转向与伸缩限制却要求 $J>0.00710$。
 
-The [gallery](index.html#n24) can highlight the 46 edges shorter than $0.668$ in this candidate, excluding the segment between the two central points. The comparison control adds the 12 edges admitted by the earlier $0.85$ cutoff as dashed lines. Across the full family of templates at most 50 edges meet the new cutoff when the central pair is excluded.
+With no symmetry assumption, the global maximizer is unique up to rotation and relabeling. The [computer-assisted proof](../studies/twenty-four-point/SEPARATION.md) awaits independent review. For any other maximizing orbit the weighted sum $J$ of Fourier squares and squared displacement would be below $0.00703$. The turn and stretch constraints on the same short edge force $J>0.00710$.
 
-内组为 0–7 号，外组为 8–21 号，近心组为 22、23 号。CSV 由整数坐标除以 $2^{300}$ 后舍入得到。重新归一化到 $Q=24$ 后，距离乘积比候选值 $\Delta_*$ 低约 $1.55386755\times 10^{18}$，相对误差小于 $3.31\times10^{-27}$。这个舍入误差与尚未排除的最优性差距是两个量。
+$$
+4.70052633623872597111211\cdot10^{44}<M_{24}<4.70052633623872597111212\cdot10^{44}.
+$$
 
-Indices 0–7 form the inner group, 8–21 the outer group and 22–23 the central pair. The generator divides the integer coordinates by $2^{300}$ and rounds to 14 decimal places. After normalization to $Q=24$ the product falls short of the candidate value by about $1.55386755\times 10^{18}$, a relative loss below $3.31\times10^{-27}$. The separate global bound is $1\le M_{24}/\Delta_*<1.002927$.
+[图册](index.html#n24)可切换到短边视图。在极值构型中，排除近心点之间的连线后，共有 46 条边长小于 $0.668$。对照开关用虚线补出原门槛 $0.85$ 多出的 12 条边。证明中的转向指假设的竞争构型相对于其相位模板的方向变化。每个模板至多有 [50 条可能的短边](../studies/twenty-four-point/REFINEMENT.md)。
+
+The [gallery](index.html#n24) highlights the 46 edges shorter than $0.668$ in the maximizer, excluding the central pair. The comparison control adds 12 dashed edges from the earlier $0.85$ cutoff. The turn in the proof measures how a hypothetical competitor differs from its own phase template. Each template has at most 50 eligible short edges.
+
+内组为 0–7 号，外组为 8–21 号，近心组为 22、23 号。CSV 由整数坐标除以 $2^{300}$ 后舍入得到。重新归一化到 $Q=24$ 后，距离乘积比 $M_{24}$ 低约 $1.55386755\times10^{18}$，相对误差小于 $3.31\times10^{-27}$。
+
+Indices 0–7 form the inner group, 8–21 the outer group and 22–23 the central pair. The generator divides the integer coordinates by $2^{300}$ and rounds to 14 decimal places. After normalization to $Q=24$ the product falls short of $M_{24}$ by about $1.55386755\times10^{18}$, a relative loss below $3.31\times10^{-27}$.
 
 ## 二至四点 · Two to four points
 

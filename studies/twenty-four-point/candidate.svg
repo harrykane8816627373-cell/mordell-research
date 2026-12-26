@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 680" width="950" height="680" font-family="Arial, sans-serif" fill="#162e46">
-<title>24 points · stationary candidate · 2 + 8 + 14</title>
+<title>24 points · global maximizer · 2 + 8 + 14</title>
 <rect width="950" height="680" fill="#f9fafb" rx="14"/>
 <path d="M20 340H650M335 25V655" stroke="#bec8d3" stroke-dasharray="5 6"/>
 <circle cx="335" cy="340" r="51.095" fill="none" stroke="#cc4f21" stroke-opacity=".28"/>
@@ -59,7 +59,7 @@
 <circle cx="283.905" cy="340.000" r="8.5" fill="#cc4f21"/>
 <text x="261.905" y="345.000" text-anchor="middle" font-size="16" font-weight="700" fill="#cc4f21">23</text>
 <text x="675.000" y="85.000" text-anchor="start" font-size="34" font-weight="700" fill="#162e46">n = 24</text>
-<text x="675.000" y="116.000" text-anchor="start" font-size="20" font-weight="400" fill="#475b6e">Stationary candidate</text>
+<text x="675.000" y="116.000" text-anchor="start" font-size="20" font-weight="400" fill="#475b6e">Global maximizer</text>
 <text x="675.000" y="140.000" text-anchor="start" font-size="17" font-weight="400" fill="#475b6e">Q = 24</text>
 <circle cx="684.000" cy="196.000" r="8" fill="#cc4f21"/>
 <text x="706.000" y="203.000" text-anchor="start" font-size="19" font-weight="700" fill="#cc4f21">2   Central</text>

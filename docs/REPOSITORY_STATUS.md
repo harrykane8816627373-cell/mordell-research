@@ -2,9 +2,11 @@
 
 更新于 **2026-12-26**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [构型图册](index.html)
 
-## 2026-12-26 二十四点的旋转对称类最优性与全局分组
+## 2026-12-26 二十四点的全局最优性与唯一性
 
-[二十四点专题](../studies/twenty-four-point/README.md)证明任一全局最大点的分组为 $2+8+14$。候选有十二对对径点、八个不同半径和两条镜轴，乘积 $\Delta_*\approx4.700526336238726\cdot10^{44}$，在[具有非平凡旋转对称的构型中](../studies/twenty-four-point/ROTATION.md)唯一最优。[分组误差与短边转向](../studies/twenty-four-point/REFINEMENT.md)给出 $1\le M_{24}/\Delta_*<1.002927$。若存在不同轨道的全局最大点，它必须同时满足 $.209<D<.273$、$\delta>.047$，并使至少一条长度小于 $.668$ 的模板边转向超过 $.264$ 弧度。无对称限制的全局最优性与唯一性仍待证明。[中英文图册](index.html#n24)已收录二十四点候选，现有 23 个构型、299 个点。
+[二十四点专题](../studies/twenty-four-point/README.md)给出 $M_{24}\approx4.700526336238726\cdot10^{44}$。极值构型分为 $2+8+14$ 三组，有十二对对径点、八个半径和两条镜轴。在整体旋转和重排下唯一。
+
+[计算机辅助证明稿](../studies/twenty-four-point/SEPARATION.md)不预设对称性。若存在另一条最大轨道，傅里叶平方和与位移平方的加权和 $J$ 必须小于 $.00703$。同一条短边的转向与伸缩限制结合 Ward 恒等式却给出 $J>.00710$。[整数重放](../studies/twenty-four-point/separation_report.json)覆盖 57,304 个情形，零未决。待独立复核，尚未在 Lean 中形式化。[中英文图册](index.html#n24)收录二至二十四点，共 23 个构型、299 个点。
 
 ## 2026-12-21 二十三点计算机辅助证明稿
 
