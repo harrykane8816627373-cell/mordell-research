@@ -1,12 +1,16 @@
 # 仓库整理与状态约定
 
-更新于 **2026-12-26**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [构型图册](index.html)
+更新于 **2026-12-27**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [构型图册](index.html)
+
+## 2026-12-27 二十五点的循环步长与两相位覆盖
+
+[新增证明](../studies/twenty-five-point/PHASE.md)得到 $`1\le M_{25}/\Delta(Z_*)\lt 1.00874`$。其他可能的全局最大轨道须满足 $`.160\lt D\lt .552`$，且至少有一条模板短边的向量变化超过 $`.090`$。[报告](../studies/twenty-five-point/refinement_report.json)记录 4,028,694 个点对节点和两次完整的相位覆盖。全局最优性与唯一性待证，计算机辅助证明稿待独立复核。[中英文图册](index.html#n25)已单列候选，共 24 个构型、324 个点。Lean 统计不变。
 
 ## 2026-12-26 二十四点的全局最优性与唯一性
 
 [二十四点专题](../studies/twenty-four-point/README.md)给出 $M_{24}\approx4.700526336238726\cdot10^{44}$。极值构型分为 $2+8+14$ 三组，有十二对对径点、八个半径和两条镜轴。在整体旋转和重排下唯一。
 
-[计算机辅助证明稿](../studies/twenty-four-point/SEPARATION.md)不预设对称性。若存在另一条最大轨道，傅里叶平方和与位移平方的加权和 $J$ 必须小于 $.00703$。同一条短边的转向与伸缩限制结合 Ward 恒等式却给出 $J>.00710$。[整数重放](../studies/twenty-four-point/separation_report.json)覆盖 57,304 个情形，零未决。待独立复核，尚未在 Lean 中形式化。[中英文图册](index.html#n24)收录二至二十四点，共 23 个构型、299 个点。
+[计算机辅助证明稿](../studies/twenty-four-point/SEPARATION.md)不预设对称性。若存在另一条最大轨道，傅里叶平方和与位移平方的加权和 $J$ 必须小于 $.00703$。同一条短边的转向与伸缩限制结合 Ward 恒等式却给出 $J>.00710$。[整数重放](../studies/twenty-four-point/separation_report.json)覆盖 57,304 个情形，零未决。待独立复核，尚未在 Lean 中形式化。[中英文图册](index.html#n24)当时收录二至二十四点，共 23 个构型、299 个点。
 
 ## 2026-12-21 二十三点计算机辅助证明稿
 
@@ -14,11 +18,11 @@
 
 ## 2026-12-20 二十五点的全局必要条件
 
-[二十五点专题](../studies/twenty-five-point/README.md)证明任一全局最大点必须按 $3+8+14$ 分布，并给出候选的乘积比界及邻域排除。[证书重放](../studies/twenty-five-point/verification_report.json)未覆盖同分组下所有可能的相对角度。尚未得到全局锐值与唯一取等轨道，图册和 Lean 统计保持原范围。
+[二十五点专题](../studies/twenty-five-point/README.md)证明任一全局最大点必须按 $3+8+14$ 分布，并给出候选的乘积比界及邻域排除。[证书重放](../studies/twenty-five-point/verification_report.json)未覆盖同分组下所有可能的相对角度。尚未得到全局锐值与唯一取等轨道，当时图册和 Lean 统计保持原范围。
 
 ## 2026-12-20 旋转对称分类与失稳阈值
 
-[三组正多边形与原点](../studies/three-k-plus-one/README.md)给出 $n=3k+1$ 时具有 $k$ 重旋转对称的类内最优解分类。二十五点的八重对称最优解严格局部极大且全局次优，$k\ge9$ 时这一族失稳。[报告](../studies/three-k-plus-one/verification_report.json)另核验二十五点、四十六点两条自由局部极大轨道的精确反射对称性。待独立复核，未纳入 Lean 统计。全局极值图册仍截至二十二点。
+[三组正多边形与原点](../studies/three-k-plus-one/README.md)给出 $n=3k+1$ 时具有 $k$ 重旋转对称的类内最优解分类。二十五点的八重对称最优解严格局部极大且全局次优，$k\ge9$ 时这一族失稳。[报告](../studies/three-k-plus-one/verification_report.json)另核验二十五点、四十六点两条自由局部极大轨道的精确反射对称性。待独立复核，未纳入 Lean 统计。当时全局极值图册截至二十二点。
 
 ## 2026-12-20 二十二点计算机辅助证明稿
 

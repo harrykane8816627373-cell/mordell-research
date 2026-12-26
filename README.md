@@ -30,7 +30,7 @@ MIT 许可仅适用于蒋丰灿有权授权的原创代码。论文、研究数�
 
 蒋丰灿（Fengcan Jiang，西安交通大学 / Xi'an Jiaotong University）研究项目，推导、精确证书与代码包含 AI 协作。更新于 **2026-12-26**。
 
-> **二至二十四点极值构型 · Extremal configurations**：[中英文图册（GitHub Pages）](https://harrykane8816627373-cell.github.io/mordell-research/) · [299 个点的坐标](docs/configurations.csv) · [构型说明](docs/CONFIGURATIONS.md) · [二十三点证明稿](studies/twenty-three-point/README.md) · [二十四点证明稿](studies/twenty-four-point/SEPARATION.md)
+> **二至二十四点极值构型与二十五点候选 · Extremal configurations and the 25-point candidate**　[中英文图册（GitHub Pages）](https://harrykane8816627373-cell.github.io/mordell-research/) · [324 个点的坐标](docs/configurations.csv) · [构型说明](docs/CONFIGURATIONS.md) · [二十三点证明稿](studies/twenty-three-point/README.md) · [二十四点证明稿](studies/twenty-four-point/SEPARATION.md)
 >
 > **快速导航**：[当前证明状态](studies/configuration-bounds/PROOF_STATUS.md) · [Lean 4 形式化（91 模块）](formalization/README.md) · [复现指南](docs/REPRODUCING.md) · [研究索引](docs/RESEARCH_INDEX.md) · [仓库状态约定](docs/REPOSITORY_STATUS.md)
 
@@ -50,11 +50,11 @@ MIT 许可仅适用于蒋丰灿有权授权的原创代码。论文、研究数�
 
 [点对证书和误差界](studies/twenty-three-point/CERTIFICATES.md)将任意全局最大点到相位曲线的距离压至 $.104662$ 以下，进入半径 $.105$ 的唯一性论证。[重放报告](studies/twenty-three-point/verification_report.json)记录 4,811,532 个细分节点，零未决。待独立复核，尚未在 Lean 中形式化。
 
-## 二十五点的全局点数分布
+## 二十五点的全局点数分布与乘积上界
 
-[证明稿](studies/twenty-five-point/README.md) · [有限证书与误差界](studies/twenty-five-point/CERTIFICATES.md) · [重放报告](studies/twenty-five-point/verification_report.json)
+[分组证明](studies/twenty-five-point/README.md) · [两相位证明与英文摘要](studies/twenty-five-point/PHASE.md) · [重放报告](studies/twenty-five-point/refinement_report.json) · [候选图](https://harrykane8816627373-cell.github.io/mordell-research/#n25)
 
-**每个全局最大点都必须按 $3+8+14$ 分布。** 三组半径分别落在 $(.202,.435)$、$(.565,.880)$ 和 $(1.032,1.335)$。三组凸包严格嵌套，内三角形严格包含原点。设 $Z_*$ 为此前找到的单镜轴候选，现已证明 $1\le M_{25}/\Delta(Z_*)<1.016129$，并在两个显式邻域中排除了其他全局最大点。候选是否取到全局最大值以及取等轨道是否唯一仍待证明。
+**每个全局最大点都必须按 $`3+8+14`$ 分布。** 三组半径分别落在 $`(.202,.435)`$、$`(.565,.880)`$ 和 $`(1.032,1.335)`$。三组凸包严格嵌套，内三角形严格包含原点。单镜轴候选 $`Z_*`$ 满足 $`1\le M_{25}/\Delta(Z_*)\lt 1.00874`$。任一不同的全局最大轨道到其相位模板的距离必须在 $`(.160,.552)`$ 内，并且至少一条长度小于 $`1.409`$ 的模板边的向量变化超过 $`.090`$。尚未排除这一区域，全局最优性与唯一性待证。
 
 ## $n=3k+1$ 的构型规律
 
@@ -207,7 +207,7 @@ mordell-research/
 
 | 我想找 | 入口 |
 | --- | --- |
-| 查看二至二十四点的中英文图册与坐标 | [静态图册](https://harrykane8816627373-cell.github.io/mordell-research/) · [docs/index.html](docs/index.html) |
+| 查看二至二十四点及二十五点候选的中英文图册与坐标 | [静态图册](https://harrykane8816627373-cell.github.io/mordell-research/) · [docs/index.html](docs/index.html) |
 | 读论文、下载 PDF 或编译 LaTeX | [论文总目录](papers/README.md) · [十点论文](studies/ten-point-sharp-contacts/manuscript/README.md) · [十二点论文](studies/twelve-point-sharp-global/manuscript/README.md) |
 | 构建 Lean 4 形式化、查看全部 91 个模块 | [Lean 形式化说明](formalization/README.md) · [AxiomAudit.lean](formalization/AxiomAudit.lean) |
 | 核对定理、适用范围与外部依赖 | [证明状态总表](studies/configuration-bounds/PROOF_STATUS.md) |

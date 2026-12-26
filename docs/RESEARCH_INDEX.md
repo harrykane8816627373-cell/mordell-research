@@ -16,7 +16,7 @@
 
 ## 二十五点的全局点数分布与邻域排除
 
-[全局必要条件](../studies/twenty-five-point/README.md)锁定 $3+8+14$ 分组、三段半径及内三角形的位置。[点对与四次型证书](../studies/twenty-five-point/CERTIFICATES.md)给出候选的全局相对误差上界与两个排除邻域。[重放报告](../studies/twenty-five-point/verification_report.json)保留了完整覆盖统计。具体轨道的全局最优性与唯一性仍开放。
+[全局必要条件](../studies/twenty-five-point/README.md)锁定 $`3+8+14`$ 分组、三段半径及内三角形的位置。[两相位证明](../studies/twenty-five-point/PHASE.md)把乘积比上界压到 $`1.00874`$，并给出不同最大轨道必须满足的模板距离和短边向量变化条件。[增量报告](../studies/twenty-five-point/refinement_report.json) · [候选图](index.html#n25)。全局最优性与唯一性仍开放。
 
 ## $n=3k+1$ 的旋转对称分类
 

@@ -1,5 +1,6 @@
 """Emit the bilingual static gallery and CSV from formulae and certified centers."""
 
+from decimal import Decimal, localcontext
 from fractions import Fraction
 from pathlib import Path
 import argparse
@@ -33,16 +34,19 @@ PROOFS = {
     22: "studies/twenty-two-point-global/README.md",
     23: "studies/twenty-three-point/README.md",
     24: "studies/twenty-four-point/README.md",
+    25: "studies/twenty-five-point/PHASE.md",
 }
 VALUES = {10: "5.382302589566", 11: "3.188832084932", 12: "2.599464093232",
           13: "2.457338543554", 14: "3.163671705335", 15: "4.620677150029",
           16: "9.084490513917", 17: "2.065764737911", 18: "6.458758177121",
           19: "2.607292971257", 20: "1.186728754180", 21: "7.146962623759", 22: "4.892425249790",
-          23: "4.145946837805", 24: "4.700526336239"}
+          23: "4.145946837805", 24: "4.700526336239", 25: "6.323126292445"}
 # Each entry is a population, or a radial level for n = 10, 12.
 GROUPS = {10: (2, 4, 4), 11: (3, 8), 12: (3, 3, 6), 13: (4, 9),
           14: (4, 10), 15: (4, 11), 16: (5, 11), 17: (1, 5, 11), 18: (1, 6, 11),
-          19: (1, 6, 6, 6), 20: (1, 6, 13), 21: (1, 7, 13), 22: (1, 7, 7, 7), 23: (1, 8, 14), 24: (2, 8, 14)}
+          19: (1, 6, 6, 6), 20: (1, 6, 13), 21: (1, 7, 13), 22: (1, 7, 7, 7),
+          23: (1, 8, 14), 24: (2, 8, 14), 25: (3, 8, 14)}
+BANDS25 = (("inner", 202, 435), ("middle", 565, 880), ("outer", 1032, 1335))
 NAMES = {
     2: ("一对对径点", "Antipodal pair"),
     3: ("正三角形", "Equilateral triangle"),
@@ -67,6 +71,7 @@ NAMES = {
     22: ("原点与三个正七边形", "Origin and three regular heptagons"),
     23: ("原点与十一对对径点", "Origin and eleven antipodal pairs"),
     24: ("极值构型的十二对对径点", "Twelve antipodal pairs in the maximizer"),
+    25: ("候选构型与唯一镜轴", "Candidate with one reflection axis"),
 }
 
 
@@ -80,6 +85,25 @@ def config(n):
         m = n if n <= 5 else n - 1
         z = [0j] * (n - m) + [math.sqrt(n/m)*cmath.exp(2j*math.pi*k/m) for k in range(m)]
         groups = (n,) if n <= 5 else (1, n - 1)
+    elif n == 25:
+        data = json.loads((ROOT/"studies/validated-maxima-nov8/certificates.json").read_bytes())
+        row, = (r for r in data["rows"] if r["n"] == n)
+        need(row["classification"] == "strict_local_maximum_mod_rotation", "local root")
+        xy = row["center_numerators"][:]
+        xy.insert(1, 0)
+        # Rotate the ray through vertex 22 to the positive real axis.
+        a,b = xy[44:46]
+        with localcontext() as ctx:
+            ctx.prec = 90
+            scale = Decimal(a*a+b*b).sqrt()*2**data["center_exponent"]
+            z = [complex(Decimal(a*x+b*y)/scale, Decimal(a*y-b*x)/scale)
+                 for x,y in zip(xy[::2],xy[1::2])]
+        groups = GROUPS[n]
+        need([i for i,v in enumerate(z) if abs(v.imag)<1e-14] == [17,21,22], "axial vertices")
+        need(all(min(abs(v.conjugate()-u) for u in z)<1e-14 for v in z), "mirror pairs")
+        need(len({round(abs(v),10) for v in z}) == 14, "candidate radii")
+        need(tuple(sum(l < abs(v)*1000 < h for v in z) for _,l,h in BANDS25) == groups,
+             "25-point populations")
     elif n == 24:
         raw = json.loads((ROOT/"studies/twenty-four-point/peak.json").read_bytes())
         z = [complex(a,b)/2**300 for a,b in raw]
@@ -184,7 +208,7 @@ def config(n):
         ref = n**a/(n-1)**b
         value = f"= {n}<sup>{a}</sup> / {n-1}<sup>{b}</sup>"
     else:
-        p = {17: 25, 18: 27, 19: 30, 20: 33, 21: 35, 22: 38, 23: 41, 24: 44}.get(n, 2*n - 10)
+        p = {17: 25, 18: 27, 19: 30, 20: 33, 21: 35, 22: 38, 23: 41, 24: 44, 25: 47}.get(n, 2*n - 10)
         ref = float(VALUES[n])*10**p
         value = f"≈ {VALUES[n]} × 10<sup>{p}</sup>"
     need(abs(product/ref-1) < 5e-13, ("distance product", n, product, ref))
@@ -214,6 +238,11 @@ def plot(n, z, tags):
         return "0.0000" if label == "-0.0000" else label
 
     xy = [(coordinate(v.real * 92), coordinate(-v.imag * 92)) for v in z]
+    if n == 25:
+        for tag,lo,hi in BANDS25:
+            svg.append(f'<circle class="band {tag}" r="{92*(lo+hi)/2000:.4f}" '
+                       f'stroke-width="{92*(hi-lo)/1000:.4f}"/>')
+        svg.append('<path class="mirror" d="M-124 0H124"/>')
     if n == 24:
         edges = [(i,j) for i in range(24) for j in range(i)
                  if j < 22 and abs(z[i]-z[j]) < .85]
@@ -311,6 +340,15 @@ figcaption b{white-space:nowrap}
 polyline{fill:none;stroke:currentColor;stroke-width:1.4;opacity:.68}
 .centre{color:var(--ink)}.inner{color:var(--rust)}.outer{color:var(--sea)}.middle{color:var(--ochre)}
 .vertex{fill:currentColor;stroke:var(--paper);stroke-width:1.4}
+.band{fill:none;stroke:currentColor;opacity:.14}
+.mirror{stroke:var(--ink);stroke-width:1;stroke-dasharray:7 2 1 2}
+#bands25{accent-color:var(--sea)}
+#bands25+label{font-size:14px;cursor:pointer}
+#bands25:not(:checked)~svg .band,#bands25:not(:checked)~.ranges{display:none}
+#n25 figcaption,.ranges{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-width:372px;margin:auto;text-align:center}
+.ranges{margin-top:6px;font-size:clamp(10px,3.2vw,13px);font-variant-numeric:tabular-nums}
+.ranges b{white-space:nowrap}
+.candidate{font-size:15px;color:var(--rust);margin-bottom:4px}
 .short-edges,.removed-edges,.edge-note,#compare24,#compare24+label{display:none}
 .removed-edges{fill:none;stroke:var(--rust);stroke-width:1;stroke-dasharray:3 2}
 .short-edges{fill:none;stroke:#52747d;stroke-width:1;opacity:.8}
@@ -366,6 +404,7 @@ h2 em{flex-basis:100%}
 h2{gap:5px 12px}
 }
 @media(max-width:550px){
+#n25 figcaption{font-size:clamp(11px,3.3vw,13px)}
 .cols4{grid-template-columns:1fr}
 article{border:0;border-bottom:1px solid var(--line)}
 article:last-child{border-bottom:0}
@@ -397,6 +436,8 @@ def page(data):
         (18, 21, "中心与近心点", "Points at or near the centre"),
     ]
     gallery = "\n".join(section(*g, data) for g in groups)
+    points25, tags25, value25 = data[25]
+    ranges = " ".join(f'<b class="{tag}">({lo/1000:.3f}, {hi/1000:.3f})</b>' for tag,lo,hi in BANDS25)
     points24, tags24, value24 = data[24]
     points23, tags23, value23 = data[23]
     z, tags, value = data[22]
@@ -406,7 +447,7 @@ def page(data):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23006f68'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23faf9f5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23bc472c'/%3E%3C/svg%3E">
-<title>Mordell 距离乘积 · Extremal configurations, n = 2–24</title>
+<title>Mordell 距离乘积 · Extremal configurations, n = 2–24 · Candidate for n = 25</title>
 <style>{STYLE}</style>
 </head>
 <body>
@@ -416,11 +457,35 @@ def page(data):
 <a href="{BLOB}docs/REPRODUCING.md">复核 · Reproduction</a>
 <a href="{BASE}">GitHub ↗</a></nav></header>
 <main id="results">
-<section class="intro" id="n24">
+<section class="intro" id="n25">
 <div class="summary">
-<div class="kicker">极值构型图册　/　<i>n</i> = 2–24</div>
+<div class="kicker">极值构型图册　/　Extremal configurations</div>
 <h1>Mordell 距离乘积<em lang="en">Mordell distance product</em></h1>
 <div class="formula"><i>M</i><sub>n</sub> = max ∏<sub>i &lt; j</sub> |z<sub>i</sub> − z<sub>j</sub>|²　 ∑ |z<sub>i</sub>|² = n</div>
+<p><strong>二十五点候选</strong>　图中的严格局部极大点有 14 种半径，唯一的镜轴穿过 3 个点。任意全局最大点都按 3 + 8 + 14 分组。全局最优性与唯一性仍待证明。</p>
+<p lang="en"><strong>25-point candidate.</strong> This strict local maximum has 14 radii and three points on its sole mirror axis. Every global maximizer has the same group sizes. Global optimality and uniqueness remain open.</p>
+<div class="featured">Δ(<i>Z</i><sub>∗</sub>) {value25}</div>
+<div class="formula">1 ≤ <i>M</i><sub>25</sub> / Δ(<i>Z</i><sub>∗</sub>) &lt; 1.00874</div>
+<details class="proof24"><summary>还有哪些可能？ · What remains open?</summary>
+<p>把三组各自对齐到正多边形，再按两组相对转角构造模板。若有其他全局最大轨道，它到对应模板的欧氏距离必须介于 0.160 和 0.552 之间，且至少一条短于 1.409 的模板边的向量变化超过 0.090。</p>
+<p lang="en">Align each group with a regular polygon. Two relative angles select a template. Any other maximizing orbit must lie at a Euclidean distance strictly between 0.160 and 0.552 from its template. At least one template edge shorter than 1.409 must change by more than 0.090 in vector norm.</p>
+<p>计算机辅助证明稿待独立复核。 · The computer-assisted bounds await independent review.</p></details>
+<div class="links"><a href="{BLOB}{PROOFS[25]}">新界 · Bounds</a>
+<a href="{BLOB}studies/twenty-five-point/refinement_report.json">验证报告 · Report</a>
+<a href="configurations.csv" download>坐标 · CSV</a>
+<a href="#n24">二十四点 · n = 24 ↓</a></div>
+</div>
+<figure>
+<div class="candidate"><b>25 点候选 · 25-point candidate</b></div>
+<input id="bands25" type="checkbox" checked><label for="bands25">必要半径带 · Required radial bands</label>
+{plot(25,points25,tags25)}
+<figcaption><b class="inner">3 内 · Inner</b><b class="middle">8 中 · Middle</b><b class="outer">14 外 · Outer</b></figcaption>
+<div class="ranges">{ranges}</div>
+</figure>
+</section>
+<section class="intro" id="n24">
+<div class="summary">
+<div class="kicker"><i>n</i> = 24　/　全局唯一 · Unique maximizer</div>
 <p><strong>二十四点</strong>　2 个近心点、8 个内点和 14 个外点组成十二对对径点。它们分布在八个半径上，两条镜轴互相垂直。</p>
 <p lang="en"><strong>Twenty-four points.</strong> The 2 central, 8 inner and 14 outer points form twelve antipodal pairs on eight radii. The two mirror axes are perpendicular.</p>
 <div class="featured"><i>M</i><sub>24</sub> {value24}</div>
@@ -502,7 +567,11 @@ def check_rounded(rows, n, source, gap_lo, gap_hi, relative):
     product = math.prod((x-a)**2 + (y-b)**2
                         for j, (x, y) in enumerate(coords) for a, b in coords[:j])
     normalized = product * (n/mass)**(n*(n-1)//2)
-    if n == 24:
+    if n == 25:
+        report = ROOT / "studies/twenty-five-point/verification_report.json"
+        h = int(json.loads(report.read_bytes())["balls"][0]["delta_times_10^45_floor"])
+        lo, hi = Fraction(h,10**45), Fraction(h+1,10**45)
+    elif n == 24:
         report = ROOT / "studies/twenty-four-point/verification_report.json"
         h = int(json.loads(report.read_bytes())["peak"]["floor_product_times_10^30"])
         lo, hi = Fraction(h,10**30), Fraction(h+1,10**30)
@@ -522,7 +591,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true", help="verify without writing")
     check = ap.parse_args().check
-    data = {n: config(n) for n in range(2, 25)}
+    data = {n: config(n) for n in range(2, 26)}
     for name in PROOFS.values():
         need((ROOT / name).is_file(), name)
     rows = ["n,index,group,x,y"]
@@ -539,6 +608,8 @@ def main():
     check_rounded(rows, 23, "twenty-three", "1067634188186018.46210600", "1067634188186018.46210601", "2.58E-27")
     check_rounded(rows, 24, "twenty-four", "1553867553387812388.87452430",
                   "1553867553387812388.87452431", "3.31e-27")
+    check_rounded(rows, 25, "twenty-five", "2961728025203313692728.05706889",
+                  "2961728025203313692728.05706890", "4.69e-27")
     files = {"index.html": page(data), "configurations.csv": "\n".join(rows) + "\n"}
     for name, content in files.items():
         path = ROOT / "docs" / name

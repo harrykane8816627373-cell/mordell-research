@@ -2,6 +2,8 @@
 
 [图册 · Gallery](index.html) · [坐标 · CSV](configurations.csv) · [生成程序 · Generator](../scripts/build_gallery.py) · [证明状态 · Proof status](../studies/configuration-bounds/PROOF_STATUS.md)
 
+**二十五点为候选。** 全局最优性与唯一性仍待证明。 · **The 25-point entry is a candidate.** Global optimality and uniqueness remain open.
+
 固定 $\sum_i |z_i|^2=n$，目标为 $\prod_{i<j}|z_i-z_j|^2$。表中每个点数从 0 开始编号。每行给出一个点的组别以及 $z=x+\mathrm i y$ 的近似坐标。图中纵轴向上，同一构型允许整体旋转、重标号。内外分组不要求同组半径相等。
 
 The CSV lists one representative for each size under the normalization $\sum_i |z_i|^2=n$. Each row gives the size, zero-based point index, group and approximate real and imaginary coordinates. The imaginary axis points up. Rotation and permutation leave the product unchanged. Points of a given colour can have different radii.
@@ -21,6 +23,7 @@ The CSV lists one representative for each size under the normalization $\sum_i |
 |22|原点和三个正七边形 · origin and three regular heptagons|[半径 / Radii](../studies/twenty-two-point-global/radii.json) · [证明稿 / Proof draft](../studies/twenty-two-point-global/README.md)|
 |23|原点与十一对对径点 · origin and eleven antipodal pairs|[相位曲线 / Phase curve](../studies/twenty-three-point/path.json) · [证明稿 / Proof draft](../studies/twenty-three-point/README.md)|
 |24|十二对对径点，八个半径，两条镜轴 · twelve antipodal pairs, eight radii and two mirror axes|[坐标 / Coordinates](../studies/twenty-four-point/peak.json) · [主文 / Main text](../studies/twenty-four-point/README.md) · [证明稿 / Proof draft](../studies/twenty-four-point/SEPARATION.md)|
+|25|**候选 · Candidate**　3 + 8 + 14，十四个半径，一条镜轴 · fourteen radii, one mirror axis|[根盒 / Root box](../studies/validated-maxima-nov8/certificates.json) · [镜轴 / Reflection](../studies/three-k-plus-one/README.md) · [界 / Bounds](../studies/twenty-five-point/PHASE.md)|
 
 十七点图中，第 16 号点位于实轴负半轴，离原点约 $0.0058498707804$。右上角小图以相同方向把位移放大 50 倍。十六点图的两个轴上点分处原点两侧，十七点图的三个轴上点有两个在原点左侧。
 
@@ -154,6 +157,12 @@ The [gallery](index.html#n24) highlights the 46 edges shorter than $0.668$ in th
 
 Indices 0–7 form the inner group, 8–21 the outer group and 22–23 the central pair. The generator divides the integer coordinates by $2^{300}$ and rounds to 14 decimal places. After normalization to $Q=24$ the product falls short of $M_{24}$ by about $1.55386755\times10^{18}$, a relative loss below $3.31\times10^{-27}$.
 
+### 二十五点候选 · 25-point candidate
+
+[图中](index.html#n25)点的编号沿用根盒。将 22 号点转到正实轴，镜轴通过 17、21、22 号点。可切换的色带显示任意全局最大点的必要半径范围。十四个不同半径及镜面对称是图中候选的性质。附带的新界为 $`1\le M_{25}/\Delta(Z_*)\lt 1.00874`$。CSV 重新归一化到 $`Q=25`$ 后的乘积比候选低约 $`2.96172803\cdot10^{21}`$，相对舍入误差小于 $`4.69\cdot10^{-27}`$。
+
+The [plot](index.html#n25) keeps the labels of the certified local maximum. Rotating vertex 22 to the positive real axis places vertices 17, 21 and 22 on the mirror axis. The shaded bands apply to every global maximizer. The fourteen radii and reflection symmetry describe the candidate. Its product is within a factor of 1.00874 of the global maximum. After rescaling the CSV to $`Q=25`$, the relative rounding loss against the candidate is below $`4.69\cdot10^{-27}`$.
+
 ## 二至四点 · Two to four points
 
 平移到质心再放大至原质量可改进任何质心非零且无碰撞的构型。故在最大点 $\sum z_i=0$，从而 $\sum_{i<j}|z_i-z_j|^2=n^2$。对二、三点用算术几何平均不等式，等号分别对应一对对径点、正三角形，最大值为 4、27。
@@ -182,9 +191,9 @@ If one variable vanishes, say $C=0$, then $|AB|\le4$ and $|A-B|\le4$. Equality r
 
 ## 复现 · Reproduction
 
-从仓库根目录运行。第一条重建 HTML 和 CSV，第二条只检查文件、质心、质量及距离乘积。除上面的十七至二十四点舍入检验外，图册检查使用浮点近似，精确证书另见[复现指南](REPRODUCING.md)。
+从仓库根目录运行。第一条重建 HTML 和 CSV，第二条只检查文件、质心、质量及距离乘积。除上面的十七至二十五点舍入检验外，图册检查使用浮点近似，精确证书另见[复现指南](REPRODUCING.md)。
 
-From the repository root, the first command rebuilds the static files. The second checks them, the centroid, mass and product without writing. Gallery checks use floating point except for the eight rational calculations above. See the [reproduction guide](REPRODUCING.md) for exact certificates.
+From the repository root, the first command rebuilds the static files. The second checks them, the centroid, mass and product without writing. Gallery checks use floating point except for the nine rational calculations above. See the [reproduction guide](REPRODUCING.md) for exact certificates.
 
 ```sh
 python -B -S -O scripts/build_gallery.py

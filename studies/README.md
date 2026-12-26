@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | **二十四点全局最优性与唯一性** | [twenty-four-point/](twenty-four-point/README.md) | $2+8+14$，十二对对径点。用[短边与傅里叶平方和](twenty-four-point/SEPARATION.md)排除其他最大轨道，待独立复核 |
 | **二十三点全局锐界与唯一性** | [twenty-three-point/](twenty-three-point/README.md) | 原点与十一对对径点，八个半径，两条镜轴，4,811,532 个节点，待独立复核 |
-| **二十五点全局必要条件** | [twenty-five-point/](twenty-five-point/README.md) | 所有最大点均为 $3+8+14$ 分布，半径分带、乘积比界及邻域排除，取等轨道待证 |
+| **二十五点全局必要条件** | [twenty-five-point/](twenty-five-point/README.md) | 所有最大点均为 $3+8+14$ 分布，[两相位覆盖](twenty-five-point/PHASE.md)给出 1.00874 的乘积比上界，取等轨道待证 |
 | **$n=3k+1$ 旋转对称分类** | [three-k-plus-one/](three-k-plus-one/README.md) | 全部 $k\ge2$ 的对称类最优解，$k\ge9$ 完整 Hessian 失稳，25、46 点的单镜轴局部极大轨道 |
 | **十点全局锐界与唯一性** | [`ten-point-sharp-contacts/`](ten-point-sharp-contacts/README.md) | $`M_{10}=C_{10}`$，50,267 节点零未决，含英文论文 PDF/TeX |
 | **十一点全局锐界与唯一性** | [`eleven-point-global/`](eleven-point-global/README.md) · [DOI](https://doi.org/10.5281/zenodo.25128607) | 三内八外，216,889 节点，128 个相位区间，待独立复核 |

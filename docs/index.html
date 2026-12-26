@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23006f68'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23faf9f5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23bc472c'/%3E%3C/svg%3E">
-<title>Mordell 距离乘积 · Extremal configurations, n = 2–24</title>
+<title>Mordell 距离乘积 · Extremal configurations, n = 2–24 · Candidate for n = 25</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#192f3a;--sea:#006f68;--rust:#bc472c;--ochre:#936211;--line:#d3dcd6;--muted:#48606b;--paper:#faf9f5}
@@ -39,6 +39,15 @@ figcaption b{white-space:nowrap}
 polyline{fill:none;stroke:currentColor;stroke-width:1.4;opacity:.68}
 .centre{color:var(--ink)}.inner{color:var(--rust)}.outer{color:var(--sea)}.middle{color:var(--ochre)}
 .vertex{fill:currentColor;stroke:var(--paper);stroke-width:1.4}
+.band{fill:none;stroke:currentColor;opacity:.14}
+.mirror{stroke:var(--ink);stroke-width:1;stroke-dasharray:7 2 1 2}
+#bands25{accent-color:var(--sea)}
+#bands25+label{font-size:14px;cursor:pointer}
+#bands25:not(:checked)~svg .band,#bands25:not(:checked)~.ranges{display:none}
+#n25 figcaption,.ranges{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-width:372px;margin:auto;text-align:center}
+.ranges{margin-top:6px;font-size:clamp(10px,3.2vw,13px);font-variant-numeric:tabular-nums}
+.ranges b{white-space:nowrap}
+.candidate{font-size:15px;color:var(--rust);margin-bottom:4px}
 .short-edges,.removed-edges,.edge-note,#compare24,#compare24+label{display:none}
 .removed-edges{fill:none;stroke:var(--rust);stroke-width:1;stroke-dasharray:3 2}
 .short-edges{fill:none;stroke:#52747d;stroke-width:1;opacity:.8}
@@ -94,6 +103,7 @@ h2 em{flex-basis:100%}
 h2{gap:5px 12px}
 }
 @media(max-width:550px){
+#n25 figcaption{font-size:clamp(11px,3.3vw,13px)}
 .cols4{grid-template-columns:1fr}
 article{border:0;border-bottom:1px solid var(--line)}
 article:last-child{border-bottom:0}
@@ -122,11 +132,71 @@ svg{max-width:160px}
 <a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/docs/REPRODUCING.md">复核 · Reproduction</a>
 <a href="https://github.com/harrykane8816627373-cell/mordell-research">GitHub ↗</a></nav></header>
 <main id="results">
-<section class="intro" id="n24">
+<section class="intro" id="n25">
 <div class="summary">
-<div class="kicker">极值构型图册　/　<i>n</i> = 2–24</div>
+<div class="kicker">极值构型图册　/　Extremal configurations</div>
 <h1>Mordell 距离乘积<em lang="en">Mordell distance product</em></h1>
 <div class="formula"><i>M</i><sub>n</sub> = max ∏<sub>i &lt; j</sub> |z<sub>i</sub> − z<sub>j</sub>|²　 ∑ |z<sub>i</sub>|² = n</div>
+<p><strong>二十五点候选</strong>　图中的严格局部极大点有 14 种半径，唯一的镜轴穿过 3 个点。任意全局最大点都按 3 + 8 + 14 分组。全局最优性与唯一性仍待证明。</p>
+<p lang="en"><strong>25-point candidate.</strong> This strict local maximum has 14 radii and three points on its sole mirror axis. Every global maximizer has the same group sizes. Global optimality and uniqueness remain open.</p>
+<div class="featured">Δ(<i>Z</i><sub>∗</sub>) ≈ 6.323126292445 × 10<sup>47</sup></div>
+<div class="formula">1 ≤ <i>M</i><sub>25</sub> / Δ(<i>Z</i><sub>∗</sub>) &lt; 1.00874</div>
+<details class="proof24"><summary>还有哪些可能？ · What remains open?</summary>
+<p>把三组各自对齐到正多边形，再按两组相对转角构造模板。若有其他全局最大轨道，它到对应模板的欧氏距离必须介于 0.160 和 0.552 之间，且至少一条短于 1.409 的模板边的向量变化超过 0.090。</p>
+<p lang="en">Align each group with a regular polygon. Two relative angles select a template. Any other maximizing orbit must lie at a Euclidean distance strictly between 0.160 and 0.552 from its template. At least one template edge shorter than 1.409 must change by more than 0.090 in vector norm.</p>
+<p>计算机辅助证明稿待独立复核。 · The computer-assisted bounds await independent review.</p></details>
+<div class="links"><a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/twenty-five-point/PHASE.md">新界 · Bounds</a>
+<a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/twenty-five-point/refinement_report.json">验证报告 · Report</a>
+<a href="configurations.csv" download>坐标 · CSV</a>
+<a href="#n24">二十四点 · n = 24 ↓</a></div>
+</div>
+<figure>
+<div class="candidate"><b>25 点候选 · 25-point candidate</b></div>
+<input id="bands25" type="checkbox" checked><label for="bands25">必要半径带 · Required radial bands</label>
+<svg viewBox="-126 -126 252 252" role="img" aria-labelledby="title25">
+<title id="title25">25 点 · 候选构型与唯一镜轴 / 25 points · Candidate with one reflection axis</title>
+<circle class="unit" r="92"/>
+<path class="axis" d="M-121 0H121 M0 -121V121"/>
+<circle class="band inner" r="29.3020" stroke-width="21.4360"/>
+<circle class="band middle" r="66.4700" stroke-width="28.9800"/>
+<circle class="band outer" r="108.8820" stroke-width="27.8760"/>
+<path class="mirror" d="M-124 0H124"/>
+<polyline class="outer" points="-100.6972,48.4107 -70.0690,85.7942 -22.4105,110.4790 25.6814,106.9771 68.4556,85.3687 101.9570,49.2049 108.7113,0.0000 101.9570,-49.2049 68.4556,-85.3687 25.6814,-106.9771 -22.4105,-110.4790 -70.0690,-85.7942 -100.6972,-48.4107 -109.7657,0.0000 -100.6972,48.4107"/>
+<circle class="vertex outer" cx="-100.6972" cy="48.4107" r="5.8"/>
+<circle class="vertex outer" cx="-70.0690" cy="85.7942" r="5.8"/>
+<circle class="vertex outer" cx="-22.4105" cy="110.4790" r="5.8"/>
+<circle class="vertex outer" cx="25.6814" cy="106.9771" r="5.8"/>
+<circle class="vertex outer" cx="68.4556" cy="85.3687" r="5.8"/>
+<circle class="vertex outer" cx="101.9570" cy="49.2049" r="5.8"/>
+<circle class="vertex outer" cx="108.7113" cy="0.0000" r="5.8"/>
+<circle class="vertex outer" cx="101.9570" cy="-49.2049" r="5.8"/>
+<circle class="vertex outer" cx="68.4556" cy="-85.3687" r="5.8"/>
+<circle class="vertex outer" cx="25.6814" cy="-106.9771" r="5.8"/>
+<circle class="vertex outer" cx="-22.4105" cy="-110.4790" r="5.8"/>
+<circle class="vertex outer" cx="-70.0690" cy="-85.7942" r="5.8"/>
+<circle class="vertex outer" cx="-100.6972" cy="-48.4107" r="5.8"/>
+<circle class="vertex outer" cx="-109.7657" cy="0.0000" r="5.8"/>
+<polyline class="middle" points="-61.8855,24.3208 -27.1688,66.3769 24.1321,58.9246 62.8958,28.2913 62.8958,-28.2913 24.1321,-58.9246 -27.1688,-66.3769 -61.8855,-24.3208 -61.8855,24.3208"/>
+<circle class="vertex middle" cx="-61.8855" cy="24.3208" r="5.8"/>
+<circle class="vertex middle" cx="-27.1688" cy="66.3769" r="5.8"/>
+<circle class="vertex middle" cx="24.1321" cy="58.9246" r="5.8"/>
+<circle class="vertex middle" cx="62.8958" cy="28.2913" r="5.8"/>
+<circle class="vertex middle" cx="62.8958" cy="-28.2913" r="5.8"/>
+<circle class="vertex middle" cx="24.1321" cy="-58.9246" r="5.8"/>
+<circle class="vertex middle" cx="-27.1688" cy="-66.3769" r="5.8"/>
+<circle class="vertex middle" cx="-61.8855" cy="-24.3208" r="5.8"/>
+<polyline class="inner" points="-14.0739,23.6838 27.4206,0.0000 -14.0739,-23.6838 -14.0739,23.6838"/>
+<circle class="vertex inner" cx="-14.0739" cy="23.6838" r="5.8"/>
+<circle class="vertex inner" cx="27.4206" cy="0.0000" r="5.8"/>
+<circle class="vertex inner" cx="-14.0739" cy="-23.6838" r="5.8"/>
+</svg>
+<figcaption><b class="inner">3 内 · Inner</b><b class="middle">8 中 · Middle</b><b class="outer">14 外 · Outer</b></figcaption>
+<div class="ranges"><b class="inner">(0.202, 0.435)</b> <b class="middle">(0.565, 0.880)</b> <b class="outer">(1.032, 1.335)</b></div>
+</figure>
+</section>
+<section class="intro" id="n24">
+<div class="summary">
+<div class="kicker"><i>n</i> = 24　/　全局唯一 · Unique maximizer</div>
 <p><strong>二十四点</strong>　2 个近心点、8 个内点和 14 个外点组成十二对对径点。它们分布在八个半径上，两条镜轴互相垂直。</p>
 <p lang="en"><strong>Twenty-four points.</strong> The 2 central, 8 inner and 14 outer points form twelve antipodal pairs on eight radii. The two mirror axes are perpendicular.</p>
 <div class="featured"><i>M</i><sub>24</sub> ≈ 4.700526336239 × 10<sup>44</sup></div>

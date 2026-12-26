@@ -30,10 +30,13 @@ python -B -S -O scripts/build_gallery.py --check
 使用 Python 3.11+ 标准库及支持 `__int128` 的 C++20 编译器。默认调用 `g++`，从仓库根目录运行以下命令。
 
 ```sh
+python -B -S -O studies/three-k-plus-one/verify.py
 python -B -S -O studies/twenty-five-point/verify.py --jobs 4
+python -B -S -O studies/twenty-five-point/refine.py --jobs 4
+python -B -S -O scripts/build_gallery.py --check
 ```
 
-[程序](../studies/twenty-five-point/verify.py)在临时目录编译两项整数检查，重建候选区间、点对覆盖和五个四次型，与[报告](../studies/twenty-five-point/verification_report.json)逐项核对。[证明稿](../studies/twenty-five-point/README.md)区分全局点数分布与仍待证明的全局轨道唯一性。
+第一条检查镜轴等前置结果。[分组验证](../studies/twenty-five-point/verify.py)重建候选区间、点对覆盖和五个四次型，与[原报告](../studies/twenty-five-point/verification_report.json)核对。[增量验证](../studies/twenty-five-point/refine.py)核对六份循环证书和两次相位覆盖的[报告](../studies/twenty-five-point/refinement_report.json)。最后一条核对图册及坐标舍入。各步的结论与未排除区域见[两相位证明](../studies/twenty-five-point/PHASE.md)。
 
 ## $n=3k+1$ 旋转对称分类
 

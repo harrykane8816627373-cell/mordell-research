@@ -78,6 +78,7 @@ def main():
              *sorted((STUDIES/'twenty-point-global').glob('*.md')),
              *sorted((STUDIES/'twenty-one-point-global').glob('*.md')),
              *sorted((STUDIES/'twenty-two-point-global').glob('*.md')),
+             *sorted((STUDIES/'twenty-five-point').glob('*.md')),
              *sorted((STUDIES/'twelve-point-kernel-upper').glob('*.md')),
              *sorted((STUDIES/'twelve-point-kernel-refinement').glob('*.md')),
              *sorted((STUDIES/'jacobian-assist').glob('*.md')),
