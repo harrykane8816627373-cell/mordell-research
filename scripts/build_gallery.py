@@ -217,10 +217,14 @@ def plot(n, z, tags):
     if n == 24:
         edges = [(i,j) for i in range(24) for j in range(i)
                  if j < 22 and abs(z[i]-z[j]) < .85]
-        need(len(edges) == 58 and min(abs(abs(a-b)-.85) for a in z for b in z) > .02,
+        narrow = [(i,j) for i,j in edges if abs(z[i]-z[j]) < .668]
+        need(len(edges) == 58 and len(narrow) == 46 and
+             min(abs(abs(a-b)-cut) for a in z for b in z for cut in (.668,.85)) > .002,
              "short edges at the displayed orientation")
-        path = " ".join(f"M{xy[i][0]} {xy[i][1]}L{xy[j][0]} {xy[j][1]}" for i,j in edges)
-        svg.append(f'<path class="short-edges" d="{path}"/>')
+        for label,segments in (("short-edges",narrow),
+                               ("removed-edges",[pair for pair in edges if pair not in narrow])):
+            path = " ".join(f"M{xy[i][0]} {xy[i][1]}L{xy[j][0]} {xy[j][1]}" for i,j in segments)
+            svg.append(f'<path class="{label}" d="{path}"/>')
     for tag in ("outer", "middle", "inner", "centre"):
         indices = sorted([k for k, t in enumerate(tags) if t == tag], key=lambda k: cmath.phase(z[k]))
         if len(indices) > 1 and tag != "centre":
@@ -307,10 +311,13 @@ figcaption b{white-space:nowrap}
 polyline{fill:none;stroke:currentColor;stroke-width:1.4;opacity:.68}
 .centre{color:var(--ink)}.inner{color:var(--rust)}.outer{color:var(--sea)}.middle{color:var(--ochre)}
 .vertex{fill:currentColor;stroke:var(--paper);stroke-width:1.4}
-.short-edges,.edge-note{display:none}
+.short-edges,.removed-edges,.edge-note,#compare24,#compare24+label{display:none}
+.removed-edges{fill:none;stroke:var(--rust);stroke-width:1;stroke-dasharray:3 2}
 .short-edges{fill:none;stroke:#52747d;stroke-width:1;opacity:.8}
-#show24{accent-color:var(--sea);vertical-align:middle}
-#show24+label{font-size:14px;cursor:pointer}
+#show24,#compare24{accent-color:var(--sea);vertical-align:middle}
+#show24+label,#compare24+label{font-size:14px;cursor:pointer}
+#show24:checked~#compare24,#show24:checked~#compare24+label{display:inline}
+#show24:checked~#compare24:checked~svg .removed-edges{display:block}
 #show24:checked~svg polyline{display:none}
 #show24:checked~svg .short-edges,#show24:checked~.edge-note{display:block}
 .edge-note{font-size:13px;color:var(--muted);margin-top:10px}
@@ -413,18 +420,19 @@ def page(data):
 <p><strong>二十四点候选</strong>　十二对对径点分布在八个半径上，实轴与虚轴都是镜轴。任意全局最大点都分为 2、8、14 三组。</p>
 <p lang="en"><strong>24-point candidate.</strong> Twelve antipodal pairs occupy eight radii. Both coordinate axes are mirror lines. Every global maximizer has groups of 2, 8 and 14 points.</p>
 <div class="featured">Δ<sub>∗</sub> {value24}</div>
-<div class="formula">1 ≤ <i>M</i><sub>24</sub> / Δ<sub>∗</sub> &lt; 1.00384</div>
-<p>在有非平凡旋转对称的构型中，候选是唯一的最大轨道。无对称限制时，全局最优性与唯一性仍待证明。</p>
-<p lang="en">The candidate uniquely maximizes the product up to rotation and relabeling among configurations with nontrivial rotational symmetry. Optimality and uniqueness without that assumption remain open.</p>
+<div class="formula">1 ≤ <i>M</i><sub>24</sub> / Δ<sub>∗</sub> &lt; 1.002927</div>
+<p>有非平凡旋转对称时，候选唯一最优。若另有全局最大轨道，至多 50 条模板短边中至少一条须转向超过 0.264 弧度。无对称限制时，最优性与唯一性仍待证明。</p>
+<p lang="en">The candidate is uniquely optimal up to rotation and relabeling among configurations with nontrivial rotational symmetry. For any other global maximizer, a short edge must turn by more than 0.264 radians from its template direction. At most 50 edges qualify. Unrestricted optimality and uniqueness remain open.</p>
 <div class="links"><a href="{BLOB}{PROOFS[24]}">研究进展 · Results</a>
-<a href="{BLOB}studies/twenty-four-point/SPECTRUM.md">新上界 · Bound</a>
+<a href="{BLOB}studies/twenty-four-point/REFINEMENT.md">新上界 · Bound</a>
 <a href="{BLOB}studies/twenty-four-point/verification_report.json">验证报告 · Report</a></div>
 </div>
 <figure>
-<input id="show24" type="checkbox"><label for="show24">显示 58 条短边 · Show 58 short edges</label>
+<input id="show24" type="checkbox"><label for="show24">46 条短边 · 46 short edges</label>
+<input id="compare24" type="checkbox"><label for="compare24">原范围 +12 · Previous +12</label>
 {plot(24,points24,tags24)}
-<div class="edge-note">图中长度小于 0.85 的边，略去近心点之间的一条。<br>
-<span lang="en">Edges shorter than 0.85 in this candidate, excluding the central pair.</span></div>
+<div class="edge-note">实线标出候选中短于 0.668 的边，略去近心点之间的连线。打开对比可见原门槛 0.85 多出的 12 条虚线。<br>
+<span lang="en">Solid lines mark candidate edges shorter than 0.668, excluding the central pair. Compare with the earlier 0.85 cutoff to see 12 more edges as dashed lines.</span></div>
 <figcaption><b class="centre">2 近心 · Central</b><b class="inner">8 内 · Inner</b><b class="outer">14 外 · Outer</b></figcaption></figure>
 </section>
 <section class="intro" id="n23">
@@ -463,8 +471,8 @@ def page(data):
 <a href="configurations.csv" download>全部坐标 · Coordinates CSV</a></div>
 {gallery}
 <div class="notes">
-<p>每幅图给出一个代表构型。颜色表示点组，同组点的半径可以不同。连线只用于标示组内顺序。坐标经过舍入，精确值与证明条件见各图下方链接。</p>
-<p lang="en">Each plot shows one representative. Colours group points, which may have different radii. Lines show their order within each group. Coordinates are rounded. The links give the mathematical definitions and proof assumptions.</p>
+<p>每幅图给出一个代表构型。颜色表示点组，同组点的半径可以不同。默认连线标示组内顺序。坐标经过舍入，精确值与证明条件见各图下方链接。</p>
+<p lang="en">Each plot shows one representative. Colours group points, which may have different radii. The default lines show their order within each group. Coordinates are rounded. The links give the mathematical definitions and proof assumptions.</p>
 <p>六、七点依赖外部分类。八、九点采用 Ji、Xu、Yu 的证书。十一、十三至二十三点的证明仍待独立复核。</p>
 <p lang="en">The six- and seven-point arguments use an external classification. The eight- and nine-point certificates are due to Ji, Xu and Yu. The cases n = 11 and 13–23 await independent review.</p>
 </div>

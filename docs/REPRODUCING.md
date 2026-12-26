@@ -9,7 +9,7 @@ python -B -S -O studies/twenty-four-point/verify.py --jobs 4
 python -B -S -O studies/twenty-four-point/short_edges.py
 ```
 
-[验证程序](../studies/twenty-four-point/verify.py)重建候选区间及 22 张点对证书，核对[报告](../studies/twenty-four-point/verification_report.json)中的 495 个初始区域和 7,614,167 个点对细分节点。三次相位检验分别覆盖 86,308、81,920、81,920 个矩形，见报告中的 `mesh`、`parity`、`turn`。新增的[循环傅里叶约束和短边检验](../studies/twenty-four-point/SPECTRUM.md)收紧了全局上界，仍需排除非对称竞争构型。第二条命令验证至多有 64 条模板边可能见证转向。
+[验证程序](../studies/twenty-four-point/verify.py)重建候选区间及 24 张点对证书，核对[报告](../studies/twenty-four-point/verification_report.json)中的 609 个初始区域和 9,093,411 个点对细分节点。三次相位检验分别覆盖 86,308、81,920、81,920 个矩形，见报告中的 `mesh`、`parity`、`turn`。新增的[33 次谐波上界和分组误差估计](../studies/twenty-four-point/REFINEMENT.md)收紧了全局上界，仍需排除非对称竞争构型。第二条命令验证至多有 50 条模板边可能见证转向。相位矩形按索引分配给至多 8 个进程，改变并行度不改变核对的总数。
 
 ## 二十三点全局锐界与唯一性
 

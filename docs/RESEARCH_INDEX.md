@@ -2,7 +2,7 @@
 
 ## 二十四点的旋转对称类最优性与全局分组
 
-[二十四点专题](../studies/twenty-four-point/README.md)证明任一全局最大点的分组为 $2+8+14$。候选有十二对对径点、八个不同半径和两条镜轴，乘积 $\Delta_*\approx4.700526336238726\cdot10^{44}$，在[具有非平凡旋转对称的构型中](../studies/twenty-four-point/ROTATION.md)唯一最优。[循环傅里叶约束与短边转向](../studies/twenty-four-point/SPECTRUM.md)给出 $1\le M_{24}/\Delta_*<1.00384$。若存在不同轨道的全局最大点，它必须同时满足 $.209<D<.289$、$\delta>.037$，并使至少一条长度小于 $.85$ 的模板边转向超过 $.24$ 弧度。无对称限制的全局最优性与唯一性仍待证明。
+[二十四点专题](../studies/twenty-four-point/README.md)证明任一全局最大点的分组为 $2+8+14$。候选有十二对对径点、八个不同半径和两条镜轴，乘积 $\Delta_*\approx4.700526336238726\cdot10^{44}$，在[具有非平凡旋转对称的构型中](../studies/twenty-four-point/ROTATION.md)唯一最优。[分组误差与短边转向](../studies/twenty-four-point/REFINEMENT.md)给出 $1\le M_{24}/\Delta_*<1.002927$。若存在不同轨道的全局最大点，它必须同时满足 $.209<D<.273$、$\delta>.047$，并使至少一条长度小于 $.668$ 的模板边转向超过 $.264$ 弧度。无对称限制的全局最优性与唯一性仍待证明。
 
 [证书与误差控制](../studies/twenty-four-point/CERTIFICATES.md) · [重放报告](../studies/twenty-four-point/verification_report.json) · [复核命令](REPRODUCING.md#二十四点的旋转对称类最优性与全局分组)
 

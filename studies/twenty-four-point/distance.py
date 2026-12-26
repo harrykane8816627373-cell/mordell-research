@@ -35,7 +35,7 @@ def aligned(modes):
     need(norm2.hi*10**6<ph.S, "peak template distance")
 
 
-def distance_bound(limit, fitted=False):
+def distance_bound(limit, fitted=False, split=False):
     a,b = F(".276"),F(".159")
     for j,name,cap in [(1,"inner-angle",a*a),(2,"outer-angle",b*b),(3,"center-angle",F(1,3))]:
         t = EXTRA[name]
@@ -150,6 +150,9 @@ def distance_bound(limit, fitted=False):
                         mixed*F("15.43"),root(7)*y8,speed,F("1.231")*F("1.33")))
         need(loss < F(".00114"), "completed squares")
         energy = limit+loss
+    if split:
+        need(fitted, "split cost")
+        return split_bound(limit, a, terms, changing, remainder)
     worst = F(0)
     count = 0
     for i in range(41):
@@ -188,6 +191,90 @@ def distance_bound(limit, fitted=False):
     return energy,worst,count
 
 
+
+def sharp_loss(kappa):
+    # Group I. R is increasing in cos(2u). Bound its angular derivative.
+    for j in range(-500,500):
+        x,y = F(j,500),F(j+1,500)
+        need((1-min(x*x,y*y))*(F(".108")-F(".048")*x)**2 < F(".118")**2, "inner derivative")
+    need(F(".6906")+F(".054")-F(".006") < F(".739"), "inner radius")
+    m = F(".65")-F(".0221")-F(".739")*F(".84")/kappa**2-F(".118")**2/(kappa**2-1)
+    need(m>0,"inner absorption")
+    inner = F(".0221")*F(".034")**2+(F(".0221")*F(".034"))**2/m
+    # Group O. Gradient at the reference, before Taylor remainders.
+    w,t,r,mu = map(F,("1.75",".018",".00465",".0003484"))
+    need(mu==2*F(".013")*F(".0134") and F("1.197") + F(".013") + F(".0134")<F("1.224"),
+         "outer parameters")
+    z = root(7*(t*t+r*r))
+    a,b = w*2*t*t,w*8*r*r
+    c,d = 3*mu-w*(2*t*r-8*r*t),5*mu-w*(2*t*r+8*r*t)
+    tail = w*(4*t+64*r)*(t+r)
+    linear = root(7*((a+abs(d))**2+b*b+c*c))+(tail+68*mu)*z
+    constant = F(7,2)*((abs(c)+3*mu)*r+b*t)+(tail/3+34*mu)*z*z
+    h = w*(2*t+8*r)+34*mu
+    m = w-h-F("1.224")*F("1.33")/kappa**2-F(".1332")**2/(kappa**2-1)
+    need(m>0 and linear<F(".00825") and constant<F(".000108"), "outer absorption")
+    loss = inner + constant + linear**2/(4*m)
+    need(loss<F(".000339"),"split losses")
+    return loss
+
+
+def split_bound(limit, a, terms, changing, remainder):
+    kappa = F("1.08")
+    loss = sharp_loss(kappa)
+    t = F(".41")
+    r = (1-t*t/6+t**4/120)/(1-t*t/2)
+    need(root(2)*r < F("4.16")*2*F(".417")*F(".435") and F(".435")**2 < F(".19"),
+         "central tilt")
+    # H = central part of the cost. Split the inner angular norm as well.
+    energy = limit+loss
+    worst = F(0)
+    count = 0
+    need(0 < energy < F(".05") and a<=F(".276"), "split ranges")
+    for i in range(100):
+        H = F(i,2000)
+        if H>=energy:
+            break
+        L = energy-H
+        U = H+F(1,2000)
+        shift = F("4.16")*U
+        c2 = min(F(1,6),U/F(".19"))
+        low = {k:max(F(-1),1-k*k*c2/2) for k in (0,2,4,6)}
+        for j in range(28):
+            x = F(j,100)
+            if x>a:
+                break
+            # A lower bound for the inner share including its loss allowance.
+            y = min(a,x+F(".01"))
+            floor = max(F(0), F(".65")*max(F(0),x-F(".034"))**2-F(".0221")*y*y)
+            if floor>L:
+                continue
+            count += 1
+            budget = [row[:] for row in terms]
+            cap = min(F(".304"),4*y*y)
+            imag = min(cap,(8*y)**3/48)
+            for group,col,k,u,t,v,eighth in changing:
+                angle = v+k*shift
+                if eighth:
+                    need(k in (0,2) and u*t>0 and low[k]>0, "eighth mode")
+                    error = max(root((u*f*(1-c)-t)**2+(u*f*d)**2+
+                                     u*f*t*((1-c)*angle**2+2*d*angle))
+                                for f in (low[k],1)
+                                for c,d in [(0,0),(imag,imag),(cap,imag)])
+                else:
+                    error = max(root((u*f-t)**2+max(0,u*t*f)*angle**2)
+                                for f in (low[k],1))
+                budget[group][col]+=error
+            I,O = [root(len(row)*sum(t*t for t in row)) for row in budget]
+            cross = (root(L*(I*I+O*O)) if floor*(I*I+O*O) <= L*I*I
+                     else I*root(floor)+O*root(L-floor))
+            active = root(kappa*kappa*L+I*I+O*O+2*kappa*cross)+remainder
+            central = (root(U)+root(2)*F(".000087"))**2
+            result = root(active*active+central)
+            worst = max(worst,result)
+    return energy,worst,count
+
+
 def converted():
     energy,worst,count = distance_bound(SHAPE_GAP/F(CYCLES["shape"][3]))
     _,small,_ = distance_bound(F(".013"))
@@ -201,7 +288,18 @@ def converted():
     gap = cap1-lam1*low
     r = F(".00384")
     need(0<gap==F(".0038308")<r-r*r/2, "improved global bound")
-    return dict(polar_squared=str(energy), distance_upper=str(worst),
+    lam,cap = map(F,CYCLES["h33-shape"][3:])
+    price,bound = map(F,CYCLES["h33"][3:])
+    threshold = F(".024")
+    _,outer,n1 = distance_bound(cap/lam,True,True)
+    _,inner,n2 = distance_bound(threshold,True,True)
+    need(0<inner<F(".209") and 0<outer<F(".273"), "split distance bounds")
+    ratio = F(".002927")
+    new_gap = bound-price*threshold
+    need(new_gap==F(".002922") < ratio-ratio*ratio/2, "degree 33 relative gap")
+    return dict(split_upper=str(outer),split_at_threshold=str(inner),split_boxes=[n1,n2],
+                split_lower=str(threshold),split_cost_upper=str(cap/lam),log_gap_33=str(new_gap),
+                polar_squared=str(energy), distance_upper=str(worst),
                 unique_within="209/1000", central_boxes=count, at_cost_013=str(small),
                 fitted_budget=str(budget), fitted_lower=str(low), fitted_upper=str(high),
                 at_lower=str(near), at_upper=str(far), global_log_gap=str(gap))

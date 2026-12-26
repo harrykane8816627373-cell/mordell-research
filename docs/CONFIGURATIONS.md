@@ -20,7 +20,7 @@ The CSV lists one representative for each size under the normalization $\sum_i |
 |21|一近心、七中、十三外 · one near the centre, seven middle, thirteen outer|[第一行 / First row](../studies/twenty-one-point-global/roots.json) · [证明稿 / Proof draft](../studies/twenty-one-point-global/README.md)|
 |22|原点和三个正七边形 · origin and three regular heptagons|[半径 / Radii](../studies/twenty-two-point-global/radii.json) · [证明稿 / Proof draft](../studies/twenty-two-point-global/README.md)|
 |23|原点与十一对对径点 · origin and eleven antipodal pairs|[相位曲线 / Phase curve](../studies/twenty-three-point/path.json) · [证明稿 / Proof draft](../studies/twenty-three-point/README.md)|
-|24|十二对对径点，旋转对称类唯一最优，原问题待证 · twelve antipodal pairs, unique optimum under rotational symmetry, unrestricted case open|[候选坐标 / Candidate](../studies/twenty-four-point/peak.json) · [新界 / Bounds](../studies/twenty-four-point/SPECTRUM.md)|
+|24|十二对对径点，旋转对称类唯一最优，原问题待证 · twelve antipodal pairs, unique optimum under rotational symmetry, unrestricted case open|[候选坐标 / Candidate](../studies/twenty-four-point/peak.json) · [新界 / Bounds](../studies/twenty-four-point/REFINEMENT.md)|
 
 十七点图中，第 16 号点位于实轴负半轴，离原点约 $0.0058498707804$。右上角小图以相同方向把位移放大 50 倍。十六点图的两个轴上点分处原点两侧，十七点图的三个轴上点有两个在原点左侧。
 
@@ -138,13 +138,13 @@ $$
 
 ### 二十四点的候选与舍入误差 · Candidate and rounding at 24 points
 
-[图中](index.html#n24)可切换到短边视图。当前候选中，排除近心点之间的连线后，共有 58 条边长小于 $0.85$。对任意相位的模板，可能见证转向的边至多 64 条，见[证明](../studies/twenty-four-point/SPECTRUM.md)。
+[图中](index.html#n24)可切换到短边视图。当前候选中，排除近心点之间的连线后，共有 46 条边长小于 $0.668$。对照开关用虚线补出原门槛 $0.85$ 多出的 12 条边。对任意相位的模板，可能见证转向的边至多 50 条，见[证明](../studies/twenty-four-point/REFINEMENT.md)。
 
-The [gallery](index.html#n24) can highlight the 58 edges shorter than $0.85$ in this candidate, excluding the segment between the two central points. Over the full two-phase template family the corresponding count is at most 64.
+The [gallery](index.html#n24) can highlight the 46 edges shorter than $0.668$ in this candidate, excluding the segment between the two central points. The comparison control adds the 12 edges admitted by the earlier $0.85$ cutoff as dashed lines. Across the full family of templates at most 50 edges meet the new cutoff when the central pair is excluded.
 
 内组为 0–7 号，外组为 8–21 号，近心组为 22、23 号。CSV 由整数坐标除以 $2^{300}$ 后舍入得到。重新归一化到 $Q=24$ 后，距离乘积比候选值 $\Delta_*$ 低约 $1.55386755\times 10^{18}$，相对误差小于 $3.31\times10^{-27}$。这个舍入误差与尚未排除的最优性差距是两个量。
 
-Indices 0–7 form the inner group, 8–21 the outer group and 22–23 the central pair. The generator divides the integer coordinates by $2^{300}$ and rounds to 14 decimal places. After normalization to $Q=24$ the product falls short of the candidate value by about $1.55386755\times 10^{18}$, a relative loss below $3.31\times10^{-27}$. The separate global bound is $1\le M_{24}/\Delta_*<1.00384$.
+Indices 0–7 form the inner group, 8–21 the outer group and 22–23 the central pair. The generator divides the integer coordinates by $2^{300}$ and rounds to 14 decimal places. After normalization to $Q=24$ the product falls short of the candidate value by about $1.55386755\times 10^{18}$, a relative loss below $3.31\times10^{-27}$. The separate global bound is $1\le M_{24}/\Delta_*<1.002927$.
 
 ## 二至四点 · Two to four points
 

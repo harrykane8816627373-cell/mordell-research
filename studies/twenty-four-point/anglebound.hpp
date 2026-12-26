@@ -33,12 +33,15 @@ bool certify(I x,I y,I l,I r,I amin,Caps cap,int depth){
     q=max(0LL,q);
     I lhs=(product(cap.radial,product(p,p))+product(cap.transverse,product(q,q)))/2;
     if(cap.transverse==0){
-        // u^2(1-h^2) <= .264^2(1+u h)^2.  Use a quadratic
-        // transverse allowance and retain the radial fourth power.
-        I high=S+max(product(r,x),product(r,y))+1;
-        if(product(product(x,x),q)>up(up(264*S/1000+1,264*S/1000+1),up(high,high)))
+        // The only uncovered case must meet all four restrictions:
+        // length ratio squared, real part, transverse size, and angle.
+        I realHi=max(product(r,x),product(r,y))+1;
+        I transverse=product(product(x,x),q);
+        if(a>600*S/1000+1 && b<1950*S/1000 && realHi<73*S/1000 &&
+           transverse>up(281*S/1000+1,281*S/1000+1) &&
+           transverse>up(up(290*S/1000+1,290*S/1000+1),up(S+realHi,S+realHi)))
             return true;
-        if(rhs<=lhs || product(36*S/1000,q)>=up(rhs-lhs,up(y,y)))return true;
+        if(rhs<=lhs || product(42*S/1000,q)>=up(rhs-lhs,up(y,y)))return true;
     }
     if(lhs>=rhs)return true;
     if(depth==0)return false;
@@ -61,7 +64,7 @@ void fillCaps(I R,I start=44,bool sector=false){
             rad+=ratio(product(product(s,s),s),product(d,d))+1;
         }
         Caps cap{rad/256+S/100,S+up(7*S/10,up(U,U))+S/100};
-        if(sector && k<84)cap.transverse=0;
+        if(sector && k<66)cap.transverse=0;
         for(int it=0;!certify(0,U,-S,S,amin,cap,32);it++){
             need(it<32,"scalar cover");
             if(cap.transverse==0){cap.radial+=S/100;continue;}

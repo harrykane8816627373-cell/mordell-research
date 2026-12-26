@@ -30,7 +30,7 @@ MIT 许可仅适用于蒋丰灿有权授权的原创代码。论文、研究数�
 
 蒋丰灿（Fengcan Jiang，西安交通大学 / Xi'an Jiaotong University）研究项目，推导、精确证书与代码包含 AI 协作。更新于 **2026-12-26**。
 
-> **二至二十四点极值构型（含候选） · Extremal configurations**：[中英文图册（GitHub Pages）](https://harrykane8816627373-cell.github.io/mordell-research/) · [299 个点的坐标](docs/configurations.csv) · [构型说明](docs/CONFIGURATIONS.md) · [二十三点证明稿](studies/twenty-three-point/README.md) · [二十四点候选与上界](studies/twenty-four-point/SPECTRUM.md)
+> **二至二十四点极值构型（含候选） · Extremal configurations**：[中英文图册（GitHub Pages）](https://harrykane8816627373-cell.github.io/mordell-research/) · [299 个点的坐标](docs/configurations.csv) · [构型说明](docs/CONFIGURATIONS.md) · [二十三点证明稿](studies/twenty-three-point/README.md) · [二十四点候选与上界](studies/twenty-four-point/REFINEMENT.md)
 >
 > **快速导航**：[当前证明状态](studies/configuration-bounds/PROOF_STATUS.md) · [Lean 4 形式化（91 模块）](formalization/README.md) · [复现指南](docs/REPRODUCING.md) · [研究索引](docs/RESEARCH_INDEX.md) · [仓库状态约定](docs/REPOSITORY_STATUS.md)
 
@@ -38,7 +38,7 @@ MIT 许可仅适用于蒋丰灿有权授权的原创代码。论文、研究数�
 
 ## 二十四点的旋转对称类最优性与全局分组
 
-[二十四点专题](studies/twenty-four-point/README.md)证明任一全局最大点的分组为 $2+8+14$。候选有十二对对径点、八个不同半径和两条镜轴，乘积 $\Delta_*\approx4.700526336238726\cdot10^{44}$，在[具有非平凡旋转对称的构型中](studies/twenty-four-point/ROTATION.md)唯一最优。[循环傅里叶约束与短边转向](studies/twenty-four-point/SPECTRUM.md)给出 $1\le M_{24}/\Delta_*<1.00384$。若存在不同轨道的全局最大点，它必须同时满足 $.209<D<.289$、$\delta>.037$，并使至少一条长度小于 $.85$ 的模板边转向超过 $.24$ 弧度。无对称限制的全局最优性与唯一性仍待证明。
+[二十四点专题](studies/twenty-four-point/README.md)证明任一全局最大点的分组为 $2+8+14$。候选有十二对对径点、八个不同半径和两条镜轴，乘积 $\Delta_*\approx4.700526336238726\cdot10^{44}$，在[具有非平凡旋转对称的构型中](studies/twenty-four-point/ROTATION.md)唯一最优。[分组误差与短边转向](studies/twenty-four-point/REFINEMENT.md)给出 $1\le M_{24}/\Delta_*<1.002927$。若存在不同轨道的全局最大点，它必须同时满足 $.209<D<.273$、$\delta>.047$，并使至少一条长度小于 $.668$ 的模板边转向超过 $.264$ 弧度。无对称限制的全局最优性与唯一性仍待证明。
 
 [证书与误差控制](studies/twenty-four-point/CERTIFICATES.md) · [重放报告](studies/twenty-four-point/verification_report.json) · [复核命令](docs/REPRODUCING.md#二十四点的旋转对称类最优性与全局分组)
 

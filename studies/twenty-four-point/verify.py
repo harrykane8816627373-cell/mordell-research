@@ -1,6 +1,6 @@
 """Reconstruct the pointwise inequalities, the Taylor bounds and the exact comparison."""
 from argparse import ArgumentParser
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from hashlib import sha256
 import json
 from math import prod
@@ -49,14 +49,17 @@ def geometry():
     need(SHAPE_GAP < F(".008865") == F(".04925")*F(CYCLES["shape"][3]),
          "shape cost")
     t = F(".0053")
-    small,large = F(".203"),F(".295")
-    need(F(".209")-t>small and F(".289")+t<large, "edge test radii")
-    need((1-11*large**2)*small**2/8>F(".0002"), "turn exclusion")
-    a = F(".0175")
-    b = F(".264")
-    need(2*t*t < (F(".44")*(a-a**3/6))**2 and b-b**3/3>a+F(".24"),
+    small,large = F(".203"),F(".283")
+    need(F(".209")-t>small and F(".273")+t<large, "edge test radii")
+    need((1-12*large**2)*small**2/8>F(1,6400), "turn exclusion")
+    a,b,e = F(".0175"),F(".290"),F(".0171")
+    need(2*t*t < (F(".44")*(a-a**3/6))**2 and b-b**3/3>a+F(".264"),
          "edge angle transfer")
-    need(2*t*t < F(".01")**2, "edge length transfer")
+    need(2*t*t < F(".0075")**2 and F(".0075") < F(".44")*e, "edge length transfer")
+    need(F(".281")*F(".44")-F(".0075")>F(".116"), "actual displacement")
+    need(F(".774")**2<F(".600") and F("1.397")**2>F("1.950"), "stretch")
+    need(F(".774")/(1+e)>F(".760") and F("1.397")/(1-e)<F("1.422"), "stretch transfer")
+    need(F("1.397")*e/(1-e)<F(".025"), "components")
     return dict(step_widths=list(map(str,widths)))
 
 
@@ -75,7 +78,7 @@ def verify_box(arg):
 def defect_bounds():
     # In each row D <= d forces either the peak or a defect strictly above b.
     rows = []
-    for d,b in [(220,77),(240,66),(260,54),(280,42),(289,37),(300,29),(310,20),(313,17)]:
+    for d,b in [(220,77),(240,66),(260,54),(273,47),(280,42),(289,37),(300,29),(310,20),(313,17)]:
         x,y,s = F("9.4")*F(d+3,1000)**2,18*F(b,1000)**2,F(".987")
         need(d+b<=330 and x<s and (s-x)*(s-y)>=9*x*y, "defect threshold")
         rows.append([d,b])
@@ -96,10 +99,19 @@ def run(work,jobs):
     tasks = [(exe["cover"],name,item) for name in cards for item in boxes(name)]
     with ProcessPoolExecutor(jobs) as pool:
         results = pool.map(verify_box,tasks,chunksize=3)
-        r = subprocess.run([exe["mesh"]],input=phase.mesh_input(),capture_output=True,text=True)
-        fields = r.stdout.split()
-        need(r.returncode == 0 and len(fields)==12 and fields[0]=="PASS", f"mesh {r.stderr}")
-        cells, excluded, local, depth, dist, scalar, count, shift, extra, turns, sectors = map(int,fields[1:])
+        shards = min(8,jobs)
+        inputs = phase.mesh_input()
+        def part(index):
+            r = subprocess.run([exe["mesh"],str(index),str(shards)],input=inputs,capture_output=True,text=True)
+            fields = r.stdout.split()
+            need(r.returncode == 0 and len(fields)==12 and fields[0]=="PASS", f"mesh {index} {r.stderr}")
+            return list(map(int,fields[1:]))
+        with ThreadPoolExecutor(shards) as workers:
+            rows = list(workers.map(part,range(shards)))
+        for k in (5,8,10):
+            need(len({row[k] for row in rows})==1,"same scalar tables")
+        cells, excluded, local, depth, dist, scalar, count, shift, extra, turns, sectors = [
+            (max if k in (3,4,5,7,8,10) else sum)(column) for k,column in enumerate(zip(*rows))]
         need(3*cells+4096 == 4*(excluded+local) and local>0, "phase cover")
         print("PASS phase mesh",cells,excluded,local,depth,dist,flush=True)
         data["mesh"] = dict(cells=cells, excluded=excluded, local=local, depth=depth, scalar_nodes=scalar)

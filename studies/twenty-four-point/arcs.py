@@ -98,7 +98,7 @@ def net(poly, n, width, a, step, seg, extra=()):
     terms.extend(fourier(t) for t in extra)
     parts = [transform(p, n[:2]) for p in terms]
     L = lcm(*(d for _, d in parts))
-    T = table(width, a, step, seg, n[2], 24)
+    T = table(width, a, step, seg, n[2], max(k for p in terms for _,_,k in p))
     data = {}
     for h, (p, d) in enumerate(parts):
         for (i, j, k), val in p.items():

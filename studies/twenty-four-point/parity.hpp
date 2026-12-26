@@ -149,7 +149,7 @@ void run(){
     fillCaps(236*S/1000);
     fillCaps(radius,100);
     constexpr I dx=204*S/131072,dy=58*S/131072;
-    for(int i=0;i<64;i++)for(int j=-128;j<128;j++){
+    for(int i=shard;i<64;i+=shards)for(int j=-128;j<128;j++){
         try{visitCell((2*i+1)*dx,(2*j+1)*dy,dx,dy,0);}
         catch(exception &e){cerr<<"parity "<<i<<" "<<j<<" "<<covered<<" "<<e.what()<<"\n";throw;}
     }

@@ -272,10 +272,10 @@ struct Chart {
             for(int i=0;i<n;i++)for(int j=0;j<i;j++){
                 V e=z[i]-z[j];
                 W m=W(e.x)*e.x+W(e.y)*e.y;
-                if(10000*m>=84*84*W(S)*S)continue;
+                if(10000*m>=66*66*W(S)*S)continue;
                 I v[]={-ratio(e.y,d[i][j]),ratio(e.x,d[i][j])};
                 for(int p:{0,n})for(int q:{0,n}){
-                    I b=product(v[p/n],v[q/n])*36/(1000*(S/T));
+                    I b=product(v[p/n],v[q/n])*42/(1000*(S/T));
                     A[i+p][i+q]-=b;A[j+p][j+q]-=b;
                     A[i+p][j+q]+=b;A[j+p][i+q]+=b;
                 }
@@ -319,6 +319,7 @@ struct Chart {
 
 constexpr I R0=213*S/1000, coeff=22;
 constexpr I err=S/1000000000+1;
+int shard=0, shards=1;
 I cases=0, skipped=0, closePeak=0, maxDepth=0, worst=0;
 struct Mode { int group, a, b, amplitude; };
 constexpr Mode modes[]={
@@ -437,22 +438,24 @@ void turnCell(I a,I b,I dx,I dy,int depth){
         p2+=up(p[k],p[k]);
         M+=4*up(up(abs(Z.tau[k]),root(sizes[k]*S)),p[k]);
     }
-    if(transfer>53*S/10000 || M+32*p2>=S/5000){
+    if(transfer>53*S/10000 || M+32*p2>=S/6400){
         need(depth<6 && dx%2==0 && dy%2==0,"turn depth");
         for(int i:{-1,1})for(int j:{-1,1})turnCell(a+i*dx/2,b+j*dy/2,dx/2,dy/2,depth+1);
         return;
     }
-    Z.quartic(11,true);
+    Z.quartic(12,true);
 }
 void turns(){
-    fillCaps(295*S/1000,44,true);
+    fillCaps(283*S/1000,44,true);
     constexpr I dx=204*S/131072,dy=58*S/131072;
-    for(int i=0;i<64;i++)for(int j=-128;j<128;j++){
+    for(int i=shard;i<64;i+=shards)for(int j=-128;j<128;j++){
         try{turnCell((2*i+1)*dx,(2*j+1)*dy,dx,dy,0);}
         catch(exception &e){cerr<<"turn "<<i<<" "<<j<<" "<<bends<<" "<<e.what()<<"\n";throw;}
     }
 }
-int main(){
+int main(int argc,char** argv){
+    if(argc==3){shard=stoi(argv[1]);shards=stoi(argv[2]);}
+    need(0<=shard && shard<shards && shards<=32,"mesh shard");
     derivatives();
     fillCaps(R0);
     for(V *u:{unit,peak})for(int i=0;i<n;i++){
@@ -460,7 +463,7 @@ int main(){
         need(abs(u[i].x)<2*S&&abs(u[i].y)<2*S,"input size");
     }
     constexpr I dx=204*S/65536, dy=58*S/65536;
-    for(int i=0;i<32;i++)for(int j=-64;j<64;j++){
+    for(int i=shard;i<32;i+=shards)for(int j=-64;j<64;j++){
         try{visit((2*i+1)*dx,(2*j+1)*dy,dx,dy,0);}
         catch(exception &e){cerr<<i<<" "<<j<<" "<<cases<<" "<<worst/double(S)<<" "<<e.what()<<"\n";return 1;}
     }

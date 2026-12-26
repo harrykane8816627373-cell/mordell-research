@@ -93,17 +93,19 @@ def check():
         return [[sum((phases[p,q]*a for p,q,a in row), C()) for row in group]
                 for group in tables]
 
-    def counts(z):
+    def counts(z,thousandths=850):
         def count(i,j):
             norms = [(x-y).norm() for m,x in enumerate(z[i]) for k,y in enumerate(z[j])
                      if i!=j or k<m]
-            cut = 85**2*S
-            need(all(d.hi*10000<cut or d.lo*10000>cut for d in norms), "edge at threshold")
-            return sum(d.hi*10000<cut for d in norms)
+            cut = thousandths**2*S
+            need(all(d.hi*1000000<cut or d.lo*1000000>cut for d in norms), "edge at threshold")
+            return sum(d.hi*1000000<cut for d in norms)
         return [count(*k) for k in [(0,0),(1,1),(0,2),(0,1),(1,2)]]
 
     need(counts(points(F(0),F(0))) == [8,14,10,26,0], "aligned count")
     need(counts(points(F(".04"),F("-.11"))) == [8,14,12,30,0], "attainment")
+
+    need(counts(points(F(".195"),F(".038")),668) == [8,14,8,20,0], "narrow attainment")
 
     def visit(u,v,du,dv,depth):
         z = points(u,v)
@@ -119,6 +121,20 @@ def check():
 
     cells = visit(F(204,2048),F(0),F(204,2048),F(58,512),0)
     print("PASS", cells, "phase rectangles, at most 30 inner-outer edges")
+    def narrow(u,v,du,dv,depth):
+        z = points(u,v)
+        def count(g):
+            h = 2*sum(du*a+dv*b for a,b in [rates[0],rates[g]])/10**6
+            upper = (F(".668")+h)**2*S
+            return sum((x-y).norm().lo < upper for x in z[0] for y in z[g])
+        if count(2)<=8 and count(1)<=20:
+            return 1
+        need(depth<13, "narrow cover")
+        return 1+sum(narrow(u+i*du/2,v+j*dv/2,du/2,dv/2,depth+1)
+                     for i in (-1,1) for j in (-1,1))
+
+    n = narrow(F(204,2048),F(0),F(204,2048),F(58,512),0)
+    print("PASS",n,"rectangles, at most 50 eligible edges below 0.668, attained at (0.195, 0.038)")
     print("PASS 58 eligible edges when aligned, 64 at (0.04, -0.11)")
 
 

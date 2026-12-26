@@ -149,12 +149,12 @@ def angle_upper(lo, hi):
     return poly.P({(0,0,i): F(v,scale**2) for i,v in enumerate(total)})
 
 
-def load_spec(raw, cycle=False):
+def load_spec(raw, cycle=False, degree=23):
     spec = json.loads(raw, parse_int=F, parse_float=F)
     marked = len(spec["dom"]) == 4
     spec["box"] = spec.get("narrow", spec["dom"])
     need(spec["dom"][:3] == RADII and poly.S == 1 << 45, "basis")
-    need([spec[k] for k in ("deg", "H", "K")] == [3,7,23], "degrees")
+    need([spec[k] for k in ("deg", "H", "K")] == [3,7,degree], "degrees")
     spec["x"] = [q/10**13 for q in spec["x"]]
     spec["Q"] = []
     for packed in spec["lower"]:
@@ -295,7 +295,10 @@ def domains(spec):
     return out
 
 
+HIGH = ("h33", "h33-shape")
 CYCLES = {
+    "h33": (".39",".224",".85",".137",".00621"),
+    "h33-shape": (".39",".224",".85",".18",".00804"),
     "joint": (".39",".224",".85",".137",".00679"),
     "tight": (".39",".224",".85",".18",".00849"),
     "upper": (".39",".224",".85",0,".004985"),
@@ -306,12 +309,12 @@ SHAPE_GAP = (268*F(CYCLES["shape"][4])+8*SECOND_STEP)/276
 
 
 def read_cycle(name):
-    spec = load_spec((HERE/(name+".json")).read_bytes(), True)
+    spec = load_spec((HERE/(name+".json")).read_bytes(), True, 33 if name in HIGH else 23)
     i,o,c,lam,gap = map(F,CYCLES[name])
     need(spec["stage"] == 9 and spec["pop"] == 8 and spec["i"] == 2 and spec["box"] == FINAL
          and spec["dom"] == RADII and spec.get("index",0) == 0, "cycle domains")
     need(spec["width"] == [i,o,c] and spec["lam"] == lam and lam >= 0, "cycle cost")
-    need(("cyclic" in spec) == (name in ("joint","tight")), "profile")
+    need(("cyclic" in spec) == (name in ("joint","tight")+HIGH), "profile")
     return spec, gap
 
 
@@ -320,7 +323,8 @@ def boxes(name):
         return domains(read(name)[0])
     from arcs import segments
     spec, gap = read_cycle(name)
-    return [(a,b,0,-1,1) for a,b in ((0,1),(0,2),(1,2))] + [
+    slices = [(-1,0),(0,1)] if name in HIGH else [(-1,1)]
+    return [(a,b,0,l,h) for a,b in ((0,1),(0,2),(1,2)) for l,h in slices] + [
         (a,a,step,j,0) for a,m in enumerate((8,14,2)) for step in range(1,m//2+1)
         for j in segments(spec["width"][a],a)[1]
     ]
@@ -343,12 +347,16 @@ def encode(name, item):
             gap = DIAMETER_GAP
         return task(spec,gap,item)
     import arcs
-    a,b,step,j,_ = item
-    pol = cycle_polynomial(name, a, b, step)
+    a,b,step,j,right = item
+    if name in HIGH and not step:
+        spec,gap = read_cycle(name)
+        pol = polynomial(spec,a,b,F(j),F(right),gap,0)
+    else:
+        pol = cycle_polynomial(name, a, b, step)
     n = [max(k[i] for p in pol for k,v in p.items() if v) for i in range(3)]
     if step:
-        extra = name in ("joint","tight") and a < 2
-        n[2] = 35 if extra else 30
+        extra = name in ("joint","tight")+HIGH and a < 2
+        n[2] = 35 if extra or name in HIGH else 30
         width = F(CYCLES[name][a])
         data = [arcs.net(p,n,width,a,step,j,pol[3:] if i == 0 else ())
                 for i,p in enumerate(pol[:3])]
