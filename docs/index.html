@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23006f68'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23faf9f5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23bc472c'/%3E%3C/svg%3E">
-<title>Mordell 距离乘积 · Extremal configurations, n = 2–23</title>
+<title>Mordell 距离乘积 · Extremal configurations, n = 2–24</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#192f3a;--sea:#006f68;--rust:#bc472c;--ochre:#936211;--line:#d3dcd6;--muted:#48606b;--paper:#faf9f5}
@@ -39,6 +39,13 @@ figcaption b{white-space:nowrap}
 polyline{fill:none;stroke:currentColor;stroke-width:1.4;opacity:.68}
 .centre{color:var(--ink)}.inner{color:var(--rust)}.outer{color:var(--sea)}.middle{color:var(--ochre)}
 .vertex{fill:currentColor;stroke:var(--paper);stroke-width:1.4}
+.short-edges,.edge-note{display:none}
+.short-edges{fill:none;stroke:#52747d;stroke-width:1;opacity:.8}
+#show24{accent-color:var(--sea);vertical-align:middle}
+#show24+label{font-size:14px;cursor:pointer}
+#show24:checked~svg polyline{display:none}
+#show24:checked~svg .short-edges,#show24:checked~.edge-note{display:block}
+.edge-note{font-size:13px;color:var(--muted);margin-top:10px}
 .legend{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;font-size:14px;padding:18px 0}
 .legend b,figcaption b{font-weight:600}
 .legend span{display:flex;flex-wrap:wrap;gap:4px 20px}
@@ -108,11 +115,62 @@ svg{max-width:160px}
 <a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/docs/REPRODUCING.md">复核 · Reproduction</a>
 <a href="https://github.com/harrykane8816627373-cell/mordell-research">GitHub ↗</a></nav></header>
 <main id="results">
-<section class="intro" id="n23">
+<section class="intro" id="n24">
 <div class="summary">
-<div class="kicker">极值构型图册　/　<i>n</i> = 2–23</div>
+<div class="kicker">极值构型图册　/　<i>n</i> = 2–24</div>
 <h1>Mordell 距离乘积<em lang="en">Mordell distance product</em></h1>
 <div class="formula"><i>M</i><sub>n</sub> = max ∏<sub>i &lt; j</sub> |z<sub>i</sub> − z<sub>j</sub>|²　 ∑ |z<sub>i</sub>|² = n</div>
+<p><strong>二十四点候选</strong>　十二对对径点分布在八个半径上，实轴与虚轴都是镜轴。任意全局最大点都分为 2、8、14 三组。</p>
+<p lang="en"><strong>24-point candidate.</strong> Twelve antipodal pairs occupy eight radii. Both coordinate axes are mirror lines. Every global maximizer has groups of 2, 8 and 14 points.</p>
+<div class="featured">Δ<sub>∗</sub> ≈ 4.700526336239 × 10<sup>44</sup></div>
+<div class="formula">1 ≤ <i>M</i><sub>24</sub> / Δ<sub>∗</sub> &lt; 1.00384</div>
+<p>在有非平凡旋转对称的构型中，候选是唯一的最大轨道。无对称限制时，全局最优性与唯一性仍待证明。</p>
+<p lang="en">The candidate uniquely maximizes the product up to rotation and relabeling among configurations with nontrivial rotational symmetry. Optimality and uniqueness without that assumption remain open.</p>
+<div class="links"><a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/twenty-four-point/README.md">研究进展 · Results</a>
+<a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/twenty-four-point/SPECTRUM.md">新上界 · Bound</a>
+<a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/twenty-four-point/verification_report.json">验证报告 · Report</a></div>
+</div>
+<figure>
+<input id="show24" type="checkbox"><label for="show24">显示 58 条短边 · Show 58 short edges</label>
+<svg viewBox="-126 -126 252 252" role="img" aria-labelledby="title24">
+<title id="title24">24 点 · 候选构型与十二对对径点 / 24 points · Candidate with twelve antipodal pairs</title>
+<circle class="unit" r="92"/>
+<path class="axis" d="M-121 0H121 M0 -121V121"/>
+<path class="short-edges" d="M44.5495 -46.1269L67.8791 0.0000 M0.0000 -58.0745L44.5495 -46.1269 M-44.5495 -46.1269L0.0000 -58.0745 M-67.8791 0.0000L-44.5495 -46.1269 M-44.5495 46.1269L-67.8791 0.0000 M0.0000 58.0745L-44.5495 46.1269 M44.5495 46.1269L67.8791 0.0000 M44.5495 46.1269L0.0000 58.0745 M113.0266 0.0000L67.8791 0.0000 M97.7574 -48.5821L67.8791 0.0000 M97.7574 -48.5821L44.5495 -46.1269 M97.7574 -48.5821L113.0266 0.0000 M67.6501 -88.3688L44.5495 -46.1269 M67.6501 -88.3688L0.0000 -58.0745 M67.6501 -88.3688L97.7574 -48.5821 M23.3533 -105.9628L44.5495 -46.1269 M23.3533 -105.9628L0.0000 -58.0745 M23.3533 -105.9628L67.6501 -88.3688 M-23.3533 -105.9628L0.0000 -58.0745 M-23.3533 -105.9628L-44.5495 -46.1269 M-23.3533 -105.9628L23.3533 -105.9628 M-67.6501 -88.3688L0.0000 -58.0745 M-67.6501 -88.3688L-44.5495 -46.1269 M-67.6501 -88.3688L-23.3533 -105.9628 M-97.7574 -48.5821L-44.5495 -46.1269 M-97.7574 -48.5821L-67.8791 0.0000 M-97.7574 -48.5821L-67.6501 -88.3688 M-113.0266 0.0000L-67.8791 0.0000 M-113.0266 0.0000L-97.7574 -48.5821 M-97.7574 48.5821L-67.8791 0.0000 M-97.7574 48.5821L-44.5495 46.1269 M-97.7574 48.5821L-113.0266 0.0000 M-67.6501 88.3688L-44.5495 46.1269 M-67.6501 88.3688L0.0000 58.0745 M-67.6501 88.3688L-97.7574 48.5821 M-23.3533 105.9628L-44.5495 46.1269 M-23.3533 105.9628L0.0000 58.0745 M-23.3533 105.9628L-67.6501 88.3688 M23.3533 105.9628L0.0000 58.0745 M23.3533 105.9628L44.5495 46.1269 M23.3533 105.9628L-23.3533 105.9628 M67.6501 88.3688L0.0000 58.0745 M67.6501 88.3688L44.5495 46.1269 M67.6501 88.3688L23.3533 105.9628 M97.7574 48.5821L67.8791 0.0000 M97.7574 48.5821L44.5495 46.1269 M97.7574 48.5821L113.0266 0.0000 M97.7574 48.5821L67.6501 88.3688 M20.8921 0.0000L67.8791 0.0000 M20.8921 0.0000L44.5495 -46.1269 M20.8921 0.0000L0.0000 -58.0745 M20.8921 0.0000L0.0000 58.0745 M20.8921 0.0000L44.5495 46.1269 M-20.8921 0.0000L0.0000 -58.0745 M-20.8921 0.0000L-44.5495 -46.1269 M-20.8921 0.0000L-67.8791 0.0000 M-20.8921 0.0000L-44.5495 46.1269 M-20.8921 0.0000L0.0000 58.0745"/>
+<polyline class="outer" points="-97.7574,48.5821 -67.6501,88.3688 -23.3533,105.9628 23.3533,105.9628 67.6501,88.3688 97.7574,48.5821 113.0266,0.0000 97.7574,-48.5821 67.6501,-88.3688 23.3533,-105.9628 -23.3533,-105.9628 -67.6501,-88.3688 -97.7574,-48.5821 -113.0266,0.0000 -97.7574,48.5821"/>
+<circle class="vertex outer" cx="-97.7574" cy="48.5821" r="5.8"/>
+<circle class="vertex outer" cx="-67.6501" cy="88.3688" r="5.8"/>
+<circle class="vertex outer" cx="-23.3533" cy="105.9628" r="5.8"/>
+<circle class="vertex outer" cx="23.3533" cy="105.9628" r="5.8"/>
+<circle class="vertex outer" cx="67.6501" cy="88.3688" r="5.8"/>
+<circle class="vertex outer" cx="97.7574" cy="48.5821" r="5.8"/>
+<circle class="vertex outer" cx="113.0266" cy="0.0000" r="5.8"/>
+<circle class="vertex outer" cx="97.7574" cy="-48.5821" r="5.8"/>
+<circle class="vertex outer" cx="67.6501" cy="-88.3688" r="5.8"/>
+<circle class="vertex outer" cx="23.3533" cy="-105.9628" r="5.8"/>
+<circle class="vertex outer" cx="-23.3533" cy="-105.9628" r="5.8"/>
+<circle class="vertex outer" cx="-67.6501" cy="-88.3688" r="5.8"/>
+<circle class="vertex outer" cx="-97.7574" cy="-48.5821" r="5.8"/>
+<circle class="vertex outer" cx="-113.0266" cy="0.0000" r="5.8"/>
+<polyline class="inner" points="-44.5495,46.1269 0.0000,58.0745 44.5495,46.1269 67.8791,0.0000 44.5495,-46.1269 0.0000,-58.0745 -44.5495,-46.1269 -67.8791,0.0000 -44.5495,46.1269"/>
+<circle class="vertex inner" cx="-44.5495" cy="46.1269" r="5.8"/>
+<circle class="vertex inner" cx="0.0000" cy="58.0745" r="5.8"/>
+<circle class="vertex inner" cx="44.5495" cy="46.1269" r="5.8"/>
+<circle class="vertex inner" cx="67.8791" cy="0.0000" r="5.8"/>
+<circle class="vertex inner" cx="44.5495" cy="-46.1269" r="5.8"/>
+<circle class="vertex inner" cx="0.0000" cy="-58.0745" r="5.8"/>
+<circle class="vertex inner" cx="-44.5495" cy="-46.1269" r="5.8"/>
+<circle class="vertex inner" cx="-67.8791" cy="0.0000" r="5.8"/>
+<circle class="vertex centre" cx="20.8921" cy="0.0000" r="5.8"/>
+<circle class="vertex centre" cx="-20.8921" cy="0.0000" r="5.8"/>
+</svg>
+<div class="edge-note">图中长度小于 0.85 的边，略去近心点之间的一条。<br>
+<span lang="en">Edges shorter than 0.85 in this candidate, excluding the central pair.</span></div>
+<figcaption><b class="centre">2 近心 · Central</b><b class="inner">8 内 · Inner</b><b class="outer">14 外 · Outer</b></figcaption></figure>
+</section>
+<section class="intro" id="n23">
+<div class="summary">
+<div class="kicker"><i>n</i> = 23　/　两条镜轴 · Two mirror axes</div>
 <p><strong>二十三点</strong>　原点之外有十一对对径点，恰有两条互相垂直的镜轴。内侧八点分布在三个半径上，外侧十四点分布在四个半径上。两组都略微偏离正多边形。</p>
 <p lang="en"><strong>Twenty-three points.</strong> Eleven antipodal pairs surround the origin. There are exactly two perpendicular reflection axes. The inner eight points occupy three radii and the outer fourteen occupy four. Both groups deviate slightly from regular polygons.</p>
 <div class="featured"><i>M</i><sub>23</sub> ≈ 4.145946837805 × 10<sup>41</sup></div>

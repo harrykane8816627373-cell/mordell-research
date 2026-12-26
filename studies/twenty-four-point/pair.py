@@ -249,8 +249,10 @@ def polynomial(spec, a, b, lo, hi, gap, step=None):
                 cost = ((r-F("1.197")-F(".013")*T[2])**2
                         + F("1.75")*(F(".018")*T[2]+F(".018")**2/2))/2
             elif (a,b) == (0,1):
-                q = F(".021")*T[8]
-                cost = (q*q-2*q*(s-F("1.197"))+F("1.75")*(F(".002")*T[8]/4+F(".002")**2/2))/8
+                fit = "cyclic" in spec
+                q = F(".0134" if fit else ".021")*T[8]
+                y = F(".00465" if fit else ".002")
+                cost = (q*q-2*q*(s-F("1.197"))+F("1.75")*(y*T[8]/4+y**2/2))/8
             elif a == b == 2:
                 cost = (r-F(".227"))**2+(s-F(".227"))**2
             else:
@@ -294,6 +296,8 @@ def domains(spec):
 
 
 CYCLES = {
+    "joint": (".39",".224",".85",".137",".00679"),
+    "tight": (".39",".224",".85",".18",".00849"),
     "upper": (".39",".224",".85",0,".004985"),
     "shape": (".39",".224",".85",".18",".00884"),
 }
@@ -307,6 +311,7 @@ def read_cycle(name):
     need(spec["stage"] == 9 and spec["pop"] == 8 and spec["i"] == 2 and spec["box"] == FINAL
          and spec["dom"] == RADII and spec.get("index",0) == 0, "cycle domains")
     need(spec["width"] == [i,o,c] and spec["lam"] == lam and lam >= 0, "cycle cost")
+    need(("cyclic" in spec) == (name in ("joint","tight")), "profile")
     return spec, gap
 
 
@@ -342,10 +347,16 @@ def encode(name, item):
     pol = cycle_polynomial(name, a, b, step)
     n = [max(k[i] for p in pol for k,v in p.items() if v) for i in range(3)]
     if step:
-        n[2] = 30
+        extra = name in ("joint","tight") and a < 2
+        n[2] = 35 if extra else 30
         width = F(CYCLES[name][a])
         data = [arcs.net(p,n,width,a,step,j,pol[3:] if i == 0 else ())
                 for i,p in enumerate(pol[:3])]
+        if extra:
+            from spectrum import adjustment
+            row = adjustment(name,a,step,j,n)
+            need(len(row)==len(data[0]), "cyclic net")
+            data[0] = [u+v for u,v in zip(data[0],row)]
     else:
         data = [poly.net(p,n) for p in pol]
     return " ".join(map(str,[*n,*[v for row in zip(*data) for v in row]]))+"\n"

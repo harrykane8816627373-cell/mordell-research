@@ -32,16 +32,17 @@ PROOFS = {
     21: "studies/twenty-one-point-global/README.md",
     22: "studies/twenty-two-point-global/README.md",
     23: "studies/twenty-three-point/README.md",
+    24: "studies/twenty-four-point/README.md",
 }
 VALUES = {10: "5.382302589566", 11: "3.188832084932", 12: "2.599464093232",
           13: "2.457338543554", 14: "3.163671705335", 15: "4.620677150029",
           16: "9.084490513917", 17: "2.065764737911", 18: "6.458758177121",
           19: "2.607292971257", 20: "1.186728754180", 21: "7.146962623759", 22: "4.892425249790",
-          23: "4.145946837805"}
+          23: "4.145946837805", 24: "4.700526336239"}
 # Each entry is a population, or a radial level for n = 10, 12.
 GROUPS = {10: (2, 4, 4), 11: (3, 8), 12: (3, 3, 6), 13: (4, 9),
           14: (4, 10), 15: (4, 11), 16: (5, 11), 17: (1, 5, 11), 18: (1, 6, 11),
-          19: (1, 6, 6, 6), 20: (1, 6, 13), 21: (1, 7, 13), 22: (1, 7, 7, 7), 23: (1, 8, 14)}
+          19: (1, 6, 6, 6), 20: (1, 6, 13), 21: (1, 7, 13), 22: (1, 7, 7, 7), 23: (1, 8, 14), 24: (2, 8, 14)}
 NAMES = {
     2: ("一对对径点", "Antipodal pair"),
     3: ("正三角形", "Equilateral triangle"),
@@ -65,6 +66,7 @@ NAMES = {
     21: ("三点在唯一镜轴上", "Three points on the sole reflection axis"),
     22: ("原点与三个正七边形", "Origin and three regular heptagons"),
     23: ("原点与十一对对径点", "Origin and eleven antipodal pairs"),
+    24: ("候选构型与十二对对径点", "Candidate with twelve antipodal pairs"),
 }
 
 
@@ -78,6 +80,15 @@ def config(n):
         m = n if n <= 5 else n - 1
         z = [0j] * (n - m) + [math.sqrt(n/m)*cmath.exp(2j*math.pi*k/m) for k in range(m)]
         groups = (n,) if n <= 5 else (1, n - 1)
+    elif n == 24:
+        raw = json.loads((ROOT/"studies/twenty-four-point/peak.json").read_bytes())
+        z = [complex(a,b)/2**300 for a,b in raw]
+        need(all(-p in z and p.conjugate() in z for p in z), "antipodal pairs and axes")
+        need(len(set(a*a+b*b for a,b in raw)) == 8, "eight radii")
+        need(all(.53 < abs(p) < .84 for p in z[:8]) and
+             all(1.066 < abs(p) < 1.33 for p in z[8:22]) and
+             all(.145 < abs(p) < .314 for p in z[22:]), "24-point groups")
+        groups = GROUPS[n]
     elif n == 23:
         # Evaluate the same dyadic reference used by the proof at phase zero.
         sys.path.insert(0, str(ROOT/"studies"/"twenty-three-point"))
@@ -173,7 +184,7 @@ def config(n):
         ref = n**a/(n-1)**b
         value = f"= {n}<sup>{a}</sup> / {n-1}<sup>{b}</sup>"
     else:
-        p = {17: 25, 18: 27, 19: 30, 20: 33, 21: 35, 22: 38, 23: 41}.get(n, 2*n - 10)
+        p = {17: 25, 18: 27, 19: 30, 20: 33, 21: 35, 22: 38, 23: 41, 24: 44}.get(n, 2*n - 10)
         ref = float(VALUES[n])*10**p
         value = f"≈ {VALUES[n]} × 10<sup>{p}</sup>"
     need(abs(product/ref-1) < 5e-13, ("distance product", n, product, ref))
@@ -182,7 +193,7 @@ def config(n):
     tags = [None]*n
     palette = {1: ("outer",), 2: ("inner", "outer"), 3: ("inner", "middle", "outer"),
                4: ("centre", "inner", "middle", "outer")}
-    if n == 23:
+    if n in (23, 24):
         palette[3] = ("centre", "inner", "outer")
     for size, tag in zip(groups, palette[len(groups)]):
         for i in order[:size]:
@@ -203,9 +214,16 @@ def plot(n, z, tags):
         return "0.0000" if label == "-0.0000" else label
 
     xy = [(coordinate(v.real * 92), coordinate(-v.imag * 92)) for v in z]
+    if n == 24:
+        edges = [(i,j) for i in range(24) for j in range(i)
+                 if j < 22 and abs(z[i]-z[j]) < .85]
+        need(len(edges) == 58 and min(abs(abs(a-b)-.85) for a in z for b in z) > .02,
+             "short edges at the displayed orientation")
+        path = " ".join(f"M{xy[i][0]} {xy[i][1]}L{xy[j][0]} {xy[j][1]}" for i,j in edges)
+        svg.append(f'<path class="short-edges" d="{path}"/>')
     for tag in ("outer", "middle", "inner", "centre"):
         indices = sorted([k for k, t in enumerate(tags) if t == tag], key=lambda k: cmath.phase(z[k]))
-        if len(indices) > 1:
+        if len(indices) > 1 and tag != "centre":
             coords = " ".join(",".join(xy[k]) for k in indices)
             svg.append(f'<polyline class="{tag}" points="{coords} {",".join(xy[indices[0]])}"/>')
         for k in indices:
@@ -289,6 +307,13 @@ figcaption b{white-space:nowrap}
 polyline{fill:none;stroke:currentColor;stroke-width:1.4;opacity:.68}
 .centre{color:var(--ink)}.inner{color:var(--rust)}.outer{color:var(--sea)}.middle{color:var(--ochre)}
 .vertex{fill:currentColor;stroke:var(--paper);stroke-width:1.4}
+.short-edges,.edge-note{display:none}
+.short-edges{fill:none;stroke:#52747d;stroke-width:1;opacity:.8}
+#show24{accent-color:var(--sea);vertical-align:middle}
+#show24+label{font-size:14px;cursor:pointer}
+#show24:checked~svg polyline{display:none}
+#show24:checked~svg .short-edges,#show24:checked~.edge-note{display:block}
+.edge-note{font-size:13px;color:var(--muted);margin-top:10px}
 .legend{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;font-size:14px;padding:18px 0}
 .legend b,figcaption b{font-weight:600}
 .legend span{display:flex;flex-wrap:wrap;gap:4px 20px}
@@ -361,6 +386,7 @@ def page(data):
         (18, 21, "中心与近心点", "Points at or near the centre"),
     ]
     gallery = "\n".join(section(*g, data) for g in groups)
+    points24, tags24, value24 = data[24]
     points23, tags23, value23 = data[23]
     z, tags, value = data[22]
     return f"""<!doctype html>
@@ -369,7 +395,7 @@ def page(data):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23006f68'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23faf9f5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23bc472c'/%3E%3C/svg%3E">
-<title>Mordell 距离乘积 · Extremal configurations, n = 2–23</title>
+<title>Mordell 距离乘积 · Extremal configurations, n = 2–24</title>
 <style>{STYLE}</style>
 </head>
 <body>
@@ -379,11 +405,31 @@ def page(data):
 <a href="{BLOB}docs/REPRODUCING.md">复核 · Reproduction</a>
 <a href="{BASE}">GitHub ↗</a></nav></header>
 <main id="results">
-<section class="intro" id="n23">
+<section class="intro" id="n24">
 <div class="summary">
-<div class="kicker">极值构型图册　/　<i>n</i> = 2–23</div>
+<div class="kicker">极值构型图册　/　<i>n</i> = 2–24</div>
 <h1>Mordell 距离乘积<em lang="en">Mordell distance product</em></h1>
 <div class="formula"><i>M</i><sub>n</sub> = max ∏<sub>i &lt; j</sub> |z<sub>i</sub> − z<sub>j</sub>|²　 ∑ |z<sub>i</sub>|² = n</div>
+<p><strong>二十四点候选</strong>　十二对对径点分布在八个半径上，实轴与虚轴都是镜轴。任意全局最大点都分为 2、8、14 三组。</p>
+<p lang="en"><strong>24-point candidate.</strong> Twelve antipodal pairs occupy eight radii. Both coordinate axes are mirror lines. Every global maximizer has groups of 2, 8 and 14 points.</p>
+<div class="featured">Δ<sub>∗</sub> {value24}</div>
+<div class="formula">1 ≤ <i>M</i><sub>24</sub> / Δ<sub>∗</sub> &lt; 1.00384</div>
+<p>在有非平凡旋转对称的构型中，候选是唯一的最大轨道。无对称限制时，全局最优性与唯一性仍待证明。</p>
+<p lang="en">The candidate uniquely maximizes the product up to rotation and relabeling among configurations with nontrivial rotational symmetry. Optimality and uniqueness without that assumption remain open.</p>
+<div class="links"><a href="{BLOB}{PROOFS[24]}">研究进展 · Results</a>
+<a href="{BLOB}studies/twenty-four-point/SPECTRUM.md">新上界 · Bound</a>
+<a href="{BLOB}studies/twenty-four-point/verification_report.json">验证报告 · Report</a></div>
+</div>
+<figure>
+<input id="show24" type="checkbox"><label for="show24">显示 58 条短边 · Show 58 short edges</label>
+{plot(24,points24,tags24)}
+<div class="edge-note">图中长度小于 0.85 的边，略去近心点之间的一条。<br>
+<span lang="en">Edges shorter than 0.85 in this candidate, excluding the central pair.</span></div>
+<figcaption><b class="centre">2 近心 · Central</b><b class="inner">8 内 · Inner</b><b class="outer">14 外 · Outer</b></figcaption></figure>
+</section>
+<section class="intro" id="n23">
+<div class="summary">
+<div class="kicker"><i>n</i> = 23　/　两条镜轴 · Two mirror axes</div>
 <p><strong>二十三点</strong>　原点之外有十一对对径点，恰有两条互相垂直的镜轴。内侧八点分布在三个半径上，外侧十四点分布在四个半径上。两组都略微偏离正多边形。</p>
 <p lang="en"><strong>Twenty-three points.</strong> Eleven antipodal pairs surround the origin. There are exactly two perpendicular reflection axes. The inner eight points occupy three radii and the outer fourteen occupy four. Both groups deviate slightly from regular polygons.</p>
 <div class="featured"><i>M</i><sub>23</sub> {value23}</div>
@@ -440,7 +486,11 @@ def check_rounded(rows, n, source, gap_lo, gap_hi, relative):
     product = math.prod((x-a)**2 + (y-b)**2
                         for j, (x, y) in enumerate(coords) for a, b in coords[:j])
     normalized = product * (n/mass)**(n*(n-1)//2)
-    if n == 23:
+    if n == 24:
+        report = ROOT / "studies/twenty-four-point/verification_report.json"
+        h = int(json.loads(report.read_bytes())["peak"]["floor_product_times_10^30"])
+        lo, hi = Fraction(h,10**30), Fraction(h+1,10**30)
+    elif n == 23:
         report = ROOT / "studies/twenty-three-point/verification_report.json"
         h = int(json.loads(report.read_bytes())["peak"]["floor_delta_times_10^24"])
         lo, hi = Fraction(h,10**24), Fraction(h+1,10**24)
@@ -456,7 +506,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true", help="verify without writing")
     check = ap.parse_args().check
-    data = {n: config(n) for n in range(2, 24)}
+    data = {n: config(n) for n in range(2, 25)}
     for name in PROOFS.values():
         need((ROOT / name).is_file(), name)
     rows = ["n,index,group,x,y"]
@@ -471,6 +521,8 @@ def main():
     check_rounded(rows, 21, "twenty-one", "2285682137.42264332", "2285682137.42264333", "3.20e-27")
     check_rounded(rows, 22, "twenty-two", "846595897110.53964401", "846595897110.53964402", "1.74E-27")
     check_rounded(rows, 23, "twenty-three", "1067634188186018.46210600", "1067634188186018.46210601", "2.58E-27")
+    check_rounded(rows, 24, "twenty-four", "1553867553387812388.87452430",
+                  "1553867553387812388.87452431", "3.31e-27")
     files = {"index.html": page(data), "configurations.csv": "\n".join(rows) + "\n"}
     for name, content in files.items():
         path = ROOT / "docs" / name

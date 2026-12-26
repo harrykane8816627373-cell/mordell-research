@@ -32,6 +32,14 @@ bool certify(I x,I y,I l,I r,I amin,Caps cap,int depth){
     I p=squareLo(l,r),q=S-max(product(l,l),product(r,r))-1;
     q=max(0LL,q);
     I lhs=(product(cap.radial,product(p,p))+product(cap.transverse,product(q,q)))/2;
+    if(cap.transverse==0){
+        // u^2(1-h^2) <= .264^2(1+u h)^2.  Use a quadratic
+        // transverse allowance and retain the radial fourth power.
+        I high=S+max(product(r,x),product(r,y))+1;
+        if(product(product(x,x),q)>up(up(264*S/1000+1,264*S/1000+1),up(high,high)))
+            return true;
+        if(rhs<=lhs || product(36*S/1000,q)>=up(rhs-lhs,up(y,y)))return true;
+    }
     if(lhs>=rhs)return true;
     if(depth==0)return false;
     if(y-x>(r-l)*3){
@@ -41,7 +49,7 @@ bool certify(I x,I y,I l,I r,I amin,Caps cap,int depth){
     I z=(l+r)/2;
     return certify(x,y,l,z,amin,cap,depth-1)&&certify(x,y,z,r,amin,cap,depth-1);
 }
-void fillCaps(I R,I start=44){
+void fillCaps(I R,I start=44,bool sector=false){
     for(I k=start;k<=265;k++){
         I l=k*S/100,h=(k+1)*S/100+1;
         I amin=ratio(4*S/23,up(h,h));
@@ -53,12 +61,14 @@ void fillCaps(I R,I start=44){
             rad+=ratio(product(product(s,s),s),product(d,d))+1;
         }
         Caps cap{rad/256+S/100,S+up(7*S/10,up(U,U))+S/100};
+        if(sector && k<84)cap.transverse=0;
         for(int it=0;!certify(0,U,-S,S,amin,cap,32);it++){
             need(it<32,"scalar cover");
+            if(cap.transverse==0){cap.radial+=S/100;continue;}
             cap.transverse+=S/100;
             if(it%4==3)cap.radial+=S/100;
         }
-        need(cap.radial>0 && cap.transverse>0 && cap.radial<4*S && cap.transverse<4*S,"cap bounds");
+        need(cap.radial>0 && cap.transverse>=0 && cap.radial<4*S && cap.transverse<4*S,"cap bounds");
         caps[k]=cap;
     }
 }

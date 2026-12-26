@@ -16,8 +16,8 @@ def objective(x):
     return value, 2 * gradient.view(float)
 
 
-def main(runs=1800):
-    rng = np.random.default_rng(242661)
+def main(runs=1800, seed=242661):
+    rng = np.random.default_rng(seed)
     counts = Counter()
     pool = {}
     best = -np.inf
@@ -55,4 +55,5 @@ def main(runs=1800):
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 1800)
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 1800,
+         int(sys.argv[2]) if len(sys.argv) > 2 else 242661)

@@ -1,10 +1,10 @@
 # 仓库整理与状态约定
 
-更新于 **2026-12-21**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [构型图册](index.html)
+更新于 **2026-12-26**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [构型图册](index.html)
 
-## 2026-12-21 二十四点的旋转对称类最优性与全局分组
+## 2026-12-26 二十四点的旋转对称类最优性与全局分组
 
-[二十四点专题](../studies/twenty-four-point/README.md)证明全局最大点的分组为 $2+8+14$。新增[旋转对称类中的全局最优性与唯一性](../studies/twenty-four-point/ROTATION.md)。20 张证书覆盖 387 个初始区域，共 5,707,435 个点对细分节点。未解决的情形必须同时满足 $0.2<D<0.313$、$0.013<E<0.04925$ 和 $\delta>0.017$，其中 $\delta$ 衡量偏离半周对称的程度。图册仍收录至二十三点。
+[二十四点专题](../studies/twenty-four-point/README.md)证明任一全局最大点的分组为 $2+8+14$。候选有十二对对径点、八个不同半径和两条镜轴，乘积 $\Delta_*\approx4.700526336238726\cdot10^{44}$，在[具有非平凡旋转对称的构型中](../studies/twenty-four-point/ROTATION.md)唯一最优。[循环傅里叶约束与短边转向](../studies/twenty-four-point/SPECTRUM.md)给出 $1\le M_{24}/\Delta_*<1.00384$。若存在不同轨道的全局最大点，它必须同时满足 $.209<D<.289$、$\delta>.037$，并使至少一条长度小于 $.85$ 的模板边转向超过 $.24$ 弧度。无对称限制的全局最优性与唯一性仍待证明。[中英文图册](index.html#n24)已收录二十四点候选，现有 23 个构型、299 个点。
 
 ## 2026-12-21 二十三点计算机辅助证明稿
 

@@ -261,12 +261,31 @@ struct Chart {
         }
         return w;
     }
-    void quartic(I coeff){
+    void quartic(I coeff,bool sector=false){
         Mat A=lower(32*S,0),M{};
         positive(A);
         Weights w{};
         for(int i=0;i<n;i++)for(int j=0;j<i;j++){
             w[i][j]=coefficients(i,j);
+        }
+        if(sector){
+            for(int i=0;i<n;i++)for(int j=0;j<i;j++){
+                V e=z[i]-z[j];
+                W m=W(e.x)*e.x+W(e.y)*e.y;
+                if(10000*m>=84*84*W(S)*S)continue;
+                I v[]={-ratio(e.y,d[i][j]),ratio(e.x,d[i][j])};
+                for(int p:{0,n})for(int q:{0,n}){
+                    I b=product(v[p/n],v[q/n])*36/(1000*(S/T));
+                    A[i+p][i+q]-=b;A[j+p][j+q]-=b;
+                    A[i+p][j+q]+=b;A[j+p][i+q]+=b;
+                }
+            }
+            Mat test=A;
+            for(int i=0;i<N;i++){
+                A[i][i]-=256;
+                test[i][i]-=256+T/8;
+            }
+            positive(test);
         }
         Mat Q=witness(A,w,coeff);
         positive(Q);
@@ -298,7 +317,7 @@ struct Chart {
 };
 
 
-constexpr I R0=210*S/1000, coeff=22;
+constexpr I R0=213*S/1000, coeff=22;
 constexpr I err=S/1000000000+1;
 I cases=0, skipped=0, closePeak=0, maxDepth=0, worst=0;
 struct Mode { int group, a, b, amplitude; };
@@ -380,11 +399,15 @@ void visit(I a,I b,I dx,I dy,int level){
     maxDepth=max(maxDepth,I(level));
     Chart Z(a,b);
     positive(Z.lower(2*S,2*T/5+1));
-    Z.quartic(coeff);
     I dist=templateError(Z);
     worst=max(worst,dist);
-    I R=200*S/1000+1+dist+6*dx/5+1+5*dy;
-    need(R<=R0,"entry radius");
+    I R=209*S/1000+1+dist+6*dx/5+1+5*dy;
+    if(R>R0){
+        need(level<16 && dx%2==0 && dy%2==0,"entry radius");
+        for(int i:{-1,1})for(int j:{-1,1})visit(a+i*dx/2,b+j*dy/2,dx/2,dy/2,level+1);
+        return;
+    }
+    Z.quartic(coeff);
     I p[3]={5*dy+err,err,dx+dy+err};
     I M=4*err,p2=0;
     for(int k=0;k<3;k++){
@@ -403,6 +426,32 @@ void visit(I a,I b,I dx,I dy,int level){
     for(int i:{-1,1})for(int j:{-1,1})visit(a+i*dx/2,b+j*dy/2,dx/2,dy/2,level+1);
 }
 #include "parity.hpp"
+I bends=0;
+void turnCell(I a,I b,I dx,I dy,int depth){
+    ++bends;
+    Chart Z(a,b);
+    I transfer=templateError(Z)+6*dx/5+1+5*dy;
+    I p[3]={5*dy+err,err,dx+dy+err};
+    I M=4*err,p2=0;
+    for(int k=0;k<3;k++){
+        p2+=up(p[k],p[k]);
+        M+=4*up(up(abs(Z.tau[k]),root(sizes[k]*S)),p[k]);
+    }
+    if(transfer>53*S/10000 || M+32*p2>=S/5000){
+        need(depth<6 && dx%2==0 && dy%2==0,"turn depth");
+        for(int i:{-1,1})for(int j:{-1,1})turnCell(a+i*dx/2,b+j*dy/2,dx/2,dy/2,depth+1);
+        return;
+    }
+    Z.quartic(11,true);
+}
+void turns(){
+    fillCaps(295*S/1000,44,true);
+    constexpr I dx=204*S/131072,dy=58*S/131072;
+    for(int i=0;i<64;i++)for(int j=-128;j<128;j++){
+        try{turnCell((2*i+1)*dx,(2*j+1)*dy,dx,dy,0);}
+        catch(exception &e){cerr<<"turn "<<i<<" "<<j<<" "<<bends<<" "<<e.what()<<"\n";throw;}
+    }
+}
 int main(){
     derivatives();
     fillCaps(R0);
@@ -417,6 +466,8 @@ int main(){
     }
     I oldNodes=scalarNodes;
     parity::run();
+    I last=scalarNodes;
+    turns();
     cout<<"PASS "<<cases<<" "<<skipped<<" "<<closePeak<<" "<<maxDepth<<" "<<worst<<" "<<oldNodes
-        <<" "<<parity::covered<<" "<<parity::maxTransfer<<" "<<scalarNodes-oldNodes<<"\n";
+        <<" "<<parity::covered<<" "<<parity::maxTransfer<<" "<<last-oldNodes<<" "<<bends<<" "<<scalarNodes-last<<"\n";
 }
