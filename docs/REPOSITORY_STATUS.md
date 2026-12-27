@@ -2,9 +2,9 @@
 
 更新于 **2026-12-27**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [构型图册](index.html)
 
-## 2026-12-27 二十五点的循环步长与两相位覆盖
+## 2026-12-27 二十五点的傅里叶平方和与短边向量
 
-[新增证明](../studies/twenty-five-point/PHASE.md)得到 $`1\le M_{25}/\Delta(Z_*)\lt 1.00874`$。其他可能的全局最大轨道须满足 $`.160\lt D\lt .552`$，且至少有一条模板短边的向量变化超过 $`.090`$。[报告](../studies/twenty-five-point/refinement_report.json)记录 4,028,694 个点对节点和两次完整的相位覆盖。全局最优性与唯一性待证，计算机辅助证明稿待独立复核。[中英文图册](index.html#n25)已单列候选，共 24 个构型、324 个点。Lean 统计不变。
+[新增证明](../studies/twenty-five-point/VECTORS.md)得到 $`1\le M_{25}/\Delta(Z_*)\lt 1.00866`$。其他可能的全局最大轨道须满足 $`.160\lt D\lt .449`$，且至少有一条短于 1.059 的模板边的向量变化范数在 $`(.0965,.309)`$ 内。[点对报告](../studies/twenty-five-point/refinement_report.json)记录 4,797,631 个点对节点。[向量报告](../studies/twenty-five-point/vector_report.json)还验证了 22 到 0 的单侧投影界和另一条边上的仿射下界局限。全局最优性与唯一性待证，计算机辅助证明稿待独立复核。[中英文图册](index.html#n25)已单列候选，共 24 个构型、324 个点。Lean 统计不变。
 
 ## 2026-12-26 二十四点的全局最优性与唯一性
 

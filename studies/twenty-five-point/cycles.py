@@ -16,6 +16,7 @@ CARDS = {
     'cycle': ('.0087',0,0,0,0),
     'shape': ('.0241','.093','.24','.0195','.15'),
 }
+HIGH = {'cycle32': ('.00862',0,0,0,0)}
 SIZES = (8,14,3)
 
 
@@ -29,16 +30,17 @@ def widths(name):
 
 @lru_cache(None)
 def read_cycle(name):
-    gap, *cost = map(F, CARDS[name])
+    gap, *cost = map(F, (CARDS | HIGH)[name])
+    K = 32 if name in HIGH else 23
     d = json.loads((HERE/(name+'.json')).read_bytes(), parse_int=F, parse_float=F)
     need(set(d) == {'x','lower','cyclic'}, 'schema')
-    need(len(d['x']) == 278 and len(d['lower']) == 24, 'degrees')
+    need(len(d['x']) == 278 and len(d['lower']) == K+1, 'degrees')
     Q = []
     for row in d['lower']:
         need(len(row) == 78, 'triangular block')
         Q.append([[row[max(i,j)*(max(i,j)+1)//2+min(i,j)]/10**13
                    for i in range(12)] for j in range(12)])
-    d.update(dom=RADII, box=FINAL, deg=3, K=23, H=7, triangle=False,
+    d.update(dom=RADII, box=FINAL, deg=3, K=K, H=7, triangle=False,
              pop=F(8), i=F(3), stage=[0,0,0,cost[3]], width=widths(name), Q=Q, cost=cost)
     d['x'] = [q/10**13 for q in d['x']]
     return d,gap

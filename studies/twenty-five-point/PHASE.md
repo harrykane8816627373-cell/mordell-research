@@ -2,6 +2,8 @@
 
 [分组定理与记号](README.md) · [原点对证书](CERTIFICATES.md) · [新增验算](refine.py) · [重放报告](refinement_report.json) · [中英文图册](../../docs/index.html#n25)
 
+**后续结果。** [八方向检验](VECTORS.md)把下文的乘积比上界降至 1.00866，将其他最优轨道的距离上界降至 .449，并把短边条件加强到长度小于 1.059、向量变化大于 .0965。下文保留第一阶段的证明和常数。
+
 **计算机辅助证明稿，待独立复核。全局最优性和唯一性仍开放。** 在 $`\sum|X_j|^2=25`$ 下最大化 $`\Delta(X)=\prod_{i\lt j}|X_i-X_j|^2`$。记 $`Z_*`$ 为[已隔离的严格局部极大点](README.md)，$`\sim`$ 表示相差整体旋转和重排。
 
 **定理。** 有
@@ -16,7 +18,7 @@
 ```
 因此，全局最大点只要满足 $`D\le .160`$ 就属于候选轨道。这里比较每条边的向量，单独的长度变化或转角未必有这样的下界。模板可以随两个相对转角连续变化。对竞争者没有施加镜面对称条件。
 
-**English summary.** The product at the certified strict local maximum is within a factor of 1.00874 of the unknown global optimum. Every maximizer has groups of 3, 8 and 14 points. Aligning the three groups with regular polygons gives a two-parameter reference configuration. An exhaustive comparison over both angles proves that any maximizer within Euclidean distance 0.160 of its reference agrees with the candidate up to rotation and relabeling. Any other maximizing orbit must satisfy both strict inequalities above, including the change in an edge vector. The remaining region has not been excluded. The computer-assisted bounds await independent review.
+**English summary.** For the sharper ratio and a one-sided projection bound, see [the sequel](VECTORS.md). The product at the certified strict local maximum is within a factor of 1.00874 of the unknown global optimum. Every maximizer has groups of 3, 8 and 14 points. Aligning the three groups with regular polygons gives a two-parameter reference configuration. An exhaustive comparison over both angles proves that any maximizer within Euclidean distance 0.160 of its reference agrees with the candidate up to rotation and relabeling. Any other maximizing orbit must satisfy both strict inequalities above, including the change in an edge vector. The remaining region has not been excluded. The computer-assisted bounds await independent review.
 
 ## 1. 循环步长与两轮角度收紧
 
@@ -225,10 +227,10 @@ python -B -S -O studies/twenty-five-point/verify.py --jobs 4
 python -B -S -O studies/twenty-five-point/refine.py --jobs 4
 python -B -S -O scripts/build_gallery.py --check
 ```
-第三条命令验证 486 个点对域的 4,028,694 个节点和两次相位覆盖，核对树的叶子数、源文件与系数摘要及[增量报告](refinement_report.json)。无需优化器。报告中的全局轨道证明标志仍为假。
+第三条命令验证本文 486 个点对域的 4,028,694 个节点、[后续](VECTORS.md)新增 81 个域的 768,937 个节点和两次相位覆盖，核对树的叶子数、源文件与系数摘要及[增量报告](refinement_report.json)。无需优化器。报告中的全局轨道证明标志仍为假。
 
 **剩余问题。** 取等轨道的唯一性要求排除第 5 节留下的区域。循环证书还给出更精确的必要条件。把 shape 证书的普通傅里叶平方和及 131 项循环平方和分别记为 $`K_0,K_1`$，保留第 1 节求和时的非负项就有
 ```math
 K_0(X)+K_1(X)+.15E(X)<.0241 .
 ```
-还需证明全局驻点不能在这一预算内同时满足距离和短边向量变化的下界。二十四点使用的纯转角下界尚不能从本次的向量变化直接推出。
+还需证明全局驻点不能在这一预算内同时满足距离和短边向量变化的下界。[后续证明](VECTORS.md)直接使用向量变化，不需要纯转角下界。

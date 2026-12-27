@@ -25,7 +25,7 @@ python -B -S -O scripts/build_gallery.py --check
 
 [验证程序](../studies/twenty-three-point/verify.py)重建候选区间，核对旧整数见证、20 张点对证书、相位转矩与四个四次型，并与[报告](../studies/twenty-three-point/verification_report.json)核对。第二条验证[图册和坐标](CONFIGURATIONS.md)。证明使用的整数数据已随仓库提供，无需执行浮点搜索。[证明稿](../studies/twenty-three-point/README.md) · [误差分析](../studies/twenty-three-point/CERTIFICATES.md)
 
-## 二十五点的全局点数分布
+## 二十五点的点数分布与短边向量
 
 使用 Python 3.11+ 标准库及支持 `__int128` 的 C++20 编译器。默认调用 `g++`，从仓库根目录运行以下命令。
 
@@ -33,10 +33,11 @@ python -B -S -O scripts/build_gallery.py --check
 python -B -S -O studies/three-k-plus-one/verify.py
 python -B -S -O studies/twenty-five-point/verify.py --jobs 4
 python -B -S -O studies/twenty-five-point/refine.py --jobs 4
+python -B -S -O studies/twenty-five-point/vectors.py --jobs 4
 python -B -S -O scripts/build_gallery.py --check
 ```
 
-第一条检查镜轴等前置结果。[分组验证](../studies/twenty-five-point/verify.py)重建候选区间、点对覆盖和五个四次型，与[原报告](../studies/twenty-five-point/verification_report.json)核对。[增量验证](../studies/twenty-five-point/refine.py)核对六份循环证书和两次相位覆盖的[报告](../studies/twenty-five-point/refinement_report.json)。最后一条核对图册及坐标舍入。各步的结论与未排除区域见[两相位证明](../studies/twenty-five-point/PHASE.md)。
+第一条检查镜轴等前置结果。[分组验证](../studies/twenty-five-point/verify.py)重建候选区间、点对覆盖和五个四次型，与[原报告](../studies/twenty-five-point/verification_report.json)核对。[增量验证](../studies/twenty-five-point/refine.py)核对七份循环证书和两次相位覆盖的[报告](../studies/twenty-five-point/refinement_report.json)。[短边验证](../studies/twenty-five-point/vectors.py)生成乘子，用独立整数程序重放方向和距离检验，再验证三段四次余项及[双样本](../studies/twenty-five-point/obstruction.py)。可加 `--serial` 禁用 OpenMP。最后一条核对图册及坐标舍入。结论与未排除区域见[短边向量证明](../studies/twenty-five-point/VECTORS.md)。
 
 ## $n=3k+1$ 旋转对称分类
 

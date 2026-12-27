@@ -41,8 +41,20 @@ polyline{fill:none;stroke:currentColor;stroke-width:1.4;opacity:.68}
 .vertex{fill:currentColor;stroke:var(--paper);stroke-width:1.4}
 .band{fill:none;stroke:currentColor;opacity:.14}
 .mirror{stroke:var(--ink);stroke-width:1;stroke-dasharray:7 2 1 2}
-#bands25{accent-color:var(--sea)}
-#bands25+label{font-size:14px;cursor:pointer}
+#n25 input{accent-color:var(--sea);vertical-align:middle}
+#n25 label{font-size:14px;cursor:pointer}
+#mode25+label{margin-right:10px}
+#n25 .template,#old25,#old25+label,.old25,.template-copy{display:none}
+#mode25:checked~svg:not(.template),#mode25:checked~.ranges,#mode25:checked~#bands25,
+#mode25:checked~#bands25+label,#mode25:checked~.candidate-copy{display:none}
+#mode25:checked~#old25,#mode25:checked~#old25+label{display:inline}
+#n25 #mode25:checked~.template,#mode25:checked~.template-copy,
+#mode25:checked~#old25:checked~svg .old25{display:block}
+.new25,.old25{stroke:#416371;stroke-width:.75;opacity:.52;fill:none}
+.old25{stroke:var(--rust);stroke-dasharray:3 2;opacity:.65}
+.template-copy{font-size:13px;max-width:390px;margin:8px auto 0;color:var(--muted)}
+.template-copy b{color:var(--rust)}
+#n25 .formula.edge25{font-size:clamp(17px,2vw,22px);margin:6px 0}
 #bands25:not(:checked)~svg .band,#bands25:not(:checked)~.ranges{display:none}
 #n25 figcaption,.ranges{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-width:372px;margin:auto;text-align:center}
 .ranges{margin-top:6px;font-size:clamp(10px,3.2vw,13px);font-variant-numeric:tabular-nums}
@@ -140,19 +152,26 @@ svg{max-width:160px}
 <p><strong>二十五点候选</strong>　图中的严格局部极大点有 14 种半径，唯一的镜轴穿过 3 个点。任意全局最大点都按 3 + 8 + 14 分组。全局最优性与唯一性仍待证明。</p>
 <p lang="en"><strong>25-point candidate.</strong> This strict local maximum has 14 radii and three points on its sole mirror axis. Every global maximizer has the same group sizes. Global optimality and uniqueness remain open.</p>
 <div class="featured">Δ(<i>Z</i><sub>∗</sub>) ≈ 6.323126292445 × 10<sup>47</sup></div>
-<div class="formula">1 ≤ <i>M</i><sub>25</sub> / Δ(<i>Z</i><sub>∗</sub>) &lt; 1.00874</div>
-<details class="proof24"><summary>还有哪些可能？ · What remains open?</summary>
-<p>把三组各自对齐到正多边形，再按两组相对转角构造模板。若有其他全局最大轨道，它到对应模板的欧氏距离必须介于 0.160 和 0.552 之间，且至少一条短于 1.409 的模板边的向量变化超过 0.090。</p>
-<p lang="en">Align each group with a regular polygon. Two relative angles select a template. Any other maximizing orbit must lie at a Euclidean distance strictly between 0.160 and 0.552 from its template. At least one template edge shorter than 1.409 must change by more than 0.090 in vector norm.</p>
+<div class="formula">1 ≤ <i>M</i><sub>25</sub> / Δ(<i>Z</i><sub>∗</sub>) &lt; 1.00866</div>
+<details class="proof24"><summary>短边还剩哪些可能？ · Which changes remain possible?</summary>
+<p>把三组点分别对齐到正多边形。两个相对转角确定模板 <i>T</i>。任何其他最优轨道到模板的距离 <i>D</i> 都必须在下列范围内。还须有一条长度小于 1.059 的模板边，其向量变化 <i>δ</i> 满足第二个条件。</p>
+<div class="formula edge25">0.160 &lt; <i>D</i> &lt; 0.449　 0.0965 &lt; |<i>δ</i>| &lt; 0.309</div>
+<p lang="en">Align each group with a regular polygon. Two relative angles determine a template <i>T</i>. Any other maximizing orbit must satisfy the distance bound above. At least one template edge shorter than 1.059 must also satisfy the bound on the magnitude of its vector change <i>δ</i>.</p>
+<p>图中可切换到零相位模板。对 22 → 0 这条边，向量变化沿中组第 0 号射线的投影在所有相位下都小于 0.094。另一条边的检验说明，只用平方和的线性下界仍不足以排除全部分支。</p>
+<p lang="en">Switch to the zero-phase template to see edge 22 → 0. At every phase, its change projected onto the first ray of the middle group is below 0.094. A separate example shows why linear bounds on Fourier squares alone leave some branches open.</p>
 <p>计算机辅助证明稿待独立复核。 · The computer-assisted bounds await independent review.</p></details>
-<div class="links"><a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/twenty-five-point/PHASE.md">新界 · Bounds</a>
-<a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/twenty-five-point/refinement_report.json">验证报告 · Report</a>
+<div class="links"><a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/twenty-five-point/VECTORS.md">新界 · Bounds</a>
+<a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/twenty-five-point/vector_report.json">验证报告 · Report</a>
 <a href="configurations.csv" download>坐标 · CSV</a>
 <a href="#n24">二十四点 · n = 24 ↓</a></div>
 </div>
 <figure>
-<div class="candidate"><b>25 点候选 · 25-point candidate</b></div>
+<div class="candidate"><b>25 点 · 25 points</b></div>
+<input id="mode25" type="checkbox"><label for="mode25">模板 · Template</label>
+<input id="old25" type="checkbox"><label for="old25">旧范围 +42 · Previous +42</label>
 <input id="bands25" type="checkbox" checked><label for="bands25">必要半径带 · Required radial bands</label>
+<div class="candidate-copy">候选构型 · Candidate</div>
+<div class="template-copy"><b>零相位模板 · Template at α = β = 0</b></div>
 <svg viewBox="-126 -126 252 252" role="img" aria-labelledby="title25">
 <title id="title25">25 点 · 候选构型与唯一镜轴 / 25 points · Candidate with one reflection axis</title>
 <circle class="unit" r="92"/>
@@ -190,8 +209,43 @@ svg{max-width:160px}
 <circle class="vertex inner" cx="27.4206" cy="0.0000" r="5.8"/>
 <circle class="vertex inner" cx="-14.0739" cy="-23.6838" r="5.8"/>
 </svg>
+<svg class="template" viewBox="-126 -126 252 252" role="img" aria-labelledby="zero25">
+<title id="zero25">零相位模板的 116 条短边，突出 22 到 0 的方向 / 116 short edges at zero phase, with the direction from 22 to 0 highlighted</title>
+<path class="old25" d="M1.1393 -67.9985L70.9158 -0.0000 M-63.6971 -0.0000L44.8772 -46.6736 M-51.3860 48.6630L1.1393 -67.9985 M1.1393 67.9985L70.9158 -0.0000 M1.1393 67.9985L44.8772 -46.6736 M1.1393 67.9985L-51.3860 -48.6630 M44.8772 46.6736L1.1393 -67.9985 M44.8772 46.6736L-63.6971 -0.0000 M97.9365 -47.8311L1.1393 -67.9985 M97.9365 -47.8311L44.8772 46.6736 M69.5444 -86.6279L-51.3860 -48.6630 M26.4097 -107.8946L70.9158 -0.0000 M26.4097 -107.8946L-51.3860 -48.6630 M-24.2891 -107.6968L-63.6971 -0.0000 M-68.9630 -89.1088L44.8772 -46.6736 M-100.2066 -46.6611L1.1393 -67.9985 M-100.2066 -46.6611L-51.3860 48.6630 M-110.7039 -0.0000L-68.9630 -89.1088 M-100.2066 46.6611L-51.3860 -48.6630 M-100.2066 46.6611L1.1393 67.9985 M-68.9630 89.1088L44.8772 46.6736 M-68.9630 89.1088L-110.7039 -0.0000 M-24.2891 107.6968L-63.6971 -0.0000 M26.4097 107.8946L70.9158 -0.0000 M26.4097 107.8946L-51.3860 48.6630 M69.5444 86.6279L-51.3860 48.6630 M97.9365 47.8311L44.8772 -46.6736 M97.9365 47.8311L1.1393 67.9985 M26.8776 -0.0000L26.4097 -107.8946 M26.8776 -0.0000L-24.2891 -107.6968 M26.8776 -0.0000L-24.2891 107.6968 M26.8776 -0.0000L26.4097 107.8946 M-13.8774 -24.0644L97.9365 -47.8311 M-13.8774 -24.0644L69.5444 -86.6279 M-13.8774 -24.0644L-110.7039 -0.0000 M-13.8774 -24.0644L-100.2066 46.6611 M-13.8774 -24.0644L-68.9630 89.1088 M-13.8774 24.0644L-68.9630 -89.1088 M-13.8774 24.0644L-100.2066 -46.6611 M-13.8774 24.0644L-110.7039 -0.0000 M-13.8774 24.0644L69.5444 86.6279 M-13.8774 24.0644L97.9365 47.8311"/>
+<path class="new25" d="M44.8772 -46.6736L70.9158 -0.0000 M1.1393 -67.9985L44.8772 -46.6736 M-51.3860 -48.6630L44.8772 -46.6736 M-51.3860 -48.6630L1.1393 -67.9985 M-63.6971 -0.0000L1.1393 -67.9985 M-63.6971 -0.0000L-51.3860 -48.6630 M-51.3860 48.6630L-51.3860 -48.6630 M-51.3860 48.6630L-63.6971 -0.0000 M1.1393 67.9985L-63.6971 -0.0000 M1.1393 67.9985L-51.3860 48.6630 M44.8772 46.6736L70.9158 -0.0000 M44.8772 46.6736L44.8772 -46.6736 M44.8772 46.6736L-51.3860 48.6630 M44.8772 46.6736L1.1393 67.9985 M114.0313 -0.0000L70.9158 -0.0000 M114.0313 -0.0000L44.8772 -46.6736 M114.0313 -0.0000L44.8772 46.6736 M97.9365 -47.8311L70.9158 -0.0000 M97.9365 -47.8311L44.8772 -46.6736 M97.9365 -47.8311L114.0313 -0.0000 M69.5444 -86.6279L70.9158 -0.0000 M69.5444 -86.6279L44.8772 -46.6736 M69.5444 -86.6279L1.1393 -67.9985 M69.5444 -86.6279L114.0313 -0.0000 M69.5444 -86.6279L97.9365 -47.8311 M26.4097 -107.8946L44.8772 -46.6736 M26.4097 -107.8946L1.1393 -67.9985 M26.4097 -107.8946L97.9365 -47.8311 M26.4097 -107.8946L69.5444 -86.6279 M-24.2891 -107.6968L44.8772 -46.6736 M-24.2891 -107.6968L1.1393 -67.9985 M-24.2891 -107.6968L-51.3860 -48.6630 M-24.2891 -107.6968L69.5444 -86.6279 M-24.2891 -107.6968L26.4097 -107.8946 M-68.9630 -89.1088L1.1393 -67.9985 M-68.9630 -89.1088L-51.3860 -48.6630 M-68.9630 -89.1088L-63.6971 -0.0000 M-68.9630 -89.1088L26.4097 -107.8946 M-68.9630 -89.1088L-24.2891 -107.6968 M-100.2066 -46.6611L-51.3860 -48.6630 M-100.2066 -46.6611L-63.6971 -0.0000 M-100.2066 -46.6611L-24.2891 -107.6968 M-100.2066 -46.6611L-68.9630 -89.1088 M-110.7039 -0.0000L-51.3860 -48.6630 M-110.7039 -0.0000L-63.6971 -0.0000 M-110.7039 -0.0000L-51.3860 48.6630 M-110.7039 -0.0000L-100.2066 -46.6611 M-100.2066 46.6611L-63.6971 -0.0000 M-100.2066 46.6611L-51.3860 48.6630 M-100.2066 46.6611L-100.2066 -46.6611 M-100.2066 46.6611L-110.7039 -0.0000 M-68.9630 89.1088L-63.6971 -0.0000 M-68.9630 89.1088L-51.3860 48.6630 M-68.9630 89.1088L1.1393 67.9985 M-68.9630 89.1088L-100.2066 46.6611 M-24.2891 107.6968L-51.3860 48.6630 M-24.2891 107.6968L1.1393 67.9985 M-24.2891 107.6968L44.8772 46.6736 M-24.2891 107.6968L-100.2066 46.6611 M-24.2891 107.6968L-68.9630 89.1088 M26.4097 107.8946L1.1393 67.9985 M26.4097 107.8946L44.8772 46.6736 M26.4097 107.8946L-68.9630 89.1088 M26.4097 107.8946L-24.2891 107.6968 M69.5444 86.6279L70.9158 -0.0000 M69.5444 86.6279L1.1393 67.9985 M69.5444 86.6279L44.8772 46.6736 M69.5444 86.6279L114.0313 -0.0000 M69.5444 86.6279L-24.2891 107.6968 M69.5444 86.6279L26.4097 107.8946 M97.9365 47.8311L70.9158 -0.0000 M97.9365 47.8311L44.8772 46.6736 M97.9365 47.8311L114.0313 -0.0000 M97.9365 47.8311L97.9365 -47.8311 M97.9365 47.8311L26.4097 107.8946 M97.9365 47.8311L69.5444 86.6279 M26.8776 -0.0000L70.9158 -0.0000 M26.8776 -0.0000L44.8772 -46.6736 M26.8776 -0.0000L1.1393 -67.9985 M26.8776 -0.0000L-51.3860 -48.6630 M26.8776 -0.0000L-63.6971 -0.0000 M26.8776 -0.0000L-51.3860 48.6630 M26.8776 -0.0000L1.1393 67.9985 M26.8776 -0.0000L44.8772 46.6736 M26.8776 -0.0000L114.0313 -0.0000 M26.8776 -0.0000L97.9365 -47.8311 M26.8776 -0.0000L69.5444 -86.6279 M26.8776 -0.0000L69.5444 86.6279 M26.8776 -0.0000L97.9365 47.8311 M-13.8774 -24.0644L70.9158 -0.0000 M-13.8774 -24.0644L44.8772 -46.6736 M-13.8774 -24.0644L1.1393 -67.9985 M-13.8774 -24.0644L-51.3860 -48.6630 M-13.8774 -24.0644L-63.6971 -0.0000 M-13.8774 -24.0644L-51.3860 48.6630 M-13.8774 -24.0644L1.1393 67.9985 M-13.8774 -24.0644L44.8772 46.6736 M-13.8774 -24.0644L26.4097 -107.8946 M-13.8774 -24.0644L-24.2891 -107.6968 M-13.8774 -24.0644L-68.9630 -89.1088 M-13.8774 -24.0644L-100.2066 -46.6611 M-13.8774 -24.0644L26.8776 -0.0000 M-13.8774 24.0644L70.9158 -0.0000 M-13.8774 24.0644L44.8772 -46.6736 M-13.8774 24.0644L1.1393 -67.9985 M-13.8774 24.0644L-51.3860 -48.6630 M-13.8774 24.0644L-63.6971 -0.0000 M-13.8774 24.0644L-51.3860 48.6630 M-13.8774 24.0644L1.1393 67.9985 M-13.8774 24.0644L44.8772 46.6736 M-13.8774 24.0644L-100.2066 46.6611 M-13.8774 24.0644L-68.9630 89.1088 M-13.8774 24.0644L-24.2891 107.6968 M-13.8774 24.0644L26.4097 107.8946 M-13.8774 24.0644L26.8776 -0.0000 M-13.8774 24.0644L-13.8774 -24.0644"/>
+<path d="M26.8776 0H64.9158m-5 -3l5 3 -5 3" fill="none" stroke="var(--rust)" stroke-width="2.3" stroke-linejoin="round"/>
+<circle class="vertex middle" cx="70.9158" cy="-0.0000" r="5.2"/>
+<text x="70.9158" y="-8" text-anchor="middle" font-size="10" font-weight="bold" fill="var(--ink)" stroke="var(--paper)" stroke-width="2" paint-order="stroke">0</text>
+<circle class="vertex middle" cx="44.8772" cy="-46.6736" r="5.2"/>
+<circle class="vertex middle" cx="1.1393" cy="-67.9985" r="5.2"/>
+<circle class="vertex middle" cx="-51.3860" cy="-48.6630" r="5.2"/>
+<circle class="vertex middle" cx="-63.6971" cy="-0.0000" r="5.2"/>
+<circle class="vertex middle" cx="-51.3860" cy="48.6630" r="5.2"/>
+<circle class="vertex middle" cx="1.1393" cy="67.9985" r="5.2"/>
+<circle class="vertex middle" cx="44.8772" cy="46.6736" r="5.2"/>
+<circle class="vertex outer" cx="114.0313" cy="-0.0000" r="5.2"/>
+<circle class="vertex outer" cx="97.9365" cy="-47.8311" r="5.2"/>
+<circle class="vertex outer" cx="69.5444" cy="-86.6279" r="5.2"/>
+<circle class="vertex outer" cx="26.4097" cy="-107.8946" r="5.2"/>
+<circle class="vertex outer" cx="-24.2891" cy="-107.6968" r="5.2"/>
+<circle class="vertex outer" cx="-68.9630" cy="-89.1088" r="5.2"/>
+<circle class="vertex outer" cx="-100.2066" cy="-46.6611" r="5.2"/>
+<circle class="vertex outer" cx="-110.7039" cy="-0.0000" r="5.2"/>
+<circle class="vertex outer" cx="-100.2066" cy="46.6611" r="5.2"/>
+<circle class="vertex outer" cx="-68.9630" cy="89.1088" r="5.2"/>
+<circle class="vertex outer" cx="-24.2891" cy="107.6968" r="5.2"/>
+<circle class="vertex outer" cx="26.4097" cy="107.8946" r="5.2"/>
+<circle class="vertex outer" cx="69.5444" cy="86.6279" r="5.2"/>
+<circle class="vertex outer" cx="97.9365" cy="47.8311" r="5.2"/>
+<circle class="vertex inner" cx="26.8776" cy="-0.0000" r="5.2"/>
+<text x="26.8776" y="-8" text-anchor="middle" font-size="10" font-weight="bold" fill="var(--ink)" stroke="var(--paper)" stroke-width="2" paint-order="stroke">22</text>
+<circle class="vertex inner" cx="-13.8774" cy="-24.0644" r="5.2"/>
+<circle class="vertex inner" cx="-13.8774" cy="24.0644" r="5.2"/>
+</svg>
 <figcaption><b class="inner">3 内 · Inner</b><b class="middle">8 中 · Middle</b><b class="outer">14 外 · Outer</b></figcaption>
 <div class="ranges"><b class="inner">(0.202, 0.435)</b> <b class="middle">(0.565, 0.880)</b> <b class="outer">(1.032, 1.335)</b></div>
+<div class="template-copy">实线标出 116 条短于 1.059 的边。箭头按证明编号从 22 指向 0。边数随相位变化。<br>
+<span lang="en">The 116 solid edges are shorter than 1.059. The arrow uses the proof labels 22 → 0. Edge counts vary with phase.</span></div>
 </figure>
 </section>
 <section class="intro" id="n24">

@@ -52,9 +52,9 @@ MIT 许可仅适用于蒋丰灿有权授权的原创代码。论文、研究数�
 
 ## 二十五点的全局点数分布与乘积上界
 
-[分组证明](studies/twenty-five-point/README.md) · [两相位证明与英文摘要](studies/twenty-five-point/PHASE.md) · [重放报告](studies/twenty-five-point/refinement_report.json) · [候选图](https://harrykane8816627373-cell.github.io/mordell-research/#n25)
+[分组证明](studies/twenty-five-point/README.md) · [两相位证明](studies/twenty-five-point/PHASE.md) · [八方向检验与英文摘要](studies/twenty-five-point/VECTORS.md) · [重放报告](studies/twenty-five-point/vector_report.json) · [候选图](https://harrykane8816627373-cell.github.io/mordell-research/#n25)
 
-**每个全局最大点都必须按 $`3+8+14`$ 分布。** 三组半径分别落在 $`(.202,.435)`$、$`(.565,.880)`$ 和 $`(1.032,1.335)`$。三组凸包严格嵌套，内三角形严格包含原点。单镜轴候选 $`Z_*`$ 满足 $`1\le M_{25}/\Delta(Z_*)\lt 1.00874`$。任一不同的全局最大轨道到其相位模板的距离必须在 $`(.160,.552)`$ 内，并且至少一条长度小于 $`1.409`$ 的模板边的向量变化超过 $`.090`$。尚未排除这一区域，全局最优性与唯一性待证。
+**每个全局最大点都必须按 $`3+8+14`$ 分布。** 三组半径分别落在 $`(.202,.435)`$、$`(.565,.880)`$ 和 $`(1.032,1.335)`$。三组凸包严格嵌套，内三角形严格包含原点。单镜轴候选 $`Z_*`$ 满足 $`1\le M_{25}/\Delta(Z_*)\lt 1.00866`$。任一不同的全局最大轨道到其相位模板的距离必须在 $`(.160,.449)`$ 内，并且至少一条长度小于 $`1.059`$ 的模板边的向量变化范数介于 $`.0965`$ 与 $`.309`$ 之间。已排除指定有向边的一个投影分支。尚未排除这一区域，全局最优性与唯一性待证。
 
 ## $n=3k+1$ 的构型规律
 

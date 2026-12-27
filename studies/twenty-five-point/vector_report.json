@@ -1,0 +1,62 @@
+{
+  "sha256": {
+    "refinement_report.json": "9e91e54f1de2d229f1a5e7dec6609d6a540dd9269129ba6124ee82f35a5a2846",
+    "vectors.py": "7453e28af97cbeb47c941c6c44ef5703848d58a4dab3e3fdf316f541caaa62a2",
+    "vectors.cpp": "627a83e9ac78663c7e5bd5b3bd718b4382523b748d70d93507dd75e5bec91e48",
+    "vector_bounds.hpp": "0dcc697e79686aeff4f4ec552e5b22bc21e4ebe2862d928e1173fc1e639a19c1",
+    "vector_search.hpp": "2c8d848d9d803bee44389f9304520f264803e380cd752d6f279949c06043733e",
+    "obstruction.py": "2232d62bc324308cf88aebf2942d12db8089cbbadce1e8cd3df60bb89824ddeb",
+    "doublet.json": "591111eb3bdb707d689fb5d493ecbc32180b0528337f02dc1c8bcd6c9bc292ad"
+  },
+  "initial_cells": 72030,
+  "scale": 17592186044416,
+  "distance_required": ".0006",
+  "projection_required": ".0241",
+  "run": {
+    "packets": 60043,
+    "cells": 72150,
+    "excluded_by_length": 31416,
+    "certified": 40704,
+    "minimum_projection": 425064151783,
+    "minimum_distance": 13914354289,
+    "minimum_axial": 427999557766
+  },
+  "axial": {
+    "edge": [
+      0,
+      22
+    ],
+    "bound": ".094",
+    "central_bound": ".086",
+    "packets": 14391,
+    "cells": 12960,
+    "strips": 27
+  },
+  "short_cover": {
+    "phase_nodes": 86016,
+    "phase_leaves": 65536,
+    "scalar_nodes": 1836204
+  },
+  "projection_bounds": {
+    "edge_upper": "1.409",
+    "axis": ".285",
+    "diagonal": ".403",
+    "norm": ".309"
+  },
+  "other_orbit_necessary": {
+    "D_lower": ".160",
+    "D_upper": ".449",
+    "template_edge_upper": "1.059",
+    "change_lower": ".0965"
+  },
+  "affine_relaxation_only_upper_millionths": {
+    "middle-step": 16961,
+    "outer-step": 16724,
+    "middle-tight": 13500,
+    "outer-tight": 14671,
+    "cycle": 8282,
+    "shape": 23402,
+    "cycle32": 8378
+  },
+  "global_orbit_proved": false
+}

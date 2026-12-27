@@ -7,6 +7,7 @@ import argparse
 import cmath
 import json
 import math
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,7 +35,7 @@ PROOFS = {
     22: "studies/twenty-two-point-global/README.md",
     23: "studies/twenty-three-point/README.md",
     24: "studies/twenty-four-point/README.md",
-    25: "studies/twenty-five-point/PHASE.md",
+    25: "studies/twenty-five-point/VECTORS.md",
 }
 VALUES = {10: "5.382302589566", 11: "3.188832084932", 12: "2.599464093232",
           13: "2.457338543554", 14: "3.163671705335", 15: "4.620677150029",
@@ -226,6 +227,43 @@ def config(n):
     return z, tags, value
 
 
+def template25():
+    """Illustration in proof order at alpha = beta = 0, independent of the CSV."""
+    src = (ROOT/"studies/twenty-five-point/mesh.cpp").read_text(encoding="utf8")
+    table = src.split("constexpr Mode modes[]={")[1].split("};")[0]
+    modes = [tuple(map(int, re.findall(r"-?\d+", row))) for row in table.splitlines() if row.strip()]
+    z, tags = [], []
+    for g,(n,tag) in enumerate(((8,"middle"),(14,"outer"),(3,"inner"))):
+        for j in range(n):
+            w = cmath.exp(2j*math.pi*j/n)
+            z.append(w*sum(h*w**((q-p,-q,p)[g] % n) for group,p,q,h in modes if group == g)/10**6)
+            tags.append(tag)
+    distance = {(i,j): abs(z[i]-z[j]) for i in range(25) for j in range(i)}
+    need(min(abs(x-cut) for x in distance.values() for cut in (1.059,1.409)) > 1e-5,
+         "template drawing precision")
+    now = [e for e,x in distance.items() if x < 1.059]
+    old = [e for e,x in distance.items() if 1.059 <= x < 1.409]
+    need((len(now),len(old)) == (116,42) and (22,0) in now, "template edges")
+    xy = [(92*v.real,-92*v.imag) for v in z]
+    svg = ['<svg class="template" viewBox="-126 -126 252 252" role="img" aria-labelledby="zero25">',
+           '<title id="zero25">零相位模板的 116 条短边，突出 22 到 0 的方向 / '
+           '116 short edges at zero phase, with the direction from 22 to 0 highlighted</title>']
+    for label,edges in (("old25",old),("new25",now)):
+        path = " ".join(f"M{xy[i][0]:.4f} {xy[i][1]:.4f}L{xy[j][0]:.4f} {xy[j][1]:.4f}"
+                        for i,j in edges)
+        svg.append(f'<path class="{label}" d="{path}"/>')
+    x,y = xy[22][0],xy[0][0]
+    svg.append(f'<path d="M{x:.4f} 0H{y-6:.4f}m-5 -3l5 3 -5 3" fill="none" '
+               'stroke="var(--rust)" stroke-width="2.3" stroke-linejoin="round"/>')
+    for i,(a,b) in enumerate(xy):
+        svg.append(f'<circle class="vertex {tags[i]}" cx="{a:.4f}" cy="{b:.4f}" r="5.2"/>')
+        if i in (0,22):
+            svg.append(f'<text x="{a:.4f}" y="-8" text-anchor="middle" font-size="10" '
+                       f'font-weight="bold" fill="var(--ink)" stroke="var(--paper)" '
+                       f'stroke-width="2" paint-order="stroke">{i}</text>')
+    return "\n".join([*svg, '</svg>'])
+
+
 def plot(n, z, tags):
     title = f"{n} 点 · {NAMES[n][0]} / {n} points · {NAMES[n][1]}"
     svg = [f'<svg viewBox="-126 -126 252 252" role="img" aria-labelledby="title{n}">',
@@ -342,8 +380,20 @@ polyline{fill:none;stroke:currentColor;stroke-width:1.4;opacity:.68}
 .vertex{fill:currentColor;stroke:var(--paper);stroke-width:1.4}
 .band{fill:none;stroke:currentColor;opacity:.14}
 .mirror{stroke:var(--ink);stroke-width:1;stroke-dasharray:7 2 1 2}
-#bands25{accent-color:var(--sea)}
-#bands25+label{font-size:14px;cursor:pointer}
+#n25 input{accent-color:var(--sea);vertical-align:middle}
+#n25 label{font-size:14px;cursor:pointer}
+#mode25+label{margin-right:10px}
+#n25 .template,#old25,#old25+label,.old25,.template-copy{display:none}
+#mode25:checked~svg:not(.template),#mode25:checked~.ranges,#mode25:checked~#bands25,
+#mode25:checked~#bands25+label,#mode25:checked~.candidate-copy{display:none}
+#mode25:checked~#old25,#mode25:checked~#old25+label{display:inline}
+#n25 #mode25:checked~.template,#mode25:checked~.template-copy,
+#mode25:checked~#old25:checked~svg .old25{display:block}
+.new25,.old25{stroke:#416371;stroke-width:.75;opacity:.52;fill:none}
+.old25{stroke:var(--rust);stroke-dasharray:3 2;opacity:.65}
+.template-copy{font-size:13px;max-width:390px;margin:8px auto 0;color:var(--muted)}
+.template-copy b{color:var(--rust)}
+#n25 .formula.edge25{font-size:clamp(17px,2vw,22px);margin:6px 0}
 #bands25:not(:checked)~svg .band,#bands25:not(:checked)~.ranges{display:none}
 #n25 figcaption,.ranges{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-width:372px;margin:auto;text-align:center}
 .ranges{margin-top:6px;font-size:clamp(10px,3.2vw,13px);font-variant-numeric:tabular-nums}
@@ -465,22 +515,32 @@ def page(data):
 <p><strong>二十五点候选</strong>　图中的严格局部极大点有 14 种半径，唯一的镜轴穿过 3 个点。任意全局最大点都按 3 + 8 + 14 分组。全局最优性与唯一性仍待证明。</p>
 <p lang="en"><strong>25-point candidate.</strong> This strict local maximum has 14 radii and three points on its sole mirror axis. Every global maximizer has the same group sizes. Global optimality and uniqueness remain open.</p>
 <div class="featured">Δ(<i>Z</i><sub>∗</sub>) {value25}</div>
-<div class="formula">1 ≤ <i>M</i><sub>25</sub> / Δ(<i>Z</i><sub>∗</sub>) &lt; 1.00874</div>
-<details class="proof24"><summary>还有哪些可能？ · What remains open?</summary>
-<p>把三组各自对齐到正多边形，再按两组相对转角构造模板。若有其他全局最大轨道，它到对应模板的欧氏距离必须介于 0.160 和 0.552 之间，且至少一条短于 1.409 的模板边的向量变化超过 0.090。</p>
-<p lang="en">Align each group with a regular polygon. Two relative angles select a template. Any other maximizing orbit must lie at a Euclidean distance strictly between 0.160 and 0.552 from its template. At least one template edge shorter than 1.409 must change by more than 0.090 in vector norm.</p>
+<div class="formula">1 ≤ <i>M</i><sub>25</sub> / Δ(<i>Z</i><sub>∗</sub>) &lt; 1.00866</div>
+<details class="proof24"><summary>短边还剩哪些可能？ · Which changes remain possible?</summary>
+<p>把三组点分别对齐到正多边形。两个相对转角确定模板 <i>T</i>。任何其他最优轨道到模板的距离 <i>D</i> 都必须在下列范围内。还须有一条长度小于 1.059 的模板边，其向量变化 <i>δ</i> 满足第二个条件。</p>
+<div class="formula edge25">0.160 &lt; <i>D</i> &lt; 0.449　 0.0965 &lt; |<i>δ</i>| &lt; 0.309</div>
+<p lang="en">Align each group with a regular polygon. Two relative angles determine a template <i>T</i>. Any other maximizing orbit must satisfy the distance bound above. At least one template edge shorter than 1.059 must also satisfy the bound on the magnitude of its vector change <i>δ</i>.</p>
+<p>图中可切换到零相位模板。对 22 → 0 这条边，向量变化沿中组第 0 号射线的投影在所有相位下都小于 0.094。另一条边的检验说明，只用平方和的线性下界仍不足以排除全部分支。</p>
+<p lang="en">Switch to the zero-phase template to see edge 22 → 0. At every phase, its change projected onto the first ray of the middle group is below 0.094. A separate example shows why linear bounds on Fourier squares alone leave some branches open.</p>
 <p>计算机辅助证明稿待独立复核。 · The computer-assisted bounds await independent review.</p></details>
 <div class="links"><a href="{BLOB}{PROOFS[25]}">新界 · Bounds</a>
-<a href="{BLOB}studies/twenty-five-point/refinement_report.json">验证报告 · Report</a>
+<a href="{BLOB}studies/twenty-five-point/vector_report.json">验证报告 · Report</a>
 <a href="configurations.csv" download>坐标 · CSV</a>
 <a href="#n24">二十四点 · n = 24 ↓</a></div>
 </div>
 <figure>
-<div class="candidate"><b>25 点候选 · 25-point candidate</b></div>
+<div class="candidate"><b>25 点 · 25 points</b></div>
+<input id="mode25" type="checkbox"><label for="mode25">模板 · Template</label>
+<input id="old25" type="checkbox"><label for="old25">旧范围 +42 · Previous +42</label>
 <input id="bands25" type="checkbox" checked><label for="bands25">必要半径带 · Required radial bands</label>
+<div class="candidate-copy">候选构型 · Candidate</div>
+<div class="template-copy"><b>零相位模板 · Template at α = β = 0</b></div>
 {plot(25,points25,tags25)}
+{template25()}
 <figcaption><b class="inner">3 内 · Inner</b><b class="middle">8 中 · Middle</b><b class="outer">14 外 · Outer</b></figcaption>
 <div class="ranges">{ranges}</div>
+<div class="template-copy">实线标出 116 条短于 1.059 的边。箭头按证明编号从 22 指向 0。边数随相位变化。<br>
+<span lang="en">The 116 solid edges are shorter than 1.059. The arrow uses the proof labels 22 → 0. Edge counts vary with phase.</span></div>
 </figure>
 </section>
 <section class="intro" id="n24">

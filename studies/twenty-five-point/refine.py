@@ -23,7 +23,7 @@ def geometry():
         need(sha256((HERE/f).read_bytes()).hexdigest() == digest, f)
     for x,k in [(F(68,1024),24), (F(58,512),14)]:
         need(2*k*(x-x**3/3) > F(22,7), 'half-angle domain')
-    need(balls.e_bounds(F(cycles.CARDS['cycle'][0]))[1] < F('1.00874'), 'ratio')
+    need(balls.e_bounds(F(cycles.HIGH['cycle32'][0]))[1] < F('1.00866'), 'ratio')
     gap,*cost = map(F,cycles.CARDS['shape'])
     for i,(A,w) in enumerate(zip(['.737','1.204','.299'],['.62','1.60','.13'])):
         need(F(A)*FINAL[i][1] < F('1.05')*F(w) and cost[i] == cost[3]*F(w), 'shape')
@@ -35,7 +35,7 @@ def geometry():
     need(F('.411')+F('.129')+F('.006') < F('.5799'), 'scalar radius')
     need(2*F('.0709')**2 > F('.099')**2 and 2*F('.006')**2 < F('.009')**2, 'edge')
     need(F('.154')**2/40 > F(1,6000), 'edge contradiction')
-    return dict(log_gap=cycles.CARDS['cycle'][0], ratio_upper='1.00874',
+    return dict(log_gap=cycles.HIGH['cycle32'][0], ratio_upper='1.00866',
                 shape_gap=cycles.CARDS['shape'][0], global_orbit_proved=False,
                 other_orbit_necessary=dict(D_lower='.160', D_upper='.552',
                                           template_edge_upper='1.409', change_lower='.090'))
@@ -91,7 +91,7 @@ def run(work,jobs):
     result['columns'] = 'a b step segment nodes excluded positive depth'
     cards = result['cards'] = {}
     with ProcessPoolExecutor(jobs) as pool:
-        for name in cycles.CARDS:
+        for name in cycles.HIGH | cycles.CARDS:
             items = cycles.domains(name)
             need(len(set(items)) == len(items) == 81, name)
             cards[name] = list(pool.map(box,[(cover,name,item) for item in items]))
