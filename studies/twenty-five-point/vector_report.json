@@ -1,12 +1,14 @@
 {
   "sha256": {
     "refinement_report.json": "9e91e54f1de2d229f1a5e7dec6609d6a540dd9269129ba6124ee82f35a5a2846",
-    "vectors.py": "7453e28af97cbeb47c941c6c44ef5703848d58a4dab3e3fdf316f541caaa62a2",
+    "vectors.py": "a0f661a35e1faade5c310727ebaa2899288f590ce09dfb3b56edeafd920f6b6c",
     "vectors.cpp": "627a83e9ac78663c7e5bd5b3bd718b4382523b748d70d93507dd75e5bec91e48",
     "vector_bounds.hpp": "0dcc697e79686aeff4f4ec552e5b22bc21e4ebe2862d928e1173fc1e639a19c1",
     "vector_search.hpp": "2c8d848d9d803bee44389f9304520f264803e380cd752d6f279949c06043733e",
-    "obstruction.py": "2232d62bc324308cf88aebf2942d12db8089cbbadce1e8cd3df60bb89824ddeb",
-    "doublet.json": "591111eb3bdb707d689fb5d493ecbc32180b0528337f02dc1c8bcd6c9bc292ad"
+    "obstruction.py": "902835905f953b11856b78d47a669a22997c0b5aa76fc6ae19ba2e84841a87f7",
+    "doublet.json": "591111eb3bdb707d689fb5d493ecbc32180b0528337f02dc1c8bcd6c9bc292ad",
+    "triplet.json": "d49cf845a95a210f7833d60780961e768768592c998f7286c88cfa9d869c3ec8",
+    "excess.hpp": "872f4f10960ff578fc1f386943896deadead6fcd8648630975f2d68c4fb26b60"
   },
   "initial_cells": 72030,
   "scale": 17592186044416,
@@ -35,7 +37,7 @@
   "short_cover": {
     "phase_nodes": 86016,
     "phase_leaves": 65536,
-    "scalar_nodes": 1836204
+    "scalar_nodes": 2181120
   },
   "projection_bounds": {
     "edge_upper": "1.409",
@@ -46,8 +48,22 @@
   "other_orbit_necessary": {
     "D_lower": ".160",
     "D_upper": ".449",
-    "template_edge_upper": "1.059",
-    "change_lower": ".0965"
+    "template_edge_upper": "1.044",
+    "change_lower": ".1025",
+    "joint": {
+      "change_lower": ".0915",
+      "relative_lower": ".161"
+    },
+    "excess_if_at_most": ".130",
+    "edge_transfer": ".0035",
+    "count_above": ".0865",
+    "counts_by_maximum_in_thousandths": {
+      "130": 2,
+      "116": 3,
+      "110": 4,
+      "106": 5,
+      "103": 6
+    }
   },
   "affine_relaxation_only_upper_millionths": {
     "middle-step": 16961,
@@ -57,6 +73,20 @@
     "cycle": 8282,
     "shape": 23402,
     "cycle32": 8378
+  },
+  "three_fixed": {
+    "affine_upper_millionths": {
+      "middle-step": 17385,
+      "outer-step": 16548,
+      "middle-tight": 14170,
+      "outer-tight": 14603,
+      "cycle": 8502,
+      "shape": 23887,
+      "cycle32": 8546
+    },
+    "count_at_least": 17,
+    "weighted_sum_upper": ".004",
+    "required_above": ".0054"
   },
   "global_orbit_proved": false
 }

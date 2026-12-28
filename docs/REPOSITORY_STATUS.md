@@ -1,6 +1,10 @@
 # 仓库整理与状态约定
 
-更新于 **2026-12-27**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [构型图册](index.html)
+更新于 **2026-12-28**。 [证明状态](../studies/configuration-bounds/PROOF_STATUS.md) · [研究索引](RESEARCH_INDEX.md) · [构型图册](index.html)
+
+## 2026-12-28 二十五点的短边加权和
+
+[新证明](../studies/twenty-five-point/EXCESS.md)把模板边长度阈值降至 1.044，把最大短边变化的下界提高至 .1025，并得到超过 16.1% 的相对变化。若最大变化不超过 .110，至少四条短边的变化超过 .0865。[验证报告](../studies/twenty-five-point/vector_report.json)包含 65,536 个相位叶子和 2,181,120 个标量节点。固定 0、8、22 三点并加入三点受力方程后，七份平方和的公共仿射下界仍遇到三样本障碍。加权不等式排除了这三个样本。全局最优性及唯一性仍待证明。[中英文图册](index.html#n25)已更新短边图和条数表，候选坐标不变。
 
 ## 2026-12-27 二十五点的傅里叶平方和与短边向量
 

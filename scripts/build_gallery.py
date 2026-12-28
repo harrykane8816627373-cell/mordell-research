@@ -35,7 +35,7 @@ PROOFS = {
     22: "studies/twenty-two-point-global/README.md",
     23: "studies/twenty-three-point/README.md",
     24: "studies/twenty-four-point/README.md",
-    25: "studies/twenty-five-point/VECTORS.md",
+    25: "studies/twenty-five-point/EXCESS.md",
 }
 VALUES = {10: "5.382302589566", 11: "3.188832084932", 12: "2.599464093232",
           13: "2.457338543554", 14: "3.163671705335", 15: "4.620677150029",
@@ -239,15 +239,15 @@ def template25():
             z.append(w*sum(h*w**((q-p,-q,p)[g] % n) for group,p,q,h in modes if group == g)/10**6)
             tags.append(tag)
     distance = {(i,j): abs(z[i]-z[j]) for i in range(25) for j in range(i)}
-    need(min(abs(x-cut) for x in distance.values() for cut in (1.059,1.409)) > 1e-5,
+    need(min(abs(x-cut) for x in distance.values() for cut in (1.044,1.409)) > 1e-5,
          "template drawing precision")
-    now = [e for e,x in distance.items() if x < 1.059]
-    old = [e for e,x in distance.items() if 1.059 <= x < 1.409]
-    need((len(now),len(old)) == (116,42) and (22,0) in now, "template edges")
+    now = [e for e,x in distance.items() if x < 1.044]
+    old = [e for e,x in distance.items() if 1.044 <= x < 1.409]
+    need((len(now),len(old)) == (103,55) and (22,0) in now, "template edges")
     xy = [(92*v.real,-92*v.imag) for v in z]
     svg = ['<svg class="template" viewBox="-126 -126 252 252" role="img" aria-labelledby="zero25">',
-           '<title id="zero25">零相位模板的 116 条短边，突出 22 到 0 的方向 / '
-           '116 short edges at zero phase, with the direction from 22 to 0 highlighted</title>']
+           '<title id="zero25">零相位模板的 103 条短边，突出 22 到 0 的方向 / '
+           '103 short edges at zero phase, with the direction from 22 to 0 highlighted</title>']
     for label,edges in (("old25",old),("new25",now)):
         path = " ".join(f"M{xy[i][0]:.4f} {xy[i][1]:.4f}L{xy[j][0]:.4f} {xy[j][1]:.4f}"
                         for i,j in edges)
@@ -393,6 +393,9 @@ polyline{fill:none;stroke:currentColor;stroke-width:1.4;opacity:.68}
 .old25{stroke:var(--rust);stroke-dasharray:3 2;opacity:.65}
 .template-copy{font-size:13px;max-width:390px;margin:8px auto 0;color:var(--muted)}
 .template-copy b{color:var(--rust)}
+#n25 .count25{width:100%;margin:12px 0;font-size:clamp(13px,2vw,16px);font-variant-numeric:tabular-nums;border-collapse:collapse}
+#n25 .count25 :is(th,td){padding:6px 2px;text-align:center;border-bottom:1px solid var(--line)}
+#n25 .count25 tr:last-child td{color:var(--sea);font-weight:700}
 #n25 .formula.edge25{font-size:clamp(17px,2vw,22px);margin:6px 0}
 #bands25:not(:checked)~svg .band,#bands25:not(:checked)~.ranges{display:none}
 #n25 figcaption,.ranges{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-width:372px;margin:auto;text-align:center}
@@ -513,15 +516,21 @@ def page(data):
 <h1>Mordell 距离乘积<em lang="en">Mordell distance product</em></h1>
 <div class="formula"><i>M</i><sub>n</sub> = max ∏<sub>i &lt; j</sub> |z<sub>i</sub> − z<sub>j</sub>|²　 ∑ |z<sub>i</sub>|² = n</div>
 <p><strong>二十五点候选</strong>　图中的严格局部极大点有 14 种半径，唯一的镜轴穿过 3 个点。任意全局最大点都按 3 + 8 + 14 分组。全局最优性与唯一性仍待证明。</p>
-<p lang="en"><strong>25-point candidate.</strong> This strict local maximum has 14 radii and three points on its sole mirror axis. Every global maximizer has the same group sizes. Global optimality and uniqueness remain open.</p>
+<p lang="en"><strong>25-point candidate.</strong> This strict local maximum has 14 radii and three points on its sole mirror axis. Every global maximizer splits into groups of 3, 8 and 14. Global optimality and uniqueness remain open.</p>
 <div class="featured">Δ(<i>Z</i><sub>∗</sub>) {value25}</div>
 <div class="formula">1 ≤ <i>M</i><sub>25</sub> / Δ(<i>Z</i><sub>∗</sub>) &lt; 1.00866</div>
 <details class="proof24"><summary>短边还剩哪些可能？ · Which changes remain possible?</summary>
-<p>把三组点分别对齐到正多边形。两个相对转角确定模板 <i>T</i>。任何其他最优轨道到模板的距离 <i>D</i> 都必须在下列范围内。还须有一条长度小于 1.059 的模板边，其向量变化 <i>δ</i> 满足第二个条件。</p>
-<div class="formula edge25">0.160 &lt; <i>D</i> &lt; 0.449　 0.0965 &lt; |<i>δ</i>| &lt; 0.309</div>
-<p lang="en">Align each group with a regular polygon. Two relative angles determine a template <i>T</i>. Any other maximizing orbit must satisfy the distance bound above. At least one template edge shorter than 1.059 must also satisfy the bound on the magnitude of its vector change <i>δ</i>.</p>
-<p>图中可切换到零相位模板。对 22 → 0 这条边，向量变化沿中组第 0 号射线的投影在所有相位下都小于 0.094。另一条边的检验说明，只用平方和的线性下界仍不足以排除全部分支。</p>
-<p lang="en">Switch to the zero-phase template to see edge 22 → 0. At every phase, its change projected onto the first ray of the middle group is below 0.094. A separate example shows why linear bounds on Fourier squares alone leave some branches open.</p>
+<p>把三组点分别对齐到正多边形，得到随两个相对转角变化的模板。对任何不同的最优轨道，记到模板的距离为 <i>D</i>，在短于 1.044 的模板边上，记最大的向量变化范数为 <i>m</i>。</p>
+<div class="formula edge25">0.160 &lt; <i>D</i> &lt; 0.449　 0.1025 &lt; <i>m</i> &lt; 0.309</div>
+<p lang="en">Two relative angles determine the template. For any other maximizing orbit, <i>D</i> is the distance to its template and <i>m</i> is the largest change in an edge vector, measured over template edges shorter than 1.044.</p>
+<p>若 <i>m</i> 不超过下表中的值，向量变化超过 0.0865 的短边至少要有多少条？</p>
+<p lang="en">How many short edges must change by more than 0.0865 for each upper bound on <i>m</i>?</p>
+<table class="count25"><tbody>
+<tr><th scope="row"><i>m</i> ≤</th><td>.130</td><td>.116</td><td>.110</td><td>.106</td><td>.103</td></tr>
+<tr><th scope="row">至少<br>Min.</th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+</tbody></table>
+<p>至少一条短边的向量变化超过自身模板长度的 16.1%，它也可能是达到 <i>m</i> 的边。图中箭头 22 → 0 表示已检验的方向，沿中组第 0 号射线的投影小于 0.094。</p>
+<p lang="en">Some short edge must change by more than 16.1% of its template length. It may differ from the edge attaining <i>m</i>. For the highlighted direction 22 → 0, the change projected onto the first middle ray is below 0.094.</p>
 <p>计算机辅助证明稿待独立复核。 · The computer-assisted bounds await independent review.</p></details>
 <div class="links"><a href="{BLOB}{PROOFS[25]}">新界 · Bounds</a>
 <a href="{BLOB}studies/twenty-five-point/vector_report.json">验证报告 · Report</a>
@@ -531,7 +540,7 @@ def page(data):
 <figure>
 <div class="candidate"><b>25 点 · 25 points</b></div>
 <input id="mode25" type="checkbox"><label for="mode25">模板 · Template</label>
-<input id="old25" type="checkbox"><label for="old25">旧范围 +42 · Previous +42</label>
+<input id="old25" type="checkbox"><label for="old25">放宽至 1.409 · Add 55 edges</label>
 <input id="bands25" type="checkbox" checked><label for="bands25">必要半径带 · Required radial bands</label>
 <div class="candidate-copy">候选构型 · Candidate</div>
 <div class="template-copy"><b>零相位模板 · Template at α = β = 0</b></div>
@@ -539,8 +548,8 @@ def page(data):
 {template25()}
 <figcaption><b class="inner">3 内 · Inner</b><b class="middle">8 中 · Middle</b><b class="outer">14 外 · Outer</b></figcaption>
 <div class="ranges">{ranges}</div>
-<div class="template-copy">实线标出 116 条短于 1.059 的边。箭头按证明编号从 22 指向 0。边数随相位变化。<br>
-<span lang="en">The 116 solid edges are shorter than 1.059. The arrow uses the proof labels 22 → 0. Edge counts vary with phase.</span></div>
+<div class="template-copy">实线标出 103 条短于 1.044 的边。箭头按证明编号从 22 指向 0。边数随相位变化。<br>
+<span lang="en">The 103 solid edges are shorter than 1.044. The arrow uses the proof labels 22 → 0. Edge counts vary with phase.</span></div>
 </figure>
 </section>
 <section class="intro" id="n24">

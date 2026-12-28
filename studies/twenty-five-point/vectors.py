@@ -110,22 +110,45 @@ def constants():
     need(F("4.8")*F(".455")**2 < 1 and 6*154**2 > 40*1000, "absorption")
 
 
+def excess_counts():
+    need(2*759**2 > 1060**2 and 2*959**2 > 1335**2 and 2*2219**2 > 3125**2, "bins")
+    need(F(".008")*154**2*6 > 1000, "residual")
+    need(2*679**2 > 950**2 and 2*1209**2 > 1700**2 and 170*56 >= 9500, "relative bins")
+    need((170-161)*4600 > 1161*35 and 161**2 > 100**2+11*120**2//10, "relative transfer")
+    need(946**2+392**2 < 1025**2 and 865+35 == 900, "branches")
+    need(F(".12")*F(".216")**2-F(1,6000) > F(".0054"), "triplet exclusion")
+    result = {}
+    for m in (130, 116, 110, 106, 103):
+        t = F(10*m+35, 10000)**2
+        lower = (F(".12")*F(".154")**2-F(1,6000))/(F("14.2")*t*(t-F(".09")**2))
+        result[str(m)] = 1+lower.numerator//lower.denominator
+    return result
+
+
 def short_cover(work, jobs):
-    # Reuse the second cover verbatim apart from the three bins and c = 48/10.
+    # Extend the second phase cover. Keep mesh.cpp unchanged for the earlier replay.
     src = (HERE/"mesh.cpp").read_text(encoding="utf8")
     for key, replacement in (
         ("h*coeff/(2*T)", "h*coeff/(20*T)"),
         ("Y[i][j]=Y[j][i]=c*.5", "Y[i][j]=Y[j][i]=c*.05"),
-        ("Z.quartic(2,140,99*S/1000+1);", "Z.quartic(48,105,105*S/1000+1);"),
+        ("I step=0){", "I step=0,I margin=25,bool relative=false){"),
+        ("I fac=up(step,step);", """
+            I limit=relative ? max(step,17*root(d[i][j]+2)/100+1) : step;
+            I fac=up(limit,limit);"""),
+        ("T/40+400", "margin*T/1000+400"),
+        ("I templateError(Chart &Z){", "V defect[n]; I templateError(Chart &Z){"),
+        ("a+=(Z.w[i]*t-Z.z[i]).mass()+2;", """
+        defect[i]=Z.w[i]*t-Z.z[i];
+        a+=defect[i].mass()+2;"""),
+        ("// Second cover.", '#include "excess.hpp"\n// Second cover.'),
+        ("Z.quartic(2,140,99*S/1000+1);", "checkExcess(Z,dx,dy);"),
         ("    fillCaps(R0);", ""),
     ):
         need(src.count(key) == 1, key)
         src = src.replace(key, replacement)
     src = src[:src.index("    for(int i=shard")] + """
     I initial=scalarNodes;
-    fillCaps(75*S/1000,46,104);
-    fillCaps(225*S/1000,105,139);
-    fillCaps(456*S/1000,140);
+    initExcess();
 """ + src[src.rindex("    for(int i=shard"):]
     path = work/"short.cpp"
     path.write_bytes(src.encode())
@@ -157,6 +180,8 @@ def run(args, work):
     modes = geometry()
     obstruction_bounds = obstruction.verify(modes)
     print("PASS affine obstruction", obstruction_bounds, flush=True)
+    three_fixed = obstruction.verify(modes, True)
+    print("PASS three fixed sites", three_fixed, flush=True)
     data = " ".join(map(str, integers(modes)))+"\n"
     env = dict(os.environ, OMP_NUM_THREADS=str(args.jobs))
     packet = args.check or args.save or work/"proof.bin"
@@ -193,8 +218,9 @@ def run(args, work):
     need(results[0] == results[-1], "integer replay mismatch")
     print("Checking the three edge ranges", flush=True)
     short = short_cover(work, args.jobs)
+    print("PASS weighted excess", short, flush=True)
     files = ["refinement_report.json", "vectors.py", "vectors.cpp", "vector_bounds.hpp",
-             "vector_search.hpp", "obstruction.py", "doublet.json"]
+             "vector_search.hpp", "obstruction.py", "doublet.json", "triplet.json", "excess.hpp"]
     return dict(sha256={n:sha256((HERE/n).read_bytes()).hexdigest() for n in files},
                 initial_cells=72030, scale=S, distance_required=".0006", projection_required=".0241",
                 run=dict(packets=cases, cells=visited, excluded_by_length=skipped, certified=passed,
@@ -204,8 +230,13 @@ def run(args, work):
                 short_cover=short, projection_bounds=dict(edge_upper="1.409", axis=".285",
                     diagonal=".403", norm=".309"),
                 other_orbit_necessary=dict(D_lower=".160", D_upper=".449",
-                    template_edge_upper="1.059", change_lower=".0965"),
+                    template_edge_upper="1.044", change_lower=".1025",
+                    joint=dict(change_lower=".0915", relative_lower=".161"),
+                    excess_if_at_most=".130", edge_transfer=".0035", count_above=".0865",
+                    counts_by_maximum_in_thousandths=excess_counts()),
                 affine_relaxation_only_upper_millionths=obstruction_bounds,
+                three_fixed=dict(affine_upper_millionths=three_fixed, count_at_least=17,
+                                 weighted_sum_upper=".004", required_above=".0054"),
                 global_orbit_proved=False)
 
 

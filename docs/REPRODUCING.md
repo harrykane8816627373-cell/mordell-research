@@ -37,7 +37,7 @@ python -B -S -O studies/twenty-five-point/vectors.py --jobs 4
 python -B -S -O scripts/build_gallery.py --check
 ```
 
-第一条检查镜轴等前置结果。[分组验证](../studies/twenty-five-point/verify.py)重建候选区间、点对覆盖和五个四次型，与[原报告](../studies/twenty-five-point/verification_report.json)核对。[增量验证](../studies/twenty-five-point/refine.py)核对七份循环证书和两次相位覆盖的[报告](../studies/twenty-five-point/refinement_report.json)。[短边验证](../studies/twenty-five-point/vectors.py)生成乘子，用独立整数程序重放方向和距离检验，再验证三段四次余项及[双样本](../studies/twenty-five-point/obstruction.py)。可加 `--serial` 禁用 OpenMP。最后一条核对图册及坐标舍入。结论与未排除区域见[短边向量证明](../studies/twenty-five-point/VECTORS.md)。
+第一条检查镜轴等前置结果。[分组验证](../studies/twenty-five-point/verify.py)重建候选区间、点对覆盖和五个四次型，与[原报告](../studies/twenty-five-point/verification_report.json)核对。[增量验证](../studies/twenty-five-point/refine.py)核对七份循环证书和两次相位覆盖的[报告](../studies/twenty-five-point/refinement_report.json)。[短边验证](../studies/twenty-five-point/vectors.py)生成乘子，用独立整数程序重放方向和距离检验，再核实绝对变化、相对变化、加权四次余项和[两组仿射下界样本](../studies/twenty-five-point/obstruction.py)。可加 `--serial` 禁用 OpenMP。最后一条核对图册及坐标舍入。结论与未排除区域见[短边加权和](../studies/twenty-five-point/EXCESS.md)。
 
 ## $n=3k+1$ 旋转对称分类
 

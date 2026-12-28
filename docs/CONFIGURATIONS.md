@@ -23,7 +23,7 @@ The CSV lists one representative for each size under the normalization $\sum_i |
 |22|原点和三个正七边形 · origin and three regular heptagons|[半径 / Radii](../studies/twenty-two-point-global/radii.json) · [证明稿 / Proof draft](../studies/twenty-two-point-global/README.md)|
 |23|原点与十一对对径点 · origin and eleven antipodal pairs|[相位曲线 / Phase curve](../studies/twenty-three-point/path.json) · [证明稿 / Proof draft](../studies/twenty-three-point/README.md)|
 |24|十二对对径点，八个半径，两条镜轴 · twelve antipodal pairs, eight radii and two mirror axes|[坐标 / Coordinates](../studies/twenty-four-point/peak.json) · [主文 / Main text](../studies/twenty-four-point/README.md) · [证明稿 / Proof draft](../studies/twenty-four-point/SEPARATION.md)|
-|25|**候选 · Candidate**　3 + 8 + 14，十四个半径，一条镜轴 · fourteen radii, one mirror axis|[根盒 / Root box](../studies/validated-maxima-nov8/certificates.json) · [镜轴 / Reflection](../studies/three-k-plus-one/README.md) · [界 / Bounds](../studies/twenty-five-point/VECTORS.md)|
+|25|**候选 · Candidate**　3 + 8 + 14，十四个半径，一条镜轴 · fourteen radii, one mirror axis|[根盒 / Root box](../studies/validated-maxima-nov8/certificates.json) · [镜轴 / Reflection](../studies/three-k-plus-one/README.md) · [界 / Bounds](../studies/twenty-five-point/EXCESS.md)|
 
 十七点图中，第 16 号点位于实轴负半轴，离原点约 $0.0058498707804$。右上角小图以相同方向把位移放大 50 倍。十六点图的两个轴上点分处原点两侧，十七点图的三个轴上点有两个在原点左侧。
 
@@ -161,9 +161,13 @@ Indices 0–7 form the inner group, 8–21 the outer group and 22–23 the centr
 
 [图中](index.html#n25)点的编号沿用根盒。将 22 号点转到正实轴，镜轴通过 17、21、22 号点。可切换的色带显示任意全局最大点的必要半径范围。十四个不同半径及镜面对称是图中候选的性质。附带的新界为 $`1\le M_{25}/\Delta(Z_*)\lt 1.00866`$。CSV 重新归一化到 $`Q=25`$ 后的乘积比候选低约 $`2.96172803\cdot10^{21}`$，相对舍入误差小于 $`4.69\cdot10^{-27}`$。
 
-切换到“模板”可查看两个相对转角都为零的例子，实线为短于 1.059 的 116 条边。勾选“旧范围”会再显示 42 条虚线。箭头按[证明](../studies/twenty-five-point/VECTORS.md)的分组编号从内组 22 指向中组 0。边数依赖相位。模板编号与候选 CSV 编号分开使用。
+切换到“模板”可查看两个相对转角都为零的例子，实线为短于 1.044 的 103 条边。勾选“放宽至 1.409”会再显示 55 条虚线。箭头按[证明](../studies/twenty-five-point/EXCESS.md)的分组编号从内组 22 指向中组 0。边数依赖相位。模板编号与候选 CSV 编号分开使用。
 
-The [plot](index.html#n25) keeps the labels of the certified local maximum. Rotating vertex 22 to the positive real axis places vertices 17, 21 and 22 on the mirror axis. The shaded bands apply to every global maximizer. The fourteen radii and reflection symmetry describe the candidate. The template view sets both relative angles to zero. Its 116 solid edges are shorter than 1.059. The previous cutoff adds 42 dashed edges. The arrow from 22 to 0 uses the proof numbering, which differs from the CSV labels. Edge counts depend on the phases. Its product is within a factor of 1.00866 of the global maximum. After rescaling the CSV to $`Q=25`$, the relative rounding loss against the candidate is below $`4.69\cdot10^{-27}`$.
+The [plot](index.html#n25) keeps the labels of the certified local maximum. Rotating vertex 22 to the positive real axis places vertices 17, 21 and 22 on the mirror axis. The shaded bands apply to every global maximizer. The fourteen radii and reflection symmetry describe the candidate. The template view sets both relative angles to zero. Its 103 solid edges are shorter than 1.044. Raising the cutoff to 1.409 adds 55 dashed edges. The arrow from 22 to 0 uses the proof numbering, which differs from the CSV labels. Edge counts depend on the phases. Its product is within a factor of 1.00866 of the global maximum. After rescaling the CSV to $`Q=25`$, the relative rounding loss against the candidate is below $`4.69\cdot10^{-27}`$.
+
+在任何不同的全局最大轨道上，长度小于 1.044 的模板边中，最大的向量变化范数须超过 .1025。若最大值不超过 .110，则至少四条边变化超过 .0865。图中画的是模板边，未指定哪些边发生这些变化。
+
+On any other maximizing orbit, the largest vector change among template edges shorter than 1.044 must exceed .1025. If that maximum is at most .110, at least four such edges must change by more than .0865. The drawing shows the template edges. Which ones would change remains unknown.
 
 ## 二至四点 · Two to four points
 
