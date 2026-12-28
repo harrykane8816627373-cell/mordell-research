@@ -1,0 +1,34 @@
+{
+  "sha256": {
+    "directions.py": "7b4ecfa3ed81d5f5f3e1c1f4412151ae8e4905859dfbf1a1fd7192d02da80d54",
+    "directions.hpp": "2c8f1bf8025d0aa12d4d770e9697c465c5ff04873bce7d42e95fc27e2624046b",
+    "mesh.cpp": "310833d8cc679bac6e6d8cad8ee3f7c18133c9d00a31128f5ef5c6292d3303f1",
+    "anglebound.hpp": "27d20e7b78f86b47cf143d53899bcdf5b7d95bf05ec8a533b8cd559df11db179",
+    "phase.py": "f7c14e6a0b7d6544c592bb1419b4e8ef0d1f060f3b26834337cf858fa40fb1a6",
+    "refine.py": "b347bc6a508b73429569391ba8c8084999f0966f5acd4c13eb8117173478925f",
+    "vectors.py": "a0f661a35e1faade5c310727ebaa2899288f590ce09dfb3b56edeafd920f6b6c",
+    "vector_report.json": "ecde23bac96d1fdb0c3d8e7acee9fc777a0bf86dae02c3d1a82fc4f5d923cd7e"
+  },
+  "phase_nodes": 86016,
+  "phase_leaves": 65536,
+  "scalar_nodes": 2942370,
+  "minimum_changes": {
+    "template_edge_below": "1.044",
+    "counts_above_in_ten_thousandths": {
+      "785": 2,
+      "635": 3
+    }
+  },
+  "directional": {
+    "template_edge_below": ".804",
+    "turn_above_radians": ".100",
+    "normal_change_over_length_above": ".114",
+    "same_edge_required": false
+  },
+  "joint_on_one_edge": {
+    "template_edge_below": ".804",
+    "turn_above_radians": ".090",
+    "normal_change_over_length_above": ".103"
+  },
+  "global_orbit_proved": false
+}

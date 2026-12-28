@@ -44,14 +44,20 @@ polyline{fill:none;stroke:currentColor;stroke-width:1.4;opacity:.68}
 #n25 input{accent-color:var(--sea);vertical-align:middle}
 #n25 label{font-size:14px;cursor:pointer}
 #mode25+label{margin-right:10px}
-#n25 .template,#old25,#old25+label,.old25,.template-copy{display:none}
+#n25 .template,.more25,.old25,.template-copy,.edgechoice{display:none}
 #mode25:checked~svg:not(.template),#mode25:checked~.ranges,#mode25:checked~#bands25,
 #mode25:checked~#bands25+label,#mode25:checked~.candidate-copy{display:none}
-#mode25:checked~#old25,#mode25:checked~#old25+label{display:inline}
-#n25 #mode25:checked~.template,#mode25:checked~.template-copy,
-#mode25:checked~#old25:checked~svg .old25{display:block}
-.new25,.old25{stroke:#416371;stroke-width:.75;opacity:.52;fill:none}
-.old25{stroke:var(--rust);stroke-dasharray:3 2;opacity:.65}
+#n25 #mode25:checked~.template,#mode25:checked~.template-copy{display:block}
+#n25 #mode25:checked~.edgechoice{display:grid;grid-template-columns:repeat(3,1fr);max-width:390px;margin:10px auto;gap:4px}
+#n25 .edgechoice label{display:grid;grid-template-columns:auto auto;gap:3px;justify-content:center;align-items:center;border:1px solid var(--line);border-radius:5px;padding:6px 2px;font-size:13px}
+#n25 .edgechoice label:has(:checked){color:var(--sea);border-color:currentColor;background:#08736a0b}
+#n25 .edgechoice input{margin:0}
+#n25 .edgechoice span{grid-column:1/-1;font-size:12px}
+.edgechoice:has(#step25:checked,#old25:checked)~svg .more25,
+.edgechoice:has(#old25:checked)~svg .old25{display:block}
+.new25,.more25,.old25{stroke:#416371;stroke-width:.78;opacity:.64;fill:none}
+.more25{stroke:var(--sea);stroke-dasharray:4 1.5;opacity:.66}
+.old25{stroke:var(--rust);stroke-dasharray:2 2;opacity:.6}
 .template-copy{font-size:13px;max-width:390px;margin:8px auto 0;color:var(--muted)}
 .template-copy b{color:var(--rust)}
 #n25 .count25{width:100%;margin:12px 0;font-size:clamp(13px,2vw,16px);font-variant-numeric:tabular-nums;border-collapse:collapse}
@@ -160,27 +166,37 @@ svg{max-width:160px}
 <p>把三组点分别对齐到正多边形，得到随两个相对转角变化的模板。对任何不同的最优轨道，记到模板的距离为 <i>D</i>，在短于 1.044 的模板边上，记最大的向量变化范数为 <i>m</i>。</p>
 <div class="formula edge25">0.160 &lt; <i>D</i> &lt; 0.449　 0.1025 &lt; <i>m</i> &lt; 0.309</div>
 <p lang="en">Two relative angles determine the template. For any other maximizing orbit, <i>D</i> is the distance to its template and <i>m</i> is the largest change in an edge vector, measured over template edges shorter than 1.044.</p>
-<p>若 <i>m</i> 不超过下表中的值，向量变化超过 0.0865 的短边至少要有多少条？</p>
-<p lang="en">How many short edges must change by more than 0.0865 for each upper bound on <i>m</i>?</p>
+<p><strong>转角</strong>　至少一条短于 0.804 的模板边转过的角度超过 0.10 弧度（约 5.73°）。这个结论对边长变化没有额外要求。</p>
+<p lang="en"><strong>Turning angle.</strong> Some template edge shorter than 0.804 must turn by more than 0.10 radians (about 5.73°), regardless of its length change.</p>
+<p><strong>垂直分量</strong>　在同一边长范围内，至少一条边的向量变化沿模板边法向的分量绝对值超过模板边长的 11.4%。这条边与满足转角下界的边可以不同。</p>
+<p lang="en"><strong>Perpendicular component.</strong> For some edge in the same length range, the change perpendicular to the template edge exceeds 11.4% of its template length in magnitude. A different edge may satisfy the turn bound.</p>
+<p><strong>同一条边</strong>　至少一条短于 0.804 的模板边同时满足两项条件，转角绝对值超过 0.090 弧度，垂直变化超过模板边长的 10.3%。</p>
+<p lang="en"><strong>On a single edge.</strong> At least one template edge shorter than 0.804 both turns by more than 0.090 radians and changes perpendicularly by more than 10.3% of its template length.</p>
+<p><strong>条数</strong>　在短于 1.044 的边中，至少两条向量变化超过 0.0785，至少三条超过 0.0635。下表列出限制 <i>m</i> 后，变化超过 0.0865 的最少条数。</p>
+<p lang="en"><strong>Counts.</strong> Among edges shorter than 1.044, at least two must change by more than 0.0785 and at least three by more than 0.0635. The table gives lower bounds on the count above 0.0865 for each cap on <i>m</i>.</p>
 <table class="count25"><tbody>
 <tr><th scope="row"><i>m</i> ≤</th><td>.130</td><td>.116</td><td>.110</td><td>.106</td><td>.103</td></tr>
 <tr><th scope="row">至少<br>Min.</th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
 </tbody></table>
-<p>至少一条短边的向量变化超过自身模板长度的 16.1%，它也可能是达到 <i>m</i> 的边。图中箭头 22 → 0 表示已检验的方向，沿中组第 0 号射线的投影小于 0.094。</p>
-<p lang="en">Some short edge must change by more than 16.1% of its template length. It may differ from the edge attaining <i>m</i>. For the highlighted direction 22 → 0, the change projected onto the first middle ray is below 0.094.</p>
+<p>转角最大与向量变化最大的边可能不同。图中箭头 22 → 0 标出已检验的方向，该边的向量变化沿中组第 0 号射线的投影小于 0.094。</p>
+<p lang="en">The largest turn and the largest vector change may occur on different edges. The arrow marks the direction 22 → 0, where the change projected onto the first middle ray is below 0.094.</p>
 <p>计算机辅助证明稿待独立复核。 · The computer-assisted bounds await independent review.</p></details>
-<div class="links"><a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/twenty-five-point/EXCESS.md">新界 · Bounds</a>
-<a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/twenty-five-point/vector_report.json">验证报告 · Report</a>
+<div class="links"><a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/twenty-five-point/DIRECTIONS.md">新界 · Bounds</a>
+<a href="https://github.com/harrykane8816627373-cell/mordell-research/blob/main/studies/twenty-five-point/direction_report.json">验证报告 · Report</a>
 <a href="configurations.csv" download>坐标 · CSV</a>
 <a href="#n24">二十四点 · n = 24 ↓</a></div>
 </div>
 <figure>
 <div class="candidate"><b>25 点 · 25 points</b></div>
 <input id="mode25" type="checkbox"><label for="mode25">模板 · Template</label>
-<input id="old25" type="checkbox"><label for="old25">放宽至 1.409 · Add 55 edges</label>
 <input id="bands25" type="checkbox" checked><label for="bands25">必要半径带 · Required radial bands</label>
 <div class="candidate-copy">候选构型 · Candidate</div>
 <div class="template-copy"><b>零相位模板 · Template at α = β = 0</b></div>
+<div class="edgechoice" role="group" aria-label="模板边长上限 · Template edge cutoff">
+<label><input type="radio" name="cut25" id="turn25" checked>&lt; 0.804<span>64 条 · edges</span></label>
+<label><input type="radio" name="cut25" id="step25">&lt; 1.044<span>103 条 · edges</span></label>
+<label><input type="radio" name="cut25" id="old25">&lt; 1.409<span>158 条 · edges</span></label>
+</div>
 <svg viewBox="-126 -126 252 252" role="img" aria-labelledby="title25">
 <title id="title25">25 点 · 候选构型与唯一镜轴 / 25 points · Candidate with one reflection axis</title>
 <circle class="unit" r="92"/>
@@ -219,9 +235,10 @@ svg{max-width:160px}
 <circle class="vertex inner" cx="-14.0739" cy="-23.6838" r="5.8"/>
 </svg>
 <svg class="template" viewBox="-126 -126 252 252" role="img" aria-labelledby="zero25">
-<title id="zero25">零相位模板的 103 条短边，突出 22 到 0 的方向 / 103 short edges at zero phase, with the direction from 22 to 0 highlighted</title>
+<title id="zero25">零相位模板，三档边长与 22 到 0 的方向 / Three edge cutoffs at zero phase and the direction from 22 to 0</title>
 <path class="old25" d="M1.1393 -67.9985L70.9158 -0.0000 M-51.3860 -48.6630L44.8772 -46.6736 M-63.6971 -0.0000L44.8772 -46.6736 M-51.3860 48.6630L1.1393 -67.9985 M-51.3860 48.6630L-51.3860 -48.6630 M1.1393 67.9985L70.9158 -0.0000 M1.1393 67.9985L44.8772 -46.6736 M1.1393 67.9985L-51.3860 -48.6630 M44.8772 46.6736L1.1393 -67.9985 M44.8772 46.6736L-63.6971 -0.0000 M44.8772 46.6736L-51.3860 48.6630 M97.9365 -47.8311L1.1393 -67.9985 M97.9365 -47.8311L44.8772 46.6736 M69.5444 -86.6279L-51.3860 -48.6630 M69.5444 -86.6279L114.0313 -0.0000 M26.4097 -107.8946L70.9158 -0.0000 M26.4097 -107.8946L-51.3860 -48.6630 M-24.2891 -107.6968L-63.6971 -0.0000 M-24.2891 -107.6968L69.5444 -86.6279 M-68.9630 -89.1088L44.8772 -46.6736 M-68.9630 -89.1088L26.4097 -107.8946 M-100.2066 -46.6611L1.1393 -67.9985 M-100.2066 -46.6611L-51.3860 48.6630 M-100.2066 -46.6611L-24.2891 -107.6968 M-110.7039 -0.0000L-68.9630 -89.1088 M-100.2066 46.6611L-51.3860 -48.6630 M-100.2066 46.6611L1.1393 67.9985 M-68.9630 89.1088L44.8772 46.6736 M-68.9630 89.1088L-110.7039 -0.0000 M-24.2891 107.6968L-63.6971 -0.0000 M-24.2891 107.6968L-100.2066 46.6611 M26.4097 107.8946L70.9158 -0.0000 M26.4097 107.8946L-51.3860 48.6630 M26.4097 107.8946L-68.9630 89.1088 M69.5444 86.6279L-51.3860 48.6630 M69.5444 86.6279L114.0313 -0.0000 M69.5444 86.6279L-24.2891 107.6968 M97.9365 47.8311L44.8772 -46.6736 M97.9365 47.8311L1.1393 67.9985 M26.8776 -0.0000L69.5444 -86.6279 M26.8776 -0.0000L26.4097 -107.8946 M26.8776 -0.0000L-24.2891 -107.6968 M26.8776 -0.0000L-24.2891 107.6968 M26.8776 -0.0000L26.4097 107.8946 M26.8776 -0.0000L69.5444 86.6279 M-13.8774 -24.0644L97.9365 -47.8311 M-13.8774 -24.0644L69.5444 -86.6279 M-13.8774 -24.0644L-110.7039 -0.0000 M-13.8774 -24.0644L-100.2066 46.6611 M-13.8774 -24.0644L-68.9630 89.1088 M-13.8774 24.0644L-68.9630 -89.1088 M-13.8774 24.0644L-100.2066 -46.6611 M-13.8774 24.0644L-110.7039 -0.0000 M-13.8774 24.0644L69.5444 86.6279 M-13.8774 24.0644L97.9365 47.8311"/>
-<path class="new25" d="M44.8772 -46.6736L70.9158 -0.0000 M1.1393 -67.9985L44.8772 -46.6736 M-51.3860 -48.6630L1.1393 -67.9985 M-63.6971 -0.0000L1.1393 -67.9985 M-63.6971 -0.0000L-51.3860 -48.6630 M-51.3860 48.6630L-63.6971 -0.0000 M1.1393 67.9985L-63.6971 -0.0000 M1.1393 67.9985L-51.3860 48.6630 M44.8772 46.6736L70.9158 -0.0000 M44.8772 46.6736L44.8772 -46.6736 M44.8772 46.6736L1.1393 67.9985 M114.0313 -0.0000L70.9158 -0.0000 M114.0313 -0.0000L44.8772 -46.6736 M114.0313 -0.0000L44.8772 46.6736 M97.9365 -47.8311L70.9158 -0.0000 M97.9365 -47.8311L44.8772 -46.6736 M97.9365 -47.8311L114.0313 -0.0000 M69.5444 -86.6279L70.9158 -0.0000 M69.5444 -86.6279L44.8772 -46.6736 M69.5444 -86.6279L1.1393 -67.9985 M69.5444 -86.6279L97.9365 -47.8311 M26.4097 -107.8946L44.8772 -46.6736 M26.4097 -107.8946L1.1393 -67.9985 M26.4097 -107.8946L97.9365 -47.8311 M26.4097 -107.8946L69.5444 -86.6279 M-24.2891 -107.6968L44.8772 -46.6736 M-24.2891 -107.6968L1.1393 -67.9985 M-24.2891 -107.6968L-51.3860 -48.6630 M-24.2891 -107.6968L26.4097 -107.8946 M-68.9630 -89.1088L1.1393 -67.9985 M-68.9630 -89.1088L-51.3860 -48.6630 M-68.9630 -89.1088L-63.6971 -0.0000 M-68.9630 -89.1088L-24.2891 -107.6968 M-100.2066 -46.6611L-51.3860 -48.6630 M-100.2066 -46.6611L-63.6971 -0.0000 M-100.2066 -46.6611L-68.9630 -89.1088 M-110.7039 -0.0000L-51.3860 -48.6630 M-110.7039 -0.0000L-63.6971 -0.0000 M-110.7039 -0.0000L-51.3860 48.6630 M-110.7039 -0.0000L-100.2066 -46.6611 M-100.2066 46.6611L-63.6971 -0.0000 M-100.2066 46.6611L-51.3860 48.6630 M-100.2066 46.6611L-100.2066 -46.6611 M-100.2066 46.6611L-110.7039 -0.0000 M-68.9630 89.1088L-63.6971 -0.0000 M-68.9630 89.1088L-51.3860 48.6630 M-68.9630 89.1088L1.1393 67.9985 M-68.9630 89.1088L-100.2066 46.6611 M-24.2891 107.6968L-51.3860 48.6630 M-24.2891 107.6968L1.1393 67.9985 M-24.2891 107.6968L44.8772 46.6736 M-24.2891 107.6968L-68.9630 89.1088 M26.4097 107.8946L1.1393 67.9985 M26.4097 107.8946L44.8772 46.6736 M26.4097 107.8946L-24.2891 107.6968 M69.5444 86.6279L70.9158 -0.0000 M69.5444 86.6279L1.1393 67.9985 M69.5444 86.6279L44.8772 46.6736 M69.5444 86.6279L26.4097 107.8946 M97.9365 47.8311L70.9158 -0.0000 M97.9365 47.8311L44.8772 46.6736 M97.9365 47.8311L114.0313 -0.0000 M97.9365 47.8311L97.9365 -47.8311 M97.9365 47.8311L26.4097 107.8946 M97.9365 47.8311L69.5444 86.6279 M26.8776 -0.0000L70.9158 -0.0000 M26.8776 -0.0000L44.8772 -46.6736 M26.8776 -0.0000L1.1393 -67.9985 M26.8776 -0.0000L-51.3860 -48.6630 M26.8776 -0.0000L-63.6971 -0.0000 M26.8776 -0.0000L-51.3860 48.6630 M26.8776 -0.0000L1.1393 67.9985 M26.8776 -0.0000L44.8772 46.6736 M26.8776 -0.0000L114.0313 -0.0000 M26.8776 -0.0000L97.9365 -47.8311 M26.8776 -0.0000L97.9365 47.8311 M-13.8774 -24.0644L70.9158 -0.0000 M-13.8774 -24.0644L44.8772 -46.6736 M-13.8774 -24.0644L1.1393 -67.9985 M-13.8774 -24.0644L-51.3860 -48.6630 M-13.8774 -24.0644L-63.6971 -0.0000 M-13.8774 -24.0644L-51.3860 48.6630 M-13.8774 -24.0644L1.1393 67.9985 M-13.8774 -24.0644L44.8772 46.6736 M-13.8774 -24.0644L26.4097 -107.8946 M-13.8774 -24.0644L-24.2891 -107.6968 M-13.8774 -24.0644L-68.9630 -89.1088 M-13.8774 -24.0644L-100.2066 -46.6611 M-13.8774 -24.0644L26.8776 -0.0000 M-13.8774 24.0644L70.9158 -0.0000 M-13.8774 24.0644L44.8772 -46.6736 M-13.8774 24.0644L1.1393 -67.9985 M-13.8774 24.0644L-51.3860 -48.6630 M-13.8774 24.0644L-63.6971 -0.0000 M-13.8774 24.0644L-51.3860 48.6630 M-13.8774 24.0644L1.1393 67.9985 M-13.8774 24.0644L44.8772 46.6736 M-13.8774 24.0644L-100.2066 46.6611 M-13.8774 24.0644L-68.9630 89.1088 M-13.8774 24.0644L-24.2891 107.6968 M-13.8774 24.0644L26.4097 107.8946 M-13.8774 24.0644L26.8776 -0.0000 M-13.8774 24.0644L-13.8774 -24.0644"/>
+<path class="more25" d="M-63.6971 -0.0000L1.1393 -67.9985 M1.1393 67.9985L-63.6971 -0.0000 M44.8772 46.6736L44.8772 -46.6736 M114.0313 -0.0000L44.8772 -46.6736 M114.0313 -0.0000L44.8772 46.6736 M69.5444 -86.6279L70.9158 -0.0000 M26.4097 -107.8946L97.9365 -47.8311 M-24.2891 -107.6968L44.8772 -46.6736 M-68.9630 -89.1088L-63.6971 -0.0000 M-110.7039 -0.0000L-51.3860 -48.6630 M-110.7039 -0.0000L-51.3860 48.6630 M-100.2066 46.6611L-100.2066 -46.6611 M-68.9630 89.1088L-63.6971 -0.0000 M-24.2891 107.6968L44.8772 46.6736 M69.5444 86.6279L70.9158 -0.0000 M97.9365 47.8311L97.9365 -47.8311 M97.9365 47.8311L26.4097 107.8946 M26.8776 -0.0000L-51.3860 -48.6630 M26.8776 -0.0000L-63.6971 -0.0000 M26.8776 -0.0000L-51.3860 48.6630 M26.8776 -0.0000L114.0313 -0.0000 M26.8776 -0.0000L97.9365 -47.8311 M26.8776 -0.0000L97.9365 47.8311 M-13.8774 -24.0644L70.9158 -0.0000 M-13.8774 -24.0644L-51.3860 48.6630 M-13.8774 -24.0644L1.1393 67.9985 M-13.8774 -24.0644L44.8772 46.6736 M-13.8774 -24.0644L26.4097 -107.8946 M-13.8774 -24.0644L-24.2891 -107.6968 M-13.8774 -24.0644L-68.9630 -89.1088 M-13.8774 -24.0644L-100.2066 -46.6611 M-13.8774 24.0644L70.9158 -0.0000 M-13.8774 24.0644L44.8772 -46.6736 M-13.8774 24.0644L1.1393 -67.9985 M-13.8774 24.0644L-51.3860 -48.6630 M-13.8774 24.0644L-100.2066 46.6611 M-13.8774 24.0644L-68.9630 89.1088 M-13.8774 24.0644L-24.2891 107.6968 M-13.8774 24.0644L26.4097 107.8946"/>
+<path class="new25" d="M44.8772 -46.6736L70.9158 -0.0000 M1.1393 -67.9985L44.8772 -46.6736 M-51.3860 -48.6630L1.1393 -67.9985 M-63.6971 -0.0000L-51.3860 -48.6630 M-51.3860 48.6630L-63.6971 -0.0000 M1.1393 67.9985L-51.3860 48.6630 M44.8772 46.6736L70.9158 -0.0000 M44.8772 46.6736L1.1393 67.9985 M114.0313 -0.0000L70.9158 -0.0000 M97.9365 -47.8311L70.9158 -0.0000 M97.9365 -47.8311L44.8772 -46.6736 M97.9365 -47.8311L114.0313 -0.0000 M69.5444 -86.6279L44.8772 -46.6736 M69.5444 -86.6279L1.1393 -67.9985 M69.5444 -86.6279L97.9365 -47.8311 M26.4097 -107.8946L44.8772 -46.6736 M26.4097 -107.8946L1.1393 -67.9985 M26.4097 -107.8946L69.5444 -86.6279 M-24.2891 -107.6968L1.1393 -67.9985 M-24.2891 -107.6968L-51.3860 -48.6630 M-24.2891 -107.6968L26.4097 -107.8946 M-68.9630 -89.1088L1.1393 -67.9985 M-68.9630 -89.1088L-51.3860 -48.6630 M-68.9630 -89.1088L-24.2891 -107.6968 M-100.2066 -46.6611L-51.3860 -48.6630 M-100.2066 -46.6611L-63.6971 -0.0000 M-100.2066 -46.6611L-68.9630 -89.1088 M-110.7039 -0.0000L-63.6971 -0.0000 M-110.7039 -0.0000L-100.2066 -46.6611 M-100.2066 46.6611L-63.6971 -0.0000 M-100.2066 46.6611L-51.3860 48.6630 M-100.2066 46.6611L-110.7039 -0.0000 M-68.9630 89.1088L-51.3860 48.6630 M-68.9630 89.1088L1.1393 67.9985 M-68.9630 89.1088L-100.2066 46.6611 M-24.2891 107.6968L-51.3860 48.6630 M-24.2891 107.6968L1.1393 67.9985 M-24.2891 107.6968L-68.9630 89.1088 M26.4097 107.8946L1.1393 67.9985 M26.4097 107.8946L44.8772 46.6736 M26.4097 107.8946L-24.2891 107.6968 M69.5444 86.6279L1.1393 67.9985 M69.5444 86.6279L44.8772 46.6736 M69.5444 86.6279L26.4097 107.8946 M97.9365 47.8311L70.9158 -0.0000 M97.9365 47.8311L44.8772 46.6736 M97.9365 47.8311L114.0313 -0.0000 M97.9365 47.8311L69.5444 86.6279 M26.8776 -0.0000L70.9158 -0.0000 M26.8776 -0.0000L44.8772 -46.6736 M26.8776 -0.0000L1.1393 -67.9985 M26.8776 -0.0000L1.1393 67.9985 M26.8776 -0.0000L44.8772 46.6736 M-13.8774 -24.0644L44.8772 -46.6736 M-13.8774 -24.0644L1.1393 -67.9985 M-13.8774 -24.0644L-51.3860 -48.6630 M-13.8774 -24.0644L-63.6971 -0.0000 M-13.8774 -24.0644L26.8776 -0.0000 M-13.8774 24.0644L-63.6971 -0.0000 M-13.8774 24.0644L-51.3860 48.6630 M-13.8774 24.0644L1.1393 67.9985 M-13.8774 24.0644L44.8772 46.6736 M-13.8774 24.0644L26.8776 -0.0000 M-13.8774 24.0644L-13.8774 -24.0644"/>
 <path d="M26.8776 0H64.9158m-5 -3l5 3 -5 3" fill="none" stroke="var(--rust)" stroke-width="2.3" stroke-linejoin="round"/>
 <circle class="vertex middle" cx="70.9158" cy="-0.0000" r="5.2"/>
 <text x="70.9158" y="-8" text-anchor="middle" font-size="10" font-weight="bold" fill="var(--ink)" stroke="var(--paper)" stroke-width="2" paint-order="stroke">0</text>
@@ -253,8 +270,8 @@ svg{max-width:160px}
 </svg>
 <figcaption><b class="inner">3 内 · Inner</b><b class="middle">8 中 · Middle</b><b class="outer">14 外 · Outer</b></figcaption>
 <div class="ranges"><b class="inner">(0.202, 0.435)</b> <b class="middle">(0.565, 0.880)</b> <b class="outer">(1.032, 1.335)</b></div>
-<div class="template-copy">实线标出 103 条短于 1.044 的边。箭头按证明编号从 22 指向 0。边数随相位变化。<br>
-<span lang="en">The 103 solid edges are shorter than 1.044. The arrow uses the proof labels 22 → 0. Edge counts vary with phase.</span></div>
+<div class="template-copy">实线标出转角检验的 64 条边。提高长度上限可叠加虚线。箭头沿用证明编号，边数随相位变化。<br>
+<span lang="en">The 64 solid edges enter the turn test. Larger cutoffs add dashed edges. The arrow uses proof labels. Counts vary with phase.</span></div>
 </figure>
 </section>
 <section class="intro" id="n24">

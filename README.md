@@ -52,9 +52,9 @@ MIT 许可仅适用于蒋丰灿有权授权的原创代码。论文、研究数�
 
 ## 二十五点的全局点数分布与乘积上界
 
-[分组证明](studies/twenty-five-point/README.md) · [两相位证明](studies/twenty-five-point/PHASE.md) · [八方向检验](studies/twenty-five-point/VECTORS.md) · [短边加权和与英文摘要](studies/twenty-five-point/EXCESS.md) · [重放报告](studies/twenty-five-point/vector_report.json) · [候选图](https://harrykane8816627373-cell.github.io/mordell-research/#n25)
+[分组证明](studies/twenty-five-point/README.md) · [两相位证明](studies/twenty-five-point/PHASE.md) · [八方向检验](studies/twenty-five-point/VECTORS.md) · [短边加权和](studies/twenty-five-point/EXCESS.md) · [短边转角与英文摘要](studies/twenty-five-point/DIRECTIONS.md) · [重放报告](studies/twenty-five-point/direction_report.json) · [候选图](https://harrykane8816627373-cell.github.io/mordell-research/#n25)
 
-**每个全局最大点都必须按 $`3+8+14`$ 分布。** 三组半径分别落在 $`(.202,.435)`$、$`(.565,.880)`$ 和 $`(1.032,1.335)`$。三组凸包严格嵌套，内三角形严格包含原点。单镜轴候选 $`Z_*`$ 满足 $`1\le M_{25}/\Delta(Z_*)\lt 1.00866`$。任一不同的全局最大轨道到其相位模板的距离必须在 $`(.160,.449)`$ 内，并且至少一条长度小于 $`1.044`$ 的模板边的向量变化范数介于 $`.1025`$ 与 $`.309`$ 之间。若这些短边的最大变化不超过 .110，则至少四条的变化超过 .0865。全局最优性与唯一性待证。
+**每个全局最大点都必须按 $`3+8+14`$ 分布。** 三组半径分别落在 $`(.202,.435)`$、$`(.565,.880)`$ 和 $`(1.032,1.335)`$。三组凸包严格嵌套，内三角形严格包含原点。单镜轴候选 $`Z_*`$ 满足 $`1\le M_{25}/\Delta(Z_*)\lt 1.00866`$。任一不同的全局最大轨道到其相位模板的距离必须在 $`(.160,.449)`$ 内，并且至少一条长度小于 $`1.044`$ 的模板边的向量变化范数介于 $`.1025`$ 与 $`.309`$ 之间。这些短边中，至少两条的变化超过 .0785，至少三条超过 .0635。此外至少一条长度小于 .804 的模板边转过的角度超过 .100 弧度。全局最优性与唯一性待证。
 
 ## $n=3k+1$ 的构型规律
 

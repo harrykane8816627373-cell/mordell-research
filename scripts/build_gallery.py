@@ -35,7 +35,7 @@ PROOFS = {
     22: "studies/twenty-two-point-global/README.md",
     23: "studies/twenty-three-point/README.md",
     24: "studies/twenty-four-point/README.md",
-    25: "studies/twenty-five-point/EXCESS.md",
+    25: "studies/twenty-five-point/DIRECTIONS.md",
 }
 VALUES = {10: "5.382302589566", 11: "3.188832084932", 12: "2.599464093232",
           13: "2.457338543554", 14: "3.163671705335", 15: "4.620677150029",
@@ -239,16 +239,17 @@ def template25():
             z.append(w*sum(h*w**((q-p,-q,p)[g] % n) for group,p,q,h in modes if group == g)/10**6)
             tags.append(tag)
     distance = {(i,j): abs(z[i]-z[j]) for i in range(25) for j in range(i)}
-    need(min(abs(x-cut) for x in distance.values() for cut in (1.044,1.409)) > 1e-5,
+    need(min(abs(x-cut) for x in distance.values() for cut in (.804,1.044,1.409)) > 1e-5,
          "template drawing precision")
-    now = [e for e,x in distance.items() if x < 1.044]
+    turns = [e for e,x in distance.items() if x < .804]
+    more = [e for e,x in distance.items() if .804 <= x < 1.044]
     old = [e for e,x in distance.items() if 1.044 <= x < 1.409]
-    need((len(now),len(old)) == (103,55) and (22,0) in now, "template edges")
+    need((len(turns),len(more),len(old)) == (64,39,55) and (22,0) in turns, "template edges")
     xy = [(92*v.real,-92*v.imag) for v in z]
     svg = ['<svg class="template" viewBox="-126 -126 252 252" role="img" aria-labelledby="zero25">',
-           '<title id="zero25">零相位模板的 103 条短边，突出 22 到 0 的方向 / '
-           '103 short edges at zero phase, with the direction from 22 to 0 highlighted</title>']
-    for label,edges in (("old25",old),("new25",now)):
+           '<title id="zero25">零相位模板，三档边长与 22 到 0 的方向 / '
+           'Three edge cutoffs at zero phase and the direction from 22 to 0</title>']
+    for label,edges in (("old25",old),("more25",more),("new25",turns)):
         path = " ".join(f"M{xy[i][0]:.4f} {xy[i][1]:.4f}L{xy[j][0]:.4f} {xy[j][1]:.4f}"
                         for i,j in edges)
         svg.append(f'<path class="{label}" d="{path}"/>')
@@ -383,14 +384,20 @@ polyline{fill:none;stroke:currentColor;stroke-width:1.4;opacity:.68}
 #n25 input{accent-color:var(--sea);vertical-align:middle}
 #n25 label{font-size:14px;cursor:pointer}
 #mode25+label{margin-right:10px}
-#n25 .template,#old25,#old25+label,.old25,.template-copy{display:none}
+#n25 .template,.more25,.old25,.template-copy,.edgechoice{display:none}
 #mode25:checked~svg:not(.template),#mode25:checked~.ranges,#mode25:checked~#bands25,
 #mode25:checked~#bands25+label,#mode25:checked~.candidate-copy{display:none}
-#mode25:checked~#old25,#mode25:checked~#old25+label{display:inline}
-#n25 #mode25:checked~.template,#mode25:checked~.template-copy,
-#mode25:checked~#old25:checked~svg .old25{display:block}
-.new25,.old25{stroke:#416371;stroke-width:.75;opacity:.52;fill:none}
-.old25{stroke:var(--rust);stroke-dasharray:3 2;opacity:.65}
+#n25 #mode25:checked~.template,#mode25:checked~.template-copy{display:block}
+#n25 #mode25:checked~.edgechoice{display:grid;grid-template-columns:repeat(3,1fr);max-width:390px;margin:10px auto;gap:4px}
+#n25 .edgechoice label{display:grid;grid-template-columns:auto auto;gap:3px;justify-content:center;align-items:center;border:1px solid var(--line);border-radius:5px;padding:6px 2px;font-size:13px}
+#n25 .edgechoice label:has(:checked){color:var(--sea);border-color:currentColor;background:#08736a0b}
+#n25 .edgechoice input{margin:0}
+#n25 .edgechoice span{grid-column:1/-1;font-size:12px}
+.edgechoice:has(#step25:checked,#old25:checked)~svg .more25,
+.edgechoice:has(#old25:checked)~svg .old25{display:block}
+.new25,.more25,.old25{stroke:#416371;stroke-width:.78;opacity:.64;fill:none}
+.more25{stroke:var(--sea);stroke-dasharray:4 1.5;opacity:.66}
+.old25{stroke:var(--rust);stroke-dasharray:2 2;opacity:.6}
 .template-copy{font-size:13px;max-width:390px;margin:8px auto 0;color:var(--muted)}
 .template-copy b{color:var(--rust)}
 #n25 .count25{width:100%;margin:12px 0;font-size:clamp(13px,2vw,16px);font-variant-numeric:tabular-nums;border-collapse:collapse}
@@ -523,33 +530,43 @@ def page(data):
 <p>把三组点分别对齐到正多边形，得到随两个相对转角变化的模板。对任何不同的最优轨道，记到模板的距离为 <i>D</i>，在短于 1.044 的模板边上，记最大的向量变化范数为 <i>m</i>。</p>
 <div class="formula edge25">0.160 &lt; <i>D</i> &lt; 0.449　 0.1025 &lt; <i>m</i> &lt; 0.309</div>
 <p lang="en">Two relative angles determine the template. For any other maximizing orbit, <i>D</i> is the distance to its template and <i>m</i> is the largest change in an edge vector, measured over template edges shorter than 1.044.</p>
-<p>若 <i>m</i> 不超过下表中的值，向量变化超过 0.0865 的短边至少要有多少条？</p>
-<p lang="en">How many short edges must change by more than 0.0865 for each upper bound on <i>m</i>?</p>
+<p><strong>转角</strong>　至少一条短于 0.804 的模板边转过的角度超过 0.10 弧度（约 5.73°）。这个结论对边长变化没有额外要求。</p>
+<p lang="en"><strong>Turning angle.</strong> Some template edge shorter than 0.804 must turn by more than 0.10 radians (about 5.73°), regardless of its length change.</p>
+<p><strong>垂直分量</strong>　在同一边长范围内，至少一条边的向量变化沿模板边法向的分量绝对值超过模板边长的 11.4%。这条边与满足转角下界的边可以不同。</p>
+<p lang="en"><strong>Perpendicular component.</strong> For some edge in the same length range, the change perpendicular to the template edge exceeds 11.4% of its template length in magnitude. A different edge may satisfy the turn bound.</p>
+<p><strong>同一条边</strong>　至少一条短于 0.804 的模板边同时满足两项条件，转角绝对值超过 0.090 弧度，垂直变化超过模板边长的 10.3%。</p>
+<p lang="en"><strong>On a single edge.</strong> At least one template edge shorter than 0.804 both turns by more than 0.090 radians and changes perpendicularly by more than 10.3% of its template length.</p>
+<p><strong>条数</strong>　在短于 1.044 的边中，至少两条向量变化超过 0.0785，至少三条超过 0.0635。下表列出限制 <i>m</i> 后，变化超过 0.0865 的最少条数。</p>
+<p lang="en"><strong>Counts.</strong> Among edges shorter than 1.044, at least two must change by more than 0.0785 and at least three by more than 0.0635. The table gives lower bounds on the count above 0.0865 for each cap on <i>m</i>.</p>
 <table class="count25"><tbody>
 <tr><th scope="row"><i>m</i> ≤</th><td>.130</td><td>.116</td><td>.110</td><td>.106</td><td>.103</td></tr>
 <tr><th scope="row">至少<br>Min.</th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
 </tbody></table>
-<p>至少一条短边的向量变化超过自身模板长度的 16.1%，它也可能是达到 <i>m</i> 的边。图中箭头 22 → 0 表示已检验的方向，沿中组第 0 号射线的投影小于 0.094。</p>
-<p lang="en">Some short edge must change by more than 16.1% of its template length. It may differ from the edge attaining <i>m</i>. For the highlighted direction 22 → 0, the change projected onto the first middle ray is below 0.094.</p>
+<p>转角最大与向量变化最大的边可能不同。图中箭头 22 → 0 标出已检验的方向，该边的向量变化沿中组第 0 号射线的投影小于 0.094。</p>
+<p lang="en">The largest turn and the largest vector change may occur on different edges. The arrow marks the direction 22 → 0, where the change projected onto the first middle ray is below 0.094.</p>
 <p>计算机辅助证明稿待独立复核。 · The computer-assisted bounds await independent review.</p></details>
 <div class="links"><a href="{BLOB}{PROOFS[25]}">新界 · Bounds</a>
-<a href="{BLOB}studies/twenty-five-point/vector_report.json">验证报告 · Report</a>
+<a href="{BLOB}studies/twenty-five-point/direction_report.json">验证报告 · Report</a>
 <a href="configurations.csv" download>坐标 · CSV</a>
 <a href="#n24">二十四点 · n = 24 ↓</a></div>
 </div>
 <figure>
 <div class="candidate"><b>25 点 · 25 points</b></div>
 <input id="mode25" type="checkbox"><label for="mode25">模板 · Template</label>
-<input id="old25" type="checkbox"><label for="old25">放宽至 1.409 · Add 55 edges</label>
 <input id="bands25" type="checkbox" checked><label for="bands25">必要半径带 · Required radial bands</label>
 <div class="candidate-copy">候选构型 · Candidate</div>
 <div class="template-copy"><b>零相位模板 · Template at α = β = 0</b></div>
+<div class="edgechoice" role="group" aria-label="模板边长上限 · Template edge cutoff">
+<label><input type="radio" name="cut25" id="turn25" checked>&lt; 0.804<span>64 条 · edges</span></label>
+<label><input type="radio" name="cut25" id="step25">&lt; 1.044<span>103 条 · edges</span></label>
+<label><input type="radio" name="cut25" id="old25">&lt; 1.409<span>158 条 · edges</span></label>
+</div>
 {plot(25,points25,tags25)}
 {template25()}
 <figcaption><b class="inner">3 内 · Inner</b><b class="middle">8 中 · Middle</b><b class="outer">14 外 · Outer</b></figcaption>
 <div class="ranges">{ranges}</div>
-<div class="template-copy">实线标出 103 条短于 1.044 的边。箭头按证明编号从 22 指向 0。边数随相位变化。<br>
-<span lang="en">The 103 solid edges are shorter than 1.044. The arrow uses the proof labels 22 → 0. Edge counts vary with phase.</span></div>
+<div class="template-copy">实线标出转角检验的 64 条边。提高长度上限可叠加虚线。箭头沿用证明编号，边数随相位变化。<br>
+<span lang="en">The 64 solid edges enter the turn test. Larger cutoffs add dashed edges. The arrow uses proof labels. Counts vary with phase.</span></div>
 </figure>
 </section>
 <section class="intro" id="n24">
